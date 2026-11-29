@@ -760,10 +760,10 @@ def main():
             a0, b0, a1, b1 = int(tx0 * ww), int(ty0 * hh), int(tx1 * ww), int(ty1 * hh)
             zona = fr[b0:b1, a0:a1]
             if zona.size:
-                peq = cv2.resize(zona, (max(1, zona.shape[1] // 14), max(1, zona.shape[0] // 14)),
+                peq = cv2.resize(zona, (max(1, zona.shape[1] // 40), max(1, zona.shape[0] // 40)),
                                  interpolation=cv2.INTER_AREA)
                 fr[b0:b1, a0:a1] = cv2.GaussianBlur(cv2.resize(peq, (zona.shape[1], zona.shape[0]),
-                                                               interpolation=cv2.INTER_LINEAR), (0, 0), 6)
+                                                               interpolation=cv2.INTER_LINEAR), (0, 0), 14)
         if rf:
             fr = fr[ry0:ry1, rx0:rx1]
         t = i / fps

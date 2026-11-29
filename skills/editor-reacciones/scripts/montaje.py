@@ -237,8 +237,8 @@ def recorte_sticker(src, t, caja, alto_obj=1000, ancho_max=980):
         a0, b0, a1, b1 = int(tx0 * w), int(ty0 * h), int(tx1 * w), int(ty1 * h)
         zona = fr[b0:b1, a0:a1]
         if zona.size:
-            peq = cv2.resize(zona, (max(1, zona.shape[1] // 14), max(1, zona.shape[0] // 14)), interpolation=cv2.INTER_AREA)
-            fr[b0:b1, a0:a1] = cv2.GaussianBlur(cv2.resize(peq, (zona.shape[1], zona.shape[0])), (0, 0), 6)
+            peq = cv2.resize(zona, (max(1, zona.shape[1] // 40), max(1, zona.shape[0] // 40)), interpolation=cv2.INTER_AREA)
+            fr[b0:b1, a0:a1] = cv2.GaussianBlur(cv2.resize(peq, (zona.shape[1], zona.shape[0])), (0, 0), 14)
     x0, y0, x1, y1 = [int(v) for v in (caja[0] * w, caja[1] * h, caja[2] * w, caja[3] * h)]
     crop = fr[y0:y1, x0:x1]
     esc = min(alto_obj / crop.shape[0], ancho_max / crop.shape[1])

@@ -105,8 +105,8 @@ class Fuente:
             a0, b0, a1, b1 = int(x0 * w), int(y0 * h), int(x1 * w), int(y1 * h)
             z = fr[b0:b1, a0:a1]
             if z.size:
-                p = cv2.resize(z, (max(1, z.shape[1] // 14), max(1, z.shape[0] // 14)), interpolation=cv2.INTER_AREA)
-                fr[b0:b1, a0:a1] = cv2.GaussianBlur(cv2.resize(p, (z.shape[1], z.shape[0])), (0, 0), 6)
+                p = cv2.resize(z, (max(1, z.shape[1] // 40), max(1, z.shape[0] // 40)), interpolation=cv2.INTER_AREA)
+                fr[b0:b1, a0:a1] = cv2.GaussianBlur(cv2.resize(p, (z.shape[1], z.shape[0])), (0, 0), 14)
         self.ultimo = fr
         return fr
 
