@@ -97,7 +97,10 @@ class Fuente:
         self.pos = idx
         if not ok:
             return self.ultimo
-        for x0, y0, x1, y1 in self.info.get("tapar", []):
+        for caja in self.info.get("tapar", []):
+            x0, y0, x1, y1 = caja[:4]
+            if len(caja) >= 6 and not (caja[4] <= t <= caja[5]):
+                continue
             h, w = fr.shape[:2]
             a0, b0, a1, b1 = int(x0 * w), int(y0 * h), int(x1 * w), int(y1 * h)
             z = fr[b0:b1, a0:a1]

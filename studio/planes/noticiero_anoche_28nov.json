@@ -1,0 +1,140 @@
+{
+ "titulo": "LO MÁS LOCO DE ANOCHE 🌙😂",
+ "marca": "CHISMOTECA CATRACHA",
+ "tema": "auto",
+ "presentador": true,
+ "claves": [
+  "chucky",
+  "actitud",
+  "robarte",
+  "responsable",
+  "papá",
+  "teoría",
+  "huérfanos"
+ ],
+ "clips": {
+  "chucky": {
+   "archivo": "/tmp/claude-0/-home-user-rac-privacy/3b42b88c-ba39-5b27-a445-0fa36d7350df/scratchpad/not2/chucky.mp4",
+   "palabras": "/tmp/claude-0/-home-user-rac-privacy/3b42b88c-ba39-5b27-a445-0fa36d7350df/scratchpad/not2/chucky.json",
+   "tapar": [
+    [
+     0.03,
+     0.6,
+     0.97,
+     0.93
+    ]
+   ]
+  },
+  "teoria": {
+   "archivo": "/tmp/claude-0/-home-user-rac-privacy/3b42b88c-ba39-5b27-a445-0fa36d7350df/scratchpad/not2/teoria.mp4",
+   "palabras": "/tmp/claude-0/-home-user-rac-privacy/3b42b88c-ba39-5b27-a445-0fa36d7350df/scratchpad/not2/teoria.json",
+   "tapar": [
+    [
+     0.06,
+     0.44,
+     0.94,
+     0.68,
+     0.0,
+     3.8
+    ]
+   ]
+  }
+ },
+ "items": [
+  {
+   "narra": "Anoche en La Casa de Alofoke pasaron dos cosas que hay que explicar. Primero, la clase de conquista del Chucky treinta y tres.",
+   "clip": "teoria",
+   "desde": 0.0,
+   "emojis": [
+    "🌙"
+   ]
+  },
+  {
+   "orig": "chucky",
+   "desde": 6.3,
+   "hasta": 11.5,
+   "reaccion": "risa",
+   "reaccion_t": 3.0,
+   "sticker": {
+    "texto": "EL CHUCKY 33 😎",
+    "fondo": "#FFE600"
+   }
+  },
+  {
+   "narra": "Tres veces repitió la misma frase. Eso no es conquistar, eso es un audio de WhatsApp en repetición.",
+   "clip": "chucky",
+   "desde": 12.0,
+   "sticker": {
+    "texto": "🔁 MODO REPETICIÓN",
+    "fondo": "#FF3FA4",
+    "color": "#FFFFFF",
+    "sfx": "boing"
+   }
+  },
+  {
+   "orig": "chucky",
+   "desde": 17.8,
+   "hasta": 25.6,
+   "reaccion": "que_loco",
+   "reaccion_t": 6.0,
+   "sticker": {
+    "texto": "\"YO QUIERO ROBARTE\" 🥷",
+    "fondo": "#FFFFFF"
+   }
+  },
+  {
+   "narra": "Y si eso te pareció raro, espérate. Esa misma noche nació una teoría científica.",
+   "clip": "teoria",
+   "desde": 4.0,
+   "emojis": [
+    "🧪"
+   ]
+  },
+  {
+   "orig": "teoria",
+   "desde": 7.8,
+   "hasta": 13.4,
+   "reaccion": "no_puede_ser",
+   "reaccion_t": 3.8,
+   "emojis": [
+    "4️⃣"
+   ]
+  },
+  {
+   "orig": "teoria",
+   "desde": 15.2,
+   "hasta": 18.95,
+   "sticker": {
+    "texto": "¿¿HUÉRFANOS?? 🤯",
+    "fondo": "#FFE600",
+    "sfx": "boom"
+   }
+  },
+  {
+   "narra": "Según la teoría, cuatro papás es un plan de seguro con cuatro coberturas. Si se cae uno, quedan tres de repuesto.",
+   "clip": "teoria",
+   "desde": 19.0,
+   "sticker": {
+    "texto": "PLAN CON 4 COBERTURAS 📋",
+    "fondo": "#FFFFFF",
+    "sfx": "ding"
+   }
+  },
+  {
+   "orig": "teoria",
+   "desde": 19.4,
+   "hasta": 22.9,
+   "reaccion": "risa",
+   "reaccion_t": 2.0
+  },
+  {
+   "narra": "Así fue la noche en La Casa de Alofoke. ¿Cuál de los dos te dio más risa? Déjalo en los comentarios.",
+   "clip": "chucky",
+   "desde": 14.0,
+   "emojis": [
+    "👇",
+    "😂"
+   ]
+  }
+ ]
+}
