@@ -1,0 +1,179 @@
+{
+ "titulo": "EL CONCURSO DE CULTURA GENERAL 🧠😂",
+ "marca": "CHISMOTECA CATRACHA",
+ "tema": "auto",
+ "claves": [
+  "honduras",
+  "corduras",
+  "tegucigalpa",
+  "bandera",
+  "tricolor",
+  "colores",
+  "agua",
+  "hielo",
+  "gaseoso"
+ ],
+ "clips": {
+  "honduras": {
+   "archivo": "/tmp/claude-0/-home-user-rac-privacy/3b42b88c-ba39-5b27-a445-0fa36d7350df/scratchpad/not1/honduras.mp4",
+   "palabras": "/tmp/claude-0/-home-user-rac-privacy/3b42b88c-ba39-5b27-a445-0fa36d7350df/scratchpad/not1/honduras.json",
+   "tapar": [
+    [
+     0.08,
+     0.72,
+     0.92,
+     0.84
+    ]
+   ]
+  },
+  "bandera": {
+   "archivo": "/tmp/claude-0/-home-user-rac-privacy/3b42b88c-ba39-5b27-a445-0fa36d7350df/scratchpad/not1/bandera.mp4",
+   "palabras": "/tmp/claude-0/-home-user-rac-privacy/3b42b88c-ba39-5b27-a445-0fa36d7350df/scratchpad/not1/bandera.json",
+   "tapar": [
+    [
+     0.08,
+     0.72,
+     0.92,
+     0.84
+    ]
+   ]
+  },
+  "agua": {
+   "archivo": "/tmp/claude-0/-home-user-rac-privacy/3b42b88c-ba39-5b27-a445-0fa36d7350df/scratchpad/not1/agua.mp4",
+   "palabras": "/tmp/claude-0/-home-user-rac-privacy/3b42b88c-ba39-5b27-a445-0fa36d7350df/scratchpad/not1/agua.json",
+   "tapar": [
+    [
+     0.08,
+     0.72,
+     0.92,
+     0.84
+    ]
+   ]
+  }
+ },
+ "items": [
+  {
+   "narra": "En La Casa de Alofoke hicieron un concurso de cultura general. Y mi gente, la cultura no se presentó.",
+   "clip": "bandera",
+   "desde": 0.0,
+   "emojis": [
+    "🧠"
+   ]
+  },
+  {
+   "narra": "Primera pregunta, para Rony: la capital de Honduras.",
+   "clip": "honduras",
+   "desde": 3.8,
+   "emojis": [
+    "🇭🇳"
+   ]
+  },
+  {
+   "orig": "honduras",
+   "desde": 49.2,
+   "hasta": 52.6,
+   "sticker": {
+    "texto": "\"YO PIENSO CON LA CARA\" 🤔",
+    "fondo": "#FFFFFF"
+   }
+  },
+  {
+   "orig": "honduras",
+   "desde": 52.7,
+   "hasta": 59.2
+  },
+  {
+   "narra": "Corduras. Tegucigalpa todavía está esperando que alguien le pida disculpas.",
+   "clip": "honduras",
+   "desde": 59.2,
+   "sticker": {
+    "texto": "¿¿CORDURAS?? 😭🇭🇳",
+    "fondo": "#FF3FA4",
+    "color": "#FFFFFF",
+    "sfx": "boing"
+   }
+  },
+  {
+   "narra": "Después le tocó a Edward, que se considera una persona inteligente. La pregunta: cuántos colores tiene la bandera tricolor.",
+   "clip": "bandera",
+   "desde": 12.8,
+   "emojis": [
+    "🇩🇴"
+   ]
+  },
+  {
+   "orig": "bandera",
+   "desde": 55.2,
+   "hasta": 62.9,
+   "sticker": {
+    "texto": "¿4 COLORES? 🤔",
+    "fondo": "#FFE600"
+   }
+  },
+  {
+   "orig": "bandera",
+   "desde": 68.0,
+   "hasta": 74.9,
+   "emojis": [
+    "🟦",
+    "🟩"
+   ]
+  },
+  {
+   "narra": "Cuatro colores en una bandera que se llama tricolor. El verde lo sacó de la ramita del escudo, y hay que reconocerle la creatividad.",
+   "clip": "bandera",
+   "desde": 76.0,
+   "sticker": {
+    "texto": "¿TRICOLOR CON 4? 🌿",
+    "fondo": "#FFFFFF"
+   }
+  },
+  {
+   "narra": "Y para cerrar, Eli, con los tres estados del agua.",
+   "clip": "agua",
+   "desde": 0.0,
+   "emojis": [
+    "💧"
+   ]
+  },
+  {
+   "orig": "agua",
+   "desde": 25.7,
+   "hasta": 29.2,
+   "sticker": {
+    "texto": "🔥 HERVIDA, EVAPORADA... 💧",
+    "fondo": "#FFE600"
+   }
+  },
+  {
+   "narra": "Cuatro respuestas, y ninguna era hielo. El congelador está ofendido.",
+   "clip": "agua",
+   "desde": 30.0,
+   "sticker": {
+    "texto": "EL HIELO, OFENDIDO 🧊",
+    "fondo": "#FF3FA4",
+    "color": "#FFFFFF",
+    "sfx": "boing"
+   }
+  },
+  {
+   "orig": "agua",
+   "desde": 61.3,
+   "hasta": 64.5,
+   "sticker": {
+    "texto": "¡AL FIN! ✅",
+    "fondo": "#FFFFFF",
+    "sfx": "ding"
+   }
+  },
+  {
+   "narra": "Al final alguien del público sí se la sabía. ¿Cuál respuesta te dolió más? Déjalo en los comentarios.",
+   "clip": "agua",
+   "desde": 44.0,
+   "emojis": [
+    "👇",
+    "😂"
+   ]
+  }
+ ]
+}
