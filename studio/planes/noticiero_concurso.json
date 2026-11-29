@@ -1,7 +1,7 @@
 {
  "titulo": "EL CONCURSO DE CULTURA GENERAL 🧠😂",
  "marca": "CHISMOTECA CATRACHA",
- "tema": "auto",
+ "tema": "noche",
  "claves": [
   "honduras",
   "corduras",
@@ -19,10 +19,10 @@
    "palabras": "/tmp/claude-0/-home-user-rac-privacy/3b42b88c-ba39-5b27-a445-0fa36d7350df/scratchpad/not1/honduras.json",
    "tapar": [
     [
-     0.08,
-     0.72,
-     0.92,
-     0.84
+     0.06,
+     0.665,
+     0.94,
+     0.795
     ]
    ]
   },
@@ -31,9 +31,9 @@
    "palabras": "/tmp/claude-0/-home-user-rac-privacy/3b42b88c-ba39-5b27-a445-0fa36d7350df/scratchpad/not1/bandera.json",
    "tapar": [
     [
-     0.08,
+     0.06,
      0.72,
-     0.92,
+     0.94,
      0.84
     ]
    ]
@@ -43,10 +43,10 @@
    "palabras": "/tmp/claude-0/-home-user-rac-privacy/3b42b88c-ba39-5b27-a445-0fa36d7350df/scratchpad/not1/agua.json",
    "tapar": [
     [
-     0.08,
-     0.72,
-     0.92,
-     0.84
+     0.06,
+     0.715,
+     0.94,
+     0.845
     ]
    ]
   }

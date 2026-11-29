@@ -185,7 +185,7 @@ def main():
         tf, tc = efectos.TEMA["titulo"]
         _t = efectos.TEMA
         efectos.TEMA = None
-        titulo = a_bgra(sticker_pil(plan["titulo"], 62, tf, tc, rot=0, max_w=860))
+        titulo = a_bgra(sticker_pil(plan["titulo"], 74, tf, tc, rot=0, max_w=880))
         efectos.TEMA = _t
     marca = None
     if plan.get("marca"):
