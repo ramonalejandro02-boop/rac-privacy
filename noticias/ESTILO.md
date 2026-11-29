@@ -26,6 +26,7 @@ Cada video usa un estilo distinto al anterior (catálogo: `.claude/skills/fabric
 | 17 | Basura en el mercado El Rápido (SPS) | Libro desplegable de papel sobre mesa de madera, piezas pop-up y páginas que pasan (/cine17) |
 | 18 | Estimulación de lluvias: US$1.03 millones sin medición | Ilustración épica oscura: claroscuro pintado, campesino bajo cielo enorme, letras grabadas (/ilustracion2) |
 | 19 | Cifras rojas: canasta, empleo y migración | Vitral: ventana de vidrio emplomado que se ilumina, haces de luz de colores (/cine8) |
+| 20 | Bajan combustibles: ¿y la promesa de bajar precios? | Caricatura de los años 30 en blanco y negro, grano de película, personajes etiqueta propios, ascensor vs. escaleras (/cine11) |
 
 Siguientes a usar: ver el orden de rotación en `CATALOGO_ESTILOS.md` (empieza por pop sticker e isométrico amarillo/negro).
 
@@ -63,7 +64,7 @@ Pop sticker · isométrico/maqueta amarillo-negro (y /3d4) · caricatura 2D con 
 Tampoco los de muchos colores tipo circo (/pixel6, /cine15, /3d5, /cine16).
 
 ## Estilos DISPONIBLES (Fábrica de Reels, sin usar)
-/ilustracion1 rayos X · /cine11 dibujos de los años 30 · /cine12 comedia de ciencia ficción · /3d7 vóxel de cine · /interfaz3 neón paso a paso.
+/ilustracion1 rayos X · /cine12 comedia de ciencia ficción · /3d7 vóxel de cine · /interfaz3 neón paso a paso.
 Ya usados en estos videos de noticias (se pueden repetir más adelante, sin seguidos): periódico, keynote oscura, pizarra blanca, espías 60s, Art Déco, maqueta blanca con proyección, una sola línea, tablero de nodos, papel recortado, infografía papel crema, objetos realistas de estudio.
 
 ## Zona segura de Facebook Reels (1080×1920, medida en captura real)
