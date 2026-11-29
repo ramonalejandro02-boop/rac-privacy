@@ -230,7 +230,10 @@ def recorte_sticker(src, t, caja, alto_obj=1000, ancho_max=980):
     ok, fr = cap.read()
     cap.release()
     h, w = fr.shape[:2]
-    for tx0, ty0, tx1, ty1 in TAPAR:            # difuminar textos pegados también en las escenas
+    for caja in TAPAR:                          # difuminar textos pegados también en las escenas
+        tx0, ty0, tx1, ty1 = caja[:4]
+        if len(caja) >= 6 and not (caja[4] <= t <= caja[5]):
+            continue
         a0, b0, a1, b1 = int(tx0 * w), int(ty0 * h), int(tx1 * w), int(ty1 * h)
         zona = fr[b0:b1, a0:a1]
         if zona.size:

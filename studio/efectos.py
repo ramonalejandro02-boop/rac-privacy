@@ -752,7 +752,10 @@ def main():
             cap.grab()
         if not ok:
             break
-        for tx0, ty0, tx1, ty1 in plan.get("tapar", []):
+        for caja in plan.get("tapar", []):
+            tx0, ty0, tx1, ty1 = caja[:4]
+            if len(caja) >= 6 and not (caja[4] <= i / fps <= caja[5]):
+                continue                                  # caja con tiempo: solo mientras aparece
             hh, ww = fr.shape[:2]
             a0, b0, a1, b1 = int(tx0 * ww), int(ty0 * hh), int(tx1 * ww), int(ty1 * hh)
             zona = fr[b0:b1, a0:a1]
