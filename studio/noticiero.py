@@ -108,7 +108,7 @@ class Fuente:
         return fr
 
 
-def componer(fr, kb):
+def componer(fr, kb, W=W, H=H):
     h, w = fr.shape[:2]
     fx = max(W / w, H / h)
     chico = cv2.resize(fr, (max(1, int(w * fx / 10)), max(1, int(h * fx / 10))), interpolation=cv2.INTER_AREA)
@@ -139,6 +139,8 @@ def main():
     if args.usar_config:
         cfg = json.load(open(os.path.join(os.path.expanduser("~"), ".estudio", "config.json")))
         args.mi_voz = args.mi_voz or cfg.get("voz")
+    cfg = json.load(open(os.path.join(os.path.expanduser("~"), ".estudio", "config.json"))) \
+        if os.path.exists(os.path.join(os.path.expanduser("~"), ".estudio", "config.json")) else {}
     tema = usar_tema(plan.get("tema", "auto"), plan.get("titulo", ""))
     est = ESTILOS[efectos.TEMA["base"]]
     log(f"tema: {tema}")
@@ -200,6 +202,20 @@ def main():
         it["_em"] = [a_bgra(texto_pil(e, 110, stroke=None, sw=0)) for e in it.get("emojis", [])[:2]]
 
     fuentes = {k: Fuente(v) for k, v in clips.items()}
+    G = efectos.SPLIT
+    con_pres = plan.get("presentador", True) and (plan.get("catalogo_reaccion") or cfg.get("reaccion"))
+    if con_pres:
+        from reaccion import Reaccion
+        reac_h = int(G["reac_h"] * H)
+        panel_y = int(G["panel_y"] * H)
+        reac = Reaccion(plan.get("catalogo_reaccion") or cfg.get("reaccion"), W, reac_h)
+        reac_ev = []
+        for k, it in enumerate(plan["items"]):
+            if "narra" in it:                            # mientras narra: se le ve hablando
+                reac_ev.append(dict(t=it["_t0"], tipo="habla", dur=it["_d"], version=k))
+            elif it.get("reaccion"):                     # en el audio original: risa, "no puede ser"...
+                reac_ev.append(dict(t=it["_t0"] + it.get("reaccion_t", 0.3), tipo=it["reaccion"],
+                                    dur=it.get("reaccion_dur", 1.4)))
     enc = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}",
                             "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "19",
                             "-pix_fmt", "yuv420p", os.path.join(tmp, "v.mp4")], stdin=subprocess.PIPE)
@@ -214,17 +230,24 @@ def main():
         f = fuentes[it["_clip"]]
         fr = f.leer(it["desde"] + u)
         kb = 1.0 + 0.05 * (u / max(it["_d"], 0.1))      # zoom lento en cada toma
-        cv = componer(fr, kb)
+        if con_pres:
+            cv = np.zeros((H, W, 3), np.uint8)
+            cv[panel_y:] = componer(fr, kb, W, H - panel_y)
+            cv[:reac_h] = reac.cuadro(tt, reac_ev)
+        else:
+            cv = componer(fr, kb)
         if it.get("_st") is not None:
             superponer(cv, it["_st"], W / 2, G["sticker_y"] * H - 30, ease_back((u - 0.15) / 0.3))
         for j, em in enumerate(it["_em"]):
             x = 0.15 if j == 0 else 0.85
-            superponer(cv, em, x * W, 0.48 * H - 10 * math.sin(u * 3), ease_back((u - 0.2 - 0.3 * j) / 0.3),
+            superponer(cv, em, x * W, (0.56 if con_pres else 0.48) * H - 10 * math.sin(u * 3),
+                       ease_back((u - 0.2 - 0.3 * j) / 0.3),
                        8 * math.sin(u * 2 + j))
+        ty = G["titulo_y"] if con_pres else 0.165
         if titulo is not None:
-            superponer(cv, titulo, W / 2, 0.165 * H, 1 + 0.01 * math.sin(tt * 2))
+            superponer(cv, titulo, W / 2, ty * H, 1 + 0.01 * math.sin(tt * 2))
         if marca is not None:
-            superponer(cv, marca, W / 2, 0.215 * H, 1.0, alpha=0.85)
+            superponer(cv, marca, W / 2, (ty + 0.045) * H, 1.0, alpha=0.85)
         subs.dibujar(cv, tt)
         if u < 2 / FPS and k > 0:                       # flash corto en cada corte
             cv = cv2.addWeighted(cv, 0.65, np.full_like(cv, 255), 0.35, 0)

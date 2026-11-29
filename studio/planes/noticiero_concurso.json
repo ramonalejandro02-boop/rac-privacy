@@ -75,12 +75,16 @@
    "sticker": {
     "texto": "\"YO PIENSO CON LA CARA\" 🤔",
     "fondo": "#FFFFFF"
-   }
+   },
+   "reaccion": "que_loco",
+   "reaccion_t": 2.0
   },
   {
    "orig": "honduras",
    "desde": 52.7,
-   "hasta": 59.2
+   "hasta": 59.2,
+   "reaccion": "risa",
+   "reaccion_t": 5.0
   },
   {
    "narra": "Corduras. Tegucigalpa todavía está esperando que alguien le pida disculpas.",
@@ -108,7 +112,9 @@
    "sticker": {
     "texto": "¿4 COLORES? 🤔",
     "fondo": "#FFE600"
-   }
+   },
+   "reaccion": "no_puede_ser",
+   "reaccion_t": 6.2
   },
   {
    "orig": "bandera",
@@ -117,7 +123,9 @@
    "emojis": [
     "🟦",
     "🟩"
-   ]
+   ],
+   "reaccion": "risa",
+   "reaccion_t": 5.5
   },
   {
    "narra": "Cuatro colores en una bandera que se llama tricolor. El verde lo sacó de la ramita del escudo, y hay que reconocerle la creatividad.",
@@ -143,7 +151,9 @@
    "sticker": {
     "texto": "🔥 HERVIDA, EVAPORADA... 💧",
     "fondo": "#FFE600"
-   }
+   },
+   "reaccion": "risa",
+   "reaccion_t": 2.0
   },
   {
    "narra": "Cuatro respuestas, y ninguna era hielo. El congelador está ofendido.",
@@ -164,7 +174,9 @@
     "texto": "¡AL FIN! ✅",
     "fondo": "#FFFFFF",
     "sfx": "ding"
-   }
+   },
+   "reaccion": "viste",
+   "reaccion_t": 1.5
   },
   {
    "narra": "Al final alguien del público sí se la sabía. ¿Cuál respuesta te dolió más? Déjalo en los comentarios.",
@@ -175,5 +187,6 @@
     "😂"
    ]
   }
- ]
+ ],
+ "presentador": true
 }
