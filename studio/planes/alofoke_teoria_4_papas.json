@@ -1,0 +1,214 @@
+{
+ "tema": "auto",
+ "quitar_silencios": true,
+ "sfx_transiciones": false,
+ "base": {
+  "formato": "split",
+  "recorte_fuente": [
+   0,
+   0.05,
+   1,
+   0.955
+  ],
+  "tapar": [
+   [
+    0.04,
+    0.47,
+    0.46,
+    0.64
+   ]
+  ],
+  "titulo": "LA TEORÍA DE LOS 4 PAPÁS 🤯",
+  "claves": [
+   "responsable",
+   "papá",
+   "cuatro",
+   "huérfanos",
+   "teoría"
+  ],
+  "eventos": [
+   {
+    "t": 0.0,
+    "tipo": "zoom",
+    "dur": 8.0,
+    "x": 0.42,
+    "y": 0.3,
+    "s": 1.0
+   },
+   {
+    "t": 7.8,
+    "tipo": "zoom",
+    "dur": 14.0,
+    "x": 0.66,
+    "y": 0.33,
+    "s": 1.0
+   },
+   {
+    "t": 21.7,
+    "tipo": "zoom",
+    "dur": 2.3,
+    "x": 0.45,
+    "y": 0.3,
+    "s": 1.0
+   },
+   {
+    "t": 17.4,
+    "tipo": "zoom",
+    "dur": 1.4,
+    "x": 0.66,
+    "y": 0.31,
+    "s": 1.12,
+    "rampa": 0.1
+   },
+   {
+    "t": 0.0,
+    "tipo": "sticker",
+    "texto": "⏪ DESDE EL PRINCIPIO",
+    "fondo": "#FFFFFF",
+    "dur": 1.3,
+    "sfx": "scratch",
+    "vol": 0.4
+   },
+   {
+    "t": 4.8,
+    "tipo": "emoji",
+    "emoji": "👩",
+    "x": 0.1,
+    "dur": 1.4
+   },
+   {
+    "t": 10.3,
+    "tipo": "emoji",
+    "emoji": "4️⃣",
+    "x": 0.9,
+    "dur": 1.4,
+    "sfx": "pop",
+    "vol": 0.3
+   },
+   {
+    "t": 17.8,
+    "tipo": "emoji",
+    "emoji": "🧮",
+    "x": 0.1,
+    "dur": 1.6
+   },
+   {
+    "t": 21.7,
+    "tipo": "sticker",
+    "texto": "¿¿QUÉ TEORÍA ES ESA?? 🤯",
+    "fondo": "#FF3FA4",
+    "color": "#FFFFFF",
+    "dur": 1.4,
+    "sfx": "boom",
+    "vol": 0.35
+   }
+  ],
+  "reacciones": [
+   {
+    "t": 7.0,
+    "tipo": "que_loco",
+    "dur": 0.7
+   },
+   {
+    "t": 18.5,
+    "tipo": "risa",
+    "dur": 0.9
+   }
+  ]
+ },
+ "secuencia": [
+  {
+   "orig": [
+    15.1,
+    18.95
+   ]
+  },
+  {
+   "pausa": 18.9,
+   "texto": "PLAN FAMILIAR CON 4 COBERTURAS 📋",
+   "fondo": "#FFE600",
+   "voz": "Mi loco, eso no es una familia. Eso es un plan de seguro con cuatro coberturas, por si acaso.",
+   "claves": [
+    "seguro",
+    "coberturas"
+   ],
+   "props": [
+    {
+     "emoji": "📋",
+     "anim": "crece",
+     "t": 0.3
+    },
+    {
+     "emoji": "🛡️",
+     "anim": "pulso",
+     "t": 2.4,
+     "sfx": "ding",
+     "vol": 0.35
+    }
+   ]
+  },
+  {
+   "orig": [
+    0.0,
+    13.4
+   ]
+  },
+  {
+   "pausa": 13.35,
+   "texto": "UNIVERSIDAD DEL COLMADO 🎓",
+   "fondo": "#FF3FA4",
+   "color": "#FFFFFF",
+   "voz": "Ese no estudió en la universidad. Ese sacó el título en la esquina del colmado, de noche, con el dominó en la mesa.",
+   "claves": [
+    "universidad",
+    "colmado",
+    "dominó"
+   ],
+   "props": [
+    {
+     "emoji": "🎓",
+     "anim": "crece",
+     "t": 0.3
+    },
+    {
+     "emoji": "🁡",
+     "anim": "rebote",
+     "t": 3.4,
+     "sfx": "boing",
+     "vol": 0.35
+    }
+   ]
+  },
+  {
+   "orig": [
+    13.4,
+    23.95
+   ]
+  },
+  {
+   "pausa": 23.9,
+   "texto": "¿TÚ LE COMPRAS LA TEORÍA? 👇",
+   "fondo": "#FFFFFF",
+   "voz": "Y lo dijo con tanta seguridad, que por un momento yo también me lo creí. ¿Tú le compras la teoría? Déjalo en los comentarios.",
+   "claves": [
+    "seguridad",
+    "teoría",
+    "comentarios"
+   ],
+   "props": [
+    {
+     "emoji": "🤔",
+     "anim": "pulso",
+     "t": 0.3
+    },
+    {
+     "emoji": "👇",
+     "anim": "rebote",
+     "t": 4.8,
+     "sfx": "pop",
+     "vol": 0.4
+    }
+   ]
+  }
+ ]
+}
