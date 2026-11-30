@@ -27,7 +27,7 @@ ev={'S':S,'subio':W(0,'subió'),'subieron':W(0,'subieron'),'taxi':W(0,'taxi'),'b
  'bajar':W(1,'bajar'),'lunes':W(1,'lunes'),
  'economista':W(2,'economista'),'comerciantes':W(2,'comerciantes'),'alzas':W(2,'alzas'),'prometieron':W(2,'prometieron'),'bajara':W(2,'bajara'),
  'gasolinas':W(3,'gasolinas'),'semanas':W(3,'semanas'),'rebajas':W(3,'rebajas'),
- 'diesel':W(4,'diésel'),'buses':W(4,'buses'),'camiones':W(4,'camiones'),'comida5':W(4,'comida'),'fijo':W(4,'fijo'),'pide':W(4,'pide'),
+ 'diesel':W(4,'diésel'),'buses':W(4,'buses'),'camiones':W(4,'camiones'),'comida5':W(4,'comida'),'fijo':W(4,'bajó'),'pide':W(4,'semana'),
  'pasaje':W(5,'pasaje'),'libra':W(5,'libra'),
  'navidena':W(6,'navideña'),'bolsillo':W(6,'bolsillo'),'cansado':W(6,'cansado'),
  'promesa':W(7,'promesa'),'sola':W(7,'sola'),'vigilar':W(7,'vigilar'),
