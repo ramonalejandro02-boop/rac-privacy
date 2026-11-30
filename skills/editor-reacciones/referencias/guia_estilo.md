@@ -23,6 +23,7 @@
 - La voz en off **comenta**, no narra lo que ya se ve (Meta baja el alcance de "narrar lo que está en pantalla").
 
 ## Ritmo y sonido
+- **Sin música de fondo** en ningún video (regla del creador).
 - Quitar silencios y muletillas (`"quitar_silencios": true`). Risas largas del original: dejá ~1 s.
 - Efectos de sonido con intención (no en cada segundo): disco rayado al congelar en cada pausa,
   `whoosh` al volver al clip, `pop` en stickers, `boom` suave en los remates/zooms de golpe, piii en

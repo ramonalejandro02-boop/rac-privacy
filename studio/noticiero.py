@@ -285,7 +285,7 @@ def main():
         amb[i0:i1] = 0
         tb = np.arange(i1 - i0) / SR
         fx[i0:i1] += np.sin(2 * np.pi * 1000 * tb) * 0.35
-    mus = musica(dur + 1)[:n] * plan.get("vol_musica", 0.09)
+    mus = musica(dur + 1)[:n] * plan.get("vol_musica", 0.0)
     mezcla = np.clip(voz * 1.0 + amb + fx + mus, -1, 1)[:int(dur * SR)]
     aw = os.path.join(tmp, "a.wav")
     with wave.open(aw, "w") as wv:
