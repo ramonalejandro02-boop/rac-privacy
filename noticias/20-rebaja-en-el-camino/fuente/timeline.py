@@ -4,8 +4,8 @@ LINES=[l.strip() for l in open('lines.txt') if l.strip()]
 for i in range(1,N+1):
     f=f's{i}_t.wav'
     dur=float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',f]))
-    dur=round(dur,3)+.38
-    if i==N: dur+=1.5
+    dur=round(dur,3)+.22
+    if i==N: dur+=1.2
     w=json.load(open(f+'.json'))
     tok=LINES[i-1].split()
     if len(tok)==len(w): w=[[x[0],x[1],tk] for x,tk in zip(w,tok)]

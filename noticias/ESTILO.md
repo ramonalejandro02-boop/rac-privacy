@@ -74,3 +74,9 @@ Ya usados en estos videos de noticias (se pueden repetir más adelante, sin segu
 - Lados: Facebook recorta ~60–70 px por lado. Todo lo importante dentro de x 80–1000.
 - Subtítulos a y ≈ 1420, dentro de x 80–900 (centro ≈ 490, ancho máx. ≈ 800) para no chocar con los botones.
 - Nunca inventar precios, cifras o datos de ejemplo (p. ej. un recibo): si no hay dato real, usar íconos (↑) o texto genérico.
+
+## Reglas añadidas (video 20)
+- Sin nombres de personas en voz, pantalla ni pie de post (usar el rol).
+- Pausas: tighten.py MAXGAP=.14; timeline +.22 entre escenas; cierre +1.2.
+- Íconos sincronizados a palabras (diccionario WICON → función de ícono) sobre el subtítulo, zona y≈1262, x entre 90 y 860.
+- Si el MP4 pasa de 100 MB (grano de película), recomprimir con crf 28.

@@ -25,7 +25,12 @@ Pedido: más agresivo en lo EMOCIONAL, no en lo político. Que el hondureño se 
 - **Cierre de identificación fuerte**: una escena de la casa que el espectador reconozca como propia (sin pedir comentarios).
 - Siguen prohibidos: adjetivos de juicio, nombres de funcionarios como culpables, afirmaciones sin fuente, partidismo.
 
-## Frases puente
+## Reglas nuevas (desde video 20)
+- **Cero nombres propios de personas**: ni funcionarios, ni economistas, ni entrevistados. Usar el rol: "un economista", "el presidente de la comisión", "defensores de migrantes". Instituciones sí.
+- **Sin muletillas ni arranques vacíos**: nada de "Ahora", "Y…", "Además", "Bueno". Cada línea arranca con el dato o la imagen.
+- **Sin silencios**: pausas internas máx. 0.14 s, 0.22 s entre escenas, cierre 1.2 s.
+- **Objetos que aparecen al decirse**: cada sustantivo concreto (frijoles, bus, taxi, comida, combustible, diésel, bolsillo, árbol navideño…) hace aparecer su ícono justo encima del subtítulo, sincronizado a la palabra (sticker que rebota ~1 s). Además de la escena principal.
+
 "Ya lo anunciaron. Ahora falta verlo." · "El papel aguanta todo." · "Habrá que ver si llega." · "No es la primera vez que se promete." · "¿Cuántos y para cuándo? Eso todavía no se ha dicho."
 
 ## Sello visual: el PROMESÓMETRO
