@@ -1,5 +1,5 @@
 {
- "tema": "auto",
+ "tema": "atardecer",
  "quitar_silencios": true,
  "sfx_transiciones": false,
  "base": {
@@ -92,11 +92,11 @@
    {
     "t": 57.7,
     "tipo": "sticker",
-    "texto": "\"GANAMOS COMO QUIERA\" 😂",
+    "texto": "¡QUÉ BATALLA! 🔥",
     "fondo": "#FF3FA4",
     "color": "#FFFFFF",
     "dur": 1.8,
-    "sfx": "boing",
+    "sfx": "pop",
     "vol": 0.3
    },
    {
@@ -124,13 +124,13 @@
   "reacciones": [
    {
     "t": 13.9,
-    "tipo": "que_loco",
+    "tipo": "risa",
     "dur": 1.0
    },
    {
     "t": 46.3,
-    "tipo": "risa",
-    "dur": 1.0
+    "tipo": "que_loco",
+    "dur": 1.2
    },
    {
     "t": 59.2,
@@ -154,13 +154,13 @@
   },
   {
    "pausa": 6.45,
-   "texto": "303 PUNTOS DE DIFERENCIA 😮‍💨",
+   "texto": "¡SOLO 303 DE DIFERENCIA! 🔥",
    "fondo": "#FFE600",
-   "voz": "Casi ochenta mil puntos, y todo se decidió por trescientos. Eso no es una derrota, mi loco, eso es un empate con mala suerte.",
+   "voz": "Casi ochenta mil puntos entre los dos, y apenas trescientos de diferencia. Eso fue una batalla de verdad, de esas que se recuerdan.",
    "claves": [
     "ochenta",
     "trescientos",
-    "empate"
+    "batalla"
    ],
    "props": [
     {
@@ -174,10 +174,10 @@
      "t": 1.0
     },
     {
-     "emoji": "😮‍💨",
+     "emoji": "🔥",
      "anim": "pulso",
      "t": 4.6,
-     "sfx": "boing",
+     "sfx": "ding",
      "vol": 0.35
     }
    ]
@@ -202,31 +202,26 @@
   },
   {
    "pausa": 33.95,
-   "texto": "LOS CATRACHOS SE PUSIERON 💸🇭🇳",
+   "texto": "DOS PAÍSES, UNA FIESTA 🇭🇳🤝🇩🇴",
    "fondo": "#FF3FA4",
    "color": "#FFFFFF",
-   "voz": "Y Honduras apareció. Los catrachos podemos no tener para pagar la luz, pero para una batalla de TikTok sacamos hasta lo de debajo del colchón.",
+   "voz": "Honduras y República Dominicana apoyando cada uno a los suyos, y al final todo el mundo aplaudiendo junto. Así sí da gusto.",
    "claves": [
     "honduras",
-    "catrachos",
-    "colchón"
+    "dominicana",
+    "aplaudiendo"
    ],
    "props": [
     {
-     "emoji": "💡",
-     "anim": "pulso",
+     "emoji": "🤝",
+     "anim": "crece",
      "t": 0.4
     },
     {
-     "emoji": "🛏️",
-     "anim": "rebote",
-     "t": 4.2
-    },
-    {
-     "emoji": "💸",
-     "anim": "crece",
-     "t": 5.6,
-     "sfx": "ding",
+     "emoji": "👏",
+     "anim": "pulso",
+     "t": 4.0,
+     "sfx": "pop",
      "vol": 0.35
     }
    ]
@@ -251,13 +246,13 @@
   },
   {
    "pausa": 84.55,
-   "texto": "¿DE QUÉ LADO ESTABAS? 🇭🇳🇩🇴👇",
+   "texto": "¿DESDE QUÉ PAÍS NOS VES? 🌎👇",
    "fondo": "#FFFFFF",
-   "voz": "Perdimos por trescientos puntos y lo celebramos como si fuera la final del mundial. Eso es ser catracho. ¿Y tú, de qué lado estabas? Déjalo en los comentarios.",
+   "voz": "Felicidades a Supremo y a Rony Alca por esa batallota. ¿Y tú, desde qué país nos estás viendo? Déjalo en los comentarios.",
    "claves": [
-    "trescientos",
-    "mundial",
-    "catracho",
+    "supremo",
+    "rony",
+    "país",
     "comentarios"
    ],
    "props": [
@@ -267,14 +262,14 @@
      "t": 0.4
     },
     {
-     "emoji": "🇭🇳",
+     "emoji": "🌎",
      "anim": "pulso",
-     "t": 3.6
+     "t": 3.2
     },
     {
      "emoji": "👇",
      "anim": "rebote",
-     "t": 7.0,
+     "t": 5.6,
      "sfx": "pop",
      "vol": 0.4
     }

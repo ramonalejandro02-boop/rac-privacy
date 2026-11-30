@@ -7,6 +7,10 @@
 4. **Cierre:** última escena con pregunta para comentarios: "¿Y tú qué dices...? Déjalo en los comentarios."
 5. Duración final **45–65 s**. Original ≤ ~55 %.
 
+## Tono (regla del creador)
+- **Neutral y de apoyo.** Nada que ponga a la audiencia en contra: no tomar partido en peleas ni entre países, no "perdimos/ganamos", no chistes que se lean como burla hacia un grupo o país (ni el propio). Celebrar a todos, felicitar, sumar buena vibra. El humor sale de la situación, no de rebajar a nadie.
+- **La cara del creador siempre positiva:** solo sonrisas, risas, atención, sorpresa alegre. Nunca caras de "no", disgusto, desaprobación o ceño fruncido (el catálogo ya no las tiene).
+
 ## Humor
 - **Jerga dominicana:** tíguere, jeva, diache, dique, un chin, ¡qué embuste!, pariguayo, mi loco, pana, chercha, colmado, pica pollo, dar cotorra, vaina, manito. Tuteo ("¿y tú qué dices?"), no voseo.
 - **Pícaro / doble sentido** suave está bien (🍑🪵😏), nunca explícito.
