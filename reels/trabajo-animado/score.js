@@ -14,10 +14,10 @@
   const STYLE = 'watercolor';
   const clock = makeClock({ bpm: 72, offset: 0 }); // tierno y lento: 1 compás = 3.33 s
   const { T, BEAT } = clock;
-  const DURATION = 40.14;
+  const DURATION = 37.26;
 
   // [inicio escena, fin escena, inicio habla, fin habla] de cada frase
-  const SEG = [[0.0, 6.77, 0.15, 6.07], [6.77, 12.07, 7.07, 11.37], [12.07, 16.97, 12.37, 16.27], [16.97, 22.0, 17.27, 21.3], [22.0, 31.03, 22.3, 30.33], [31.03, 40.14, 31.33, 38.54]];
+  const SEG = [[0.0, 7.44, 0.15, 6.74], [7.44, 12.83, 7.74, 12.13], [12.83, 17.03, 13.13, 16.33], [17.03, 21.91, 17.33, 21.21], [21.91, 29.31, 22.21, 28.61], [29.31, 37.26, 29.61, 35.66]];
   const LINES = [
     'Esto es para ti, que sales de casa cuando todavía está oscuro, y regresas cuando ya todos duermen.',
     'Que trabajas cansado, con dolor en el cuerpo, pero no te detienes.',
