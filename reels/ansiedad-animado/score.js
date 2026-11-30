@@ -14,19 +14,19 @@
   const STYLE = 'watercolor';
   const clock = makeClock({ bpm: 72, offset: 0 }); // tierno y lento: 1 compás = 3.33 s
   const { T, BEAT } = clock;
-  const DURATION = 39.21;
+  const DURATION = 40.14;
 
   // [inicio escena, fin escena, inicio habla, fin habla] de cada frase
-  const SEG = [[0.0, 6.77, 0.15, 6.07], [6.77, 12.07, 7.07, 11.37], [12.07, 16.97, 12.37, 16.27], [16.97, 22.0, 17.27, 21.3], [22.0, 31.03, 22.3, 30.33], [31.03, 39.21, 31.33, 37.61]];
+  const SEG = [[0.0, 6.77, 0.15, 6.07], [6.77, 12.07, 7.07, 11.37], [12.07, 16.97, 12.37, 16.27], [16.97, 22.0, 17.27, 21.3], [22.0, 31.03, 22.3, 30.33], [31.03, 40.14, 31.33, 38.54]];
   const LINES = [
     'Si son las tres de la mañana, y no puedes dormir porque tu mente no se calla, esto es para ti.',
     'Piensas en las deudas, en tu familia, en lo que va a pasar mañana.',
     'Y el pecho se te aprieta, porque sientes que todo depende de ti.',
     'Pero escucha. Tú no tienes que cargar con todo. Dios nunca te pidió eso.',
     '1 Pedro 5:7: Echando toda vuestra ansiedad sobre él, porque él tiene cuidado de vosotros.',
-    'Esta noche, suéltalo. Respira. Él sigue despierto por ti. Si lo necesitabas, escribe: amén.',
+    'Esta noche, suéltalo. Respira. Él sigue despierto por ti. Descansa, que Dios tiene cuidado de ti.',
   ];
-  const KEY = /^(dormir|deudas|familia|todo|Dios|ansiedad|cuidado|suéltalo|despierto|amén)/i;
+  const KEY = /^(dormir|deudas|familia|todo|Dios|ansiedad|cuidado|suéltalo|despierto|Descansa)/i;
 
   // palabras con tiempos estimados (por longitud, con pausa en la puntuación) -> subtítulos en frases cortas
   const subtitles = [];
