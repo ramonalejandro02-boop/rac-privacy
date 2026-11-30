@@ -686,9 +686,9 @@ def main():
                 if margen > 80:                              # sobre el relleno desenfocado
                     ev["x"], ev["y"] = ((margen / 2) / W if izq else 1 - (margen / 2) / W), 0.52
                     ev["size"] = int(min(ev.get("size", 160), margen - 16, 110))
-                else:                                        # a los lados, a media altura
-                    ev["x"], ev["y"] = (0.08 if izq else 0.92), 0.50
-                    ev["size"] = min(ev.get("size", 160), 100)
+                else:                                        # costados del creador, arriba (sin caras)
+                    ev["x"], ev["y"] = (0.13 if izq else 0.87), 0.20
+                    ev["size"] = min(ev.get("size", 160), 110)
         cat = plan.get("catalogo_reaccion")
         if not cat:
             cfg_path = os.path.join(os.path.expanduser("~"), ".estudio", "config.json")

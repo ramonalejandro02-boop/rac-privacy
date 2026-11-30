@@ -395,8 +395,9 @@ def render_pausa(base, seg, salida, tmp, idx, claves, catalogo, panel_w=W):
         lados = [(mx, 0.48), (1 - mx, 0.48), (mx, 0.60), (1 - mx, 0.60)]
         tam = int(min(115, margen - 16))
     else:                                               # clip a todo lo ancho: bordes, media altura
-        lados = [(0.12, 0.50), (0.88, 0.50), (0.12, 0.60), (0.88, 0.60)]
-        tam = 95
+        # clip a todo lo ancho: los emojis van a los costados del creador (fondo), nunca sobre caras del clip
+        lados = [(0.13, 0.17), (0.87, 0.17), (0.13, 0.29), (0.87, 0.29)]
+        tam = 110
     props = []
     for j, p in enumerate(seg.get("props", [])[:4]):
         x, y = lados[j]
