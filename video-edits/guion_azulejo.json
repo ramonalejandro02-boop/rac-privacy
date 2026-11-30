@@ -1,0 +1,8 @@
+[
+ {"id": "F1",  "type": "foot", "src": [23.4, 26.0], "vo": "Hoyos exactos en el azulejo… sin usar cinta *métrica*."},
+ {"id": "MG1", "type": "mg", "scene": "template",   "vo": "El truco es una *plantilla*: una tira de cartón apoyada en el azulejo de abajo. La presionas contra el tubo, *marcas* el centro y pasas esa marca al azulejo. Deja el espacio de la *junta*."},
+ {"id": "F2",  "type": "foot", "src": [16.3, 22.0], "vo": "Para porcelanato usa broca de corona *diamantada*, no una para concreto."},
+ {"id": "MG2", "type": "mg", "scene": "drill",      "vo": "Empieza *inclinado* para abrir una ranura y que no se patine. Luego *endereza*, velocidad media y sin *percusión*."},
+ {"id": "MG3", "type": "mg", "scene": "cool",       "vo": "Mantenla *fría* con agua: el calor quiebra el azulejo y quema el diamante. Y haz el hoyo un poco más grande: el *chapetón* tapa la orilla."},
+ {"id": "MG4", "type": "mg", "scene": "recap",      "vo": "*Plantilla*, broca *diamantada* y *agua*. Guarda este truco para tu próxima obra."}
+]
