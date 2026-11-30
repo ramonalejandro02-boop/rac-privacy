@@ -457,6 +457,38 @@ def render_pausa(base, seg, salida, tmp, idx, claves, catalogo, panel_w=W):
     return d
 
 
+def render_inserto(base, seg, salida, t):
+    """Formato split: 1-2 s de un inserto (risa, sorpresa...) en el panel del clip. Arriba sigue el
+    creador y la franja del título; el audio del clip se calla y suena el del inserto."""
+    from insertos import ruta, catalogo
+    nombre = seg["inserto"]
+    if nombre not in catalogo()["insertos"]:
+        raise SystemExit(f"inserto desconocido: {nombre} (python3 studio/insertos.py --lista)")
+    src = ruta(nombre)
+    if not os.path.exists(src):
+        subprocess.run([sys.executable, os.path.join(os.path.dirname(__file__), "insertos.py")], check=True)
+    dur_i = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", src],
+                                 capture_output=True, text=True).stdout)
+    d = min(seg.get("dur", dur_i), dur_i)
+    dur_b = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", base],
+                                 capture_output=True, text=True).stdout)
+    t = max(0.0, min(t, dur_b - d - 0.05))
+    py = int(efectos.SPLIT["panel_y"] * H)
+    ph = H - py
+    ty = int((efectos.SPLIT["titulo_y"] - 0.03) * H)            # franja del título: se vuelve a poner encima
+    vol = seg.get("vol", 1.0)
+    fc = (f"[1:v]scale=-2:{ph},crop={W}:{ph},setsar=1,fade=in:st=0:d=0.08[i];"
+          f"[0:v]split[b1][b2];[b2]crop={W}:{int(0.06 * H)}:0:{ty}[band];"
+          f"[b1][i]overlay=0:{py}[v1];[v1][band]overlay=0:{ty}[v];"
+          f"[1:a]volume={vol},afade=out:st={max(0, d - 0.15):.2f}:d=0.15,aresample={SR}[a]")
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", str(t), "-t", f"{d:.3f}", "-i", base,
+                    "-t", f"{d:.3f}", "-i", src, "-filter_complex", fc, "-map", "[v]", "-map", "[a]",
+                    "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-r", str(FPS),
+                    "-c:a", "aac", "-b:a", "192k", "-ar", str(SR), "-ac", "2", salida], check=True)
+    log(f"  inserto {nombre}: {d:.1f}s")
+    return d
+
+
 def render_escena(src, esc, salida, tmp, idx, claves, subs_x=0.5, subs_ancho=0.92):
     vo_wav = os.path.join(tmp, f"vo{idx}.wav")
     vo = voz_en_off(esc["voz"], vo_wav, esc.get("velocidad", 0.82))
@@ -633,7 +665,7 @@ def main():
     claves = plan["base"].get("claves", [])
     sx = plan["base"].get("subs_x", 0.5) if args.presentador else 0.5
     sa = plan["base"].get("subs_ancho", 0.92) if args.presentador else 0.92
-    partes, total, tramos = [], 0.0, []
+    partes, total, tramos, ultimo_t = [], 0.0, [], 0.0
     for k, seg in enumerate(plan["secuencia"]):
         out = os.path.join(tmp, f"parte{k:02d}.mp4")
         if "orig" in seg:
@@ -643,6 +675,10 @@ def main():
                             "-c:a", "aac", "-b:a", "192k", "-ar", str(SR), "-ac", "2", out], check=True)
             tramos.append(dict(a=total, b=total + (b - a), modo="esquina", habla=False))
             total += b - a
+            ultimo_t = b
+        elif "inserto" in seg:
+            d = render_inserto(base, seg, out, ultimo_t)
+            total += d
         elif "pausa" in seg:
             cfgp = os.path.join(os.path.expanduser("~"), ".estudio", "config.json")
             cat = plan["base"].get("catalogo_reaccion") or (json.load(open(cfgp)) if os.path.exists(cfgp) else {}).get("reaccion")

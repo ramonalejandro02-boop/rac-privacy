@@ -1,0 +1,24 @@
+{
+ "_nota": "Insertos de 1-2 s para cortar el clip (risa, sorpresa, caos...). SOLO dominio público o licencia libre verificada. Nada de películas/memes con derechos: Meta los detecta aunque sea 1 segundo.",
+ "fuentes": {
+  "chiflados_disorder": {
+   "titulo": "The Three Stooges - Disorder in the Court (1936)",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/ed/Three_Stooges_Disorder_In_The_Court_%28Blu-ray_restoration%29.webm/Three_Stooges_Disorder_In_The_Court_%28Blu-ray_restoration%29.webm.480p.vp9.webm",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Three_Stooges_Disorder_In_The_Court_(Blu-ray_restoration).webm",
+   "licencia": "Dominio público (Wikimedia Commons)"
+  }
+ },
+ "insertos": {
+  "risa_jurado":     {"fuente": "chiflados_disorder", "t": [513.95, 516.4], "cat": "risa",      "uso": "algo muy gracioso; el público se muere de risa"},
+  "moe_cara":        {"fuente": "chiflados_disorder", "t": [477.8, 479.8],  "cat": "burla",     "uso": "cara de 'ajá, sí claro'; alguien presume"},
+  "moe_ojos":        {"fuente": "chiflados_disorder", "t": [497.25, 498.85],  "cat": "sorpresa",  "uso": "ojos abiertos, 'qué fue lo que dijo'"},
+  "juez_no_puede":   {"fuente": "chiflados_disorder", "t": [535.6, 537.15],  "cat": "sorpresa",  "uso": "señor se agarra la cabeza: 'no lo puedo creer'"},
+  "larry_violin":    {"fuente": "chiflados_disorder", "t": [518.0, 520.0],  "cat": "fiesta",    "uso": "celebración, alguien feliz, música"},
+  "baile_chiflados": {"fuente": "chiflados_disorder", "t": [528.5, 530.6],  "cat": "baile",     "uso": "bailan / se forma el relajo"},
+  "curly_entrada":   {"fuente": "chiflados_disorder", "t": [165.5, 167.6],  "cat": "entrada",   "uso": "llegó el que faltaba / entra con estilo"},
+  "curly_timido":    {"fuente": "chiflados_disorder", "t": [798.0, 800.0],  "cat": "timido",    "uso": "le da pena, se pone tímido / coqueto"},
+  "curly_pensando":  {"fuente": "chiflados_disorder", "t": [789.5, 791.6],  "cat": "pensando",  "uso": "pensando la respuesta / se hace el loco"},
+  "senora_chisme":   {"fuente": "chiflados_disorder", "t": [728.2, 730.4],  "cat": "chisme",    "uso": "la señora del chisme se ríe"},
+  "manguera_caos":   {"fuente": "chiflados_disorder", "t": [917.5, 919.6],  "cat": "caos",      "uso": "todo se salió de control"}
+ }
+}

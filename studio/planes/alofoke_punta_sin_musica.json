@@ -5,60 +5,287 @@
  "base": {
   "formato": "split",
   "tapar": [
-   [0.05, 0.45, 0.95, 0.545]
+   [
+    0.05,
+    0.45,
+    0.95,
+    0.545
+   ]
   ],
   "titulo": "PUNTA SIN MÚSICA 🎶🇭🇳",
-  "claves": ["punta", "supremo", "copyright", "caracol", "país", "diez"],
+  "claves": [
+   "punta",
+   "supremo",
+   "copyright",
+   "caracol",
+   "país",
+   "diez"
+  ],
   "eventos": [
-   {"t": 0.0, "tipo": "zoom", "dur": 41.0, "x": 0.5, "y": 0.33, "s": 1.0},
-   {"t": 2.2, "tipo": "zoom", "dur": 3.6, "x": 0.62, "y": 0.25, "s": 1.35},
-   {"t": 6.1, "tipo": "zoom", "dur": 4.4, "x": 0.62, "y": 0.27, "s": 1.25},
-   {"t": 14.8, "tipo": "zoom", "dur": 4.6, "x": 0.6, "y": 0.27, "s": 1.3},
-   {"t": 17.7, "tipo": "zoom", "dur": 1.6, "x": 0.6, "y": 0.22, "s": 1.7, "rampa": 0.1},
-   {"t": 23.4, "tipo": "zoom", "dur": 3.8, "x": 0.55, "y": 0.3, "s": 1.15},
-   {"t": 34.6, "tipo": "zoom", "dur": 3.8, "x": 0.5, "y": 0.33, "s": 1.0},
-   {"t": 34.6, "tipo": "sticker", "texto": "LA BOCINA ES ÉL 🔊", "fondo": "#FFE600", "dur": 1.8, "sfx": "pop", "vol": 0.35},
-   {"t": 0.0, "tipo": "sticker", "texto": "⏪ DESDE EL PRINCIPIO", "fondo": "#FFFFFF", "dur": 1.3, "sfx": "scratch", "vol": 0.4},
-   {"t": 3.2, "tipo": "emoji", "emoji": "🇭🇳", "x": 0.1, "dur": 1.6, "sfx": "ding", "vol": 0.3},
-   {"t": 8.3, "tipo": "sticker", "texto": "©️ COPYRIGHT 😅", "fondo": "#FF3FA4", "color": "#FFFFFF", "dur": 1.8, "sfx": "pop", "vol": 0.3},
-   {"t": 18.0, "tipo": "emoji", "emoji": "🔟", "x": 0.9, "dur": 1.4, "sfx": "boom", "vol": 0.3},
-   {"t": 23.5, "tipo": "emoji", "emoji": "🐌", "x": 0.1, "dur": 2.0},
-   {"t": 24.5, "tipo": "emoji", "emoji": "🎶", "x": 0.9, "dur": 2.0},
-   {"t": 28.4, "tipo": "sticker", "texto": "¡YUPÉ, YUPÉ! 💃", "fondo": "#00E5FF", "dur": 1.6, "sfx": "pop", "vol": 0.3}
+   {
+    "t": 0.0,
+    "tipo": "zoom",
+    "dur": 41.0,
+    "x": 0.5,
+    "y": 0.33,
+    "s": 1.0
+   },
+   {
+    "t": 2.2,
+    "tipo": "zoom",
+    "dur": 3.6,
+    "x": 0.62,
+    "y": 0.25,
+    "s": 1.35
+   },
+   {
+    "t": 6.1,
+    "tipo": "zoom",
+    "dur": 4.4,
+    "x": 0.62,
+    "y": 0.27,
+    "s": 1.25
+   },
+   {
+    "t": 14.8,
+    "tipo": "zoom",
+    "dur": 4.6,
+    "x": 0.6,
+    "y": 0.27,
+    "s": 1.3
+   },
+   {
+    "t": 17.7,
+    "tipo": "zoom",
+    "dur": 1.6,
+    "x": 0.6,
+    "y": 0.22,
+    "s": 1.7,
+    "rampa": 0.1
+   },
+   {
+    "t": 23.4,
+    "tipo": "zoom",
+    "dur": 3.8,
+    "x": 0.55,
+    "y": 0.3,
+    "s": 1.15
+   },
+   {
+    "t": 34.6,
+    "tipo": "zoom",
+    "dur": 3.8,
+    "x": 0.5,
+    "y": 0.33,
+    "s": 1.0
+   },
+   {
+    "t": 34.6,
+    "tipo": "sticker",
+    "texto": "LA BOCINA ES ÉL 🔊",
+    "fondo": "#FFE600",
+    "dur": 1.8,
+    "sfx": "pop",
+    "vol": 0.35
+   },
+   {
+    "t": 0.0,
+    "tipo": "sticker",
+    "texto": "⏪ DESDE EL PRINCIPIO",
+    "fondo": "#FFFFFF",
+    "dur": 1.3,
+    "sfx": "scratch",
+    "vol": 0.4
+   },
+   {
+    "t": 3.2,
+    "tipo": "emoji",
+    "emoji": "🇭🇳",
+    "x": 0.1,
+    "dur": 1.6,
+    "sfx": "ding",
+    "vol": 0.3
+   },
+   {
+    "t": 8.3,
+    "tipo": "sticker",
+    "texto": "©️ COPYRIGHT 😅",
+    "fondo": "#FF3FA4",
+    "color": "#FFFFFF",
+    "dur": 1.8,
+    "sfx": "pop",
+    "vol": 0.3
+   },
+   {
+    "t": 18.0,
+    "tipo": "emoji",
+    "emoji": "🔟",
+    "x": 0.9,
+    "dur": 1.4,
+    "sfx": "boom",
+    "vol": 0.3
+   },
+   {
+    "t": 23.5,
+    "tipo": "emoji",
+    "emoji": "🐌",
+    "x": 0.1,
+    "dur": 2.0
+   },
+   {
+    "t": 24.5,
+    "tipo": "emoji",
+    "emoji": "🎶",
+    "x": 0.9,
+    "dur": 2.0
+   },
+   {
+    "t": 28.4,
+    "tipo": "sticker",
+    "texto": "¡YUPÉ, YUPÉ! 💃",
+    "fondo": "#00E5FF",
+    "dur": 1.6,
+    "sfx": "pop",
+    "vol": 0.3
+   }
   ],
   "reacciones": [
-   {"t": 5.3, "tipo": "risa", "dur": 1.0},
-   {"t": 24.0, "tipo": "risa", "dur": 1.2},
-   {"t": 36.0, "tipo": "que_loco", "dur": 1.2}
+   {
+    "t": 5.3,
+    "tipo": "risa",
+    "dur": 1.0
+   },
+   {
+    "t": 24.0,
+    "tipo": "risa",
+    "dur": 1.2
+   },
+   {
+    "t": 36.0,
+    "tipo": "que_loco",
+    "dur": 1.2
+   }
   ]
  },
  "secuencia": [
-  {"orig": [34.6, 38.3]},
-  {"orig": [0.0, 5.95]},
-  {"pausa": 5.9, "texto": "¿PUNTA SIN MÚSICA? 🤔🎶", "fondo": "#FFE600",
+  {
+   "orig": [
+    34.6,
+    38.3
+   ]
+  },
+  {
+   "orig": [
+    0.0,
+    5.95
+   ]
+  },
+  {
+   "inserto": "juez_no_puede"
+  },
+  {
+   "pausa": 5.9,
+   "texto": "¿PUNTA SIN MÚSICA? 🤔🎶",
+   "fondo": "#FFE600",
    "voz": "Le piden punta sin música y Supremo ni se preocupa. Aquí no hace falta bocina, la bocina es él.",
-   "claves": ["punta", "música", "bocina"],
+   "claves": [
+    "punta",
+    "música",
+    "bocina"
+   ],
    "props": [
-    {"emoji": "🔇", "anim": "crece", "t": 0.4},
-    {"emoji": "🔊", "anim": "pulso", "t": 3.6, "sfx": "pop", "vol": 0.35}
-   ]},
-  {"orig": [6.1, 10.5]},
-  {"orig": [14.8, 19.5]},
-  {"pausa": 19.4, "texto": "ÉL MISMO SE PONE UN 10 🔟😎", "fondo": "#FF3FA4", "color": "#FFFFFF",
+    {
+     "emoji": "🔇",
+     "anim": "crece",
+     "t": 0.4
+    },
+    {
+     "emoji": "🔊",
+     "anim": "pulso",
+     "t": 3.6,
+     "sfx": "pop",
+     "vol": 0.35
+    }
+   ]
+  },
+  {
+   "orig": [
+    6.1,
+    10.5
+   ]
+  },
+  {
+   "orig": [
+    14.8,
+    19.5
+   ]
+  },
+  {
+   "pausa": 19.4,
+   "texto": "ÉL MISMO SE PONE UN 10 🔟😎",
+   "fondo": "#FF3FA4",
+   "color": "#FFFFFF",
    "voz": "Él mismo pidiendo que le pongan un diez antes de bailar. Eso es seguridad, mi loco. Como el tío que agarra el micrófono en la boda sin que nadie se lo pase.",
-   "claves": ["diez", "seguridad", "micrófono", "boda"],
+   "claves": [
+    "diez",
+    "seguridad",
+    "micrófono",
+    "boda"
+   ],
    "props": [
-    {"emoji": "😎", "anim": "crece", "t": 0.4},
-    {"emoji": "🎤", "anim": "rebote", "t": 4.2, "sfx": "pop", "vol": 0.35}
-   ]},
-  {"orig": [20.3, 30.0]},
-  {"pausa": 29.9, "texto": "¿TÚ LA BAILAS MEJOR? 💃👇", "fondo": "#FFFFFF",
+    {
+     "emoji": "😎",
+     "anim": "crece",
+     "t": 0.4
+    },
+    {
+     "emoji": "🎤",
+     "anim": "rebote",
+     "t": 4.2,
+     "sfx": "pop",
+     "vol": 0.35
+    }
+   ]
+  },
+  {
+   "orig": [
+    20.3,
+    30.0
+   ]
+  },
+  {
+   "inserto": "baile_chiflados",
+   "vol": 0.8
+  },
+  {
+   "pausa": 29.9,
+   "texto": "¿TÚ LA BAILAS MEJOR? 💃👇",
+   "fondo": "#FFFFFF",
    "voz": "En cinco minutos Supremo montó una academia de punta en plena casa. ¿Y tú, la bailas mejor que ellos? Déjalo en los comentarios.",
-   "claves": ["academia", "punta", "comentarios"],
+   "claves": [
+    "academia",
+    "punta",
+    "comentarios"
+   ],
    "props": [
-    {"emoji": "💃", "anim": "crece", "t": 0.4},
-    {"emoji": "🐌", "anim": "pulso", "t": 3.0},
-    {"emoji": "👇", "anim": "rebote", "t": 5.4, "sfx": "pop", "vol": 0.4}
-   ]}
+    {
+     "emoji": "💃",
+     "anim": "crece",
+     "t": 0.4
+    },
+    {
+     "emoji": "🐌",
+     "anim": "pulso",
+     "t": 3.0
+    },
+    {
+     "emoji": "👇",
+     "anim": "rebote",
+     "t": 5.4,
+     "sfx": "pop",
+     "vol": 0.4
+    }
+   ]
+  }
  ]
 }

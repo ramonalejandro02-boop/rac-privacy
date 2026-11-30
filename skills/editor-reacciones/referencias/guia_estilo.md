@@ -45,3 +45,10 @@
 ## Descripción para publicar
 1–2 líneas, sin links, pocas mayúsculas, crédito ("Clip: Alofoke Radio Show"), máximo 5 hashtags. Ej.:
 `La Fruta escribió un libro: "Vive tu vida" 📚😂 ¿Tú lo comprarías? Clip: Alofoke Radio Show #lafruta #alofoke #humor #rd #farandula`
+
+## Insertos (1–2 s de risa, sorpresa, caos)
+- Catálogo: `studio/insertos.json`; preparar con `python3 studio/insertos.py` (`--lista` para ver cuáles hay).
+- En la secuencia: `{"inserto": "risa_jurado"}` justo después del remate de un tramo `orig` (opcional `"vol"`).
+- Máximo 1–2 por video, y solo cuando el inserto SUMA al chiste (la reacción que el público tendría).
+- **Solo dominio público o licencia libre verificada** (Wikimedia Commons, con la página de la licencia en el catálogo).
+  Nada de películas, series, novelas, memes o TikToks virales con derechos: Meta los detecta aunque sea 1 segundo.
