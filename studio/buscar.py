@@ -54,6 +54,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--horas", type=float, default=24)
     ap.add_argument("--max", type=int, default=15)
+    ap.add_argument("--urls", nargs="*", default=[], help="videos sueltos (links del creador)")
     a = ap.parse_args()
     vistos = json.load(open(VISTOS)) if os.path.exists(VISTOS) else {}
     desde = time.time() - a.horas * 3600
@@ -65,6 +66,10 @@ def main():
                     nuevos.append(it)
         except Exception as e:
             print("error", c, e)
+    for u in a.urls:
+        vid = u.rstrip("/").split("/")[-1].split("?")[0]
+        if vid not in vistos:
+            nuevos.append(dict(id=vid, ts=0, vistas=0, url=u, titulo="(link del creador)", cuenta=u.split("/video")[0]))
     nuevos.sort(key=lambda x: -x["ts"])
     carpeta = os.path.join(BASE, "clips", dt.date.today().isoformat())
     os.makedirs(carpeta, exist_ok=True)

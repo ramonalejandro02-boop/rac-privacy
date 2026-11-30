@@ -1,0 +1,63 @@
+{
+ "tema": "auto",
+ "quitar_silencios": true,
+ "sfx_transiciones": false,
+ "base": {
+  "formato": "split",
+  "tapar": [
+   [0.06, 0.455, 0.94, 0.545, 0.0, 15.95],
+   [0.15, 0.6, 0.85, 0.705, 15.9, 40.0]
+  ],
+  "censura": [[8.28, 8.58]],
+  "titulo": "LA ESCUELA CATRACHA 🇭🇳🍳",
+  "claves": ["baleadas", "yuca", "chicharrón", "huevo", "torta", "omelette", "sal"],
+  "eventos": [
+   {"t": 0.0, "tipo": "zoom", "dur": 15.95, "x": 0.5, "y": 0.36, "s": 1.0},
+   {"t": 6.5, "tipo": "zoom", "dur": 2.2, "x": 0.3, "y": 0.33, "s": 1.35},
+   {"t": 9.2, "tipo": "zoom", "dur": 2.0, "x": 0.3, "y": 0.3, "s": 1.75, "rampa": 0.1},
+   {"t": 15.95, "tipo": "zoom", "dur": 22.0, "x": 0.5, "y": 0.31, "s": 1.0},
+   {"t": 25.9, "tipo": "zoom", "dur": 3.0, "x": 0.4, "y": 0.22, "s": 1.3},
+   {"t": 35.2, "tipo": "zoom", "dur": 2.0, "x": 0.5, "y": 0.22, "s": 1.25},
+   {"t": 0.0, "tipo": "sticker", "texto": "⏪ DESDE EL PRINCIPIO", "fondo": "#FFFFFF", "dur": 1.3, "sfx": "scratch", "vol": 0.4},
+   {"t": 1.1, "tipo": "emoji", "emoji": "🌮", "x": 0.1, "dur": 1.8, "sfx": "pop", "vol": 0.3},
+   {"t": 7.3, "tipo": "sticker", "texto": "YUCA CON CHICHARRÓN 🤤", "fondo": "#FFE600", "dur": 1.6, "sfx": "pop", "vol": 0.3},
+   {"t": 10.3, "tipo": "emoji", "emoji": "🇭🇳", "x": 0.9, "dur": 1.4, "sfx": "ding", "vol": 0.3},
+   {"t": 16.3, "tipo": "sticker", "texto": "HUEVO EN TORTA 🍳", "fondo": "#00E5FF", "dur": 1.8, "sfx": "pop", "vol": 0.3},
+   {"t": 26.0, "tipo": "emoji", "emoji": "🇫🇷", "x": 0.9, "dur": 1.6},
+   {"t": 31.8, "tipo": "emoji", "emoji": "🧂", "x": 0.1, "dur": 1.8, "sfx": "pop", "vol": 0.3}
+  ],
+  "reacciones": [
+   {"t": 10.4, "tipo": "risa", "dur": 1.1},
+   {"t": 28.2, "tipo": "risa", "dur": 1.0},
+   {"t": 36.4, "tipo": "que_loco", "dur": 1.0}
+  ]
+ },
+ "secuencia": [
+  {"orig": [6.5, 11.15]},
+  {"orig": [0.0, 6.6]},
+  {"pausa": 6.55, "texto": "YA HABLA COMO CATRACHO 🇭🇳😂", "fondo": "#FFE600",
+   "voz": "Unos días al lado de Supremo y ya pide baleadas y yuca con chicharrón. Supremo no vino a competir, vino a abrir una escuela de catrachos.",
+   "claves": ["baleadas", "yuca", "escuela"],
+   "props": [
+    {"emoji": "🎓", "anim": "crece", "t": 0.4},
+    {"emoji": "🌮", "anim": "pulso", "t": 3.0, "sfx": "pop", "vol": 0.35}
+   ]},
+  {"orig": [16.2, 25.0]},
+  {"orig": [25.9, 30.0]},
+  {"pausa": 29.95, "texto": "¿TORTA, OMELETTE O TORTILLA? 🍳", "fondo": "#FF3FA4", "color": "#FFFFFF",
+   "voz": "Ella dice omelette, él dice huevo en torta, y en República Dominicana le decimos tortilla. El huevo es el mismo, lo único que cambia es el pasaporte.",
+   "claves": ["omelette", "tortilla", "pasaporte"],
+   "props": [
+    {"emoji": "🍳", "anim": "crece", "t": 0.4},
+    {"emoji": "🛂", "anim": "rebote", "t": 5.0, "sfx": "pop", "vol": 0.35}
+   ]},
+  {"orig": [31.7, 37.2]},
+  {"pausa": 37.15, "texto": "¿CÓMO LE DICEN EN TU PAÍS? 🌎👇", "fondo": "#FFFFFF",
+   "voz": "¿Y en tu país cómo le dicen? ¿Huevo en torta, omelette o tortilla? Déjalo en los comentarios.",
+   "claves": ["país", "comentarios"],
+   "props": [
+    {"emoji": "🌎", "anim": "crece", "t": 0.4},
+    {"emoji": "👇", "anim": "rebote", "t": 3.6, "sfx": "pop", "vol": 0.4}
+   ]}
+ ]
+}
