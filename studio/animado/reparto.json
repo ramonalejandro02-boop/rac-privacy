@@ -1,0 +1,13 @@
+{
+ "_nota": "Caricaturas: exagerar el ESTILO que identifica a cada uno (pelo, accesorios, ropa), nunca defectos del cuerpo.",
+ "supremo": {"nombre": "Supremo", "piel": "#a8714f", "pelo": "hawk", "colorPelo": "#f2e3ad", "colorLados": "#2b2420",
+             "bigote": true, "aretes": true, "cadena": true, "cara_larga": true, "camisa": "#1f3a2e", "pantalon": "#6b6b4b"},
+ "yailin": {"nombre": "Yailin", "piel": "#d9a57c", "pelo": "lacio", "colorPelo": "#0b0b0b", "cejas": true, "labios": "#b5485a",
+            "choker": true, "tatuaje": true, "aretes": true, "camisa": "#cfd4da", "pantalon": "#cfd4da"},
+ "salma": {"nombre": "Salma", "piel": "#c08a62", "pelo": "ondas", "colorPelo": "#5a3a22", "cejas": true, "labios": "#a8505a",
+           "camisa": "#f4f1ec", "pantalon": "#3f5f8f"},
+ "rony": {"nombre": "Rony", "piel": "#8a5a3b", "pelo": "rapado", "colorPelo": "#111", "camisa": "#1f1f1f", "pantalon": "#2b3a67"},
+ "fan1": {"piel": "#e0ac7e", "pelo": "moño", "colorPelo": "#3a2412", "camisa": "#3bd1ff"},
+ "fan2": {"piel": "#7a4a2b", "pelo": "rizado", "colorPelo": "#111", "camisa": "#ff3b6b"},
+ "fan3": {"piel": "#c68a5a", "pelo": "corto", "colorPelo": "#222", "camisa": "#7cff6b", "gorra": "#1f3c88"}
+}

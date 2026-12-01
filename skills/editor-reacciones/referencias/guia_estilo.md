@@ -52,3 +52,14 @@
 - Máximo 1–2 por video, y solo cuando el inserto SUMA al chiste (la reacción que el público tendría).
 - **Solo dominio público o licencia libre verificada** (Wikimedia Commons, con la página de la licencia en el catálogo).
   Nada de películas, series, novelas, memes o TikToks virales con derechos: Meta los detecta aunque sea 1 segundo.
+
+## Formato animado (studio/animado.py)
+- Personajes fijos en `studio/animado/reparto.json`. Caricatura = exagerar el ESTILO que identifica a cada uno
+  (pelo, accesorios, ropa, gestos), nunca defectos del cuerpo. Estudiar cuadros reales de la persona antes de dibujarla.
+- Escenas: portada, versus, chat, podio, calendario, cartel, baile, emojis, dialogo (burbujas con frases TEXTUALES del clip), primerplano, cierre.
+
+## Investigación (regla del creador)
+- Solo contenido reciente: si el creador da una fecha, buscar lo de esa fecha y de horas atrás. Nada viejo.
+- Fuentes: cuentas de clips (`buscar.py`), noticias (búsqueda web) y foros/comentarios. Cruzar al menos dos.
+- Hechos dudosos o contradictorios (ej. quién ganó una batalla polémica) NO se afirman: o se confirman en el clip,
+  o se quedan fuera / se plantean como pregunta abierta. No hacer contenido solo por hacer.

@@ -48,7 +48,8 @@ def main():
     ap.add_argument("--fps", type=int, default=30)
     a = ap.parse_args()
     g = json.load(open(a.guion))
-    pers = g.get("personajes", {})
+    reparto = os.path.join(AQUI, "animado", "reparto.json")      # personajes fijos (se ven igual en todos los videos)
+    pers = {**(json.load(open(reparto)) if os.path.exists(reparto) else {}), **g.get("personajes", {})}
     cfg = json.load(open(os.path.join(os.path.expanduser("~"), ".estudio", "config.json")))
     tmp = tempfile.mkdtemp(prefix="animado_")
     print("[animado] carpeta temporal", tmp, flush=True)
