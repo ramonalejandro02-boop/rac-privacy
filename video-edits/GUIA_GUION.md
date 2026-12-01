@@ -38,3 +38,10 @@ Reglas para los próximos videos:
 - En la franja **y 1240–1670**, nada pasa de **x = 900**.
 - **Subtítulos a y ≈ 1420**, con un ancho que no llegue a los botones de la derecha (aprox. x 100–880).
 - Las tarjetas y los títulos de arriba empiezan en y ≥ 270. Los indicadores pequeños (velocidad, etc.) no van pegados a la orilla derecha.
+
+# Preferencias de estilo (indicaciones del cliente)
+
+- **Audio limpio, sin saturar:** pocos efectos de sonido. Nada de "whoosh" en cada corte; solo en uno o dos momentos clave, y bajito. La voz siempre manda.
+- **Más animación al explicar:** mientras la voz explica, la pantalla se mueve: elementos que entran, se construyen, cambian, se mueven en cámara, contadores y flechas que avanzan. Nada de gráficos estáticos que solo aparecen.
+- **Sin muletillas en la voz en off:** nada de "mira", "ojo", "y listo", "pues", "bueno", "o sea", "la verdad", "básicamente". Frases directas.
+- **Colores más encendidos:** más saturación y contraste en el video, y una paleta de gráficos más viva (naranja intenso, verde y azul brillantes, fondos con color en vez de casi negros).
