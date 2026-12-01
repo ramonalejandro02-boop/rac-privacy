@@ -1,0 +1,177 @@
+{
+ "grupo": 3,
+ "personajes": {
+  "supremo": {
+   "nombre": "Supremo",
+   "piel": "#b97a4f",
+   "pelo": "cresta",
+   "colorPelo": "#efe6cf",
+   "camisa": "#ffffff",
+   "pantalon": "#6b6b4b",
+   "cadena": true
+  },
+  "rony": {
+   "nombre": "Rony",
+   "piel": "#8a5a3b",
+   "pelo": "rapado",
+   "colorPelo": "#111",
+   "camisa": "#1f1f1f",
+   "pantalon": "#2b3a67"
+  },
+  "salma": {
+   "nombre": "Salma",
+   "piel": "#a8714a",
+   "pelo": "largo",
+   "colorPelo": "#121212",
+   "camisa": "#f2d97a",
+   "pantalon": "#f2d97a"
+  },
+  "fan1": {
+   "piel": "#e0ac7e",
+   "pelo": "moño",
+   "colorPelo": "#3a2412",
+   "camisa": "#3bd1ff"
+  },
+  "fan2": {
+   "piel": "#7a4a2b",
+   "pelo": "rizado",
+   "colorPelo": "#111",
+   "camisa": "#ff3b6b"
+  },
+  "fan3": {
+   "piel": "#c68a5a",
+   "pelo": "corto",
+   "colorPelo": "#222",
+   "camisa": "#7cff6b",
+   "gorra": "#1f3c88"
+  }
+ },
+ "escenas": [
+  {
+   "tipo": "portada",
+   "badge": "SÚPER CHATS",
+   "voz": "En La Casa de Alofoke tres, quien decide quién se queda no es un jurado. Es la gente, con su celular.",
+   "personajes": [
+    {
+     "ref": "fan1",
+     "pose": "saluda"
+    },
+    {
+     "ref": "fan2",
+     "pose": "celebra"
+    },
+    {
+     "ref": "fan3",
+     "pose": "habla"
+    }
+   ]
+  },
+  {
+   "tipo": "chat",
+   "cada": 0.6,
+   "voz": "Mientras corre el en vivo, la gente manda súper chats: mensajes pagados para apoyar a su favorito.",
+   "mensajes": [
+    {
+     "monto": "$5",
+     "texto": "¡VAMOS SUPREMO! 🐧"
+    },
+    {
+     "monto": "$10",
+     "texto": "¡ARRIBA RONY! 🇩🇴"
+    },
+    {
+     "monto": "$20",
+     "texto": "¡SALMA, TE QUEREMOS! 🇳🇮"
+    },
+    {
+     "monto": "$50",
+     "texto": "¡FUERZA A TODOS! 🔥"
+    },
+    {
+     "monto": "$5",
+     "texto": "¡SALUDOS, HONDURAS!"
+    }
+   ]
+  },
+  {
+   "tipo": "versus",
+   "titulo": "BATALLA",
+   "voz": "En una batalla, dos participantes se enfrentan, y cada súper chat suma puntos a su equipo.",
+   "lados": [
+    {
+     "nombre": "Supremo",
+     "valor": 0,
+     "p": "supremo"
+    },
+    {
+     "nombre": "Rony",
+     "valor": 0,
+     "p": "rony"
+    }
+   ]
+  },
+  {
+   "tipo": "versus",
+   "titulo": "29 DE NOVIEMBRE",
+   "ganador": 0,
+   "voz": "El domingo, Supremo y Rony Alca juntaron casi ochenta mil puntos entre los dos. Y Supremo ganó por apenas trescientos.",
+   "lados": [
+    {
+     "nombre": "Supremo",
+     "valor": 39449,
+     "p": "supremo"
+    },
+    {
+     "nombre": "Rony",
+     "valor": 39146,
+     "p": "rony"
+    }
+   ]
+  },
+  {
+   "tipo": "baile",
+   "badge": "COMUNIDADES 🌎",
+   "voz": "Ahí se vio la fuerza de las comunidades: los pingüinos de Honduras, la gente de Dominicana, de Nicaragua, de todos lados.",
+   "personajes": [
+    "fan1",
+    "supremo",
+    "fan2",
+    "fan3"
+   ]
+  },
+  {
+   "tipo": "cartel",
+   "titulo": "LA MÁS SERIA",
+   "texto": "BATALLA DE\nELIMINACIÓN",
+   "emoji": "⚔️",
+   "voz": "Pero hay batallas más serias: las de eliminación. El que junta menos puntos, se va de la casa."
+  },
+  {
+   "tipo": "cartel",
+   "titulo": "REGLAS DE LA CASA",
+   "texto": "CADA UNO\nPELEA SOLO",
+   "voz": "Y la regla la dijo Alofoke: aunque hayan llegado juntos, en esa batalla nadie se puede meter.",
+   "emoji": "✋"
+  },
+  {
+   "tipo": "portada",
+   "badge": "¿SE VALE? 🤔",
+   "voz": "Por eso anoche, un abrazo en plena batalla puso a todo el mundo a opinar.",
+   "personajes": [
+    {
+     "ref": "supremo",
+     "pose": "normal"
+    },
+    {
+     "ref": "salma",
+     "pose": "normal"
+    }
+   ]
+  },
+  {
+   "tipo": "cierre",
+   "min": 4.0,
+   "voz": "¿Y tú qué piensas? ¿Se vale apoyar al amigo, o cada quien por su cuenta? Déjalo en los comentarios."
+  }
+ ]
+}
