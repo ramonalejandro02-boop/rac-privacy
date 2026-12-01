@@ -1,28 +1,164 @@
 {
- "_fuentes": "Clips del en vivo 30 nov noche (antozzitoclips 'Supremo nervioso', nataren_90 'supremo conoce a yailin', nica2.volcanica 'Yailin cuestiona a Salma'). Frases citadas textuales.",
+ "_fuentes": "Clips del en vivo 30 nov noche (antozzitoclips 'Supremo nervioso' 7714142620569619764, nica2.volcanica 'Yailin cuestiona a Salma' (solo frases, sin clip: la fuente trae marca de agua)). Frases citadas textuales.",
  "grupo": 3,
  "escenas": [
-  {"tipo": "portada", "badge": "ANOCHE 🔥", "puerta": true,
+  {
+   "tipo": "portada",
+   "badge": "ANOCHE 🔥",
+   "puerta": true,
    "voz": "Anoche llegó una visita que puso la casa de cabeza: Yailin, la más viral.",
-   "personajes": [{"ref": "fan1", "pose": "celebra"}, {"ref": "yailin", "pose": "saluda"}, {"ref": "fan2", "pose": "celebra"}]},
-  {"tipo": "primerplano", "personaje": "supremo", "pose": "nervioso", "latido": true, "badge": "ESTOY NERVIOSO 😳",
-   "voz": "Y el que más lo sintió fue Supremo. Él mismo lo confesó: estoy nervioso."},
-  {"tipo": "dialogo", "arbol": true,
-   "lados": [{"ref": "supremo", "pose": "nervioso"}, {"ref": "yailin", "pose": "feliz"}],
-   "burbujas": [{"de": 2, "texto": "¿Estás soltera? 👀", "t": 0.6, "y": 560}, {"de": 2, "texto": "¿Te gusta Honduras? 🇭🇳", "t": 2.4, "y": 760}],
-   "voz": "Y en plena casa le preguntaron sin rodeos si estaba soltera, y si le gusta Honduras."},
-  {"tipo": "dialogo", "arbol": true,
-   "lados": [{"ref": "supremo", "pose": "sorpresa"}, {"ref": "yailin", "pose": "habla"}],
-   "burbujas": [{"de": 1, "texto": "¡Me encanta\nHonduras!", "t": 0.4, "y": 600}, {"de": 1, "texto": "...y estoy en\nuna relación 💍", "t": 2.6, "y": 860}],
-   "voz": "Ella respondió que le encanta Honduras, pero que está en una relación. Así que tranquilo, Supremo, que por lo menos Honduras sí ganó."},
-  {"tipo": "dialogo",
-   "lados": [{"ref": "yailin", "pose": "habla"}, {"ref": "salma", "pose": "normal"}],
-   "burbujas": [{"de": 0, "texto": "¿Viniste a encajar\no a ganar el premio?", "t": 0.5, "y": 600}, {"de": 1, "texto": "Me ha costado\nsoltarme", "t": 3.2, "y": 870}],
-   "voz": "Yailin también habló con Salma y le preguntó a qué vino. Salma confesó que le ha costado soltarse en la casa."},
-  {"tipo": "portada", "badge": "¡ÁNIMO, SALMA! 🇳🇮",
+   "personajes": [
+    {
+     "ref": "fan1",
+     "pose": "celebra"
+    },
+    {
+     "ref": "yailin",
+     "pose": "saluda"
+    },
+    {
+     "ref": "fan2",
+     "pose": "celebra"
+    }
+   ]
+  },
+  {
+   "tipo": "primerplano",
+   "personaje": "supremo",
+   "pose": "nervioso",
+   "latido": true,
+   "badge": "SUPREMO 😳",
+   "voz": "Y el que más lo sintió fue Supremo. Escucha cómo estaba."
+  },
+  {
+   "tipo": "clip",
+   "fuente": "/root/.estudio/clips/2026-11-30/fuentes_animado/7714142620569619764.mp4",
+   "desde": 1.45,
+   "hasta": 4.95,
+   "recorte": [
+    0,
+    0.22,
+    1,
+    0.86
+   ],
+   "tapar": [
+    [
+     0.02,
+     0.12,
+     0.98,
+     0.225
+    ]
+   ]
+  },
+  {
+   "tipo": "dialogo",
+   "arbol": true,
+   "lados": [
+    {
+     "ref": "supremo",
+     "pose": "nervioso"
+    },
+    {
+     "ref": "yailin",
+     "pose": "feliz"
+    }
+   ],
+   "burbujas": [
+    {
+     "de": 2,
+     "texto": "¿Estás soltera? 👀",
+     "t": 0.6,
+     "y": 560
+    },
+    {
+     "de": 2,
+     "texto": "¿Te gusta Honduras? 🇭🇳",
+     "t": 2.4,
+     "y": 760
+    }
+   ],
+   "voz": "Y en plena casa le preguntaron sin rodeos si estaba soltera, y si le gusta Honduras. Mira lo que respondió."
+  },
+  {
+   "tipo": "clip",
+   "fuente": "/root/.estudio/clips/2026-11-30/fuentes_animado/7714142620569619764.mp4",
+   "desde": 13.0,
+   "hasta": 17.6,
+   "recorte": [
+    0,
+    0.22,
+    1,
+    0.86
+   ],
+   "tapar": [
+    [
+     0.02,
+     0.12,
+     0.98,
+     0.225
+    ]
+   ]
+  },
+  {
+   "tipo": "primerplano",
+   "personaje": "supremo",
+   "pose": "sorpresa",
+   "badge": "¡HONDURAS GANÓ! 🇭🇳",
+   "emoji": "💍",
+   "color": "#2D7BFF",
+   "voz": "Así que tranquilo, Supremo. Por lo menos Honduras sí ganó."
+  },
+  {
+   "tipo": "dialogo",
+   "lados": [
+    {
+     "ref": "yailin",
+     "pose": "habla"
+    },
+    {
+     "ref": "salma",
+     "pose": "normal"
+    }
+   ],
+   "burbujas": [
+    {
+     "de": 0,
+     "texto": "¿Viniste a encajar\no a ganar el premio?",
+     "t": 0.5,
+     "y": 600
+    },
+    {
+     "de": 1,
+     "texto": "Me ha costado\nsoltarme",
+     "t": 3.6,
+     "y": 870
+    }
+   ],
+   "voz": "Yailin también se sentó con Salma y le preguntó a qué vino. Salma confesó que le ha costado soltarse en la casa."
+  },
+  {
+   "tipo": "portada",
+   "badge": "¡ÁNIMO, SALMA! 🇳🇮",
    "voz": "Una semana adentro, lejos de su hijo y de su país. Ánimo, Salma, que la gente está contigo.",
-   "personajes": [{"ref": "fan3", "pose": "celebra"}, {"ref": "salma", "pose": "feliz"}, {"ref": "fan1", "pose": "celebra"}]},
-  {"tipo": "cierre", "min": 4.0,
-   "voz": "¿Y tú? ¿También te pondrías nervioso si te visita tu artista favorito? Déjalo en los comentarios."}
+   "personajes": [
+    {
+     "ref": "fan3",
+     "pose": "celebra"
+    },
+    {
+     "ref": "salma",
+     "pose": "feliz"
+    },
+    {
+     "ref": "fan1",
+     "pose": "celebra"
+    }
+   ]
+  },
+  {
+   "tipo": "cierre",
+   "min": 4.0,
+   "voz": "¿Y tú? ¿También te pondrías nervioso si te visita tu artista favorito? Déjalo en los comentarios."
+  }
  ]
 }

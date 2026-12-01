@@ -26,6 +26,64 @@ import montaje  # noqa: E402
 from efectos import sintetizar, SR  # noqa: E402
 
 PAUSA = 0.35          # aire entre frases
+HUECO = (90, 470, 900, 1000)   # dónde va el clip real dentro de la escena "clip" (x, y, ancho, alto)
+
+
+def preparar_clip(e, k, tmp):
+    """Fragmento real del en vivo (2-3 s): tapa textos/marcas, recorta a las personas, audio original
+    con piii en groserías. Devuelve (video sin audio, audio, palabras con tiempo relativo)."""
+    import cv2
+    from transformar import transcribir
+    from efectos import es_groseria, tapar_palabra
+    a, b = e["desde"], e["hasta"]
+    cap = cv2.VideoCapture(e["fuente"])
+    sw, sh = int(cap.get(3)), int(cap.get(4))
+    x0, y0, x1, y1 = e.get("recorte", [0, 0, 1, 1])
+    x0, y0, x1, y1 = int(x0 * sw), int(y0 * sh), int(x1 * sw), int(y1 * sh)
+    hx, hy, hw, hh = HUECO
+    # recorte con la forma del hueco, centrado en la caja pedida
+    cw, ch = x1 - x0, y1 - y0
+    if cw / ch > hw / hh:
+        nw = int(ch * hw / hh); x0 += (cw - nw) // 2; cw = nw
+    else:
+        nh = int(cw * hh / hw); y0 += (ch - nh) // 2; ch = nh
+    salida = os.path.join(tmp, f"clip{k}.mp4")
+    ff = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{hw}x{hh}",
+                           "-r", "30", "-i", "-", "-c:v", "libx264", "-crf", "16", "-pix_fmt", "yuv420p", salida],
+                          stdin=subprocess.PIPE)
+    n = int((b - a) * 30)
+    for i in range(n):
+        cap.set(cv2.CAP_PROP_POS_MSEC, (a + i / 30) * 1000)
+        ok, fr = cap.read()
+        if not ok:
+            break
+        for c in e.get("tapar", []):
+            bx0, by0, bx1, by1 = int(c[0] * sw), int(c[1] * sh), int(c[2] * sw), int(c[3] * sh)
+            z = fr[by0:by1, bx0:bx1]
+            if z.size:
+                peq = cv2.resize(z, (max(1, z.shape[1] // 40), max(1, z.shape[0] // 40)), interpolation=cv2.INTER_AREA)
+                fr[by0:by1, bx0:bx1] = cv2.GaussianBlur(cv2.resize(peq, (z.shape[1], z.shape[0])), (0, 0), 14)
+        im = cv2.resize(fr[y0:y0 + ch, x0:x0 + cw], (hw, hh), interpolation=cv2.INTER_CUBIC)
+        ff.stdin.write(im.tobytes())
+    ff.stdin.close()
+    ff.wait()
+    w16 = os.path.join(tmp, f"clip{k}_16k.wav")
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", str(a), "-i", e["fuente"], "-t", str(b - a),
+                    "-ac", "1", "-ar", "16000", w16], check=True)
+    palabras = transcribir(w16, "es", "large-v3-turbo") if not e.get("texto") else []
+    wsr = os.path.join(tmp, f"clip{k}.wav")
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", str(a), "-i", e["fuente"], "-t", str(b - a),
+                    "-ac", "1", "-ar", str(SR), "-af", "loudnorm=I=-16", wsr], check=True)
+    with wave.open(wsr) as w:
+        audio = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768
+    for p in palabras:                                  # piii en groserías
+        if es_groseria(p["t"]):
+            i0, i1 = int(p["a"] * SR), int(p["b"] * SR)
+            tt = np.arange(i1 - i0) / SR
+            audio[i0:i1] = 0.25 * np.sin(2 * np.pi * 1000 * tt)
+            p["t"] = tapar_palabra(p["t"])
+    return salida, audio, palabras
+
 
 
 def resolver(v, pers):
@@ -63,15 +121,22 @@ def main():
 
     escenas, palabras, pista, t = [], [], [], 0.0
     sfx = []
+    clips = []
     for k, e in enumerate(g["escenas"]):
         e = resolver(e, pers)
         vo = np.zeros(0, np.float32)
+        if e["tipo"] == "clip":                          # fragmento real: se calla la narración, suena el clip
+            mp4, vo, pal = preparar_clip(e, k, tmp)
+            clips.append((mp4, t))
+            palabras += [dict(p, a=p["a"] + t, b=p["b"] + t) for p in pal]
+            e["min"] = len(vo) / SR
         if e.get("voz"):
             vo = montaje.voz_en_off(e["voz"], os.path.join(tmp, f"vo{k}.wav"), e.get("velocidad", 0.9))
             palabras += montaje.palabras_vo(e["voz"], vo, t + 0.15)
-        dur = max(e.get("min", 1.5), 0.15 + len(vo) / SR + PAUSA)
-        seg = np.zeros(int(dur * SR), np.float32)
-        b = int(0.15 * SR)
+        clip = e["tipo"] == "clip"
+        dur = e["min"] if clip else max(e.get("min", 1.5), 0.15 + len(vo) / SR + PAUSA)
+        seg = np.zeros(int(dur * SR) + 1, np.float32)
+        b = 0 if clip else int(0.15 * SR)
         seg[b:b + len(vo)] = vo[:len(seg) - b]
         pista.append(seg)
         if k:
@@ -111,6 +176,18 @@ def main():
     print(f"[animado] animando {t:.1f}s...", flush=True)
     subprocess.run(["node", rj, dj, mudo, str(a.fps)], check=True)
     # 3) unir con la narración
+    if clips:                                            # meter los clips reales en su marco
+        hx, hy, hw, hh = HUECO
+        ins, fc, prev = ["-i", mudo], "", "0:v"
+        for j, (mp4, t0) in enumerate(clips):
+            ins += ["-i", mp4]
+            fc += (f"[{j + 1}:v]setpts=PTS-STARTPTS+{t0:.3f}/TB[c{j}];"
+                   f"[{prev}][c{j}]overlay={hx}:{hy}:eof_action=pass:enable='between(t,{t0:.3f},{t0 + 30:.3f})'[v{j}];")
+            prev = f"v{j}"
+        con = os.path.join(tmp, "con_clips.mp4")
+        subprocess.run(["ffmpeg", "-y", "-v", "error"] + ins + ["-filter_complex", fc.rstrip(";"), "-map", f"[{prev}]",
+                        "-c:v", "libx264", "-crf", "17", "-pix_fmt", "yuv420p", con], check=True)
+        mudo = con
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", mudo, "-i", wav, "-map", "0:v", "-map", "1:a",
                     "-c:v", "copy", "-af", "loudnorm=I=-14:TP=-1.5", "-c:a", "aac", "-b:a", "192k", "-ar", "44100",
                     "-shortest", "-movflags", "+faststart", a.salida], check=True)

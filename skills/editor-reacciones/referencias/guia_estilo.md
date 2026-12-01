@@ -63,3 +63,8 @@
 - Fuentes: cuentas de clips (`buscar.py`), noticias (búsqueda web) y foros/comentarios. Cruzar al menos dos.
 - Hechos dudosos o contradictorios (ej. quién ganó una batalla polémica) NO se afirman: o se confirman en el clip,
   o se quedan fuera / se plantean como pregunta abierta. No hacer contenido solo por hacer.
+- **Clips reales dentro del animado** (escena `clip`): 2–4 s de lo más épico, con su audio original; la narración
+  se calla y vuelve después. Se ve en un marco tipo TV con "EN VIVO", subtítulos y piii automático.
+  Solo de fuentes limpias: si la página de origen pone marca de agua o stickers en medio de la imagen y taparlos
+  arruina la escena, NO se usa ese clip (se cuenta con burbujas de diálogo con la frase textual).
+  No poner el nombre de alguien si en ese momento la cámara enfoca a otra persona.
