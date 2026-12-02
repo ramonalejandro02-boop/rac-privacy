@@ -103,7 +103,7 @@
     Ch.person(ctx, { x: 810, y: 1230, s: 0.62, pose: 'stand', style: CAST.rigo, crossArms: true, mouth: 'flat', eyes: 'normal', seed: 330 });
     tag(ctx, 'SEGURIDAD', 270, 560, clamp((t - se + 0.2) / 0.3), { size: 44, rot: -0.05 });
     tag(ctx, 'PRIVACIDAD', 810, 560, clamp((t - pr + 0.2) / 0.3), { size: 44, rot: 0.05 });
-    tag(ctx, 'NINGUNO QUIERE CEDER', 540, 1300, clamp((t - ce + 0.4) / 0.3), { bg: '#F2B84B', size: 38 });
+    tag(ctx, 'NINGUNO QUIERE CEDER', 540, 1080, clamp((t - ce + 0.4) / 0.3), { bg: '#F2B84B', size: 38 });
   }
   function saber(ctx, t) {
     sky(ctx, '#2F7D6D', '#1E5248');
@@ -131,7 +131,7 @@
     if (hit) for (let k = 0; k < 6; k++) { const q = clamp((t - pe) / 0.8); G.rrect(ctx, 560 + Math.cos(k) * 160 * q, 830 + Math.sin(k * 1.7) * 90 * q + 200 * q * q, 18, 12, 3, { fill: '#BFE0F0', lw: 2, seed: 1190 + k }); }
     tag(ctx, 'A PEDRADAS', 330, 1000, clamp((t - pe + 0.1) / 0.3), { size: 48, rot: -0.05 });
     tag(ctx, 'DE NOCHE', 760, 1000, clamp((t - no + 0.1) / 0.3), { bg: '#5FA8D3', size: 48, rot: 0.05 });
-    title(ctx, 'EL PLEITO SE\nVUELVE DELITO', 1150, clamp((t - de + 0.1) / 0.4), { color: RED, size: 84 });
+    title(ctx, 'EL PLEITO SE\nVUELVE DELITO', 1150, clamp((t - de + 0.4) / 0.4), { color: '#FF7A5C', size: 84 });
   }
   function pasos(ctx, t) {
     const act = t >= ev.p3 - 0.2 ? 2 : t >= ev.p2 - 0.2 ? 1 : 0;
@@ -256,7 +256,7 @@
     },
     draw(ctx, t) {
       film(ctx, t);
-      if (t < ev.cierre) Subs.draw(ctx, t, SUBS, { style: 'pop', y: 1420, maxW: 700 });
+      if (t < ev.cierre) Subs.draw(ctx, t, SUBS, { style: 'pop', y: 1500, maxW: 700 });
       // marca arriba, dentro de la zona segura
       if (t < ev.cierre && LOGO) { G.rrect(ctx, 380, SAFE.y + 8, 320, 66, 33, { fill: '#F6F0E2', lw: 4, seed: 500 }); ctx.drawImage(LOGO, 388, SAFE.y + 12, 58, 58); G.text(ctx, 'CONAFEPH', 570, SAFE.y + 54, { size: 30, align: 'center', fam: 'Bungee', weight: 400, color: '#0E2A47' }); }
     },
