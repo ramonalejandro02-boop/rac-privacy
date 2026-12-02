@@ -1,0 +1,21 @@
+{
+  "titulo": "La cámara apunta a mi casa",
+  "lead": 0.4,
+  "tail": 3.4,
+  "music": 0.09,
+  "whoosh": [],
+  "segments": [
+    {"scene": "hook", "text": "Doña Vilma puso una cámara de seguridad. Pero el vecino dice que apunta directo a su casa.", "pause": 0.2},
+    {"scene": "problemas", "text": "Graba su portón, su patio, y hasta quién entra y quién sale.", "pause": 0.25},
+    {"scene": "pleito", "who": "rigo", "voice": "em_santa", "text": "¡Usted me está vigilando! Ya no tengo privacidad ni en mi propia casa.", "pause": 0.2},
+    {"scene": "pleito", "who": "vilma", "voice": "ef_dora", "text": "Me robaron dos veces. Esta cámara es para cuidar a mi familia, no para espiarlo a usted.", "pause": 0.3},
+    {"scene": "tension", "text": "Ella busca seguridad. Él defiende su privacidad. Y ninguno quiere ceder.", "pause": 0.3},
+    {"scene": "saber", "text": "Cuidar su casa con cámaras es válido. Pero lo correcto es enfocar su propia entrada, no el patio del vecino. Y las grabaciones no se publican para burlarse de nadie.", "pause": 0.3},
+    {"scene": "mito", "text": "Pero romper la cámara a pedradas, en plena noche, convierte un pleito en un delito.", "pause": 0.3},
+    {"scene": "pasos", "text": "Lo que funciona: primero, conversar y ajustar el ángulo juntos, viendo lo que graba la pantalla.", "pause": 0.2},
+    {"scene": "pasos", "text": "Segundo, llevar el tema al patronato, y organizar la seguridad de toda la calle.", "pause": 0.2},
+    {"scene": "pasos", "text": "Y tercero, buscar orientación en CONAFEPH antes de que el conflicto crezca.", "say": "Y tercero, buscar orientación en Conafép antes de que el conflicto crezca.", "pause": 0.3},
+    {"scene": "final", "text": "Seguridad, sí. Pero con respeto al vecino.", "pause": 0.35},
+    {"scene": "cierre", "text": "CONAFEPH: orientación para patronatos y comunidades.", "say": "Conafép: orientación para patronatos y comunidades."}
+  ]
+}
