@@ -1,0 +1,21 @@
+{
+  "titulo": "Le cerró el callejón",
+  "lead": 0.4,
+  "tail": 3.4,
+  "music": 0.09,
+  "whoosh": [],
+  "segments": [
+    {"scene": "hook", "text": "Don Lucio le puso portón y candado al callejón. Y ahora, media colonia tiene que dar la vuelta para salir.", "pause": 0.2},
+    {"scene": "problemas", "text": "Los niños caminan el doble para llegar a la escuela, y los mayores ya casi no pueden pasar.", "pause": 0.25},
+    {"scene": "pleito", "who": "reina", "voice": "ef_dora", "text": "¡Ese callejón siempre ha sido de paso! Toda la vida hemos pasado por aquí.", "pause": 0.2},
+    {"scene": "pleito", "who": "lucio", "voice": "em_santa", "text": "Ese terreno es mío, tengo escritura. Y por ahí se meten a robar de noche.", "pause": 0.3},
+    {"scene": "tension", "text": "Él defiende su terreno y su seguridad. Los vecinos defienden el paso de todos los días.", "pause": 0.3},
+    {"scene": "saber", "text": "Pasar por años no siempre vuelve público un terreno. Pero si es un paso reconocido, o el único acceso de alguien, no se puede cerrar así nomás. Todo depende de los planos y las escrituras.", "pause": 0.3},
+    {"scene": "mito", "text": "Pero arrancar el candado a la fuerza, o insultarlo en grupo, solo empeora el pleito.", "pause": 0.3},
+    {"scene": "pasos", "text": "Lo que funciona: primero, conversar y buscar un acuerdo, como horarios de paso o una llave para los vecinos.", "pause": 0.2},
+    {"scene": "pasos", "text": "Segundo, llevar el tema al patronato, y revisar juntos los planos de la colonia.", "pause": 0.2},
+    {"scene": "pasos", "text": "Y tercero, buscar orientación en CONAFEPH antes de que el conflicto crezca.", "say": "Y tercero, buscar orientación en Conafép antes de que el conflicto crezca.", "pause": 0.3},
+    {"scene": "final", "text": "Con diálogo, el paso se abre para todos.", "pause": 0.35},
+    {"scene": "cierre", "text": "CONAFEPH: orientación para patronatos y comunidades.", "say": "Conafép: orientación para patronatos y comunidades."}
+  ]
+}
