@@ -106,7 +106,7 @@
     tag(ctx, 'SU TERRENO', 270, 560, clamp((t - te + 0.2) / 0.3), { size: 40, rot: -0.05 });
     tag(ctx, 'SU SEGURIDAD', 270, 680, clamp((t - se + 0.2) / 0.3), { size: 38, rot: 0.03 });
     tag(ctx, 'EL PASO', 800, 560, clamp((t - pa + 0.2) / 0.3), { size: 46, rot: 0.05 });
-    tag(ctx, 'DE CADA DÍA', 800, 680, clamp((t - pa) / 0.3), { size: 38, rot: -0.03 });
+    tag(ctx, 'DE TODOS LOS DÍAS', 800, 680, clamp((t - pa) / 0.3), { size: 30, rot: -0.03 });
   }
   function saber(ctx, t) {
     sky(ctx, '#2F7D6D', '#1E5248');
@@ -129,7 +129,7 @@
     const yank = clamp((t - ar) / 0.6);
     bars(ctx, 340, 740, 540, 900); padlock(ctx, 540 + Math.sin(t * 40) * 8 * (yank > 0 && yank < 1 ? 1 : 0), 760 + yank * 60, 0.7, yank);
     tag(ctx, 'A LA FUERZA', 330, 1000, clamp((t - ar + 0.2) / 0.3), { size: 44, rot: -0.05 });
-    tag(ctx, 'INSULTOS EN GRUPO', 700, 1080, clamp((t - in2 + 0.2) / 0.3), { bg: '#E8A9B8', size: 38, rot: 0.04 });
+    tag(ctx, 'INSULTOS EN GRUPO', 620, 1080, clamp((t - in2 + 0.2) / 0.3), { bg: '#E8A9B8', size: 38, rot: 0.04 });
     bigX(ctx, clamp((t - em + 0.3) / 0.4), 200, 520, 880, 1130);
     title(ctx, 'SOLO EMPEORA\nEL PLEITO', 1200, clamp((t - em) / 0.4), { color: '#FF7A5C', size: 84 });
   }
