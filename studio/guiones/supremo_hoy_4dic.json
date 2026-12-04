@@ -1,0 +1,168 @@
+{
+ "_fuentes": "Clips del 4 dic (00:13–10:28 RD): nataren_90 7715297109796211989 (súper chat 'esa casa ya la ganaste'), 7715302748224359700 (Supremo pide saber de su madre e hijos), 7715309410062634261 (reto Semana Inglesa, responde Salma), dominickargueta05 7715435677864840469 (escondidas) y 7715455611969785108 (Versace).",
+ "grupo": 3,
+ "escenas": [
+  {
+   "tipo": "chat",
+   "cada": 0.7,
+   "voz": "Hoy, pasada la medianoche, a Supremo le llovieron los súper chats de su gente.",
+   "mensajes": [
+    {
+     "monto": "$10",
+     "texto": "¡TEAM SUPREMO! 🐧"
+    },
+    {
+     "monto": "$20",
+     "texto": "¡2 MESES MÁS! 🙌"
+    },
+    {
+     "monto": "$50",
+     "texto": "¡YA LA GANASTE! 🏆"
+    },
+    {
+     "monto": "$5",
+     "texto": "¡ARRIBA HONDURAS! 🇭🇳"
+    }
+   ]
+  },
+  {
+   "tipo": "clip",
+   "fuente": "/root/.estudio/clips/2026-12-04/7715297109796211989.mp4",
+   "desde": 3.1,
+   "hasta": 8.45,
+   "recorte": [
+    0.05,
+    0.2,
+    0.95,
+    0.61
+   ]
+  },
+  {
+   "tipo": "primerplano",
+   "personaje": {
+    "ref": "supremo",
+    "camisa": "#151515"
+   },
+   "pose": "normal",
+   "badge": "SU FAMILIA ❤️",
+   "color": "#2D7BFF",
+   "voz": "Pero esa misma noche, Supremo se puso serio, y pidió algo que le salió del alma."
+  },
+  {
+   "tipo": "clip",
+   "quien": "Supremo",
+   "fuente": "/root/.estudio/clips/2026-12-04/7715302748224359700.mp4",
+   "desde": 0.0,
+   "hasta": 6.2,
+   "recorte": [
+    0.08,
+    0.17,
+    0.92,
+    0.54
+   ]
+  },
+  {
+   "tipo": "dialogo",
+   "lados": [
+    {
+     "ref": "supremo",
+     "camisa": "#151515",
+     "pose": "sorpresa"
+    },
+    {
+     "ref": "salma",
+     "camisa": "#f3c6e8",
+     "pantalon": "#111",
+     "pose": "feliz"
+    }
+   ],
+   "burbujas": [
+    {
+     "de": 2,
+     "texto": "¡Los retamos a hacer\nla Semana Inglesa juntos! 🇬🇧",
+     "t": 0.6,
+     "y": 620
+    }
+   ],
+   "voz": "Después, los fans de Salma les mandaron un reto a los dos: hacer la Semana Inglesa juntos. Y mira lo que respondió ella."
+  },
+  {
+   "tipo": "clip",
+   "quien": "Salma",
+   "fuente": "/root/.estudio/clips/2026-12-04/7715309410062634261.mp4",
+   "desde": 26.3,
+   "hasta": 31.25,
+   "recorte": [
+    0.08,
+    0.24,
+    0.92,
+    0.59
+   ]
+  },
+  {
+   "tipo": "portada",
+   "badge": "ESTA MAÑANA ☀️",
+   "voz": "Y esta mañana, Supremo andaba jugando a las escondidas por toda la casa.",
+   "personajes": [
+    {
+     "ref": "fan1",
+     "pose": "sorpresa"
+    },
+    {
+     "ref": "supremo",
+     "camisa": "#151515",
+     "pose": "baila"
+    },
+    {
+     "ref": "salma",
+     "camisa": "#f3c6e8",
+     "pantalon": "#111",
+     "pose": "feliz"
+    }
+   ]
+  },
+  {
+   "tipo": "clip",
+   "fuente": "/root/.estudio/clips/2026-12-04/7715435677864840469.mp4",
+   "desde": 12.5,
+   "hasta": 16.0,
+   "recorte": [
+    0.0,
+    0.345,
+    1.0,
+    0.88
+   ]
+  },
+  {
+   "tipo": "baile",
+   "badge": "¡PANAS! 🤝",
+   "voz": "Y de pana con Héctor, el español al que salvó anoche con sus diez mil puntos.",
+   "personajes": [
+    "fan2",
+    {
+     "ref": "supremo",
+     "camisa": "#151515"
+    },
+    "hector",
+    "fan3"
+   ]
+  },
+  {
+   "tipo": "clip",
+   "fuente": "/root/.estudio/clips/2026-12-04/7715455611969785108.mp4",
+   "desde": 8.2,
+   "hasta": 13.15,
+   "recorte": [
+    0.0,
+    0.15,
+    1.0,
+    0.66
+   ]
+  },
+  {
+   "tipo": "cierre",
+   "min": 4.0,
+   "voz": "¿Y tú qué le dirías hoy a Supremo? Déjalo en los comentarios."
+  }
+ ]
+}
