@@ -68,3 +68,7 @@
   Solo de fuentes limpias: si la página de origen pone marca de agua o stickers en medio de la imagen y taparlos
   arruina la escena, NO se usa ese clip (se cuenta con burbujas de diálogo con la frase textual).
   No poner el nombre de alguien si en ese momento la cámara enfoca a otra persona.
+- **Gancho = clip de la casa hablando** (regla del creador): el video SIEMPRE abre con la frase más fuerte de ellos
+  (escena `clip` de primera), después entra la animación. No repetir esa misma frase más adelante.
+- **Sin muletillas ni silencios**: los clips se recortan solos por palabra (fuera "eh", "este", "ah", pausas
+  > 0.14 s); la narración deja máx. 0.18 s entre frases y ~0.3 s entre escenas.

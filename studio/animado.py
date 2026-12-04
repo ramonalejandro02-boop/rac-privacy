@@ -25,7 +25,9 @@ sys.path.insert(0, AQUI)
 import montaje  # noqa: E402
 from efectos import sintetizar, SR  # noqa: E402
 
-PAUSA = 0.35          # aire entre frases
+PAUSA = 0.12          # aire entre frases (sin silencios largos)
+INICIO = 0.05
+MULETILLAS = {"eh", "ehh", "em", "mm", "mmm", "este", "ah", "ahh", "ajá", "aja", "osea", "eeh", "hmm"}
 HUECO = (90, 470, 900, 1000)   # dónde va el clip real dentro de la escena "clip" (x, y, ancho, alto)
 
 
@@ -47,13 +49,36 @@ def preparar_clip(e, k, tmp):
         nw = int(ch * hw / hh); x0 += (cw - nw) // 2; cw = nw
     else:
         nh = int(cw * hh / hw); y0 += (ch - nh) // 2; ch = nh
+    w16 = os.path.join(tmp, f"clip{k}_16k.wav")
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", str(a), "-i", e["fuente"], "-t", str(b - a),
+                    "-ac", "1", "-ar", "16000", w16], check=True)
+    palabras = transcribir(w16, "es", "large-v3-turbo")
+    # tramos que se quedan: solo palabras de verdad (sin muletillas), sin huecos entre frases
+    limpias = [p for p in palabras if p["t"].lower().strip(".,¡!¿?…") not in MULETILLAS]
+    if limpias and e.get("limpiar", True):
+        tramos = []
+        for p in limpias:
+            s0, s1 = max(0.0, p["a"] - 0.07), min(b - a, p["b"] + 0.1)
+            if tramos and s0 - tramos[-1][1] < 0.14:
+                tramos[-1][1] = max(tramos[-1][1], s1)
+            else:
+                tramos.append([s0, s1])
+    else:
+        tramos = [[0.0, b - a]]
+    # nuevo tiempo de cada palabra en el clip ya recortado
+    nuevas, base = [], 0.0
+    for s0, s1 in tramos:
+        for p in limpias if limpias else []:
+            if s0 <= p["a"] < s1:
+                nuevas.append(dict(t=p["t"], a=base + p["a"] - s0, b=base + min(p["b"], s1) - s0))
+        base += s1 - s0
     salida = os.path.join(tmp, f"clip{k}.mp4")
     ff = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{hw}x{hh}",
                            "-r", "30", "-i", "-", "-c:v", "libx264", "-crf", "16", "-pix_fmt", "yuv420p", salida],
                           stdin=subprocess.PIPE)
-    n = int((b - a) * 30)
-    for i in range(n):
-        cap.set(cv2.CAP_PROP_POS_MSEC, (a + i / 30) * 1000)
+    tiempos = [a + s0 + i / 30 for s0, s1 in tramos for i in range(int(round((s1 - s0) * 30)))]
+    for tt in tiempos:
+        cap.set(cv2.CAP_PROP_POS_MSEC, tt * 1000)
         ok, fr = cap.read()
         if not ok:
             break
@@ -67,15 +92,21 @@ def preparar_clip(e, k, tmp):
         ff.stdin.write(im.tobytes())
     ff.stdin.close()
     ff.wait()
-    w16 = os.path.join(tmp, f"clip{k}_16k.wav")
-    subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", str(a), "-i", e["fuente"], "-t", str(b - a),
-                    "-ac", "1", "-ar", "16000", w16], check=True)
-    palabras = transcribir(w16, "es", "large-v3-turbo") if not e.get("texto") else []
     wsr = os.path.join(tmp, f"clip{k}.wav")
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", str(a), "-i", e["fuente"], "-t", str(b - a),
                     "-ac", "1", "-ar", str(SR), "-af", "loudnorm=I=-16", wsr], check=True)
     with wave.open(wsr) as w:
-        audio = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768
+        todo = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768
+    piezas = []
+    for s0, s1 in tramos:
+        y = todo[int(s0 * SR):int(s1 * SR)].copy()
+        f = min(len(y) // 2, int(0.012 * SR))
+        if f:
+            y[:f] *= np.linspace(0, 1, f); y[-f:] *= np.linspace(1, 0, f)
+        piezas.append(y)
+    audio = np.concatenate(piezas) if piezas else todo
+    audio = audio[:int(len(tiempos) / 30 * SR)]
+    palabras = nuevas
     for p in palabras:                                  # piii en groserías
         if es_groseria(p["t"]):
             i0, i1 = int(p["a"] * SR), int(p["b"] * SR)
@@ -132,11 +163,11 @@ def main():
             e["min"] = len(vo) / SR
         if e.get("voz"):
             vo = montaje.voz_en_off(e["voz"], os.path.join(tmp, f"vo{k}.wav"), e.get("velocidad", 0.9))
-            palabras += montaje.palabras_vo(e["voz"], vo, t + 0.15)
+            palabras += montaje.palabras_vo(e["voz"], vo, t + INICIO)
         clip = e["tipo"] == "clip"
-        dur = e["min"] if clip else max(e.get("min", 1.5), 0.15 + len(vo) / SR + PAUSA)
+        dur = e["min"] if clip else max(e.get("min", 1.5), INICIO + len(vo) / SR + PAUSA)
         seg = np.zeros(int(dur * SR) + 1, np.float32)
-        b = 0 if clip else int(0.15 * SR)
+        b = 0 if clip else int(INICIO * SR)
         seg[b:b + len(vo)] = vo[:len(seg) - b]
         pista.append(seg)
         if k:

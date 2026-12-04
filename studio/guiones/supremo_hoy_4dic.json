@@ -3,9 +3,22 @@
  "grupo": 3,
  "escenas": [
   {
+   "tipo": "clip",
+   "quien": "Supremo",
+   "fuente": "/root/.estudio/clips/2026-12-04/7715302748224359700.mp4",
+   "desde": 0.0,
+   "hasta": 2.55,
+   "recorte": [
+    0.08,
+    0.17,
+    0.92,
+    0.54
+   ]
+  },
+  {
    "tipo": "chat",
    "cada": 0.7,
-   "voz": "Hoy, pasada la medianoche, a Supremo le llovieron los súper chats de su gente.",
+   "voz": "Esto pasó hoy en La Casa de Alofoke. Pasada la medianoche, a Supremo le llovieron los súper chats de su gente.",
    "mensajes": [
     {
      "monto": "$10",
@@ -46,14 +59,14 @@
    "pose": "normal",
    "badge": "SU FAMILIA ❤️",
    "color": "#2D7BFF",
-   "voz": "Pero esa misma noche, Supremo se puso serio, y pidió algo que le salió del alma."
+   "voz": "Y en medio de la fiesta, Supremo se puso serio por su familia."
   },
   {
    "tipo": "clip",
    "quien": "Supremo",
    "fuente": "/root/.estudio/clips/2026-12-04/7715302748224359700.mp4",
-   "desde": 0.0,
-   "hasta": 6.2,
+   "desde": 2.9,
+   "hasta": 8.6,
    "recorte": [
     0.08,
     0.17,
