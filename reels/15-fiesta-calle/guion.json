@@ -1,0 +1,21 @@
+{
+  "titulo": "Cerró la calle para su fiesta",
+  "lead": 0.4,
+  "tail": 3.4,
+  "music": 0.09,
+  "whoosh": [],
+  "segments": [
+    {"scene": "hook", "text": "Don Neto cerró la calle con toldos y sillas para su fiesta. Y nadie puede entrar ni salir.", "pause": 0.2},
+    {"scene": "problemas", "text": "Música hasta la madrugada, carros atrapados, y una ambulancia que no pudo pasar.", "pause": 0.25},
+    {"scene": "pleito", "who": "gladys", "voice": "ef_dora", "text": "¡La calle es de todos! Mi mamá está enferma, y aquí no entra ni un taxi.", "pause": 0.2},
+    {"scene": "pleito", "who": "neto", "voice": "em_santa", "text": "Es una vez al año. Mi hija cumple quince, y aquí siempre se ha celebrado así.", "pause": 0.3},
+    {"scene": "tension", "text": "Para él, es tradición y familia. Para ella, es una emergencia esperando a pasar.", "pause": 0.3},
+    {"scene": "saber", "text": "Hacer fiesta no está mal. Pero cerrar una calle necesita aviso a los vecinos, y siempre dejar paso libre para emergencias.", "pause": 0.3},
+    {"scene": "mito", "text": "Pero llamar a la policía sin hablar primero, o responder con más bulla, solo calienta el pleito.", "pause": 0.3},
+    {"scene": "pasos", "text": "Lo que funciona: primero, avisar con tiempo y acordar la hora en que termina.", "pause": 0.2},
+    {"scene": "pasos", "text": "Segundo, llevar el tema al patronato, para tener reglas claras de eventos en la calle.", "pause": 0.2},
+    {"scene": "pasos", "text": "Y tercero, buscar orientación en CONAFEPH antes de que el conflicto crezca.", "say": "Y tercero, buscar orientación en Conafép antes de que el conflicto crezca.", "pause": 0.3},
+    {"scene": "final", "text": "La fiesta puede ser de todos, si nadie queda atrapado.", "pause": 0.35},
+    {"scene": "cierre", "text": "CONAFEPH: orientación para patronatos y comunidades.", "say": "Conafép: orientación para patronatos y comunidades."}
+  ]
+}
