@@ -1,0 +1,153 @@
+{
+ "_fuentes": "Clips de hoy 4 dic (@casadealofoke): 7715519220863241479 (Rony en la cabina, 14:35, 49k), 7715522371217640711 (Monchy, 14:47), 7715516010668887303 (Edward, 183).",
+ "formato": "split",
+ "titulo": "LA CABINA DEL DINERO 💸",
+ "grupo": 3,
+ "escenas": [
+  {
+   "tipo": "clip",
+   "fuente": "/root/.estudio/clips/2026-12-04/7715519220863241479.mp4",
+   "desde": 7.05,
+   "hasta": 14.5,
+   "recorte": [
+    0,
+    0.1,
+    1,
+    0.78
+   ],
+   "reaccion": "risa",
+   "tapar": [
+    [
+     0,
+     0.47,
+     1,
+     0.635
+    ]
+   ]
+  },
+  {
+   "tipo": "emojis",
+   "badge": "15 SEGUNDOS ⏱️",
+   "voz": "Esto pasó hoy en La Casa de Alofoke. Llegó la cabina del dinero: quince segundos para agarrar todos los billetes que puedas.",
+   "items": [
+    {
+     "e": "💸",
+     "txt": "billetes"
+    },
+    {
+     "e": "⏱️",
+     "txt": "15 segundos"
+    }
+   ]
+  },
+  {
+   "tipo": "primerplano",
+   "personaje": "rony",
+   "pose": "celebra",
+   "badge": "RONY 💸",
+   "emoji": "💵",
+   "color": "#1aa34a",
+   "voz": "Rony Alca agarraba billetes como si fuera quince y treinta."
+  },
+  {
+   "tipo": "primerplano",
+   "personaje": "monchy",
+   "pose": "feliz",
+   "badge": "MONCHY 💸",
+   "emoji": "⏱️",
+   "color": "#1f7a3a",
+   "voz": "Después le tocó a Monchy, y hasta le pidieron más tiempo a producción."
+  },
+  {
+   "tipo": "clip",
+   "fuente": "/root/.estudio/clips/2026-12-04/7715522371217640711.mp4",
+   "desde": 4.2,
+   "hasta": 12.0,
+   "recorte": [
+    0,
+    0.08,
+    1,
+    0.76
+   ],
+   "reaccion": "risa",
+   "tapar": [
+    [
+     0,
+     0.47,
+     1,
+     0.635
+    ]
+   ]
+  },
+  {
+   "tipo": "cartel",
+   "titulo": "A CONTAR 🤑",
+   "texto": "¿CUÁNTO\nAGARRÓ?",
+   "emoji": "💰",
+   "voz": "Y a la hora de contar, los números iban subiendo."
+  },
+  {
+   "tipo": "clip",
+   "fuente": "/root/.estudio/clips/2026-12-04/7715522371217640711.mp4",
+   "desde": 73.5,
+   "hasta": 79.0,
+   "recorte": [
+    0,
+    0.18,
+    1,
+    0.86
+   ],
+   "reaccion": "que_loco",
+   "tapar": [
+    [
+     0,
+     0.47,
+     1,
+     0.635
+    ]
+   ]
+  },
+  {
+   "tipo": "emojis",
+   "badge": "EDWARD 🔥",
+   "voz": "Edward también entró a la cabina, y salió contento.",
+   "items": [
+    {
+     "e": "💵"
+    },
+    {
+     "e": "😎"
+    },
+    {
+     "e": "💵"
+    }
+   ]
+  },
+  {
+   "tipo": "clip",
+   "fuente": "/root/.estudio/clips/2026-12-04/7715516010668887303.mp4",
+   "desde": 13.0,
+   "hasta": 24.6,
+   "recorte": [
+    0,
+    0.1,
+    1,
+    0.78
+   ],
+   "reaccion": "risa",
+   "tapar": [
+    [
+     0,
+     0.47,
+     1,
+     0.635
+    ]
+   ]
+  },
+  {
+   "tipo": "cierre",
+   "min": 3.2,
+   "voz": "¿Y tú, cuánto hubieras agarrado en quince segundos? Déjalo en los comentarios."
+  }
+ ]
+}

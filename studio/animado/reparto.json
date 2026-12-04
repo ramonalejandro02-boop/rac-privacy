@@ -76,5 +76,16 @@
   "collar": true,
   "pantalon": "#7f8fa6",
   "cara_larga": true
+ },
+ "monchy": {
+  "nombre": "Monchy",
+  "piel": "#8a5a3b",
+  "pelo": "rapado",
+  "colorPelo": "#222",
+  "gorra": "#1f7a3a",
+  "bigote": true,
+  "camisa": "#1c1f2e",
+  "pantalon": "#1c1f2e",
+  "cara_larga": false
  }
 }

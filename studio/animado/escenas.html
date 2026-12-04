@@ -306,28 +306,35 @@ const ESC={
   },
   cierre(e,u){
     let r=fondo(u);
-    const s=eb(u*2.2);
-    r+=`<g transform="translate(540,960) scale(${s})"><circle r="250" fill="${TEMA.acento}" filter="url(#glow)"/>
+    const s=eb(u*2.2), sp=DATA&&DATA.split, cy=sp?760:960, ty=sp?1150:1390;
+    r+=`<g transform="translate(540,${cy}) scale(${s})"><circle r="250" fill="${TEMA.acento}" filter="url(#glow)"/>
       <text x="0" y="110" font-family="Anton" font-size="380" fill="#fff" text-anchor="middle">?</text></g>`;
-    r+=`<text x="540" y="1390" font-family="Anton" font-size="120" fill="#fff" text-anchor="middle" opacity="${cl(u*2-.4)}">${esc(e.marca1||'CHISMOTECA')}</text>`;
-    r+=`<text x="540" y="1510" font-family="Anton" font-size="120" fill="${TEMA.oro}" text-anchor="middle" opacity="${cl(u*2-.6)}">${esc(e.marca2||'CATRACHA')}</text>`;
+    r+=`<text x="540" y="${ty}" font-family="Anton" font-size="120" fill="#fff" text-anchor="middle" opacity="${cl(u*2-.4)}">${esc(e.marca1||'CHISMOTECA')}</text>`;
+    r+=`<text x="540" y="${ty+120}" font-family="Anton" font-size="120" fill="${TEMA.oro}" text-anchor="middle" opacity="${cl(u*2-.6)}">${esc(e.marca2||'CATRACHA')}</text>`;
     return r;
   }
 };
 
 // ======================= línea de tiempo =======================
 let DATA=null;
-window.cargar=d=>{DATA=d; if(d.tema) Object.assign(TEMA,d.tema)};
+window.cargar=d=>{DATA=d; if(d.tema) Object.assign(TEMA,d.tema);
+  if(d.split){const st=document.getElementById('subs').style; st.top='1560px'; st.left='90px'; st.right='190px'; st.fontSize='50px';}};
 window.render=t=>{
   const E=DATA.escenas; let i=E.length-1; for(let k=0;k<E.length;k++){if(t<E[k].t0+E[k].dur){i=k;break}}
   const e=E[i], u=t-e.t0;
   // transición: empuje de cámara + entrada rápida
   const zin=1+0.035*cl(u/e.dur), ent=eo(u*5);
-  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
-    <g transform="translate(540,960) scale(${zin*lerp(1.08,1,ent)}) translate(-540,-960)" opacity="${lerp(.2,1,ent)}">${ESC[e.tipo](e,u)}</g></svg>`;
+  let dentro=`<g transform="translate(540,960) scale(${zin*lerp(1.08,1,ent)}) translate(-540,-960)" opacity="${lerp(.2,1,ent)}">${ESC[e.tipo](e,u)}</g>`;
+  if(DATA.split){            // formato split: arriba va el creador (se pega después); la escena va en el panel de abajo
+    const PY=DATA.split.panel_y, PH=H-PY, sc=PH/1300;
+    dentro = e.tipo==='clip' ? `<rect width="${W}" height="${H}" fill="#000"/>`
+      : `<rect width="${W}" height="${H}" fill="${TEMA.fondo2}"/><g transform="translate(540,${PY}) scale(${sc}) translate(-540,-400)">${dentro}</g>`;
+  }
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${dentro}</svg>`;
   document.getElementById('esc').innerHTML=svg;
   // subtítulos: grupo de 3-4 palabras, palabra activa resaltada
   const P=DATA.palabras||[]; let html='';
+  if(DATA.split && e.tipo==='cierre'){document.getElementById('subs').innerHTML='';return;}
   let j=P.findIndex(w=>t>=w.a-0.02&&t<w.b+0.25);
   if(j>=0){const g0=Math.floor(j/ (DATA.grupo||3))*(DATA.grupo||3);const grp=P.slice(g0,g0+(DATA.grupo||3));
     if(t<grp[grp.length-1].b+0.35) html=grp.map((w,k)=>`<span class="${g0+k===j?'on':''}">${esc(w.t)}</span>`).join(' ');}

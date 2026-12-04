@@ -29,6 +29,64 @@ PAUSA = 0.12          # aire entre frases (sin silencios largos)
 INICIO = 0.05
 MULETILLAS = {"eh", "ehh", "em", "mm", "mmm", "este", "ah", "ahh", "ajá", "aja", "osea", "eeh", "hmm"}
 HUECO = (90, 470, 900, 1000)   # dónde va el clip real dentro de la escena "clip" (x, y, ancho, alto)
+PANEL_Y = 750                  # formato split: el creador arriba (0..PANEL_Y), escena/clip abajo
+
+
+def poner_creador(video, salida, escenas, titulo, catalogo):
+    """Formato split: pega arriba el video del creador (sin sonido; 'habla' mientras narra, atento/risa en los
+    clips) y la franja del título en la unión."""
+    import cv2
+    from reaccion import Reaccion
+    import efectos
+    reac = Reaccion(catalogo, 1080, PANEL_Y)
+    evs = []
+    for e in escenas:
+        if e["tipo"] == "clip":
+            if e.get("reaccion"):
+                evs.append(dict(t=e["t0"] + max(0.0, e["dur"] - 1.2), tipo=e["reaccion"], dur=1.2))
+        else:
+            evs.append(dict(t=e["t0"], tipo="habla", dur=e["dur"]))
+    efectos.TEMA = None
+    img = efectos.a_bgra(efectos.sticker_pil(titulo, 70, "#FFE600", "#111111", rot=0, max_w=1000)) if titulo else None
+    cap = cv2.VideoCapture(video)
+    fps = cap.get(cv2.CAP_PROP_FPS) or 30
+    enc = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", "1080x1920",
+                            "-r", str(fps), "-i", "-", "-c:v", "libx264", "-crf", "17", "-pix_fmt", "yuv420p", salida],
+                           stdin=subprocess.PIPE)
+    i = 0
+    while True:
+        ok, fr = cap.read()
+        if not ok:
+            break
+        t = i / fps
+        fr[:PANEL_Y] = reac.cuadro(t, evs)
+        if img is not None:
+            efectos.superponer(fr, img, 540, PANEL_Y - 2, 1.0)
+        enc.stdin.write(fr.tobytes())
+        i += 1
+    enc.stdin.close()
+    enc.wait()
+
+
+
+def recortar_repeticion(vo, texto, tmp, k):
+    """Si la voz clonada salió mucho más larga de lo normal (repitió la frase o agregó ruido),
+    la transcribe y corta justo después de la primera vez que termina la frase."""
+    n = len(texto.split())
+    esperado = n / 2.4 + 0.8
+    if len(vo) / SR <= esperado * 1.45:
+        return vo
+    from transformar import transcribir
+    w16 = os.path.join(tmp, f"vo{k}_chk.wav")
+    y = (np.clip(vo, -1, 1) * 32767).astype(np.int16)
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "s16le", "-ar", str(SR), "-ac", "1", "-i", "-", "-ar", "16000", w16],
+                   input=y.tobytes(), check=True)
+    pal = transcribir(w16, "es", "large-v3-turbo")
+    if len(pal) >= n:
+        fin = pal[n - 1]["b"] + 0.12
+        print(f"[animado] voz repetida en escena {k}: {len(vo) / SR:.1f}s -> {fin:.1f}s", flush=True)
+        return vo[:int(fin * SR)]
+    return vo
 
 
 def preparar_clip(e, k, tmp):
@@ -137,6 +195,9 @@ def main():
     ap.add_argument("--fps", type=int, default=30)
     a = ap.parse_args()
     g = json.load(open(a.guion))
+    global HUECO
+    if g.get("formato") == "split":
+        HUECO = (0, PANEL_Y, 1080, 1920 - PANEL_Y)
     reparto = os.path.join(AQUI, "animado", "reparto.json")      # personajes fijos (se ven igual en todos los videos)
     pers = {**(json.load(open(reparto)) if os.path.exists(reparto) else {}), **g.get("personajes", {})}
     cfg = json.load(open(os.path.join(os.path.expanduser("~"), ".estudio", "config.json")))
@@ -163,6 +224,7 @@ def main():
             e["min"] = len(vo) / SR
         if e.get("voz"):
             vo = montaje.voz_en_off(e["voz"], os.path.join(tmp, f"vo{k}.wav"), e.get("velocidad", 0.9))
+            vo = recortar_repeticion(vo, e["voz"], tmp, k)                 # a veces el clon repite la frase
             env = np.convolve(np.abs(vo), np.ones(441) / 441, "same")          # cortar la cola muda del final
             act = np.flatnonzero(env > env.max() * 0.05)
             if len(act):
@@ -198,7 +260,8 @@ def main():
         w.setframerate(SR)
         w.writeframes((audio * 32767).astype(np.int16).tobytes())
 
-    datos = dict(escenas=escenas, palabras=palabras, grupo=g.get("grupo", 3), tema=g.get("tema", {}))
+    datos = dict(escenas=escenas, palabras=palabras, grupo=g.get("grupo", 3), tema=g.get("tema", {}),
+                 split=dict(panel_y=PANEL_Y) if g.get("formato") == "split" else None)
     dj = os.path.join(tmp, "datos.json")
     json.dump(datos, open(dj, "w"), ensure_ascii=False)
     rj = os.path.join(AQUI, "animado", "render.js")
@@ -222,6 +285,11 @@ def main():
         con = os.path.join(tmp, "con_clips.mp4")
         subprocess.run(["ffmpeg", "-y", "-v", "error"] + ins + ["-filter_complex", fc.rstrip(";"), "-map", f"[{prev}]",
                         "-c:v", "libx264", "-crf", "17", "-pix_fmt", "yuv420p", con], check=True)
+        mudo = con
+    if g.get("formato") == "split":
+        con = os.path.join(tmp, "con_creador.mp4")
+        print("[animado] poniendo al creador arriba...", flush=True)
+        poner_creador(mudo, con, escenas, g.get("titulo"), cfg["reaccion"])
         mudo = con
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", mudo, "-i", wav, "-map", "0:v", "-map", "1:a",
                     "-c:v", "copy", "-af", "loudnorm=I=-14:TP=-1.5", "-c:a", "aac", "-b:a", "192k", "-ar", "44100",

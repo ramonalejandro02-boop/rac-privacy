@@ -72,3 +72,6 @@
   (escena `clip` de primera), después entra la animación. No repetir esa misma frase más adelante.
 - **Sin muletillas ni silencios**: los clips se recortan solos por palabra (fuera "eh", "este", "ah", pausas
   > 0.14 s); la narración deja máx. 0.18 s entre frases y ~0.3 s entre escenas.
+- **Formato por defecto del animado = split** (`"formato": "split"` en el guion): el creador arriba todo el video
+  (sin sonido; "habla" mientras narra, risa/que_loco al final de cada clip con `"reaccion"`), franja de título en la
+  unión, y abajo la animación y los clips reales a pantalla completa. Los primeros ~5 s siempre son un clip de la casa.
