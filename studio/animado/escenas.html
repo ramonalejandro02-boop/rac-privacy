@@ -74,12 +74,13 @@ function personaje(p,x,y,s,pose,u,opt={}){
     lacio:`<path d="M-62,${hy+10} Q-64,${hy-76} 0,${hy-74} Q64,${hy-76} 62,${hy+10} Q52,${hy-44} 4,${hy-62} L-4,${hy-62} Q-52,${hy-44} -62,${hy+10}Z" fill="${cp}"/><path d="M0,${hy-72} L0,${hy-58}" stroke="${p.piel||'#c68a5a'}" stroke-width="4"/>`,
     ondas:`<path d="M-64,${hy+4} Q-70,${hy-80} 0,${hy-76} Q70,${hy-80} 64,${hy+4} Q50,${hy-40} 10,${hy-56} Q-40,${hy-50} -64,${hy+4}Z" fill="${cp}"/>`,
     hawk:`<path d="M-58,${hy-4} Q-58,${hy-58} -28,${hy-62} L28,${hy-62} Q58,${hy-58} 58,${hy-4} Q50,${hy-40} 30,${hy-48} L-30,${hy-48} Q-50,${hy-40} -58,${hy-4}Z" fill="${p.colorLados||'#2a2a2a'}" opacity=".9"/>`+[...Array(7)].map((_,i)=>{const x=-30+i*10, hh=70+Math.sin(i*1.7)*10+(i===3?18:0);return `<path d="M${x-12},${hy-46} L${x+2},${hy-46-hh} L${x+12},${hy-46}Z" fill="${cp}" stroke="#d8c58c" stroke-width="2"/>`}).join(''),
+    dos_monos:`<path d="M-58,${hy-6} Q-56,${hy-66} 0,${hy-66} Q56,${hy-66} 58,${hy-6} Q0,${hy-40} -58,${hy-6}Z" fill="${cp}"/>`+[-30,30].map(dx=>`<circle cx="${dx}" cy="${hy-78}" r="24" fill="${cp}"/>`+[...Array(5)].map((_,i)=>`<path d="M${dx-12+i*6},${hy-90} q${(i-2)*5},-26 ${(i-2)*10},-34" stroke="${cp}" stroke-width="7" fill="none" stroke-linecap="round"/>`).join('')).join(''),
     cresta:`<path d="M-50,${hy-20} Q0,${hy-60} 50,${hy-20} Q0,${hy-36} -50,${hy-20}Z" fill="${cp}" opacity=".7"/><path d="M-20,${hy-40} Q0,${hy-100} 22,${hy-40}Z" fill="${cp}"/>`
   };
   g.push(P[p.pelo||'corto']||'');
   // cara
   if(p.lentes) g.push(`<rect x="-46" y="${hy-12}" width="38" height="24" rx="8" fill="#111"/><rect x="8" y="${hy-12}" width="38" height="24" rx="8" fill="#111"/><rect x="-8" y="${hy-4}" width="16" height="5" fill="#111"/>`);
-  else g.push(`<circle cx="-20" cy="${hy}" r="7" fill="#1a1a1a"/><circle cx="20" cy="${hy}" r="7" fill="#1a1a1a"/><circle cx="-18" cy="${hy-2}" r="2.4" fill="#fff"/><circle cx="22" cy="${hy-2}" r="2.4" fill="#fff"/>`);
+  else g.push(`<ellipse cx="-20" cy="${hy}" rx="12" ry="11" fill="#fff"/><ellipse cx="20" cy="${hy}" rx="12" ry="11" fill="#fff"/><circle cx="-20" cy="${hy}" r="7" fill="#1a1a1a"/><circle cx="20" cy="${hy}" r="7" fill="#1a1a1a"/><circle cx="-18" cy="${hy-2}" r="2.4" fill="#fff"/><circle cx="22" cy="${hy-2}" r="2.4" fill="#fff"/>`);
   if(p.cejas) g.push(`<path d="M-34,${hy-22} Q-20,${hy-30} -6,${hy-22} M6,${hy-22} Q20,${hy-30} 34,${hy-22}" stroke="#1a1a1a" stroke-width="6" fill="none" stroke-linecap="round"/>`);
   if(p.bigote) g.push(`<path d="M-20,${hy+20} Q0,${hy+12} 20,${hy+20}" stroke="${p.colorBigote||'#1a1a1a'}" stroke-width="5" fill="none" stroke-linecap="round"/>`);
   if(p.aretes) g.push(`<circle cx="-60" cy="${hy+22}" r="6" fill="#f2f2f2" stroke="#999"/><circle cx="60" cy="${hy+22}" r="6" fill="#f2f2f2" stroke="#999"/>`);

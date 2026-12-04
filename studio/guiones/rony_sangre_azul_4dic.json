@@ -1,0 +1,24 @@
+{
+ "_fuentes": "Clip de hoy 4 dic (@casadealofoke 13:12 RD, 7715497951224794386): dinámica con mascotas de la pelota dominicana (Escogido, Licey, Estrellas). Pregunta 'la sangre que circula por las venas es azul'; Rony responde 'verdadero' y luego 'es falso'.",
+ "grupo": 3,
+ "escenas": [
+  {"tipo": "clip", "fuente": "/root/.estudio/clips/2026-12-04/7715497951224794386.mp4",
+   "desde": 30.0, "hasta": 40.0, "recorte": [0.0, 0.0, 1.0, 0.49]},
+  {"tipo": "emojis", "badge": "HOY EN LA CASA ⚾",
+   "voz": "Esto pasó hoy en La Casa de Alofoke. Llegaron las mascotas de la pelota dominicana para un juego de preguntas.",
+   "items": [{"e": "🦁", "txt": "Escogido"}, {"e": "🐯", "txt": "Licey"}, {"e": "⭐", "txt": "Estrellas"}]},
+  {"tipo": "primerplano", "personaje": "rony", "pose": "habla", "badge": "RONY AL BATE ⚾", "emoji": "🏏", "color": "#2D7BFF",
+   "voz": "A Rony Alca le tocó batear, pero con preguntas. Y tenía ayuda."},
+  {"tipo": "clip", "fuente": "/root/.estudio/clips/2026-12-04/7715497951224794386.mp4",
+   "desde": 5.0, "hasta": 9.5, "recorte": [0.0, 0.0, 1.0, 0.49]},
+  {"tipo": "primerplano", "personaje": "rony", "pose": "sorpresa", "badge": "💙 SANGRE AZUL", "emoji": "🐯", "color": "#1f4fd1",
+   "voz": "Claro, con el tigre del Licey al lado, a cualquiera le sale la sangre azul."},
+  {"tipo": "clip", "fuente": "/root/.estudio/clips/2026-12-04/7715497951224794386.mp4",
+   "desde": 45.0, "hasta": 52.2, "recorte": [0.0, 0.0, 1.0, 0.49]},
+  {"tipo": "emojis", "badge": "¡CORREGIDO! ✅", "personaje": "rony", "pose": "celebra",
+   "voz": "Al final la corrigió a tiempo: es falso. La sangre siempre es roja, aunque seas del Licey.",
+   "items": [{"e": "🩸", "txt": "siempre roja"}, {"e": "💙", "txt": "corazón azul"}]},
+  {"tipo": "cierre", "min": 3.2,
+   "voz": "¿Y tú, la hubieras contestado bien? Déjalo en los comentarios."}
+ ]
+}

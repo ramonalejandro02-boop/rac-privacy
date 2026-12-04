@@ -38,11 +38,13 @@
  },
  "rony": {
   "nombre": "Rony",
-  "piel": "#8a5a3b",
-  "pelo": "rapado",
-  "colorPelo": "#111",
-  "camisa": "#1f1f1f",
-  "pantalon": "#2b3a67"
+  "piel": "#6e4529",
+  "pelo": "dos_monos",
+  "colorPelo": "#151515",
+  "camisa": "#161616",
+  "pantalon": "#1d1d1d",
+  "cara_larga": true,
+  "bigote": true
  },
  "fan1": {
   "piel": "#e0ac7e",

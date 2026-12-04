@@ -58,8 +58,8 @@ def preparar_clip(e, k, tmp):
     if limpias and e.get("limpiar", True):
         tramos = []
         for p in limpias:
-            s0, s1 = max(0.0, p["a"] - 0.07), min(b - a, p["b"] + 0.1)
-            if tramos and s0 - tramos[-1][1] < 0.14:
+            s0, s1 = max(0.0, p["a"] - 0.05), min(b - a, p["b"] + 0.08)
+            if tramos and s0 - tramos[-1][1] < 0.1:
                 tramos[-1][1] = max(tramos[-1][1], s1)
             else:
                 tramos.append([s0, s1])
@@ -163,6 +163,10 @@ def main():
             e["min"] = len(vo) / SR
         if e.get("voz"):
             vo = montaje.voz_en_off(e["voz"], os.path.join(tmp, f"vo{k}.wav"), e.get("velocidad", 0.9))
+            env = np.convolve(np.abs(vo), np.ones(441) / 441, "same")          # cortar la cola muda del final
+            act = np.flatnonzero(env > env.max() * 0.05)
+            if len(act):
+                vo = vo[:min(len(vo), act[-1] + int(0.06 * SR))]
             palabras += montaje.palabras_vo(e["voz"], vo, t + INICIO)
         clip = e["tipo"] == "clip"
         dur = e["min"] if clip else max(e.get("min", 1.5), INICIO + len(vo) / SR + PAUSA)
