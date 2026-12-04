@@ -1,0 +1,29 @@
+{
+ "_fuentes": "Clips en vivo 3 dic noche: antozzitoclips 7715279125761543445 (Supremo ofrece 10 mil), clips.random.hn 7715300731372293396 ('Sacrificar 10.000 puntos es fuerte', 'El 80% votó para que te quedes'), nataren_90/girro504 (Héctor sigue en la casa), dominickargueta05 7715455611969785108 (4 dic, outfit Versace). Nombre: Héctor Poncelas (España).",
+ "grupo": 3,
+ "personajes": {"supremo_negro": {"ref": "supremo", "camisa": "#151515", "pantalon": "#3f5f8f"}},
+ "escenas": [
+  {"tipo": "portada", "badge": "ANOCHE 🔥",
+   "voz": "Anoche en La Casa de Alofoke, Héctor, el español, estaba en la cuerda floja.",
+   "personajes": [{"ref": "fan1", "pose": "sorpresa"}, {"ref": "hector", "pose": "triste"}, {"ref": "fan3", "pose": "sorpresa"}]},
+  {"tipo": "primerplano", "personaje": {"ref": "supremo", "camisa": "#151515"}, "pose": "habla", "badge": "¿Y SUPREMO? 🤔", "color": "#2D7BFF",
+   "voz": "Y entonces Supremo hizo algo que nadie esperaba."},
+  {"tipo": "clip", "quien": "Supremo", "fuente": "/root/.estudio/clips/2026-12-04/7715279125761543445.mp4",
+   "desde": 23.2, "hasta": 27.75, "recorte": [0.2, 0.0, 0.9, 0.445]},
+  {"tipo": "cartel", "titulo": "LOS PUNTOS NO SE REGALAN", "texto": "-10,000\nPUNTOS", "emoji": "💸",
+   "voz": "Como los puntos no se pueden pasar, la única forma era quitárselos a él mismo. Y Supremo dijo que sí."},
+  {"tipo": "clip", "fuente": "/root/.estudio/clips/2026-12-04/7715300731372293396.mp4",
+   "desde": 16.55, "hasta": 20.7, "recorte": [0.25, 0.18, 1.0, 0.76], "tapar": [[0, 0.465, 1, 0.535]]},
+  {"tipo": "cartel", "titulo": "LA HORA DE LA VERDAD", "texto": "¿SE VA O\nSE QUEDA?", "personaje": "hector", "pose": "nervioso",
+   "voz": "Y después llegó el momento de la verdad."},
+  {"tipo": "clip", "fuente": "/root/.estudio/clips/2026-12-04/7715300731372293396.mp4",
+   "desde": 64.6, "hasta": 71.0, "recorte": [0.25, 0.18, 1.0, 0.76], "tapar": [[0, 0.465, 1, 0.535]]},
+  {"tipo": "baile", "badge": "¡SE QUEDA! 🎉",
+   "voz": "Héctor se quedó, la casa se volvió una fiesta, y hoy ya son uña y carne.",
+   "personajes": ["fan1", {"ref": "supremo", "camisa": "#151515"}, "hector", "fan2"]},
+  {"tipo": "clip", "fuente": "/root/.estudio/clips/2026-12-04/7715455611969785108.mp4",
+   "desde": 8.2, "hasta": 13.15, "recorte": [0.0, 0.15, 1.0, 0.66]},
+  {"tipo": "cierre", "min": 4.0,
+   "voz": "¿Y tú? ¿Habrías sacrificado diez mil puntos por un compañero? Déjalo en los comentarios."}
+ ]
+}

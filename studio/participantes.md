@@ -24,5 +24,8 @@ Fuentes: lo que dicen en el propio clip, los textos de las páginas de clips y n
 | La Insuperable | — | notas |
 | Salma Flores | Nicaragüense (nica2.volcanica); va a batalla de eliminación el 30 nov; bailó Palo de Mayo. Cocina; "Salma, tú no sabes ni cocinar" | clip cocina |
 | Compañero de gorra negra y lentes | Habla con jerga catracha ("huevo viejo"); una página dice que es colombiano: NO confirmado, no nombrarlo | clip baleadas 29 nov |
+| Héctor Poncelas | Español; pelo largo peinado hacia atrás, barba, casi siempre sin camisa y collar de cuentas. 3 dic: Supremo se quitó 10 mil puntos para que se quedara; 80% votó que se quede. 4 dic: ya son amigos | clips 3–4 dic |
+| Andrea Valdiri y Luis Vergel | Colombianos; entraron el 3 dic (Listín Diario) | notas 3 dic |
+| Kimberly Navarro | Entró tras la salida de Las Mellas; batalla con Salma 30 nov (resultado no confirmado) | notas |
 
 Regla: si no estoy seguro de quién es, no le pongo nombre en el video.

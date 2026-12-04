@@ -47,11 +47,13 @@ function personaje(p,x,y,s,pose,u,opt={}){
   g.push(`<rect x="-34" y="-120" width="28" height="118" rx="12" fill="${pan}"/><rect x="6" y="-120" width="28" height="118" rx="12" fill="${pan}"/>`);
   g.push(`<rect x="-42" y="-10" width="40" height="18" rx="9" fill="#f4f4f4"/><rect x="2" y="-10" width="40" height="18" rx="9" fill="#f4f4f4"/>`);
   // brazos (detrás del cuerpo)
-  const brazo=(sx,ang)=>`<g transform="translate(${sx},-215) rotate(${ang})"><rect x="-13" y="0" width="26" height="96" rx="13" fill="${cam}" stroke="rgba(0,0,0,.12)" stroke-width="3"/><circle cx="0" cy="100" r="15" fill="${piel}"/></g>`;
+  const brazo=(sx,ang)=>`<g transform="translate(${sx},-215) rotate(${ang})"><rect x="-13" y="0" width="26" height="96" rx="13" fill="${p.sin_camisa?piel:cam}" stroke="rgba(0,0,0,.12)" stroke-width="3"/><circle cx="0" cy="100" r="15" fill="${piel}"/></g>`;
   g.push(brazo(-52,aL)); g.push(brazo(52,aR));
   // torso
-  g.push(`<rect x="-58" y="-240" width="116" height="135" rx="34" fill="${cam}" stroke="rgba(0,0,0,.12)" stroke-width="3"/>`);
+  g.push(`<rect x="-58" y="-240" width="116" height="135" rx="34" fill="${p.sin_camisa?piel:cam}" stroke="rgba(0,0,0,.12)" stroke-width="3"/>`);
   if(p.estampado) g.push(`<text x="0" y="-160" font-family="Anton" font-size="38" text-anchor="middle" fill="${p.estampado_color||'#111'}">${esc(p.estampado)}</text>`);
+  if(p.sin_camisa) g.push(`<path d="M-30,-205 Q-14,-196 -2,-205 M2,-205 Q14,-196 30,-205" stroke="rgba(0,0,0,.18)" stroke-width="4" fill="none"/><path d="M0,-180 L0,-130" stroke="rgba(0,0,0,.12)" stroke-width="3"/>`);
+  if(p.collar) g.push([...Array(9)].map((_,i)=>{const a=Math.PI*(0.15+0.7*i/8);return `<circle cx="${Math.cos(a)*-34}" cy="${-238+Math.sin(a)*40}" r="6" fill="#8b5a2b"/>`}).join(''));
   if(p.cadena) g.push(`<path d="M-26,-238 Q0,-196 26,-238" stroke="#ffd34d" stroke-width="6" fill="none"/>`);
   // cuello y cabeza
   g.push(`<rect x="-14" y="-258" width="28" height="26" fill="${piel}"/>`);
@@ -289,7 +291,7 @@ const ESC={
     r+=personaje(e.personaje,540,1800,2.15,e.pose||'nervioso',u,{sinNombre:true});
     if(e.latido){const k=1+.12*Math.max(0,Math.sin(u*9));r+=`<g transform="translate(860,820) scale(${k})"><text font-family="Emoji" font-size="150" text-anchor="middle">💓</text></g>`}
     if(e.emoji) r+=emoji(e.emoji,210,820,150,u-.3,'flota');
-    if(e.badge) r+=badge(e.badge,540,520,u-.1);
+    if(e.badge) r+=badge(e.badge,540,610,u-.1);
     return r;
   },
   clip(e,u){                                       // marco tipo TV: el clip real se pone encima después
