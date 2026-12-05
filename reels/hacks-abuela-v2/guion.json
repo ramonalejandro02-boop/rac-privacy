@@ -1,0 +1,253 @@
+{
+  "titulo": "8 trucos caseros de mi abuela (v2, estilo sobrio)",
+  "voz": "es-MX-JorgeNeural",
+  "rate": "+6%",
+  "pitch": "-4Hz",
+  "escenas": [
+    {
+      "id": "hook",
+      "tipo": "hook",
+      "titulo": "LOS TRUCOS DE MI ABUELA",
+      "sub": "12 hacks caseros que sí funcionan",
+      "iconos": [
+        "old",
+        "heart"
+      ],
+      "texto": "Mi abuela nunca compró productos caros, y su casa siempre estaba impecable. Estos son doce de sus trucos. El último no es de limpieza, es de vida."
+    },
+    {
+      "id": "parte1",
+      "tipo": "seccion",
+      "titulo": "COCINA",
+      "sub": "Parte 1",
+      "iconos": [
+        "tools-kitchen-2"
+      ],
+      "texto": "Primero, la cocina."
+    },
+    {
+      "id": "h1",
+      "tipo": "hack",
+      "num": 1,
+      "titulo": "AGUACATE SIEMPRE VERDE",
+      "iconos": [
+        "avocado",
+        "clock"
+      ],
+      "pasos": [
+        "Deja el hueso",
+        "Trozo de cebolla al lado",
+        "Recipiente cerrado"
+      ],
+      "texto": "Uno. Si te sobra medio aguacate, déjale el hueso y guárdalo con un trozo de cebolla en un recipiente cerrado. Al día siguiente sigue verde."
+    },
+    {
+      "id": "h2",
+      "tipo": "hack",
+      "num": 2,
+      "titulo": "AJOS PELADOS EN SEGUNDOS",
+      "iconos": [
+        "bottle",
+        "hourglass"
+      ],
+      "pasos": [
+        "Ajos en un frasco",
+        "Tápalo",
+        "Agita 20 segundos"
+      ],
+      "texto": "Dos. Mete los ajos en un frasco, tápalo y agítalo veinte segundos. La cáscara se suelta sola."
+    },
+    {
+      "id": "h3",
+      "tipo": "hack",
+      "num": 3,
+      "titulo": "ARROZ QUEMADO, SALVADO",
+      "iconos": [
+        "bowl-spoon",
+        "bread"
+      ],
+      "pasos": [
+        "No raspes el fondo",
+        "Pan blanco encima",
+        "Tapa 5 minutos"
+      ],
+      "texto": "Tres. Si se quema el arroz, no raspes el fondo. Ponle una rebanada de pan blanco encima y tapa cinco minutos. El pan absorbe el olor."
+    },
+    {
+      "id": "h4",
+      "tipo": "hack",
+      "num": 4,
+      "titulo": "TORTILLAS COMO NUEVAS",
+      "iconos": [
+        "flame",
+        "droplet"
+      ],
+      "pasos": [
+        "Unas gotas de agua",
+        "Al comal",
+        "Tapa con trapo húmedo"
+      ],
+      "texto": "Cuatro. A las tortillas duras, unas gotas de agua, al comal, y tápalas con un trapo húmedo. Quedan como recién hechas."
+    },
+    {
+      "id": "hc5",
+      "tipo": "hack",
+      "titulo": "PAN DURO, RECUPERADO",
+      "iconos": [
+        "baguette",
+        "flame"
+      ],
+      "pasos": [
+        "Moja la corteza",
+        "Horno caliente",
+        "5 minutos"
+      ],
+      "texto": "Cinco. El pan duro no se tira. Mójale la corteza con agua y mételo cinco minutos al horno caliente. Sale crujiente otra vez.",
+      "num": 5
+    },
+    {
+      "id": "hc6",
+      "tipo": "hack",
+      "titulo": "CUCHILLO CON FILO",
+      "iconos": [
+        "tools-kitchen-2",
+        "mug"
+      ],
+      "pasos": [
+        "Taza de cerámica volteada",
+        "Borde sin esmalte",
+        "Pasa la hoja en ángulo"
+      ],
+      "texto": "Seis. Para afilar un cuchillo, voltea una taza de cerámica y pasa la hoja en ángulo por el borde sin esmalte. Diez pasadas por lado.",
+      "num": 6
+    },
+    {
+      "id": "parte2",
+      "tipo": "seccion",
+      "titulo": "LIMPIEZA",
+      "sub": "Parte 2",
+      "iconos": [
+        "spray"
+      ],
+      "texto": "Ahora, la limpieza."
+    },
+    {
+      "id": "h5",
+      "tipo": "hack",
+      "num": 7,
+      "titulo": "MICROONDAS SIN TALLAR",
+      "iconos": [
+        "microwave",
+        "lemon"
+      ],
+      "pasos": [
+        "Agua con limón",
+        "3 minutos a máxima",
+        "Reposa y limpia"
+      ],
+      "texto": "Siete. Un tazón con agua y limón, tres minutos en el microondas. Déjalo reposar cerrado y la grasa sale con un trapo."
+    },
+    {
+      "id": "h6",
+      "tipo": "hack",
+      "num": 8,
+      "titulo": "REGADERA SIN SARRO",
+      "iconos": [
+        "bath",
+        "droplets"
+      ],
+      "pasos": [
+        "Bolsa con vinagre blanco",
+        "Amárrala a la regadera",
+        "Toda la noche"
+      ],
+      "texto": "Ocho. Una bolsa con vinagre blanco amarrada a la regadera toda la noche. En la mañana, el agua sale con toda la presión."
+    },
+    {
+      "id": "h7",
+      "tipo": "hack",
+      "num": 9,
+      "titulo": "TABLA SIN OLORES",
+      "iconos": [
+        "salt",
+        "lemon-2"
+      ],
+      "pasos": [
+        "Sal gruesa",
+        "Talla con medio limón",
+        "Enjuaga"
+      ],
+      "texto": "Nueve. Si la tabla huele a cebolla, sal gruesa y medio limón. Tallas, enjuagas, y queda limpia."
+    },
+    {
+      "id": "h8",
+      "tipo": "hack",
+      "num": 10,
+      "titulo": "REFRI SIN MALOS OLORES",
+      "iconos": [
+        "fridge",
+        "flask"
+      ],
+      "pasos": [
+        "Bicarbonato en un frasco",
+        "Abierto, dentro del refri",
+        "Cámbialo cada mes"
+      ],
+      "texto": "Diez. Un frasco abierto con bicarbonato dentro del refri. Absorbe los olores. Cámbialo cada mes."
+    },
+    {
+      "id": "hl5",
+      "tipo": "hack",
+      "titulo": "VIDRIOS SIN MARCAS",
+      "iconos": [
+        "window",
+        "spray"
+      ],
+      "pasos": [
+        "Agua con vinagre",
+        "Atomizador",
+        "Seca con periódico"
+      ],
+      "texto": "Once. Para los vidrios, agua con vinagre en atomizador y sécalos con papel periódico. Sin marcas y sin pelusa.",
+      "num": 11
+    },
+    {
+      "id": "hl6",
+      "tipo": "hack",
+      "titulo": "GRASA FUERA DE LA ROPA",
+      "iconos": [
+        "shirt",
+        "droplet"
+      ],
+      "pasos": [
+        "Jabón de trastes directo",
+        "Talla con los dedos",
+        "Lava normal"
+      ],
+      "texto": "Doce. Una mancha de grasa en la ropa sale con jabón de trastes. Lo pones directo, tallas con los dedos y lavas normal.",
+      "num": 12
+    },
+    {
+      "id": "cierre",
+      "tipo": "cierre",
+      "titulo": "EL ÚLTIMO CONSEJO",
+      "frase": "“La casa no la hace el dinero, mijo. La hacen las manos que la cuidan.”",
+      "iconos": [
+        "home-heart"
+      ],
+      "texto": "El último consejo no es un truco. Mi abuela siempre me decía: la casa no la hace el dinero, mijo, la hacen las manos que la cuidan. Ella ya no está, pero sus trucos siguen en mi casa, y ahora en la tuya."
+    },
+    {
+      "id": "cta",
+      "tipo": "cta",
+      "titulo": "GUÁRDALO",
+      "sub": "¿Qué truco te enseñó tu abuela?",
+      "iconos": [
+        "bookmark",
+        "share",
+        "message-circle"
+      ],
+      "texto": "Guarda este video, compártelo con quien extrañe a su abuela, y cuéntame qué truco te enseñó la tuya."
+    }
+  ]
+}

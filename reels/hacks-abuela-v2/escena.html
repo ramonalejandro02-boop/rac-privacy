@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Reel v2 – Trucos de mi abuela</title>
+<style>
+@font-face { font-family: Anton; src: url(fonts/Anton-Regular.ttf); }
+@font-face { font-family: Oswald; src: url(fonts/Oswald.ttf); font-weight: 200 700; }
+@font-face { font-family: Playfair; src: url(../hacks-abuela/fonts/PlayfairItalic.ttf); font-style: italic; font-weight: 400 900; }
+:root { --acc: #ff7a1a; --ink: #f2efe9; --mut: #8b8780; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0b0b0b; }
+#stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; color: var(--ink); font-family: Oswald, sans-serif; }
+.layer { position: absolute; inset: 0; }
+#bg { background: radial-gradient(ellipse 90% 60% at 50% 42%, #1d1c1a 0%, #111110 55%, #070707 100%); }
+#grid { opacity: .07; background-image: linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px);
+  background-size: 90px 90px; }
+#glow { position: absolute; width: 900px; height: 900px; left: 90px; top: 380px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,122,26,.16), transparent 62%); }
+#grain { position: absolute; inset: -50px; opacity: .10; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+#vig { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, transparent 50%, rgba(0,0,0,.7) 100%); }
+
+/* marco y encabezado */
+.corner { position: absolute; width: 46px; height: 46px; border-color: rgba(255,255,255,.35); border-style: solid; border-width: 0; }
+#c1 { left: 48px; top: 48px; border-left-width: 3px; border-top-width: 3px; }
+#c2 { right: 48px; top: 48px; border-right-width: 3px; border-top-width: 3px; }
+#c3 { left: 48px; bottom: 48px; border-left-width: 3px; border-bottom-width: 3px; }
+#c4 { right: 48px; bottom: 48px; border-right-width: 3px; border-bottom-width: 3px; }
+#hdr { position: absolute; left: 90px; right: 90px; top: 110px; display: flex; justify-content: space-between; align-items: baseline;
+  font-weight: 500; font-size: 34px; letter-spacing: 6px; color: var(--mut); }
+#count { font-family: Anton; font-size: 52px; letter-spacing: 2px; color: var(--ink); }
+#count em { font-style: normal; color: var(--acc); }
+#prog { position: absolute; left: 90px; right: 90px; top: 178px; height: 4px; background: rgba(255,255,255,.12); }
+#progf { height: 100%; width: 0; background: var(--acc); }
+
+.scene { position: absolute; inset: 0; opacity: 0; }
+.mask { overflow: hidden; display: block; }
+.mask > span { display: block; }
+.anton { font-family: Anton; text-transform: uppercase; line-height: .98; letter-spacing: 1px; }
+.bignum { position: absolute; right: 40px; top: 190px; font-family: Anton; font-size: 520px; line-height: 1; color: transparent;
+  -webkit-text-stroke: 3px rgba(255,255,255,.10); letter-spacing: -10px; }
+.tag { font-weight: 600; font-size: 34px; letter-spacing: 8px; color: var(--acc); }
+.rule { height: 8px; width: 120px; background: var(--acc); }
+.icon svg { width: 100%; height: 100%; overflow: visible; }
+.ring { position: absolute; }
+.ring circle { fill: none; }
+.step { position: absolute; left: 90px; right: 90px; height: 104px; display: flex; align-items: center; gap: 34px;
+  border-bottom: 2px solid rgba(255,255,255,.12); font-size: 50px; font-weight: 500; letter-spacing: .5px; }
+.step i { font-style: normal; font-family: Anton; font-size: 54px; color: var(--acc); width: 70px; }
+.step .ok { margin-left: auto; width: 46px; height: 46px; }
+
+/* subtítulos */
+#subs { position: absolute; left: 70px; right: 70px; top: 1500px; height: 170px; display: flex; flex-wrap: wrap; justify-content: center;
+  align-content: center; gap: 0 20px; font-family: Anton; font-size: 82px; line-height: 1.05; text-transform: uppercase; letter-spacing: 1px;
+  text-shadow: 0 4px 18px rgba(0,0,0,.9); }
+#subs span { display: inline-block; color: var(--ink); }
+#subs span.fut { color: rgba(242,239,233,.45); }
+#subs span.on { color: var(--acc); }
+
+.quote { position: absolute; left: 100px; right: 100px; top: 760px; font-family: Playfair; font-style: italic; font-weight: 500;
+  font-size: 74px; line-height: 1.22; color: var(--ink); }
+.quote span { display: inline-block; opacity: 0; }
+.qmark { position: absolute; left: 80px; top: 560px; font-family: Playfair; font-style: italic; font-size: 300px; color: var(--acc); line-height: 1; }
+.cta-item { position: absolute; width: 280px; text-align: center; font-weight: 600; font-size: 38px; letter-spacing: 6px; color: var(--mut); }
+.cta-item .icon { width: 150px; height: 150px; margin: 0 auto 26px; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="cam" class="layer">
+    <div id="bg" class="layer"></div>
+    <div id="grid" class="layer"></div>
+    <div id="glow"></div>
+    <div id="scenes" class="layer"></div>
+  </div>
+  <div class="corner" id="c1"></div><div class="corner" id="c2"></div><div class="corner" id="c3"></div><div class="corner" id="c4"></div>
+  <div id="hdr"><span>TRUCOS DE LA ABUELA</span><span id="count"></span></div>
+  <div id="prog"><div id="progf"></div></div>
+  <div id="subs"></div>
+  <div id="vig"></div>
+  <div id="grain"></div>
+</div>
+<script>
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const lerp = (a, b, k) => a + (b - a) * k;
+const eOut = k => 1 - Math.pow(1 - clamp(k), 4);
+const eIn = k => Math.pow(clamp(k), 3);
+const eIO = k => { k = clamp(k); return k < .5 ? 8 * k ** 4 : 1 - Math.pow(-2 * k + 2, 4) / 2; };
+const prog = (t, a, d) => clamp((t - a) / d);
+let TL, ICONS, NH;
+
+const icon = (name, cls, style) => `<div class="icon ${cls}" style="${style}">${ICONS[name] || ''}</div>`;
+const ring = (cls, style, r) => `<svg class="ring ${cls}" style="${style}" viewBox="0 0 ${2*r+8} ${2*r+8}"><circle cx="${r+4}" cy="${r+4}" r="${r}" stroke="rgba(255,255,255,.22)" stroke-width="2"/><circle class="arc" cx="${r+4}" cy="${r+4}" r="${r}" stroke="#ff7a1a" stroke-width="4" transform="rotate(-90 ${r+4} ${r+4})"/></svg>`;
+const masked = (txt, cls, style) => `<div class="mask ${cls}" style="${style}"><span>${txt}</span></div>`;
+const pad2 = n => String(n).padStart(2, '0');
+
+function sceneHTML(s) {
+  const I = s.iconos || [];
+  if (s.tipo === 'hook') return `
+    ${ring('r1', 'left:290px;top:330px;width:500px;height:500px', 240)}
+    ${icon(I[0], 'i1', 'position:absolute;left:400px;top:430px;width:280px;height:280px;color:#f2efe9')}
+    ${icon(I[1], 'i2', 'position:absolute;left:690px;top:380px;width:110px;height:110px;color:#ff7a1a')}
+    ${masked('Los trucos', 'anton t1', 'position:absolute;left:90px;top:900px;font-size:150px')}
+    ${masked('de mi abuela', 'anton t2', 'position:absolute;left:90px;top:1047px;font-size:150px;color:#ff7a1a')}
+    ${masked(s.sub.toUpperCase(), 'tag t3', 'position:absolute;left:94px;top:1230px;color:#8b8780')}`;
+  if (s.tipo === 'seccion') return `
+    ${icon(I[0], 'i1', 'position:absolute;left:90px;top:560px;width:170px;height:170px;color:#ff7a1a')}
+    ${masked(s.sub.toUpperCase(), 'tag t1', 'position:absolute;left:94px;top:790px')}
+    ${masked(s.titulo, 'anton t2', 'position:absolute;left:80px;top:850px;font-size:240px')}
+    <div class="rule r" style="position:absolute;left:94px;top:1110px;width:300px"></div>`;
+  if (s.tipo === 'hack') return `
+    <div class="bignum">${pad2(s.num)}</div>
+    ${masked('TRUCO ' + pad2(s.num), 'tag t0', 'position:absolute;left:94px;top:260px')}
+    ${masked(s.titulo, 'anton t1', 'position:absolute;left:90px;right:90px;top:315px;font-size:118px')}
+    <div class="rule r" style="position:absolute;left:94px;top:${s.titulo.length > 18 ? 575 : 460}px"></div>
+    ${ring('r1', 'left:240px;top:640px;width:380px;height:380px', 182)}
+    ${icon(I[0], 'i1', 'position:absolute;left:325px;top:725px;width:210px;height:210px;color:#f2efe9')}
+    ${icon(I[1], 'i2', 'position:absolute;left:640px;top:760px;width:170px;height:170px;color:#ff7a1a')}
+    ${(s.pasos || []).map((p, k) => `<div class="step s${k}" style="top:${1080 + k * 110}px"><i>${pad2(k + 1)}</i><span>${p}</span>${icon('check', 'ok', 'color:#ff7a1a')}</div>`).join('')}`;
+  if (s.tipo === 'cierre') return `
+    ${masked(s.titulo, 'tag t1', 'position:absolute;left:94px;top:300px')}
+    ${icon(I[0], 'i1', 'position:absolute;left:90px;top:370px;width:150px;height:150px;color:#ff7a1a')}
+    <div class="qmark">“</div>
+    <div class="quote">${s.frase.replace(/[“”]/g, '').split(' ').map(w => `<span>${w}</span>`).join(' ')}</div>`;
+  if (s.tipo === 'cta') return `
+    ${masked(s.titulo, 'anton t1', 'position:absolute;left:0;right:0;text-align:center;top:420px;font-size:220px')}
+    ${['GUARDA', 'COMPARTE', 'COMENTA'].map((l, k) => `<div class="cta-item c${k}" style="left:${90 + k * 320}px;top:760px">${icon(I[k], 'ci', 'color:' + (k ? '#f2efe9' : '#ff7a1a'))}${l}</div>`).join('')}
+    ${masked(s.sub, 'tag t2', 'position:absolute;left:0;right:0;text-align:center;top:1110px;letter-spacing:3px;font-size:46px;color:#f2efe9')}`;
+  return '';
+}
+
+function build(tl, icons) {
+  TL = tl; ICONS = icons; NH = tl.scenes.filter(s => s.tipo === 'hack').length;
+  const root = $('#scenes');
+  tl.scenes.forEach((s, i) => { const d = document.createElement('div'); d.className = 'scene'; d.id = 'sc' + i; d.innerHTML = sceneHTML(s); root.appendChild(d); });
+  // preparar trazos "dibujados"
+  $$('.icon svg path, .icon svg circle, .icon svg rect, .icon svg line, .icon svg polyline, .icon svg ellipse, .ring .arc').forEach(p => {
+    if (p.getAttribute('stroke') === 'none') { p.remove(); return; }
+    const L = p.getTotalLength ? p.getTotalLength() : 100;
+    p.dataset.len = L; p.style.strokeDasharray = L; p.style.strokeDashoffset = L;
+  });
+  $$('.icon svg').forEach(s => s.setAttribute('stroke-width', '1.6'));
+}
+
+function draw(el, k) { $$('[data-len]', el).forEach(p => p.style.strokeDashoffset = p.dataset.len * (1 - clamp(k))); }
+function reveal(el, k, dy = 110) { if (!el) return; const sp = el.firstElementChild; sp.style.transform = `translateY(${lerp(dy, 0, eOut(k))}%)`; }
+
+function render(t) {
+  const S = TL.scenes;
+  let idx = S.findIndex(s => t >= s.start && t < s.end); if (idx < 0) idx = t < S[0].start ? 0 : S.length - 1;
+  const cur = S[idx];
+  // cámara: empuje lento continuo + leve deriva
+  const lt0 = t - cur.start;
+  $('#cam').style.transform = `scale(${1.0 + .035 * clamp(lt0 / (cur.end - cur.start))}) translate(${4 * Math.sin(t * .4)}px, ${3 * Math.cos(t * .33)}px)`;
+  $('#grid').style.backgroundPosition = `${-t * 8}px ${-t * 14}px`;
+  $('#grain').style.transform = `translate(${(Math.floor(t * 24) * 37) % 50 - 25}px, ${(Math.floor(t * 24) * 53) % 50 - 25}px)`;
+  $('#glow').style.opacity = cur.tipo === 'cierre' ? .5 : 1;
+  $('#progf').style.width = (100 * clamp(t / TL.total)) + '%';
+  const done = S.filter(s => s.tipo === 'hack' && t >= s.start - .1).length;
+  $('#count').innerHTML = cur.tipo === 'hack' ? `<em>${pad2(cur.num)}</em>/${pad2(NH)}` : (done ? `${pad2(done)}/${pad2(NH)}` : `${pad2(NH)} TRUCOS`);
+
+  S.forEach((s, i) => {
+    const el = $('#sc' + i);
+    if (t < s.start - .25 || t >= s.end + .25) { el.style.opacity = 0; return; }
+    const lt = t - s.start, d = s.end - s.start;
+    const inK = eOut(prog(lt, -.2, .4)), outK = eIn(prog(lt, d - .1, .3));
+    el.style.opacity = Math.min(inK, 1 - outK);
+    el.style.transform = `translateY(${lerp(40, 0, inK) - 60 * outK}px)`;
+    el.style.filter = outK > 0 ? `blur(${8 * outK}px)` : 'none';
+    anim(s, el, lt, d, t);
+  });
+  subs(t, cur);
+}
+
+function anim(s, el, lt, d, t) {
+  const g = c => $(c, el);
+  if (s.tipo === 'hook') {
+    draw(g('.r1'), eIO(prog(lt, 0, 1.6)));
+    draw(g('.i1'), eIO(prog(lt, .2, 1.8)));
+    draw(g('.i2'), eIO(prog(lt, 1.4, .8)));
+    g('.i2').style.transform = `scale(${1 + .06 * Math.max(0, Math.sin(t * 6))})`;
+    reveal(g('.t1'), prog(lt, .3, .6)); reveal(g('.t2'), prog(lt, .55, .6)); reveal(g('.t3'), prog(lt, 4.8, .6));
+  }
+  if (s.tipo === 'seccion') {
+    draw(g('.i1'), eIO(prog(lt, 0, .9)));
+    reveal(g('.t1'), prog(lt, .05, .4)); reveal(g('.t2'), prog(lt, .12, .5));
+    g('.r').style.transform = `scaleX(${eOut(prog(lt, .3, .6))})`; g('.r').style.transformOrigin = 'left';
+  }
+  if (s.tipo === 'hack') {
+    reveal(g('.t0'), prog(lt, 0, .4)); reveal(g('.t1'), prog(lt, .08, .5));
+    g('.r').style.transform = `scaleX(${eOut(prog(lt, .3, .5))})`; g('.r').style.transformOrigin = 'left';
+    g('.bignum').style.transform = `translateX(${lerp(120, 0, eOut(prog(lt, 0, 1.2))) - 6 * lt}px)`;
+    g('.bignum').style.opacity = eOut(prog(lt, 0, .8));
+    draw(g('.r1'), eIO(prog(lt, .2, Math.min(d - .6, 6))));
+    draw(g('.i1'), eIO(prog(lt, .25, 1.2)));
+    draw(g('.i2'), eIO(prog(lt, .9, 1)));
+    g('.i1').style.transform = `translateY(${6 * Math.sin(t * 1.6)}px)`;
+    g('.i2').style.transform = `translateY(${8 * Math.cos(t * 1.4)}px) rotate(${3 * Math.sin(t * 1.1)}deg)`;
+    (s.pasos || []).forEach((_, k) => {
+      const at = stepAt(s, k), st = g('.s' + k);
+      st.style.opacity = eOut(prog(lt, at, .3));
+      st.style.transform = `translateX(${lerp(-60, 0, eOut(prog(lt, at, .45)))}px)`;
+      draw($('.ok', st), eIO(prog(lt, at + .35, .4)));
+    });
+  }
+  if (s.tipo === 'cierre') {
+    reveal(g('.t1'), prog(lt, .1, .5)); draw(g('.i1'), eIO(prog(lt, .2, 1.6)));
+    const q = $('.qmark', el); q.style.opacity = eOut(prog(lt, 1.2, .8)) * .9; q.style.transform = `translateY(${lerp(40, 0, eOut(prog(lt, 1.2, .8)))}px)`;
+    const sp = $$('.quote span', el);
+    const qi = s.words.findIndex(w => /^casa$/i.test(w.w));
+    const a = qi >= 0 ? s.words[qi - 1].t - s.start : 3, b = qi >= 0 ? s.words[Math.min(s.words.length - 1, qi + 13)].t - s.start : 8;
+    sp.forEach((x, i) => { const at = lerp(a, b, i / sp.length); x.style.opacity = eOut(prog(lt, at, .4));
+      x.style.transform = `translateY(${lerp(20, 0, eOut(prog(lt, at, .5)))}px)`; });
+  }
+  if (s.tipo === 'cta') {
+    reveal(g('.t1'), prog(lt, 0, .5));
+    [0, 1, 2].forEach(k => { const c = g('.c' + k); const w = s.words.find(x => /^(Guarda|compártelo|cuéntame)$/i.test(x.w) && ['guarda', 'compártelo', 'cuéntame'][k] === x.w.toLowerCase());
+      const at = w ? w.t - s.start : .4 + k * .4;
+      c.style.opacity = eOut(prog(lt, at - .1, .3)); draw(c, eIO(prog(lt, at - .1, .7)));
+      c.style.color = lt > at ? '#f2efe9' : '#8b8780'; });
+    reveal(g('.t2'), prog(lt, d - 2.2, .5));
+  }
+}
+
+// cada paso aparece cuando la voz dice su primera palabra clave (o reparto uniforme)
+function stepAt(s, k) {
+  const norm = x => x.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]/g, '');
+  const stop = new Set(['con', 'de', 'la', 'el', 'en', 'un', 'una', 'al', 'y', 'a', 'del', 'dentro', 'directo']);
+  const keys = s.pasos[k].split(' ').map(norm).filter(w => w.length > 2 && !stop.has(w));
+  const prev = k ? stepAt(s, k - 1) : .8;
+  for (const w of s.words) {
+    const lt = w.t - s.start; if (lt <= prev + .3) continue;
+    if (keys.some(kk => norm(w.w).startsWith(kk.slice(0, 5)))) return lt;
+  }
+  return prev + (s.end - s.start - prev) / (4 - k);
+}
+
+let CH = null, last = -1;
+function chunks() {
+  if (CH) return CH; CH = [];
+  TL.scenes.forEach(s => { let g = [];
+    s.words.forEach((w, i) => { const n = s.words[i + 1]; g.push(w);
+      const chars = g.reduce((a, x) => a + x.w.length + 1, 0);
+      if (g.length >= 3 || chars > 15 || !n || n.t - (w.t + w.d) > .2) { CH.push({ words: g, end: n ? n.t : s.end - .05 }); g = []; } }); });
+  return CH;
+}
+function subs(t, cur) {
+  const C = chunks(), ci = C.findIndex(c => t >= c.words[0].t - .04 && t < c.end), box = $('#subs');
+  if (ci < 0) { box.innerHTML = ''; last = -1; return; }
+  const c = C[ci];
+  if (ci !== last) { box.innerHTML = c.words.map(w => `<span>${w.w}</span>`).join(''); last = ci; }
+  const sp = $$('span', box), k = eOut(prog(t, c.words[0].t - .04, .18));
+  box.style.transform = `translateY(${lerp(24, 0, k)}px)`; box.style.opacity = k;
+  c.words.forEach((w, i) => { const on = t >= w.t && t < (c.words[i + 1] ? c.words[i + 1].t : c.end);
+    sp[i].className = on ? 'on' : (t < w.t ? 'fut' : ''); });
+}
+
+window.__setup = (tl, icons) => build(tl, icons);
+window.__render = t => render(t);
+</script>
+</body>
+</html>
