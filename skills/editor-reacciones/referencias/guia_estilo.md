@@ -75,3 +75,5 @@
 - **Formato por defecto del animado = split** (`"formato": "split"` en el guion): el creador arriba todo el video
   (sin sonido; "habla" mientras narra, risa/que_loco al final de cada clip con `"reaccion"`), franja de título en la
   unión, y abajo la animación y los clips reales a pantalla completa. Los primeros ~5 s siempre son un clip de la casa.
+- **Más casa, menos dibujo** (regla del creador, 5 dic): las escenas animadas son puentes de UNA frase (2–4 s);
+  los clips reales ocupan ~2/3 del video. Encadenar varios momentos virales recientes, no uno solo.

@@ -1,0 +1,24 @@
+{
+ "_fuentes": "Clips noche 4-5 dic: antozzitoclips 7715605489622502677 (Supremo explica, 20:10), @casadealofoke 7715664158250814738 (anillo, 23:57), @casadealofoke 7715679498116533511 (00:57, 'no te voy a apoyar pero quédate'). Neutral, sin culpar.",
+ "formato": "split",
+ "titulo": "LA NOCHE DE HÉCTOR 🇪🇸",
+ "grupo": 3,
+ "escenas": [
+  {"tipo": "clip", "fuente": "/root/.estudio/clips/2026-12-05/7715679498116533511.mp4", "desde": 33.9, "hasta": 36.0, "recorte": [0, 0.05, 1, 0.95], "tapar": [[0.05, 0.48, 0.95, 0.6]]},
+  {"tipo": "clip", "fuente": "/root/.estudio/clips/2026-12-05/7715679498116533511.mp4", "desde": 5.9, "hasta": 9.6, "recorte": [0, 0.05, 1, 0.95], "tapar": [[0.05, 0.48, 0.95, 0.6]], "reaccion": "que_loco"},
+  {"tipo": "cartel", "titulo": "ANOCHE", "texto": "LA NOCHE\nDE HÉCTOR", "emoji": "🇪🇸",
+   "voz": "Así terminó la noche más loca de Héctor. Te la cuento rapidito."},
+  {"tipo": "clip", "quien": "Supremo", "fuente": "/root/.estudio/clips/2026-12-05/7715605489622502677.mp4", "desde": 0.4, "hasta": 3.4, "recorte": [0, 0.24, 1, 0.77]},
+  {"tipo": "clip", "fuente": "/root/.estudio/clips/2026-12-05/7715605489622502677.mp4", "desde": 13.3, "hasta": 25.8, "recorte": [0, 0.24, 1, 0.77], "reaccion": "risa"},
+  {"tipo": "portada", "badge": "LLEGÓ KIKA 💔", "puerta": true,
+   "voz": "Y de repente, entró Kika, su novia.",
+   "personajes": [{"ref": "kika", "pose": "normal"}]},
+  {"tipo": "clip", "fuente": "/root/.estudio/clips/2026-12-05/7715664158250814738.mp4", "desde": 0.8, "hasta": 3.6, "recorte": [0, 0.15, 1, 0.75], "tapar": [[0, 0.515, 1, 0.635]]},
+  {"tipo": "clip", "fuente": "/root/.estudio/clips/2026-12-05/7715664158250814738.mp4", "desde": 21.6, "hasta": 23.4, "recorte": [0, 0.15, 1, 0.75], "tapar": [[0, 0.515, 1, 0.635]], "reaccion": "que_loco"},
+  {"tipo": "primerplano", "personaje": {"ref": "hector", "camisa": "#151515"}, "pose": "triste", "badge": "¿Y AHORA? 🤔", "color": "#c9a227",
+   "voz": "Pero pasada la medianoche, vino el giro."},
+  {"tipo": "clip", "fuente": "/root/.estudio/clips/2026-12-05/7715679498116533511.mp4", "desde": 17.5, "hasta": 24.1, "recorte": [0, 0.05, 1, 0.95], "tapar": [[0.05, 0.48, 0.95, 0.6]], "reaccion": "que_loco"},
+  {"tipo": "cierre", "min": 2.8,
+   "voz": "¿Se queda o se va? Déjalo en los comentarios."}
+ ]
+}
