@@ -27,5 +27,7 @@ Fuentes: lo que dicen en el propio clip, los textos de las páginas de clips y n
 | Héctor Poncelas | Español; pelo largo peinado hacia atrás, barba, casi siempre sin camisa y collar de cuentas. 3 dic: Supremo se quitó 10 mil puntos para que se quedara; 80% votó que se quede. 4 dic: ya son amigos | clips 3–4 dic |
 | Andrea Valdiri y Luis Vergel | Colombianos; entraron el 3 dic (Listín Diario) | notas 3 dic |
 | Kimberly Navarro | Entró tras la salida de Las Mellas; batalla con Salma 30 nov (resultado no confirmado) | notas |
+| Kika | Novia de Héctor (casi 2 años); entró la noche del 4 dic, piel oscura, pelo negro lacio largo, blazer negro. Terminó con él; él le ofreció un anillo. Contar NEUTRAL (sin culpar, sin tema alcohol) | clips 4 dic noche |
+| Pouzii | Cubana; pelo rubio platino, todo rosado. 4 dic: Supremo dijo que le pediría una cita | clips 4 dic noche |
 
 Regla: si no estoy seguro de quién es, no le pongo nombre en el video.

@@ -98,5 +98,16 @@
   "camisa": "#ff8fc2",
   "pantalon": "#ff8fc2",
   "aretes": true
+ },
+ "kika": {
+  "nombre": "Kika",
+  "piel": "#5a3522",
+  "pelo": "lacio",
+  "colorPelo": "#0b0b0b",
+  "cejas": true,
+  "labios": "#7a3a3a",
+  "aretes": true,
+  "camisa": "#151515",
+  "pantalon": "#151515"
  }
 }

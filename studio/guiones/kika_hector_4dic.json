@@ -1,0 +1,220 @@
+{
+ "_fuentes": "Clips de esta noche 4 dic (@casadealofoke): 7715664158250814738 (anillo, 23:57), 7715651166406774017 (Kika con Valdiri, 23:07, 81k), 7715635482847169799 (entrada de Kika, 22:06); nataren_90 7715667069026438420 (Supremo aconseja a Héctor, 00:08). Tono neutral: las dos versiones, sin culpar a nadie, sin el tema del alcohol.",
+ "formato": "split",
+ "titulo": "KIKA Y HÉCTOR 💔",
+ "grupo": 3,
+ "escenas": [
+  {
+   "tipo": "clip",
+   "fuente": "/root/.estudio/clips/2026-12-05/7715664158250814738.mp4",
+   "desde": 0.8,
+   "hasta": 8.3,
+   "recorte": [
+    0,
+    0.15,
+    1,
+    0.75
+   ],
+   "tapar": [
+    [
+     0,
+     0.515,
+     1,
+     0.635
+    ]
+   ]
+  },
+  {
+   "tipo": "clip",
+   "fuente": "/root/.estudio/clips/2026-12-05/7715664158250814738.mp4",
+   "desde": 21.6,
+   "hasta": 23.4,
+   "recorte": [
+    0,
+    0.15,
+    1,
+    0.75
+   ],
+   "reaccion": "que_loco",
+   "tapar": [
+    [
+     0,
+     0.515,
+     1,
+     0.635
+    ]
+   ]
+  },
+  {
+   "tipo": "portada",
+   "badge": "LLEGÓ KIKA 💔",
+   "puerta": true,
+   "voz": "Esto pasó esta noche en La Casa de Alofoke. Entró una nueva inquilina: Kika, la novia de Héctor, el español.",
+   "personajes": [
+    {
+     "ref": "fan1",
+     "pose": "sorpresa"
+    },
+    {
+     "ref": "kika",
+     "pose": "normal"
+    },
+    {
+     "ref": "fan2",
+     "pose": "sorpresa"
+    }
+   ]
+  },
+  {
+   "tipo": "clip",
+   "fuente": "/root/.estudio/clips/2026-12-05/7715635482847169799.mp4",
+   "desde": 4.5,
+   "hasta": 6.6,
+   "recorte": [
+    0,
+    0.3,
+    1,
+    0.98
+   ],
+   "tapar": [
+    [
+     0.1,
+     0.47,
+     0.95,
+     0.59
+    ]
+   ]
+  },
+  {
+   "tipo": "dialogo",
+   "lados": [
+    {
+     "ref": "hector",
+     "pose": "nervioso"
+    },
+    {
+     "ref": "kika",
+     "pose": "habla"
+    }
+   ],
+   "burbujas": [
+    {
+     "de": 2,
+     "texto": "Casi 2 años juntos 💔",
+     "t": 0.5,
+     "y": 620
+    }
+   ],
+   "voz": "Llevaban casi dos años juntos, pero a ella no le gustaron cosas que vio desde afuera."
+  },
+  {
+   "tipo": "clip",
+   "quien": "Kika",
+   "fuente": "/root/.estudio/clips/2026-12-05/7715651166406774017.mp4",
+   "desde": 1.9,
+   "hasta": 8.3,
+   "recorte": [
+    0,
+    0.22,
+    1,
+    0.86
+   ],
+   "tapar": [
+    [
+     0.05,
+     0.515,
+     0.95,
+     0.615
+    ]
+   ]
+  },
+  {
+   "tipo": "cartel",
+   "titulo": "LA VERSIÓN DE HÉCTOR",
+   "texto": "\"TE HE\nRESPETADO\"",
+   "personaje": "hector",
+   "pose": "triste",
+   "voz": "Héctor le pidió que lo pensara, y defendió su versión."
+  },
+  {
+   "tipo": "clip",
+   "fuente": "/root/.estudio/clips/2026-12-05/7715664158250814738.mp4",
+   "desde": 33.3,
+   "hasta": 39.1,
+   "recorte": [
+    0,
+    0.15,
+    1,
+    0.75
+   ],
+   "tapar": [
+    [
+     0,
+     0.515,
+     1,
+     0.635
+    ]
+   ]
+  },
+  {
+   "tipo": "primerplano",
+   "personaje": "hector",
+   "pose": "triste",
+   "badge": "EL ANILLO 💍",
+   "emoji": "💍",
+   "color": "#c9a227",
+   "voz": "Y hasta sacó un anillo que tenía guardado para ella."
+  },
+  {
+   "tipo": "clip",
+   "fuente": "/root/.estudio/clips/2026-12-05/7715664158250814738.mp4",
+   "desde": 126.5,
+   "hasta": 130.4,
+   "recorte": [
+    0,
+    0.15,
+    1,
+    0.75
+   ],
+   "reaccion": "que_loco",
+   "tapar": [
+    [
+     0,
+     0.515,
+     1,
+     0.635
+    ]
+   ]
+  },
+  {
+   "tipo": "primerplano",
+   "personaje": {
+    "ref": "supremo",
+    "camisa": "#f4f4f4",
+    "lentes": true
+   },
+   "pose": "habla",
+   "badge": "EL CONSEJO 🐧",
+   "color": "#2D7BFF",
+   "voz": "Y Supremo, como buen pana, le dio un consejo a su manera."
+  },
+  {
+   "tipo": "clip",
+   "fuente": "/root/.estudio/clips/2026-12-05/7715667069026438420.mp4",
+   "desde": 3.8,
+   "hasta": 9.4,
+   "recorte": [
+    0,
+    0.13,
+    1,
+    0.56
+   ],
+   "reaccion": "risa"
+  },
+  {
+   "tipo": "cierre",
+   "min": 3.2,
+   "voz": "Ojalá que a los dos les vaya bonito. ¿Tú crees que esto tiene arreglo? Déjalo en los comentarios."
+  }
+ ]
+}
