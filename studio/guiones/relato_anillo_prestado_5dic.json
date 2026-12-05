@@ -1,0 +1,225 @@
+{
+ "_fuentes": "Anoche 4 dic: @casadealofoke 7715664158250814738 (anillo), 7715635482847169799 (entrada de Kika). Hoy 5 dic 16:37: casadelofoque3clipmeme 7715921740404149524 ('se lo di a Héctor… préstame un ratito', caja Cartier). No se nombra a la dueña del anillo (no confirmado).",
+ "tramos": [
+  {
+   "voz": "El anillo que Héctor le ofreció a Kika anoche, no era de él. Y la historia es buenísima.",
+   "verde": [
+    "anillo",
+    "él."
+   ],
+   "etiqueta": "NO ERA DE ÉL 💍",
+   "planos": [
+    {
+     "fuente": "/root/.estudio/clips/2026-12-05/7715664158250814738.mp4",
+     "desde": 1.0,
+     "recorte": [
+      0,
+      0.1,
+      1,
+      0.51
+     ],
+     "caja": true
+    },
+    {
+     "fuente": "/root/.estudio/clips/2026-12-05/7715921740404149524.mp4",
+     "desde": 6.5,
+     "recorte": [
+      0,
+      0.185,
+      1,
+      0.465
+     ],
+     "caja": true
+    }
+   ]
+  },
+  {
+   "voz": "Anoche, Kika entró a la casa y terminó con Héctor delante de todos.",
+   "verde": [
+    "Kika",
+    "terminó"
+   ],
+   "planos": [
+    {
+     "fuente": "/root/.estudio/clips/2026-12-05/7715635482847169799.mp4",
+     "desde": 5.0,
+     "recorte": [
+      0,
+      0.05,
+      1,
+      0.46
+     ],
+     "caja": true
+    },
+    {
+     "fuente": "/root/.estudio/clips/2026-12-05/7715664158250814738.mp4",
+     "desde": 21.8,
+     "recorte": [
+      0,
+      0.1,
+      1,
+      0.51
+     ],
+     "caja": true
+    }
+   ]
+  },
+  {
+   "voz": "Él sacó un anillo y le juró que lo tenía guardado para ella.",
+   "verde": [
+    "anillo",
+    "guardado"
+   ],
+   "etiqueta": "LE OFRECIÓ UN ANILLO",
+   "planos": [
+    {
+     "fuente": "/root/.estudio/clips/2026-12-05/7715664158250814738.mp4",
+     "desde": 3.0,
+     "recorte": [
+      0,
+      0.1,
+      1,
+      0.51
+     ],
+     "caja": true
+    },
+    {
+     "fuente": "/root/.estudio/clips/2026-12-05/7715664158250814738.mp4",
+     "desde": 65.5,
+     "recorte": [
+      0,
+      0.1,
+      1,
+      0.51
+     ],
+     "caja": true
+    }
+   ]
+  },
+  {
+   "real": {
+    "fuente": "/root/.estudio/clips/2026-12-05/7715664158250814738.mp4",
+    "desde": 126.5,
+    "hasta": 130.4,
+    "recorte": [
+     0,
+     0.1,
+     1,
+     0.51
+    ],
+    "caja": true
+   }
+  },
+  {
+   "voz": "Pero hoy, en la casa, salió la verdad.",
+   "verde": [
+    "verdad."
+   ],
+   "etiqueta": "LA VERDAD 👀",
+   "planos": [
+    {
+     "fuente": "/root/.estudio/clips/2026-12-05/7715921740404149524.mp4",
+     "desde": 2.0,
+     "recorte": [
+      0,
+      0.185,
+      1,
+      0.465
+     ],
+     "caja": true
+    }
+   ]
+  },
+  {
+   "real": {
+    "fuente": "/root/.estudio/clips/2026-12-05/7715921740404149524.mp4",
+    "desde": 7.5,
+    "hasta": 11.6,
+    "recorte": [
+     0,
+     0.185,
+     1,
+     0.465
+    ],
+    "caja": true
+   }
+  },
+  {
+   "voz": "Se lo pidió prestado, y hasta lo metió en una cajita de Cartier.",
+   "verde": [
+    "prestado,",
+    "Cartier."
+   ],
+   "etiqueta": "CAJITA DE CARTIER 😂",
+   "planos": [
+    {
+     "fuente": "/root/.estudio/clips/2026-12-05/7715921740404149524.mp4",
+     "desde": 39.8,
+     "recorte": [
+      0,
+      0.185,
+      1,
+      0.465
+     ],
+     "caja": true
+    },
+    {
+     "fuente": "/root/.estudio/clips/2026-12-05/7715921740404149524.mp4",
+     "desde": 43.0,
+     "recorte": [
+      0,
+      0.185,
+      1,
+      0.465
+     ],
+     "caja": true
+    }
+   ]
+  },
+  {
+   "real": {
+    "fuente": "/root/.estudio/clips/2026-12-05/7715921740404149524.mp4",
+    "desde": 46.2,
+    "hasta": 53.9,
+    "recorte": [
+     0,
+     0.185,
+     1,
+     0.465
+    ],
+    "caja": true
+   }
+  },
+  {
+   "voz": "Menos mal que Kika dijo que no. ¿Tú qué dices? Te leo en los comentarios.",
+   "verde": [
+    "no.",
+    "comentarios."
+   ],
+   "planos": [
+    {
+     "fuente": "/root/.estudio/clips/2026-12-05/7715664158250814738.mp4",
+     "desde": 69.0,
+     "recorte": [
+      0,
+      0.1,
+      1,
+      0.51
+     ],
+     "caja": true
+    },
+    {
+     "fuente": "/root/.estudio/clips/2026-12-05/7715921740404149524.mp4",
+     "desde": 30.0,
+     "recorte": [
+      0,
+      0.185,
+      1,
+      0.465
+     ],
+     "caja": true
+    }
+   ]
+  }
+ ]
+}
