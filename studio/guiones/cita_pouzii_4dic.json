@@ -1,0 +1,144 @@
+{
+ "_fuentes": "Clips de esta noche 4 dic: antozzitoclips 7715629743118257414 (21:44, 'La soltó'), nataren_90 7715630444615601429 ('hace rato quieres usar Posey'), antozzitoclips 7715594326931164422 (19:26, beso del español).",
+ "formato": "split",
+ "titulo": "¿UNA CITA CON QUIÉN? 😳",
+ "grupo": 3,
+ "personajes": {
+  "sup": {
+   "ref": "supremo",
+   "camisa": "#f4f4f4",
+   "lentes": true
+  }
+ },
+ "escenas": [
+  {
+   "tipo": "clip",
+   "fuente": "/root/.estudio/clips/2026-12-05/7715629743118257414.mp4",
+   "desde": 0.0,
+   "hasta": 14.6,
+   "recorte": [
+    0.0,
+    0.2,
+    1.0,
+    0.8
+   ],
+   "tapar": [
+    [
+     0,
+     0.12,
+     1,
+     0.22
+    ]
+   ],
+   "reaccion": "que_loco"
+  },
+  {
+   "tipo": "emojis",
+   "badge": "ESTA NOCHE 🔥",
+   "voz": "Esto pasó esta noche en La Casa de Alofoke. Juego de preguntas, y a Supremo le tocó la más picante.",
+   "items": [
+    {
+     "e": "🃏",
+     "txt": "preguntas"
+    },
+    {
+     "e": "🌶️",
+     "txt": "picante"
+    }
+   ]
+  },
+  {
+   "tipo": "dialogo",
+   "lados": [
+    "sup",
+    {
+     "ref": "pouzii",
+     "pose": "sorpresa"
+    }
+   ],
+   "burbujas": [
+    {
+     "de": 0,
+     "texto": "¡A Pouzii! 😏",
+     "t": 0.5,
+     "y": 620
+    }
+   ],
+   "voz": "Y sin pensarlo mucho, dijo un nombre: Pouzii. La casa completa se volvió loca."
+  },
+  {
+   "tipo": "clip",
+   "fuente": "/root/.estudio/clips/2026-12-05/7715630444615601429.mp4",
+   "desde": 17.9,
+   "hasta": 26.0,
+   "recorte": [
+    0.1,
+    0.31,
+    0.9,
+    0.66
+   ],
+   "reaccion": "risa",
+   "tapar": [
+    [
+     0,
+     0.545,
+     1,
+     0.645
+    ]
+   ]
+  },
+  {
+   "tipo": "primerplano",
+   "personaje": "sup",
+   "pose": "celebra",
+   "badge": "¡SE LE NOTABA! 👀",
+   "color": "#ff3b8d",
+   "voz": "Y parece que no fue sorpresa para nadie: ya se le notaba desde hace rato."
+  },
+  {
+   "tipo": "cartel",
+   "titulo": "Y HAY MÁS 😂",
+   "texto": "EL BESO DEL\nESPAÑOL",
+   "emoji": "💋",
+   "voz": "Pero esa no fue la única de la noche. Héctor, el español al que Supremo salvó, también le tenía una sorpresa."
+  },
+  {
+   "tipo": "clip",
+   "fuente": "/root/.estudio/clips/2026-12-05/7715594326931164422.mp4",
+   "desde": 9.0,
+   "hasta": 22.4,
+   "recorte": [
+    0.0,
+    0.26,
+    1.0,
+    0.94
+   ],
+   "tapar": [
+    [
+     0,
+     0.17,
+     1,
+     0.27
+    ]
+   ],
+   "reaccion": "risa"
+  },
+  {
+   "tipo": "baile",
+   "badge": "¡QUÉ NOCHE! 🎉",
+   "voz": "Una cita con Pouzii, un piquito del español, y la casa muerta de la risa.",
+   "personajes": [
+    {
+     "ref": "pouzii"
+    },
+    "sup",
+    "hector"
+   ]
+  },
+  {
+   "tipo": "cierre",
+   "min": 3.2,
+   "voz": "¿Y tú, a quién le pedirías una cita en la casa? Déjalo en los comentarios."
+  }
+ ]
+}

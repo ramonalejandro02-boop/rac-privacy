@@ -177,7 +177,7 @@ def preparar_clip(e, k, tmp):
 
 def resolver(v, pers):
     if isinstance(v, str) and v in pers:
-        return dict(pers[v])
+        return resolver(dict(pers[v]), pers) if "ref" in pers[v] else dict(pers[v])
     if isinstance(v, dict) and v.get("ref") in pers:
         return {**pers[v["ref"]], **{k: x for k, x in v.items() if k != "ref"}}
     if isinstance(v, list):

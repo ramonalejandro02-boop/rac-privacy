@@ -87,5 +87,16 @@
   "camisa": "#1c1f2e",
   "pantalon": "#1c1f2e",
   "cara_larga": false
+ },
+ "pouzii": {
+  "nombre": "Pouzii",
+  "piel": "#f0c8a8",
+  "pelo": "lacio",
+  "colorPelo": "#f3e3a6",
+  "cejas": true,
+  "labios": "#d0587a",
+  "camisa": "#ff8fc2",
+  "pantalon": "#ff8fc2",
+  "aretes": true
  }
 }
