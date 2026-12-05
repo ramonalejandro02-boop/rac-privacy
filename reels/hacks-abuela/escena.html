@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Reel – Trucos de mi abuela</title>
+<style>
+@font-face { font-family: Lilita; src: url(fonts/LilitaOne-Regular.ttf); }
+@font-face { font-family: Nunito; src: url(fonts/Nunito.ttf); font-weight: 200 1000; }
+@font-face { font-family: Playfair; src: url(fonts/PlayfairItalic.ttf); font-style: italic; font-weight: 400 900; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+#stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: Nunito, sans-serif; }
+.layer { position: absolute; inset: 0; }
+.emo { font-family: "Noto Color Emoji"; line-height: 1; }
+#bg { transition: none; }
+.blob { position: absolute; border-radius: 50%; filter: blur(60px); opacity: .55; }
+#grain { position: absolute; inset: 0; opacity: .07; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+#vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, transparent 45%, rgba(20,8,0,.55) 100%); }
+
+/* encabezado */
+#papel { position: absolute; top: 0; left: -40px; width: 1160px; height: 170px; }
+#brand { position: absolute; top: 150px; left: 0; right: 0; text-align: center; font-family: Lilita; font-size: 38px;
+  letter-spacing: 2px; color: #fff; text-shadow: 0 3px 0 rgba(0,0,0,.25); }
+#prog { position: absolute; top: 212px; left: 90px; right: 90px; height: 12px; border-radius: 6px; background: rgba(255,255,255,.28); overflow: hidden; }
+#progf { height: 100%; width: 0; background: linear-gradient(90deg,#ffd23f,#ff7a59); border-radius: 6px; }
+#dots { position: absolute; top: 240px; left: 0; right: 0; display: flex; justify-content: center; gap: 14px; }
+#dots i { width: 22px; height: 22px; border-radius: 50%; background: rgba(255,255,255,.3); border: 3px solid rgba(255,255,255,.6); }
+#dots i.on { background: #ffd23f; border-color: #fff; }
+
+/* escenas */
+.scene { position: absolute; inset: 0; opacity: 0; }
+.title { font-family: Lilita; color: #fff; text-align: center; line-height: 1.02; text-shadow: 0 8px 0 rgba(0,0,0,.18), 0 18px 40px rgba(0,0,0,.25); }
+.card { position: absolute; left: 70px; right: 70px; background: #fffaf0; border-radius: 44px; box-shadow: 0 30px 60px rgba(60,20,0,.28); }
+.badge { position: absolute; width: 190px; height: 190px; border-radius: 50%; background: #ffd23f; border: 10px solid #fff;
+  display: flex; align-items: center; justify-content: center; font-family: Lilita; font-size: 120px; color: #b83b1e;
+  box-shadow: 0 16px 30px rgba(0,0,0,.25); }
+.chip { position: absolute; left: 110px; right: 110px; height: 92px; border-radius: 46px; background: #fff;
+  display: flex; align-items: center; gap: 22px; padding: 0 30px; font-weight: 900; font-size: 42px; color: #3a2416;
+  box-shadow: 0 12px 26px rgba(0,0,0,.18); }
+.chip b { flex: none; width: 60px; height: 60px; border-radius: 50%; background: #2bb673; color: #fff; display: flex;
+  align-items: center; justify-content: center; font-size: 38px; }
+.ill { position: absolute; left: 0; right: 0; top: 590px; height: 440px; }
+.ill .disc { position: absolute; left: 290px; top: 0; width: 500px; height: 440px; border-radius: 50%;
+  background: radial-gradient(circle at 50% 40%, rgba(255,255,255,.85), rgba(255,255,255,.15) 70%, transparent 72%); }
+.ill .e1, .ill .e2 { position: absolute; }
+
+/* subtítulos */
+#subs { position: absolute; left: 60px; right: 60px; top: 1395px; height: 190px; display: flex; flex-wrap: wrap;
+  justify-content: center; align-content: center; gap: 0 18px; font-family: Nunito; font-weight: 1000; font-size: 66px;
+  line-height: 1.12; color: #fff; text-transform: uppercase; letter-spacing: -.5px;
+  -webkit-text-stroke: 12px #1d0f08; paint-order: stroke fill; }
+#subs span { display: inline-block; transform-origin: 50% 70%; }
+#subs span.on { color: #ffd23f; }
+#subs span.fut { color: rgba(255,255,255,.95); }
+
+/* cierre */
+.quote { position: absolute; left: 90px; right: 90px; top: 760px; font-family: Playfair; font-style: italic; font-weight: 600;
+  font-size: 70px; line-height: 1.22; color: #fff6e6; text-align: center; text-shadow: 0 6px 30px rgba(0,0,0,.45); }
+.quote span { opacity: 0; }
+.btn { position: absolute; height: 130px; border-radius: 65px; background: #fff; display: flex; align-items: center; justify-content: center;
+  gap: 18px; font-family: Lilita; font-size: 56px; color: #b83b1e; box-shadow: 0 18px 36px rgba(0,0,0,.25); }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="bg" class="layer"></div>
+  <div id="blobs" class="layer"></div>
+  <div id="scenes" class="layer"></div>
+  <svg id="papel" viewBox="0 0 1160 170"></svg>
+  <div id="brand">LOS TRUCOS DE MI ABUELA</div>
+  <div id="prog"><div id="progf"></div></div>
+  <div id="dots"></div>
+  <div id="subs"></div>
+  <div id="vignette"></div>
+  <div id="grain"></div>
+</div>
+<script>
+const $ = (s, r = document) => r.querySelector(s);
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const lerp = (a, b, k) => a + (b - a) * k;
+const eOut = k => 1 - Math.pow(1 - clamp(k), 3);
+const eIn = k => Math.pow(clamp(k), 3);
+const eBack = k => { k = clamp(k); const c = 1.9; return 1 + (c + 1) * Math.pow(k - 1, 3) + c * Math.pow(k - 1, 2); };
+const eElastic = k => { k = clamp(k); return k === 0 || k === 1 ? k : Math.pow(2, -10 * k) * Math.sin((k * 10 - .75) * (2 * Math.PI / 3)) + 1; };
+const prog = (t, a, d) => clamp((t - a) / d);
+
+const PALETTES = {
+  hook:    ['#ff9a3c', '#e8553a', '#8c2f39', '#ffd23f'],
+  seccion: ['#ff7a59', '#d63c2f', '#7a1f2b', '#ffd23f'],
+  cocina:  ['#ffb347', '#f2643d', '#a33a2a', '#ffe08a'],
+  limpieza:['#3ec7b8', '#2b8fbf', '#1d4e89', '#b8f2e6'],
+  cierre:  ['#5b2c1d', '#2b140d', '#120705', '#ffb86b'],
+  cta:     ['#ff9a3c', '#e8553a', '#8c2f39', '#ffd23f'],
+};
+const PAPEL = ['#e63946', '#ff9f1c', '#2ec4b6', '#ff5d8f', '#8338ec', '#ffd23f', '#06d6a0'];
+
+let TL = null, built = false;
+
+function hexToRgb(h) { const n = parseInt(h.slice(1), 16); return [n >> 16, (n >> 8) & 255, n & 255]; }
+function mixHex(a, b, k) { const A = hexToRgb(a), B = hexToRgb(b); return `rgb(${A.map((v, i) => Math.round(lerp(v, B[i], k))).join(',')})`; }
+
+function paletteOf(s) {
+  if (s.tipo === 'hack') return s.num <= 4 ? PALETTES.cocina : PALETTES.limpieza;
+  if (s.tipo === 'seccion') return s.id === 'parte2' ? PALETTES.limpieza : PALETTES.seccion;
+  return PALETTES[s.tipo];
+}
+
+function build(tl) {
+  TL = tl;
+  // papel picado
+  const svg = $('#papel'); let html = '<path d="M0 18 Q580 46 1160 18" stroke="#fff" stroke-width="4" fill="none" opacity=".8"/>';
+  for (let i = 0; i < 12; i++) {
+    const x = i * 97 + 6, c = PAPEL[i % PAPEL.length];
+    html += `<g class="flag" data-i="${i}" transform="translate(${x} 24)"><path d="M0 0 H86 V96 L76 110 L66 96 L56 110 L46 96 L36 110 L26 96 L16 110 L6 96 L0 110 Z" fill="${c}"/>`
+      + `<circle cx="43" cy="38" r="15" fill="#fff" opacity=".85"/><path d="M14 66 h58 M24 78 h38" stroke="#fff" stroke-width="7" opacity=".75" stroke-linecap="round"/>`
+      + `<path d="M12 16 l8 8 m46 -8 l8 8" stroke="#fff" stroke-width="6" opacity=".75"/></g>`;
+  }
+  svg.innerHTML = html;
+  // puntos de progreso (8 hacks)
+  $('#dots').innerHTML = Array.from({ length: 8 }, () => '<i></i>').join('');
+  // blobs
+  $('#blobs').innerHTML = Array.from({ length: 6 }, (_, i) => `<div class="blob" id="b${i}"></div>`).join('');
+  // escenas
+  const root = $('#scenes');
+  tl.scenes.forEach((s, i) => {
+    const d = document.createElement('div'); d.className = 'scene'; d.id = 'sc' + i;
+    d.innerHTML = sceneHTML(s); root.appendChild(d);
+  });
+  built = true;
+}
+
+function sceneHTML(s) {
+  const E = s.emoji || [];
+  if (s.tipo === 'hook') return `
+    <div class="ill" style="top:340px;height:520px"><div class="disc" style="top:20px"></div>
+      <div class="e1 emo" style="font-size:330px;left:375px;top:70px">${E[0]}</div>
+      <div class="e2 emo" style="font-size:120px;left:700px;top:60px">${E[1]}</div></div>
+    <div class="title t1" style="position:absolute;left:40px;right:40px;top:860px;font-size:110px">${s.titulo}</div>
+    <div class="title big8" style="position:absolute;left:0;right:0;top:1105px;font-size:84px;color:#ffd23f">${s.sub}</div>`;
+  if (s.tipo === 'seccion') return `
+    <div class="emo e1" style="position:absolute;left:0;right:0;text-align:center;top:520px;font-size:300px">${E[0]}</div>
+    <div class="title t1" style="position:absolute;left:0;right:0;top:880px;font-size:190px;color:#ffd23f">${s.titulo}</div>
+    <div class="title t2" style="position:absolute;left:0;right:0;top:1080px;font-size:110px">${s.sub}</div>`;
+  if (s.tipo === 'hack') return `
+    <div class="badge" style="left:445px;top:300px">${s.num}</div>
+    <div class="title t1" style="position:absolute;left:60px;right:60px;top:510px;font-size:84px">${s.titulo}</div>
+    <div class="ill" style="top:690px;height:380px"><div class="disc" style="height:380px;width:440px;left:320px"></div>
+      <div class="e1 emo" style="font-size:250px;left:300px;top:70px">${E[0]}</div>
+      <div class="e2 emo" style="font-size:190px;left:600px;top:120px">${E[1]}</div></div>
+    ${(s.pasos || []).map((p, k) => `<div class="chip c${k}" style="top:${1040 + k * 112}px"><b>${k + 1}</b>${p}</div>`).join('')}`;
+  if (s.tipo === 'cierre') {
+    const words = s.frase.split(' ').map(w => `<span>${w}</span>`).join(' ');
+    return `
+    <div class="emo e1" style="position:absolute;left:0;right:0;text-align:center;top:420px;font-size:230px">${E[0]}</div>
+    <div class="title t1" style="position:absolute;left:0;right:0;top:300px;font-size:80px;color:#ffb86b">${s.titulo}</div>
+    <div class="quote">${words}</div>
+    <div class="emo e2" style="position:absolute;left:0;right:0;text-align:center;top:1210px;font-size:120px">${E[1]}</div>`;
+  }
+  if (s.tipo === 'cta') return `
+    <div class="title t1" style="position:absolute;left:40px;right:40px;top:380px;font-size:110px">${s.titulo}</div>
+    <div class="btn b0" style="left:120px;width:400px;top:640px"><span class="emo" style="font-size:64px">🔖</span>Guardar</div>
+    <div class="btn b1" style="left:560px;width:400px;top:640px"><span class="emo" style="font-size:64px">📤</span>Compartir</div>
+    <div class="emo e1" style="position:absolute;left:0;right:0;text-align:center;top:840px;font-size:240px">👵🏽</div>
+    <div class="title t2" style="position:absolute;left:60px;right:60px;top:1140px;font-size:76px;color:#ffd23f">${s.sub}</div>`;
+  return '';
+}
+
+/* ---------- render por cuadro ---------- */
+function render(t) {
+  const S = TL.scenes, T = TL.total;
+  let idx = S.findIndex(s => t >= s.start && t < s.end); if (idx < 0) idx = t < S[0].start ? 0 : S.length - 1;
+  const cur = S[idx];
+
+  // fondo con transición de paleta
+  const prev = S[Math.max(0, idx - 1)];
+  const k = idx === 0 ? 1 : eOut(prog(t, cur.start - .25, .7));
+  const P = paletteOf(cur), Q = paletteOf(prev);
+  const c0 = mixHex(Q[0], P[0], k), c1 = mixHex(Q[1], P[1], k), c2 = mixHex(Q[2], P[2], k);
+  $('#bg').style.background = `radial-gradient(ellipse 120% 80% at 50% ${30 + 6 * Math.sin(t * .3)}%, ${c0} 0%, ${c1} 55%, ${c2} 100%)`;
+  for (let i = 0; i < 6; i++) {
+    const b = $('#b' + i), sz = 260 + i * 60;
+    b.style.width = b.style.height = sz + 'px';
+    b.style.left = (540 + 430 * Math.sin(t * (.11 + i * .03) + i * 1.7) - sz / 2) + 'px';
+    b.style.top = (960 + 760 * Math.cos(t * (.09 + i * .025) + i * 2.3) - sz / 2) + 'px';
+    b.style.background = i % 2 ? mixHex(Q[3], P[3], k) : 'rgba(255,255,255,.6)';
+    b.style.opacity = cur.tipo === 'cierre' ? .25 : .38;
+  }
+
+  // papel picado ondeando
+  document.querySelectorAll('.flag').forEach(g => {
+    const i = +g.dataset.i, x = i * 97 + 6;
+    const rot = 4 * Math.sin(t * 2.1 + i * .8), y = 24 + 3 * Math.sin(t * 1.7 + i);
+    g.setAttribute('transform', `translate(${x} ${y}) rotate(${rot} 43 0)`);
+  });
+  $('#papel').style.opacity = cur.tipo === 'cierre' ? .35 : 1;
+  $('#brand').style.opacity = cur.tipo === 'cierre' ? .5 : 1;
+  $('#progf').style.width = (100 * clamp(t / T)) + '%';
+
+  // puntos de hacks
+  const done = S.filter(s => s.tipo === 'hack' && t >= s.start).length;
+  document.querySelectorAll('#dots i').forEach((d, i) => {
+    d.className = i < done ? 'on' : '';
+    const s = S.find(x => x.num === i + 1);
+    const pop = s ? eElastic(prog(t, s.start + .1, .8)) : 1;
+    d.style.transform = `scale(${i < done ? lerp(1.8, 1, pop) : 1})`;
+  });
+  $('#dots').style.opacity = ['hack', 'seccion'].includes(cur.tipo) ? 1 : 0;
+
+  // escenas
+  S.forEach((s, i) => {
+    const el = $('#sc' + i);
+    const visible = t >= s.start - .3 && t < s.end + .3;
+    if (!visible) { el.style.opacity = 0; return; }
+    const lt = t - s.start, d = s.end - s.start;
+    const inK = eOut(prog(lt, -.3, .55)), outK = eIn(prog(lt, d - .15, .4));
+    el.style.opacity = Math.min(inK, 1 - outK);
+    el.style.transform = `translateX(${lerp(90, 0, inK) - 140 * outK}px) scale(${lerp(.96, 1, inK)})`;
+    animScene(s, el, lt, d, t);
+  });
+
+  renderSubs(t, cur);
+}
+
+function animScene(s, el, lt, d, t) {
+  const e1 = $('.e1', el), e2 = $('.e2', el), t1 = $('.t1', el), t2 = $('.t2', el);
+  if (s.tipo === 'hook') {
+    const k = eBack(prog(lt, .1, .9));
+    e1.style.transform = `translateY(${12 * Math.sin(t * 2)}px) scale(${k}) rotate(${4 * Math.sin(t * 1.3)}deg)`;
+    e2.style.transform = `scale(${eElastic(prog(lt, 1.1, 1.2)) * (1 + .08 * Math.sin(t * 6))})`;
+    t1.style.transform = `translateY(${lerp(60, 0, eOut(prog(lt, .4, .7)))}px)`; t1.style.opacity = eOut(prog(lt, .4, .5));
+    const b = $('.big8', el); const bk = eBack(prog(lt, 5.2, .7));
+    b.style.opacity = clamp(bk); b.style.transform = `scale(${lerp(.4, 1, bk) * (1 + .03 * Math.sin(t * 5))})`;
+  }
+  if (s.tipo === 'seccion') {
+    e1.style.transform = `scale(${eBack(prog(lt, 0, .7))}) rotate(${lerp(-25, 0, eOut(prog(lt, 0, .8))) + 5 * Math.sin(t * 2)}deg)`;
+    t1.style.transform = `scale(${lerp(2.2, 1, eOut(prog(lt, .15, .5)))})`; t1.style.opacity = eOut(prog(lt, .15, .3));
+    t2.style.transform = `translateY(${lerp(50, 0, eOut(prog(lt, .5, .6)))}px)`; t2.style.opacity = eOut(prog(lt, .5, .5));
+  }
+  if (s.tipo === 'hack') {
+    const badge = $('.badge', el); const bk = eElastic(prog(lt, .05, 1));
+    badge.style.transform = `scale(${bk}) rotate(${lerp(-120, 0, eOut(prog(lt, .05, .7)))}deg)`;
+    t1.style.transform = `translateY(${lerp(50, 0, eOut(prog(lt, .3, .6)))}px)`; t1.style.opacity = eOut(prog(lt, .3, .45));
+    // ilustración: el emoji principal entra, el secundario "se une" y luego interactúan
+    const ek = eBack(prog(lt, .4, .8));
+    e1.style.transform = `translate(${lerp(-200, 0, eOut(prog(lt, .4, .8)))}px, ${10 * Math.sin(t * 2.4)}px) scale(${ek}) rotate(${6 * Math.sin(t * 1.8)}deg)`;
+    const j = eOut(prog(lt, 1.0, .9));
+    const shake = s.num === 2 && lt > 2 && lt < 5.5 ? 14 * Math.sin(t * 40) : 0; // el frasco que se agita
+    e2.style.transform = `translate(${lerp(260, 0, j) + shake}px, ${lerp(-80, 0, j) + 14 * Math.cos(t * 2.1)}px) scale(${eBack(prog(lt, 1.0, .8))}) rotate(${lerp(40, -8, j) + 8 * Math.sin(t * 2.6)}deg)`;
+    (s.pasos || []).forEach((_, kk) => {
+      const at = 1.4 + kk * (d - 2.2) / 3;  // mismo tiempo que el "pop" del audio
+      const c = $('.c' + kk, el), ck = eBack(prog(lt, at, .55));
+      c.style.opacity = clamp(prog(lt, at, .25));
+      c.style.transform = `translateX(${lerp(-120, 0, eOut(prog(lt, at, .5)))}px) scale(${lerp(.7, 1, ck)})`;
+      $('b', c).style.transform = `scale(${eElastic(prog(lt, at + .2, .8))})`;
+      $('b', c).textContent = lt > at + .9 ? '✓' : kk + 1;
+    });
+  }
+  if (s.tipo === 'cierre') {
+    t1.style.opacity = eOut(prog(lt, .2, 1));
+    e1.style.opacity = eOut(prog(lt, .4, 1.2));
+    e1.style.transform = `scale(${lerp(.85, 1, eOut(prog(lt, .4, 1.5))) * (1 + .03 * Math.sin(t * 1.6))})`;
+    // la frase aparece palabra por palabra mientras la voz la dice
+    const spans = el.querySelectorAll('.quote span');
+    const qs = s.words.findIndex(w => /^mija$/i.test(w.w));
+    const qStart = qs >= 0 ? s.words[qs].t - s.start : 4;
+    const qEnd = qs >= 0 ? s.words[Math.min(s.words.length - 1, qs + 11)].t - s.start + .4 : 9;
+    spans.forEach((sp, i) => {
+      const at = lerp(qStart, qEnd, i / spans.length);
+      sp.style.opacity = eOut(prog(lt, at, .5));
+      sp.style.display = 'inline-block';
+      sp.style.transform = `translateY(${lerp(18, 0, eOut(prog(lt, at, .6)))}px)`;
+      sp.style.filter = `blur(${lerp(6, 0, eOut(prog(lt, at, .6)))}px)`;
+    });
+    e2.style.opacity = eOut(prog(lt, qEnd + .8, 1.2));
+    e2.style.transform = `scale(${lerp(.7, 1, eOut(prog(lt, qEnd + .8, 1.2)))})`;
+  }
+  if (s.tipo === 'cta') {
+    t1.style.transform = `scale(${eBack(prog(lt, 0, .7))})`;
+    ['.b0', '.b1'].forEach((b, i) => {
+      const bt = $(b, el), k = eBack(prog(lt, .5 + i * .3, .7));
+      bt.style.transform = `scale(${k * (1 + .045 * Math.max(0, Math.sin(t * 5 + i * 1.5)))})`;
+    });
+    e1.style.transform = `translateY(${16 * Math.sin(t * 2)}px) scale(${eBack(prog(lt, 1, .8))})`;
+    t2.style.opacity = eOut(prog(lt, 2.2, .6));
+    t2.style.transform = `translateY(${lerp(40, 0, eOut(prog(lt, 2.2, .6)))}px)`;
+  }
+}
+
+/* subtítulos karaoke: grupos de hasta 4 palabras, corte en pausas */
+let CHUNKS = null;
+function chunks() {
+  if (CHUNKS) return CHUNKS;
+  CHUNKS = [];
+  TL.scenes.forEach(s => {
+    let g = [];
+    s.words.forEach((w, i) => {
+      const next = s.words[i + 1];
+      g.push(w);
+      const gap = next ? next.t - (w.t + w.d) : 9;
+      const chars = g.reduce((a, x) => a + x.w.length, 0);
+      if (g.length >= 4 || gap > .28 || chars > 16 || !next) { CHUNKS.push({ words: g, end: next ? next.t : s.end - .2 }); g = []; }
+    });
+  });
+  return CHUNKS;
+}
+let lastChunk = -1;
+function renderSubs(t, cur) {
+  const C = chunks();
+  const ci = C.findIndex(c => t >= c.words[0].t - .05 && t < c.end);
+  const box = $('#subs');
+  if (ci < 0) { box.innerHTML = ''; lastChunk = -1; return; }
+  const c = C[ci];
+  if (ci !== lastChunk) { box.innerHTML = c.words.map(w => `<span>${w.w}</span>`).join(''); lastChunk = ci; }
+  const sp = box.querySelectorAll('span');
+  const ink = eBack(prog(t, c.words[0].t - .05, .25));
+  box.style.transform = `scale(${lerp(.85, 1, ink)})`;
+  c.words.forEach((w, i) => {
+    const on = t >= w.t && t < (c.words[i + 1] ? c.words[i + 1].t : c.end);
+    sp[i].className = on ? 'on' : (t < w.t ? 'fut' : '');
+    sp[i].style.transform = on ? `scale(${1 + .12 * (1 - eOut(prog(t, w.t, .25)))}) rotate(-1.5deg)` : 'none';
+  });
+  box.style.top = cur.tipo === 'cierre' ? '1450px' : '1395px';
+}
+
+window.__setup = tl => { build(tl); };
+window.__render = t => render(t);
+</script>
+</body>
+</html>
