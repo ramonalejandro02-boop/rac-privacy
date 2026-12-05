@@ -1,8 +1,8 @@
 {
   "titulo": "8 trucos caseros de mi abuela (v2, estilo sobrio)",
-  "voz": "es-MX-JorgeNeural",
-  "rate": "+6%",
-  "pitch": "-4Hz",
+  "voz": "en-US-BrianMultilingualNeural",
+  "rate": "+4%",
+  "pitch": "+0Hz",
   "escenas": [
     {
       "id": "hook",
