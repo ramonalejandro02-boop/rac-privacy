@@ -141,7 +141,7 @@ export const Diagrama: React.FC<{ t: number }> = ({ t }) => {
 // 3. EL PLEITO
 export const Pleito: React.FC<{ t: number }> = ({ t }) => {
   const rT = t >= at("pleito", 1).t - 0.15;
-  const mo = wt(at("pleito"), "moho"), ll = wt(at("pleito", 1), "lluvia");
+  const mo = wt(at("pleito"), "hongos"), ll = wt(at("pleito", 1), "lluvia");
   return (
     <>
       <Bg top={rT ? "#2F4B7C" : "#B4562F"} bot={rT ? "#121C33" : "#4A1E14"} t={t} blobs={rT ? [C.sky, C.violet, C.sky] : [C.sun, C.coral, C.pink]} />
@@ -150,7 +150,7 @@ export const Pleito: React.FC<{ t: number }> = ({ t }) => {
         <rect x={0} y={1290} width={1080} height={630} fill="rgba(10,10,30,0.35)" />
         <g opacity={rT ? 0.8 : 1}><Person x={290} y={1290} s={0.98} look={CAST.sonia} t={t} pose={rT ? "akimbo" : "point"} talk={mouth("sonia", t)} mood="angry" seed={3} /></g>
         <g opacity={rT ? 1 : 0.8}><Person x={800} y={1290} s={0.98} flip look={CAST.rolando} t={t} pose={rT ? "shrug" : "akimbo"} talk={mouth("rolando", t)} mood="neutral" seed={1} /></g>
-        {!rT && t > mo - 0.3 && <g transform={`translate(540 700) scale(${sp(t, mo - 0.3)})`}>{[0, 1, 2, 3, 4, 5].map((k) => <circle key={k} cx={Math.cos(k) * 60} cy={Math.sin(k * 1.7) * 50} r={22 + (k % 3) * 10} fill="#5E6B3A" opacity={0.85} />)}<text y={130} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={44} fill={C.cream}>MOHO</text></g>}
+        {!rT && t > mo - 0.3 && <g transform={`translate(540 700) scale(${sp(t, mo - 0.3)})`}>{[0, 1, 2, 3, 4, 5].map((k) => <circle key={k} cx={Math.cos(k) * 60} cy={Math.sin(k * 1.7) * 50} r={22 + (k % 3) * 10} fill="#5E6B3A" opacity={0.85} />)}<text y={130} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={44} fill={C.cream}>HONGOS</text></g>}
         {rT && t > ll - 0.3 && <g transform={`translate(540 ${680 + Math.sin(t * 2) * 8}) scale(${sp(t, ll - 0.3)})`}><Cloud x={0} y={0} s={0.8} col="#DCE8F6" /></g>}
       </Svg>
       {!rT ? <Chip x={540} y={470} t={t} t0={at("pleito").t - 0.3} text="Doña Sonia · vecina" size={40} /> : <Chip x={540} y={470} t={t} t0={at("pleito", 1).t - 0.3} text="Don Rolando · dueño del techo" size={38} bg={C.sky} />}
