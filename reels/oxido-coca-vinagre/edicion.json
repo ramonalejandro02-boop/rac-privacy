@@ -1,0 +1,29 @@
+{
+  "salida": "reel_oxido_coca_vinagre.mp4",
+  "voz": "en-US-BrianMultilingualNeural",
+  "rate": "+4%",
+  "gancho": "¿LA COCA-COLA QUITA EL ÓXIDO?",
+  "tomas": [
+    {"archivo": "clips/toma1.mp4", "desde": 0, "velocidad": 0.6, "zoom": "in", "etiqueta": "",
+     "audio_original": 0.5,
+     "voz": "Estas pinzas eran de mi abuelo, y llevan años oxidadas."},
+    {"archivo": "clips/toma2.mp4", "desde": 0, "velocidad": 1.0, "zoom": "in", "etiqueta": "",
+     "voz": "Dicen que con Coca-Cola quedan como nuevas. Yo digo que el vinagre es mejor."},
+    {"archivo": "clips/toma3.mp4", "desde": 0, "velocidad": 1.2, "zoom": "out", "etiqueta": "COCA vs VINAGRE",
+     "audio_original": 0.4,
+     "voz": "Así que puse una en cada vaso, y las dejé un día completo."},
+    {"archivo": "clips/toma4.mp4", "desde": 0, "velocidad": 8.0, "zoom": "in", "etiqueta": "24 HORAS DESPUÉS",
+     "voz": "Veinticuatro horas después,"},
+    {"archivo": "clips/toma5.mp4", "desde": 0, "velocidad": 1.3, "zoom": "in", "etiqueta": "COCA-COLA",
+     "audio_original": 0.35,
+     "voz": "la de Coca-Cola soltó algo de óxido, pero sigue manchada."},
+    {"archivo": "clips/toma6.mp4", "desde": 0, "velocidad": 1.3, "zoom": "in", "etiqueta": "VINAGRE",
+     "audio_original": 0.35,
+     "voz": "Y la del vinagre, mira nada más cómo quedó."},
+    {"archivo": "clips/toma7.mp4", "desde": 0, "velocidad": 1.0, "zoom": "in", "etiqueta": "GANADOR: VINAGRE",
+     "voz": "El vinagre gana. La Coca sirve, pero tarda más y no deja el metal limpio."},
+    {"archivo": "clips/toma8.mp4", "desde": 0, "velocidad": 1.0, "zoom": "out", "etiqueta": "¿QUÉ PRUEBO AHORA? 👇",
+     "audio_original": 0.5,
+     "voz": "Ahora las pinzas de mi abuelo vuelven a trabajar. ¿Qué truco viral pruebo después? Te leo en los comentarios."}
+  ]
+}

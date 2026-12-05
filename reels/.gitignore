@@ -1,3 +1,5 @@
 hacks-abuela/build/
 *.mp4
 hacks-abuela-v2/build/
+*/build/
+*/clips/
