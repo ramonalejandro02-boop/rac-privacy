@@ -1,0 +1,212 @@
+{
+ "_fuentes": "Clips de hoy 5 dic: clips.random.hn 7715827505860480276 (10:31, 31k, Héctor 'no vas a dormir'); @casadealofoke 7715837243927055624 (11:09, 24k, 'tu nueva cama'); antozzitoclips 7715920013034638613 (16:30, Supremo pide disculpas a Manuel).",
+ "titulo": "¡MANUEL NO DUERME! 😴",
+ "claves": [
+  "dormir",
+  "pesadilla",
+  "cama",
+  "cojín",
+  "piso",
+  "disculpa",
+  "caballeros",
+  "sueño"
+ ],
+ "tramos": [
+  {
+   "fuente": "/root/.estudio/clips/2026-12-05/7715827505860480276.mp4",
+   "desde": 19.3,
+   "hasta": 28.3,
+   "recorte": [
+    0,
+    0.08,
+    1,
+    0.92
+   ],
+   "tapar": [
+    [
+     0,
+     0.47,
+     1,
+     0.54
+    ]
+   ],
+   "reaccion": "risa",
+   "graficos": [
+    {
+     "en": 0.6,
+     "tipo": "sticker",
+     "texto": "HÉCTOR NAVIDEÑO 🎅",
+     "dur": 1.8
+    }
+   ]
+  },
+  {
+   "fuente": "/root/.estudio/clips/2026-12-05/7715827505860480276.mp4",
+   "desde": 29.8,
+   "hasta": 37.7,
+   "recorte": [
+    0,
+    0.08,
+    1,
+    0.92
+   ],
+   "tapar": [
+    [
+     0,
+     0.47,
+     1,
+     0.54
+    ]
+   ],
+   "voz": "Héctor amaneció decidido a no dejar dormir a Manuel Conet.",
+   "voz_en": 0.2,
+   "graficos": [
+    {
+     "en": 3.5,
+     "tipo": "emoji",
+     "emoji": "😴",
+     "dur": 1.4
+    }
+   ]
+  },
+  {
+   "fuente": "/root/.estudio/clips/2026-12-05/7715837243927055624.mp4",
+   "desde": 26.2,
+   "hasta": 42.2,
+   "recorte": [
+    0,
+    0.08,
+    1,
+    0.92
+   ],
+   "tapar": [
+    [
+     0,
+     0.49,
+     1,
+     0.575
+    ]
+   ],
+   "graficos": [
+    {
+     "en": 1.2,
+     "tipo": "sticker",
+     "texto": "SU NUEVA CAMA 🛏️",
+     "dur": 1.6,
+     "fondo": "#00E5FF"
+    },
+    {
+     "en": 6.0,
+     "tipo": "sticker",
+     "texto": "SIN COJÍN NI MANTA 😂",
+     "dur": 1.8,
+     "fondo": "#FF3FA4",
+     "color": "#FFFFFF"
+    }
+   ]
+  },
+  {
+   "fuente": "/root/.estudio/clips/2026-12-05/7715837243927055624.mp4",
+   "desde": 111.4,
+   "hasta": 114.0,
+   "recorte": [
+    0,
+    0.08,
+    1,
+    0.92
+   ],
+   "tapar": [
+    [
+     0,
+     0.49,
+     1,
+     0.575
+    ]
+   ],
+   "reaccion": "risa"
+  },
+  {
+   "fuente": "/root/.estudio/clips/2026-12-05/7715920013034638613.mp4",
+   "desde": 0.0,
+   "hasta": 3.0,
+   "recorte": [
+    0,
+    0.08,
+    1,
+    0.92
+   ],
+   "tapar": [
+    [
+     0,
+     0.45,
+     1,
+     0.535
+    ]
+   ],
+   "limpiar": false,
+   "voz": "Y en la tarde, Supremo le dio un gesto de caballero.",
+   "voz_en": 0.0
+  },
+  {
+   "fuente": "/root/.estudio/clips/2026-12-05/7715920013034638613.mp4",
+   "desde": 3.0,
+   "hasta": 11.3,
+   "recorte": [
+    0,
+    0.08,
+    1,
+    0.92
+   ],
+   "tapar": [
+    [
+     0,
+     0.45,
+     1,
+     0.535
+    ]
+   ],
+   "graficos": [
+    {
+     "en": 2.5,
+     "tipo": "sticker",
+     "texto": "ESO ES DE CABALLEROS 🤝",
+     "dur": 2.0
+    }
+   ]
+  },
+  {
+   "fuente": "/root/.estudio/clips/2026-12-05/7715920013034638613.mp4",
+   "desde": 13.0,
+   "hasta": 19.5,
+   "recorte": [
+    0,
+    0.08,
+    1,
+    0.92
+   ],
+   "tapar": [
+    [
+     0,
+     0.45,
+     1,
+     0.535
+    ]
+   ],
+   "reaccion": "risa",
+   "graficos": [
+    {
+     "en": 2.5,
+     "tipo": "emoji",
+     "emoji": "😂",
+     "dur": 1.4
+    }
+   ],
+   "voz": "Hasta en la disculpa, a Manuel le quitan el sueño. ¿Tú qué dices? Comenta.",
+   "voz_en": 3.4
+  }
+ ],
+ "corregir": {
+  "enojado": "anonadado",
+  "anodado": "anonadado"
+ }
+}
