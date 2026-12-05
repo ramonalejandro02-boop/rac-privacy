@@ -42,6 +42,15 @@ SR = 44100
 SPLIT = dict(reac_y0=0.0, reac_h=0.39, panel_y=0.39, titulo_y=0.389, sticker_y=0.69, subs_y=0.74,
              subs_ancho=0.64, sticker_max_w=700)
 
+def aplicar_split(cfg):
+    """Cambia el alto de la franja del creador (ej. {"reac_h": 0.26}); el resto de la geometría se acomoda."""
+    if not cfg or "reac_h" not in cfg:
+        return
+    rh = cfg["reac_h"]
+    SPLIT.update(reac_h=rh, panel_y=rh, titulo_y=rh - 0.001,
+                 sticker_y=cfg.get("sticker_y", rh + 0.36), subs_y=cfg.get("subs_y", 0.74))
+
+
 # Zona segura de Facebook/Instagram Reels (medida en capturas reales):
 # arriba: hora + flecha + lupa + menú; derecha: 👍 💬 ↗ 🔖 (desde ~56% de alto);
 # abajo: nombre de la página, fecha y descripción (desde ~80%).
@@ -606,6 +615,7 @@ def main():
     args = ap.parse_args()
 
     plan = json.load(open(args.plan)) if args.plan else {}
+    aplicar_split(plan.get("split"))
     usar_tema(plan.get("tema"), os.path.basename(args.entrada))
     est = ESTILOS[TEMA["base"] if TEMA else (args.estilo or plan.get("estilo", "farandula"))]
     tmp = tempfile.mkdtemp(prefix="efx_")

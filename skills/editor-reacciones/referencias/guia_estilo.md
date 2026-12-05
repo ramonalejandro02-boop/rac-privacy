@@ -79,3 +79,10 @@
   los clips reales ocupan ~2/3 del video. Encadenar varios momentos virales recientes, no uno solo.
 - **Creador más chico** (5 dic): franja del creador 0–600 px (31 %); la casa ocupa el resto. Motion/animación
   máx. ~2 s por escena (frase de 4–6 palabras); ~75 % del video son clips de la casa.
+
+## Formato actual (5 dic): "casa corriendo" — `python3 studio/casa.py guion.json salida.mp4`
+- SIN dibujos animados. El video de la casa corre todo el tiempo (tramos recortados por palabra, sin silencios).
+- El creador arriba más chico (500 px), sin sonido; cuando comenta (voz clonada) el audio de la casa baja.
+- Motion graphics PEQUEÑOS montados sobre el clip: stickers de 2–4 palabras, emojis. Nada que tape caras.
+- 35–40 s. Gancho = primer tramo, la frase más fuerte de ellos. 2–3 comentarios cortos máximo.
+- `"corregir"` en el guion arregla palabras en inglés que whisper traduce (water→agua).

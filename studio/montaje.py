@@ -592,6 +592,7 @@ def main():
         args.presentador = args.presentador or cfg.get("presentador")
         args.presentador_espejo = args.presentador_espejo or bool(cfg.get("espejo"))
     plan = json.load(open(args.plan))
+    efectos.aplicar_split(plan.get("base", {}).get("split"))
     tmp = tempfile.mkdtemp(prefix="montaje_")
     log(f"carpeta temporal (partes para verificar): {tmp}")
     if plan["base"].get("formato") == "split":

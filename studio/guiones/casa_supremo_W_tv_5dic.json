@@ -1,0 +1,240 @@
+{
+ "_fuentes": "Clips de hoy 5 dic: clips.random.hn 7715861776134393140 ('Wilson el chef', 12:44, 89k); nataren_90 7715890300731788565 (televisores, 14:35, 30k).",
+ "titulo": "SUPREMO EL BILINGÜE 🐧",
+ "claves": [
+  "water",
+  "wilson",
+  "wings",
+  "windows",
+  "whatever",
+  "televisor",
+  "pobre",
+  "ventanas",
+  "100"
+ ],
+ "tramos": [
+  {
+   "fuente": "/root/.estudio/clips/2026-12-05/7715861776134393140.mp4",
+   "desde": 8.8,
+   "hasta": 15.2,
+   "recorte": [
+    0,
+    0.05,
+    1,
+    0.98
+   ],
+   "tapar": [
+    [
+     0,
+     0.47,
+     1,
+     0.54
+    ]
+   ],
+   "reaccion": "risa",
+   "graficos": [
+    {
+     "en": 2.4,
+     "tipo": "sticker",
+     "texto": "WILSON, EL CHEF 👨‍🍳",
+     "dur": 1.8
+    }
+   ]
+  },
+  {
+   "fuente": "/root/.estudio/clips/2026-12-05/7715861776134393140.mp4",
+   "desde": 0.8,
+   "hasta": 3.4,
+   "recorte": [
+    0,
+    0.05,
+    1,
+    0.98
+   ],
+   "tapar": [
+    [
+     0,
+     0.47,
+     1,
+     0.54
+    ]
+   ],
+   "voz": "Juego de palabras con W, y Supremo salió bilingüe.",
+   "voz_en": 0.1
+  },
+  {
+   "fuente": "/root/.estudio/clips/2026-12-05/7715861776134393140.mp4",
+   "desde": 20.4,
+   "hasta": 25.4,
+   "recorte": [
+    0,
+    0.05,
+    1,
+    0.98
+   ],
+   "tapar": [
+    [
+     0,
+     0.47,
+     1,
+     0.54
+    ]
+   ],
+   "reaccion": "risa",
+   "graficos": [
+    {
+     "en": 0.3,
+     "tipo": "emoji",
+     "emoji": "🧤",
+     "dur": 1.2
+    }
+   ]
+  },
+  {
+   "fuente": "/root/.estudio/clips/2026-12-05/7715861776134393140.mp4",
+   "desde": 28.1,
+   "hasta": 33.2,
+   "recorte": [
+    0,
+    0.05,
+    1,
+    0.98
+   ],
+   "tapar": [
+    [
+     0,
+     0.47,
+     1,
+     0.54
+    ]
+   ],
+   "graficos": [
+    {
+     "en": 0.4,
+     "tipo": "sticker",
+     "texto": "WINGS = ALITAS 🍗",
+     "dur": 1.6,
+     "fondo": "#00E5FF"
+    }
+   ]
+  },
+  {
+   "fuente": "/root/.estudio/clips/2026-12-05/7715861776134393140.mp4",
+   "desde": 43.4,
+   "hasta": 45.4,
+   "recorte": [
+    0,
+    0.05,
+    1,
+    0.98
+   ],
+   "tapar": [
+    [
+     0,
+     0.47,
+     1,
+     0.54
+    ]
+   ],
+   "reaccion": "risa",
+   "graficos": [
+    {
+     "en": 0.2,
+     "tipo": "sticker",
+     "texto": "¿WHATEVER? 😂",
+     "dur": 1.5,
+     "fondo": "#FF3FA4",
+     "color": "#FFFFFF"
+    }
+   ]
+  },
+  {
+   "fuente": "/root/.estudio/clips/2026-12-05/7715890300731788565.mp4",
+   "desde": 3.5,
+   "hasta": 7.4,
+   "recorte": [
+    0,
+    0.37,
+    1,
+    1.0
+   ],
+   "voz": "Pero hoy también contó algo que pocos sabían: de niño no tenía televisor.",
+   "voz_en": 0.1,
+   "graficos": [
+    {
+     "en": 0.3,
+     "tipo": "emoji",
+     "emoji": "📺",
+     "dur": 1.5
+    }
+   ]
+  },
+  {
+   "fuente": "/root/.estudio/clips/2026-12-05/7715890300731788565.mp4",
+   "desde": 12.7,
+   "hasta": 18.2,
+   "recorte": [
+    0,
+    0.37,
+    1,
+    1.0
+   ]
+  },
+  {
+   "fuente": "/root/.estudio/clips/2026-12-05/7715890300731788565.mp4",
+   "desde": 25.0,
+   "hasta": 28.9,
+   "recorte": [
+    0,
+    0.37,
+    1,
+    1.0
+   ],
+   "graficos": [
+    {
+     "en": 0.3,
+     "tipo": "emoji",
+     "emoji": "🪟",
+     "dur": 1.4
+    }
+   ]
+  },
+  {
+   "fuente": "/root/.estudio/clips/2026-12-05/7715890300731788565.mp4",
+   "desde": 31.8,
+   "hasta": 37.4,
+   "recorte": [
+    0,
+    0.37,
+    1,
+    1.0
+   ],
+   "reaccion": "que_loco",
+   "graficos": [
+    {
+     "en": 2.5,
+     "tipo": "sticker",
+     "texto": "10 TELES DE 100\" 📺",
+     "dur": 2.0
+    }
+   ]
+  },
+  {
+   "fuente": "/root/.estudio/clips/2026-12-05/7715890300731788565.mp4",
+   "desde": 38.0,
+   "hasta": 43.4,
+   "recorte": [
+    0,
+    0.37,
+    1,
+    1.0
+   ],
+   "voz": "De mirar por la ventana a diez televisores. ¿Qué te parece? Comenta.",
+   "voz_en": 0.3
+  }
+ ],
+ "corregir": {
+  "agua": "WATER",
+  "huele": "WHATEVER"
+ }
+}
