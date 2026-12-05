@@ -28,7 +28,7 @@ m.beat(C[9], DUR - 1.2, D1, kick=0.12, bass=0.06, hat=0.012, snare=0, swing=0.35
 
 # 01 calendario: un golpe por hoja
 for k, tf in enumerate([0, .81, 1.45, 2.09]):
-    m.kick(tf, 0.22); m.tick(tf, 0.06); m.piano(tf, sc[[0, 1, 0, 3][k]] / 2, 0.08, 1.2)
+    m.kick(tf, 0.22 if k else 0.12); m.tick(tf, 0.06); m.piano(tf, sc[[0, 1, 0, 3][k]] / 2, 0.08 if k else 0.04, 1.2)
 m.boom(2.09, 0.3)
 # acentos en cada corte
 for i, tc in enumerate(C[1:], 1):
@@ -55,7 +55,7 @@ d = int(VO * 1000)
 filt = [f'[1:a]aresample=48000,aformat=channel_layouts=stereo,adelay={d}|{d},volume=1.7,'
         'highpass=f=80,acompressor=threshold=-20dB:ratio=3:attack=5:release=80[vo]',
         '[vo]asplit[vo1][vo2]',
-        '[0:a][vo1]sidechaincompress=threshold=0.03:ratio=8:attack=20:release=300[duck]',
+        '[0:a][vo1]sidechaincompress=threshold=0.02:ratio=10:attack=5:release=300[duck]',
         f'[duck][vo2]amix=inputs=2:normalize=0,volume=1.45,alimiter=limit=0.93,apad,atrim=0:{DUR}[out]']
 subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', 'music.wav', '-i', 'vo/voz.wav',
                 '-filter_complex', ';'.join(filt), '-map', '[out]', '-ar', '48000', '-ac', '2', 'audio.wav'], check=True)
