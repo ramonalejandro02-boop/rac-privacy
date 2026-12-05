@@ -14,19 +14,19 @@
   const STYLE = 'watercolor';
   const clock = makeClock({ bpm: 72, offset: 0 }); // tierno y lento: 1 compás = 3.33 s
   const { T, BEAT } = clock;
-  const DURATION = 38.55;
+  const DURATION = 35.55;
 
   // [inicio escena, fin escena, inicio habla, fin habla] de cada frase
-  const SEG = [[0.0, 6.94, 0.15, 6.24], [6.94, 11.65, 7.24, 10.95], [11.65, 17.71, 11.95, 17.01], [17.71, 21.99, 18.01, 21.29], [21.99, 31.79, 22.29, 31.09], [31.79, 38.55, 32.09, 36.45]];
+  const SEG = [[0.0, 5.4, 0.15, 4.7], [5.4, 10.24, 5.7, 9.54], [10.24, 14.19, 10.54, 13.49], [14.19, 19.46, 14.49, 18.76], [19.46, 29.96, 19.76, 29.26], [29.96, 35.55, 30.26, 33.25]];
   const LINES = [
-    'Esto es para ti, que estás en un hospital, o esperando un resultado que te quita el sueño.',
-    'Que escuchas palabras que no entiendes, y sientes miedo de lo que viene.',
-    'Y aunque tratas de ser fuerte para los tuyos, por dentro te sientes frágil.',
-    'Pero no estás solo en esa habitación. Dios está ahí contigo.',
-    'Salmo 23:4: Aunque ande en valle de sombra de muerte, no temeré mal alguno, porque tú estarás conmigo.',
-    'Respira. Tu vida está en las manos de Dios, y sus manos son buenas.',
+    'Esto es para ti, que sientes que le fallaste a Dios, y crees que ya no tienes perdón.',
+    'Que te avergüenza orar, porque piensas que Él está cansado de ti.',
+    'Y cargas con tu pasado como una sombra que no se va.',
+    'Pero Dios no te mira con enojo. Te espera con los brazos abiertos.',
+    '1 Juan 1:9: Si confesamos nuestros pecados, él es fiel y justo para perdonar nuestros pecados, y limpiarnos de toda maldad.',
+    'Regresa a casa. Para Dios, nunca es demasiado tarde.',
   ];
-  const KEY = /^(hospital|sueño|miedo|fuerte|frágil|solo|Dios|temeré|conmigo|manos|buenas)/i;
+  const KEY = /^(fallaste|perdón|avergüenza|cansado|pasado|sombra|Dios|brazos|abiertos|perdonar|casa|tarde)/i;
 
   // palabras con tiempos estimados (por longitud, con pausa en la puntuación) -> subtítulos en frases cortas
   const subtitles = [];
