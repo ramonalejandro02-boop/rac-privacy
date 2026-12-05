@@ -1,0 +1,22 @@
+{
+  "titulo": "El agua de su techo cae en mi patio",
+  "lead": 0.4,
+  "tail": 3.4,
+  "music": 0.09,
+  "whoosh": [],
+  "segments": [
+    {"scene": "hook", "text": "Cada vez que llueve, el agua del techo de don Rolando cae directo al patio de doña Sonia.", "pause": 0.2},
+    {"scene": "diagrama", "text": "Su techo tiene la caída hacia el lado de ella. Y esa agua le moja la pared, le deja humedad, y le llena el patio de charcos.", "pause": 0.25},
+    {"scene": "pleito", "who": "sonia", "voice": "ef_dora", "text": "¡Su techo me está arruinando la casa! Ya tengo moho en todas las paredes.", "pause": 0.2},
+    {"scene": "pleito", "who": "rolando", "voice": "em_santa", "text": "Yo no mando la lluvia. Mi techo siempre ha estado así, desde antes que usted llegara.", "pause": 0.3},
+    {"scene": "tension", "text": "Él dice que es la naturaleza. Ella paga los daños. Y la pared sigue manchándose.", "pause": 0.3},
+    {"scene": "regla", "text": "La regla general es clara: cada techo debe echar el agua a su propio terreno, o a la calle. Nunca sobre la casa del vecino.", "pause": 0.3},
+    {"scene": "mito", "text": "Pero tapar su desagüe, o devolverle el agua con una manguera, solo empeora el pleito.", "pause": 0.3},
+    {"scene": "solucion", "text": "Y la solución suele ser sencilla: un canal en la orilla del techo, y un tubo bajante que lleve el agua a su lado.", "pause": 0.3},
+    {"scene": "pasos", "text": "Lo que funciona: primero, conversar y revisar juntos por dónde cae el agua.", "pause": 0.2},
+    {"scene": "pasos", "text": "Segundo, llevar el tema al patronato, si el problema afecta a varias casas.", "pause": 0.2},
+    {"scene": "pasos", "text": "Y tercero, buscar orientación en CONAFEPH antes de que el conflicto crezca.", "say": "Y tercero, buscar orientación en Conafép antes de que el conflicto crezca.", "pause": 0.3},
+    {"scene": "final", "text": "Un canal a tiempo evita un pleito de años.", "pause": 0.35},
+    {"scene": "cierre", "text": "CONAFEPH: orientación para patronatos y comunidades.", "say": "Conafép: orientación para patronatos y comunidades."}
+  ]
+}
