@@ -1,0 +1,22 @@
+{
+  "titulo": "El muro compartido",
+  "lead": 0.4,
+  "tail": 3.4,
+  "music": 0.09,
+  "whoosh": [],
+  "segments": [
+    {"scene": "hook", "text": "Don Efraín quiere construir un segundo piso, y para ahorrarse una pared, lo va a montar sobre el muro que comparte con doña Marta.", "pause": 0.2},
+    {"scene": "caso", "text": "Ese muro divide los dos terrenos. Lo levantaron hace años, entre las dos familias.", "pause": 0.25},
+    {"scene": "pleito", "who": "marta", "voice": "ef_dora", "text": "¡Ese muro es mitad mío! Si le pone otro piso encima, se me va a rajar la casa.", "pause": 0.2},
+    {"scene": "pleito", "who": "efrain", "voice": "em_santa", "text": "Yo puse casi todo el dinero. Tengo derecho a usarlo como yo quiera.", "pause": 0.3},
+    {"scene": "lados", "text": "Él piensa en lo que pagó. Ella piensa en el riesgo. Y los dos tienen algo de razón.", "pause": 0.3},
+    {"scene": "regla", "text": "Un muro compartido es de los dos. Cada uno puede usarlo y repararlo, pero ninguno puede debilitarlo, ni abrirle ventanas, sin el acuerdo del otro.", "pause": 0.3},
+    {"scene": "error", "text": "El error más común: empezar la obra sin avisar. Eso termina en denuncias y en enemistad.", "pause": 0.3},
+    {"scene": "solucion", "text": "Lo sensato: que un maestro de obra revise el muro. Y si no aguanta, levantar columnas propias, sin cargar la pared del vecino.", "pause": 0.3},
+    {"scene": "pasos", "text": "Lo que funciona: primero, conversar antes de poner el primer bloque.", "pause": 0.2},
+    {"scene": "pasos", "text": "Segundo, dejar el acuerdo por escrito, con testigos del patronato.", "pause": 0.2},
+    {"scene": "pasos", "text": "Y tercero, buscar orientación en CONAFEPH antes de que el conflicto crezca.", "say": "Y tercero, buscar orientación en Conafép antes de que el conflicto crezca.", "pause": 0.3},
+    {"scene": "final", "text": "Un muro compartido se cuida entre dos.", "pause": 0.35},
+    {"scene": "cierre", "text": "CONAFEPH: orientación para patronatos y comunidades.", "say": "Conafép: orientación para patronatos y comunidades."}
+  ]
+}
