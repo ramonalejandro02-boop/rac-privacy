@@ -1,0 +1,258 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>*{margin:0;padding:0}html,body{overflow:hidden;background:#000}canvas{display:block}</style></head>
+<body><canvas id="out"></canvas>
+<script>window.KCONF={W:1080,H:1920,FPS:60,
+  palette:{ink:[16,17,15],paper:[236,232,218],accent:[255,206,28],accentHi:[255,230,120],warm:[200,190,170],deep:[34,38,36],shade:[56,62,60],mute:[146,150,140],gray:[88,92,88],cool:[90,140,150]},
+  fonts:{serif:'"Inter Display"',sans:'"Inter Display"',mono:'"JetBrains Mono"'},
+  caBase:1.2, caHit:12, flash:.2, punch:.05, vignette:.42};</script>
+<script src="engine.js"></script>
+<script>
+const {ink:INK,paper:PAPER,accent:ACC,accentHi:ACCHI,deep:DEEP,shade:SHADE,mute:MUTE,gray:GRAY,cool:COOL}=PAL;
+const F=(w,s)=>`${w} ${s}px ${FONT.sans}`, M=s=>`500 ${s}px ${FONT.mono}`;
+const WATER=[38,64,70], WATERHI=[90,140,150];
+/* ---------- capa de película + etiquetas (decoración) ---------- */
+function film(g,t,dark=true){
+  const fr=Math.floor(t*24), r=rng(fr*31+7);
+  g.save();
+  for(let i=0;i<7;i++){const x=r()*W,y=r()*H,s=1+r()*3.5;g.fillStyle=rgb(dark?PAPER:INK,.18+r()*.25);g.beginPath();g.arc(x,y,s,0,TAU);g.fill()}
+  if(r()<.35){const x=r()*W;g.fillStyle=rgb(dark?PAPER:INK,.07);g.fillRect(x,0,1.5,H)}
+  g.fillStyle=rgb(dark?[0,0,0]:[60,40,20],.04+.04*r());g.fillRect(-50,-50,W+100,H+100);
+  g.restore();
+}
+function tags(g,t,col,label){
+  g.save();g.font=M(24);g.fillStyle=rgb(col,.75);g.textAlign='left';
+  g.fillText('AEDES AEGYPTI',60,96);g.textAlign='right';g.fillText(label,W-60,96);
+  g.textAlign='left';g.fillText('HONDURAS · 2026',60,H-80);
+  g.textAlign='right';g.fillText(String(Math.floor(t*10)/10).padStart(4,'0')+'s',W-60,H-80);g.restore();
+}
+function brush(g,str,font,x,y,col,p,align='center',seed=1){
+  if(p<=0)return;g.save();g.font=font;g.textAlign=align;const w=g.measureText(str).width,
+  x0=align==='center'?x-w/2:align==='right'?x-w:x, m=parseInt(font.match(/(\d+)px/)[1]);
+  g.beginPath();const steps=24, edge=x0-40+(w+80)*p;g.moveTo(x0-60,y-m*1.1);
+  for(let k=0;k<=steps;k++){const yy=y-m*1.1+k*(m*1.4/steps);g.lineTo(edge+noise1(k*.7,seed)*40*(p<1?1:0),yy)}
+  g.lineTo(x0-60,y+m*.35);g.closePath();g.clip();g.fillStyle=rgb(col);g.fillText(str,x,y);g.restore();
+}
+function fitFont(str,w,max,weight=900){_m.font=F(weight,100);const k=w/_m.measureText(str).width*100;return Math.min(max,k)}
+function stamp(g,u,str,x,y,size,bg,fg,rot=-.06){if(u<0)return;const k=st(u,.2,1.4);g.save();g.translate(x,y);g.rotate(rot);g.scale(k,k);
+  g.font=F(900,size);const w=g.measureText(str).width;g.fillStyle=rgb(bg);g.fillRect(-w/2-30,-size*.85,w+60,size*1.15);T(g,str,F(900,size),0,size*.1,fg,1);g.restore()}
+
+/* ---------- motivos: larva y zancudo ---------- */
+function larva(g,x,y,s,u,seed){ // larva que se retuerce (forma de S), cabeza abajo hacia la superficie
+  g.save();g.translate(x,y);g.scale(s,s);g.strokeStyle=rgb(PAPER,.85);g.lineWidth=5;g.lineCap='round';g.beginPath();
+  for(let k=0;k<=12;k++){const f=k/12,xx=Math.sin(f*5+u*9+seed)*10*f,yy=f*70;k?g.lineTo(xx,yy):g.moveTo(xx,yy)}g.stroke();
+  g.fillStyle=rgb(PAPER,.9);g.beginPath();g.arc(Math.sin(5+u*9+seed)*10,72,8,0,TAU);g.fill();
+  g.beginPath();g.moveTo(0,0);g.lineTo(-8,-14);g.moveTo(0,0);g.lineTo(8,-14);g.stroke();g.restore();
+}
+function mosquito(g,x,y,s,u,col=PAPER){g.save();g.translate(x,y);g.scale(s,s);g.strokeStyle=rgb(col);g.fillStyle=rgb(col);g.lineWidth=4;g.lineCap='round';
+  g.beginPath();g.ellipse(0,0,46,11,-.2,0,TAU);g.fill();
+  for(let k=0;k<4;k++){g.fillStyle=rgb(INK,.8);g.fillRect(-28+k*14,-4,5,8)} g.fillStyle=rgb(col);   // rayas del Aedes
+  g.beginPath();g.arc(-52,8,12,0,TAU);g.fill();g.beginPath();g.moveTo(-60,12);g.lineTo(-102,30);g.stroke();
+  const f=Math.sin(u*120)*.5;g.globalAlpha=.45;g.beginPath();g.ellipse(0,-30,42,13,-.6+f,0,TAU);g.fill();g.beginPath();g.ellipse(14,-26,36,11,-.2-f,0,TAU);g.fill();g.globalAlpha=1;
+  for(let k=0;k<3;k++){g.beginPath();g.moveTo(-10+k*20,6);g.lineTo(-30+k*30,60);g.lineTo(-40+k*34,96);g.stroke()}g.restore()}
+const LARV=(()=>{const r=rng(3);return Array.from({length:40},()=>({x:r(),y:r(),s:.6+r()*.6,seed:r()*10}))})();
+function ripples(g,cx,cy,rx,ry,u,col){for(let k=0;k<3;k++){const p=((u*.6+k/3)%1);g.strokeStyle=rgb(col,(1-p)*.6);g.lineWidth=3;g.beginPath();g.ellipse(cx,cy,rx*p,ry*p,0,0,TAU);g.stroke()}}
+
+/* ============ 01 — PILA destapada ============ */
+const s01=(g,t,u)=>{
+  fillAll(g,INK);const z=1+u*.04;g.save();g.translate(CX,CY+250);g.scale(z,z);g.translate(-CX,-(CY+250));
+  const cx=CX,top=CY+80,w=820,h=520;
+  // pila de concreto
+  g.fillStyle=rgb([118,116,108]);g.fillRect(cx-w/2,top,w,h);
+  const r=rng(8);for(let i=0;i<260;i++){g.fillStyle=rgb([150,146,136],.25*r());g.fillRect(cx-w/2+r()*w,top+r()*h,3,3)}
+  g.fillStyle=rgb([140,138,128]);g.beginPath();g.ellipse(cx,top,w/2,110,0,0,TAU);g.fill();
+  g.fillStyle=rgb(WATER);g.beginPath();g.ellipse(cx,top+8,w/2-40,88,0,0,TAU);g.fill();
+  g.save();g.beginPath();g.ellipse(cx,top+8,w/2-40,88,0,0,TAU);g.clip();ripples(g,cx,top+8,w/2-40,88,u,WATERHI);
+  for(let i=0;i<10;i++){const L=LARV[i];larva(g,cx-300+L.x*600,top-40+L.y*60,.55*L.s,u,L.seed)}g.restore();
+  g.restore();
+  // tapa que se aparta (la pila queda destapada)
+  const lp_=ex(P(u,0,.5));g.save();g.translate(cx+lp_*700,top-160-lp_*80);g.rotate(lp_*.5);g.fillStyle=rgb(GRAY);g.beginPath();g.ellipse(0,0,w/2,100,0,0,TAU);g.fill();g.restore();
+  brush(g,'UNA PILA',F(900,fitFont('UNA PILA',W-140,230)),CX,520,PAPER,ex(P(u,0,.3)),'center',2);
+  brush(g,'DESTAPADA.',F(900,fitFont('DESTAPADA.',W-140,200)),CX,720,ACC,ex(P(u,.3,.3)),'center',3);
+  tags(g,t,MUTE,'CRIADERO 01');film(g,t);
+};
+
+/* ============ 02 — LLANTA con agua ============ */
+const s02=(g,t,u)=>{
+  fillAll(g,DEEP);
+  const cx=CX,cy=CY-260,rot=u*.08;
+  g.save();g.translate(cx,cy);g.rotate(-.12+rot*.2);
+  g.fillStyle='#0a0a0a';g.beginPath();g.ellipse(0,0,460,250,0,0,TAU);g.fill();
+  g.strokeStyle=rgb(GRAY,.6);g.lineWidth=6;for(let k=0;k<26;k++){const a=k/26*TAU+rot;g.beginPath();g.moveTo(Math.cos(a)*400,Math.sin(a)*210);g.lineTo(Math.cos(a)*455,Math.sin(a)*246);g.stroke()}
+  g.fillStyle=rgb(WATER);g.beginPath();g.ellipse(0,20,300,140,0,0,TAU);g.fill();
+  g.save();g.beginPath();g.ellipse(0,20,300,140,0,0,TAU);g.clip();ripples(g,0,20,300,140,u+.3,WATERHI);
+  for(let i=10;i<17;i++){const L=LARV[i];larva(g,-220+L.x*440,-50+L.y*60,.5*L.s,u,L.seed)}g.restore();
+  g.fillStyle='#050505';g.beginPath();g.ellipse(0,-30,300,120,0,PI,TAU);g.fill();g.restore();
+  const k=st(u,.22,.6);g.save();g.translate(CX,CY+420);g.scale(k,k);T(g,'UNA LLANTA',F(900,fitFont('UNA LLANTA',W-120,190)),0,0,PAPER,1);g.restore();
+  brush(g,'CON AGUA.',F(900,fitFont('CON AGUA.',W-120,200)),CX,CY+640,ACC,ex(P(u,.35,.3)),'center',5);
+  tags(g,t,MUTE,'CRIADERO 02');film(g,t);
+};
+
+/* ============ 03 — BOTELLA tirada ============ */
+const s03=(g,t,u)=>{
+  fillAll(g,INK);
+  T(g,'BOTELLA',F(900,520),CX-200+u*120,CY+180,PAPER,.1,'center');           // palabra gigante cortada de fondo
+  const e=ex(P(u,0,.35));g.save();g.translate(CX+(1-e)*900,CY+40);g.rotate(-.5+(1-e)*1.5);
+  g.fillStyle=rgb(COOL,.35);g.strokeStyle=rgb(PAPER,.8);g.lineWidth=6;
+  g.beginPath();g.roundRect(-330,-90,520,180,60);g.fill();g.stroke();g.beginPath();g.roundRect(190,-40,160,80,14);g.stroke();
+  g.beginPath();g.rect(-330,-90,520,180);g.clip();g.fillStyle=rgb(WATER,.9);g.beginPath();g.moveTo(-340,90);for(let x=-340;x<=200;x+=10)g.lineTo(x,20+Math.sin(x*.03+u*6)*8);g.lineTo(200,90);g.fill();
+  for(let i=17;i<20;i++){const L=LARV[i];larva(g,-250+L.x*380,0,.4,u,L.seed)}g.restore();
+  brush(g,'UNA BOTELLA',F(900,fitFont('UNA BOTELLA',W-120,180)),CX,470,PAPER,ex(P(u,0,.28)),'center',7);
+  brush(g,'TIRADA.',F(900,fitFont('TIRADA.',W-120,260)),CX,CY+520,ACC,ex(P(u,.3,.3)),'center',8);
+  tags(g,t,MUTE,'CRIADERO 03');film(g,t);
+};
+
+/* ============ 04 — AHÍ NACE EL ZANCUDO ============ */
+const s04=(g,t,u)=>{
+  fillAll(g,WATER);
+  // bajo el agua: muchas larvas
+  g.save();g.globalAlpha=.9;for(const L of LARV){larva(g,L.x*W,500+L.y*(H-700),L.s*1.1,u,L.seed)}g.restore();
+  // superficie y zancudo que emerge y vuela
+  const sy=700;g.fillStyle=rgb(INK);g.fillRect(-50,-50,W+100,sy+50);
+  g.strokeStyle=rgb(WATERHI);g.lineWidth=4;g.beginPath();for(let x=-20;x<=W+20;x+=10)g.lineTo(x,sy+Math.sin(x*.02+u*4)*8);g.stroke();
+  const p=ex(P(u,.3,1.2)),pts=[];for(let i=0;i<=60;i++){const f=i/60;pts.push([CX+Math.sin(f*9)*160*f,sy-f*520])}
+  const h=drawOn(g,pts,p,ACC,3,.5);if(u>.3)mosquito(g,h[0],h[1],1.3*(.6+.4*p),u,ACC);
+  ripples(g,CX,sy,260,40,u,WATERHI);
+  {const gr=g.createLinearGradient(0,1060,0,1640);gr.addColorStop(0,rgb(WATER,0));gr.addColorStop(.25,rgb(WATER,.92));gr.addColorStop(.8,rgb(WATER,.92));gr.addColorStop(1,rgb(WATER,0));g.fillStyle=gr;g.fillRect(-50,1060,W+100,580)}
+  brush(g,'AHÍ NACE',F(900,fitFont('AHÍ NACE',W-140,200)),CX,1240,PAPER,ex(P(u,0,.3)),'center',10);
+  brush(g,'EL ZANCUDO',F(900,fitFont('EL ZANCUDO',W-140,200)),CX,1440,ACC,ex(P(u,.25,.3)),'center',11);
+  T(g,'del dengue',F(700,70),CX,1560,PAPER,ex(P(u,.8,.3)));
+  tags(g,t,MUTE,'LARVAS');film(g,t);
+};
+
+/* ============ 05 — 12,995 CASOS (todo acento) ============ */
+const s05=(g,t,u)=>{
+  fillAll(g,ACC);
+  // retícula de puntos = casos
+  g.fillStyle=rgb(INK,.12);for(let y=0;y<H;y+=40)for(let x=(y/40%2)*20;x<W;x+=40){g.beginPath();g.arc(x,y,4,0,TAU);g.fill()}
+  T(g,'EN 2026',F(900,110),CX,560,INK,ex(P(u,0,.25)));
+  const N=Math.round(12995*eo(P(u,.5,2.4))),s=N.toLocaleString('en-US');
+  const sz=fitFont('12,995',W-90,560),e=st(u-.5,.25,.25);
+  if(u>.5){g.save();g.translate(CX,CY+60);g.scale(e,e);g.rotate(-.04);T(g,s,F(900,sz),0,sz*.36,INK,1);g.restore()}
+  brush(g,'CASOS DE DENGUE',F(900,fitFont('CASOS DE DENGUE',W-140,140)),CX,CY+420,INK,ex(P(u,1.2,.35)),'center',13);
+  T(g,'en Honduras, hasta la semana 43',F(700,50),CX,CY+520,INK,ex(P(u,1.5,.3)));
+  T(g,'Fuente: Sesal vía El Heraldo, 3 nov 2026',M(24),CX,H-150,INK,P(u,1.8,.3));
+  film(g,t,false);
+};
+
+/* ============ 06 — NIÑOS DE 3 A 15 AÑOS ============ */
+const KIDS=[[3,.48],[6,.6],[9,.72],[12,.84],[15,.96]];
+function kid(g,x,base,h,col){const hd=h*.13;g.fillStyle=rgb(col);g.beginPath();g.arc(x,base-h+hd,hd,0,TAU);g.fill();
+  g.beginPath();g.roundRect(x-h*.12,base-h+hd*2.1,h*.24,h*.45,h*.08);g.fill();g.fillRect(x-h*.1,base-h*.44,h*.08,h*.44);g.fillRect(x+h*.02,base-h*.44,h*.08,h*.44)}
+const s06=(g,t,u)=>{
+  fillAll(g,INK);
+  const base=H-330, x0=150;
+  // regla de estatura
+  g.strokeStyle=rgb(PAPER,.35);g.lineWidth=3;g.beginPath();g.moveTo(x0-60,base);g.lineTo(x0-60,base-900);g.stroke();
+  for(let k=0;k<=18;k++){const y=base-k*50;g.beginPath();g.moveTo(x0-60,y);g.lineTo(x0-(k%2?40:20),y);g.stroke()}
+  KIDS.forEach(([age,f],i)=>{const e=spr(P(u-1.0-i*.1,0,.5)),x=x0+60+i*175,h=900*f*e;if(e<=0)return;kid(g,x,base,h,ACC);
+    T(g,String(age),F(900,64),x,base+90,PAPER,P(u-1.5-i*.08,0,.2))});
+  g.fillStyle=rgb(PAPER,.4);g.fillRect(60,base,W-120,3);
+  brush(g,'LA MAYORÍA:',F(900,120),70,330,PAPER,ex(P(u,0,.3)),'left',14);
+  brush(g,'NIÑOS',F(900,fitFont('NIÑOS',W-140,300)),70,600,ACC,ex(P(u,.75,.3)),'left',15);
+  T(g,'de 3 a 15 años',F(800,90),70,720,PAPER,ex(P(u,1.45,.3)),'left');
+  tags(g,t,MUTE,'EDAD MÁS AFECTADA');film(g,t);
+};
+
+/* ============ 07 — CICLO: huevo → larva → pupa → zancudo ============ */
+const STG=['HUEVO','LARVA','PUPA','ZANCUDO'];
+const s07=(g,t,u)=>{
+  fillAll(g,PAPER);
+  const y=CY+120,xs=[170,400,640,880];
+  const lineP=eio(P(u,.1,2.0));g.strokeStyle=rgb(INK);g.lineWidth=6;g.beginPath();g.moveTo(xs[0],y);g.lineTo(lp(xs[0],xs[3],lineP),y);g.stroke();
+  STG.forEach((nm,i)=>{const a=spr(P(u-(.1+i*.6),0,.45));if(a<=0)return;g.save();g.translate(xs[i],y);g.scale(a,a);
+    g.fillStyle=rgb(i===3?ACC:INK);g.beginPath();g.arc(0,0,70,0,TAU);g.fill();g.restore();
+    g.save();g.translate(xs[i],y);g.scale(a*.8,a*.8);
+    if(i===0){g.fillStyle=rgb(PAPER);for(let k=0;k<5;k++){g.beginPath();g.ellipse(-28+k*14,0,5,12,0,0,TAU);g.fill()}}
+    if(i===1)larva(g,0,-36,.9,u,1);
+    if(i===2){g.fillStyle=rgb(PAPER);g.beginPath();g.arc(-6,-6,24,0,TAU);g.fill();g.beginPath();g.moveTo(10,10);g.quadraticCurveTo(30,40,10,50);g.lineWidth=8;g.strokeStyle=rgb(PAPER);g.stroke()}
+    if(i===3)mosquito(g,8,0,.6,u,INK);
+    g.restore();T(g,nm,F(800,40),xs[i],y+130,INK,a)});
+  T(g,'EN MENOS DE',F(900,110),CX,470,INK,ex(P(u,0,.2)));
+  const k=st(u-.4,.22,.9);if(u>.4){g.save();g.translate(CX,700);g.scale(k,k);g.rotate(-.04);T(g,'10 DÍAS',F(900,fitFont('10 DÍAS',W-160,280)),0,0,INK,1);g.restore()}
+  T(g,'un huevo se convierte en zancudo',F(700,52),CX,y+300,GRAY,ex(P(u,1.4,.3)));
+  tags(g,t,GRAY,'CICLO DE VIDA');film(g,t,false);
+};
+
+/* ============ 08 — SÍNTOMAS (estrobo) ============ */
+const SYM=[['FIEBRE',INK,ACC],['DOLOR DE','CABEZA',PAPER,INK],['DETRÁS DE','LOS OJOS',ACC,INK]];
+const s08=(g,t,u)=>{
+  const TT=[0,.85,1.7],k=TT.filter(x=>u>=x).length-1,uk=u-TT[k];
+  const [bg,fg]=k===0?[INK,ACC]:k===1?[PAPER,INK]:[ACC,INK];fillAll(g,bg);
+  const e=ex(P(uk,0,.14));g.save();g.translate(CX,CY-80);g.rotate((k%2?1:-1)*.05*(1-e));g.scale(1.25-.25*e,1.25-.25*e);
+  if(k===0){T(g,'FIEBRE',F(900,fitFont('FIEBRE',W-80,330)),0,110,fg,1)}
+  else{const a=SYM[k][0],b=SYM[k][1];T(g,a,F(900,fitFont(a,W-120,200)),0,-40,fg,1);T(g,b,F(900,fitFont(b,W-80,260)),0,200,fg,1)}
+  g.restore();
+  // íconos
+  if(k===0){const lv=ex(P(uk,.05,.6));g.save();g.translate(CX,CY+520);g.strokeStyle=rgb(PAPER);g.lineWidth=8;g.beginPath();g.roundRect(-30,-260,60,300,30);g.stroke();
+    g.fillStyle=rgb(ACC);g.beginPath();g.arc(0,70,50,0,TAU);g.fill();g.fillRect(-14,40-260*lv,28,260*lv);g.restore()}
+  if(k===1){const pul=1+.08*Math.sin(uk*20);for(let j=0;j<3;j++){g.strokeStyle=rgb(INK,.6-j*.18);g.lineWidth=6;g.beginPath();g.arc(CX,CY+500,(110+j*50)*pul,PI*1.15,PI*1.85);g.stroke()}
+    g.fillStyle=rgb(INK);g.beginPath();g.arc(CX,CY+560,90,0,TAU);g.fill()}
+  if(k===2){[-170,170].forEach(dx=>{g.fillStyle=rgb(INK);g.beginPath();g.ellipse(CX+dx,CY+500,120,62,0,0,TAU);g.fill();g.fillStyle=rgb(ACC);g.beginPath();g.arc(CX+dx,CY+500,34,0,TAU);g.fill()})}
+  T(g,'SÍNTOMAS · '+(k+1)+' / 3',M(30),CX,H-200,fg,.8);
+  tags(g,t,fg,'¿TENÉS ESTO?');film(g,t,bg!==PAPER);
+};
+
+/* ============ 09 — CENTRO DE SALUD / NO TE AUTOMEDIQUÉS ============ */
+const s09=(g,t,u)=>{
+  fillAll(g,PAPER);
+  const p=spr(P(u,0,.4)),pul=1+.04*Math.sin(u*8);g.save();g.translate(CX,CY-230);g.scale(p*pul,p*pul);g.fillStyle=rgb(INK);
+  g.fillRect(-60,-200,120,400);g.fillRect(-200,-60,400,120);g.restore();
+  brush(g,'ANDÁ AL CENTRO',F(900,fitFont('ANDÁ AL CENTRO',W-120,140)),CX,CY+170,INK,ex(P(u,.05,.3)),'center',17);
+  brush(g,'DE SALUD',F(900,fitFont('DE SALUD',W-120,200)),CX,CY+370,INK,ex(P(u,.3,.3)),'center',18);
+  stamp(g,u-1.25,'NO TE AUTOMEDIQUÉS',CX,CY+620,92,INK,ACC,-.05);
+  tags(g,t,GRAY,'QUÉ HACER');film(g,t,false);
+};
+
+/* ============ 10 — TAPÁ · LAVÁ · VOLTEÁ · TIRÁ ============ */
+const ACT=[['TAPÁ',.55],['LAVÁ',1.21],['VOLTEÁ',1.61],['TIRÁ',2.15]];
+function icon(g,i,x,y,u){g.save();g.translate(x,y);g.strokeStyle=rgb(INK);g.fillStyle=rgb(INK);g.lineWidth=12;g.lineCap='round';g.lineJoin='round';
+  if(i===0){g.strokeRect(-80,-40,160,140);const c=ex(P(u,0,.3));g.fillRect(-100,-80-(1-c)*80,200,26)}                       // barril + tapa que baja
+  if(i===1){g.strokeRect(-90,0,180,90);g.save();g.translate(Math.sin(u*14)*40,-40);g.fillRect(-60,-20,120,36);for(let k=0;k<6;k++)g.fillRect(-55+k*20,16,8,26);g.restore()} // cepillo
+  if(i===2){g.rotate(PI*ex(P(u,0,.4)));g.beginPath();g.moveTo(-80,-60);g.lineTo(80,-60);g.lineTo(60,70);g.lineTo(-60,70);g.closePath();g.stroke()}   // balde que se voltea
+  if(i===3){g.strokeRect(-70,0,140,110);g.fillRect(-90,-20,180,16);const d=ei(P(u,0,.35));g.save();g.translate(0,-160+d*170);g.rotate(d*2);g.strokeRect(-18,-50,36,100);g.restore()} // botella al basurero
+  g.restore()}
+const s10=(g,t,u)=>{
+  fillAll(g,ACC);
+  T(g,'CADA SEMANA',F(900,110),CX,260,INK,ex(P(u,0,.25)));
+  ACT.forEach(([w,t0],i)=>{const cx=i%2?W*.75:W*.25,cy=i<2?CY-280:CY+420,e=u-t0+.12;if(e<0){g.strokeStyle=rgb(INK,.25);g.lineWidth=4;g.setLineDash([14,12]);g.strokeRect(cx-220,cy-260,440,600);g.setLineDash([]);return}
+    const k=st(e,.2,.8);g.save();g.translate(cx,cy);g.scale(k,k);g.fillStyle=rgb(PAPER);g.fillRect(-220,-260,440,600);icon(g,i,0,-60,e);
+    T(g,w,F(900,fitFont(w,380,130)),0,250,INK,1);g.restore()});
+  tags(g,t,INK,'ELIMINÁ CRIADEROS');film(g,t,false);
+};
+
+/* ============ 11 — CIERRE: zancudo tachado ============ */
+const MOSQ=FX.sample(c=>{c.save();c.scale(.0185,.0185);c.lineWidth=7;c.lineCap='round';c.beginPath();c.ellipse(0,0,46,11,-.2,0,TAU);c.fill();c.beginPath();c.arc(-52,8,12,0,TAU);c.fill();
+  c.beginPath();c.moveTo(-60,12);c.lineTo(-102,30);c.stroke();c.beginPath();c.ellipse(0,-30,42,13,-.6,0,TAU);c.fill();c.beginPath();c.ellipse(14,-26,36,11,-.2,0,TAU);c.fill();
+  for(let k=0;k<3;k++){c.beginPath();c.moveTo(-10+k*20,6);c.lineTo(-30+k*30,60);c.lineTo(-40+k*34,96);c.stroke()}c.restore()},2200,51);
+const s11=(g,t,u)=>{
+  fillAll(g,INK);
+  {const a=spr(P(u,0,.45));if(a>0)mosquito(g,CX+60,CY-420+Math.sin(u*3)*10,3.6*a,u,PAPER)}
+  const x=eo(P(u,.75,.25));if(x>0){g.strokeStyle=rgb(ACC);g.lineWidth=30;g.lineCap='round';g.beginPath();g.moveTo(CX-330,CY-650);g.lineTo(lp(CX-330,CX+330,x),lp(CY-650,CY-110,x));g.stroke()}
+  brush(g,'SIN CRIADEROS,',F(900,fitFont('SIN CRIADEROS,',W-120,150)),CX,CY+220,PAPER,ex(P(u,0,.3)),'center',21);
+  brush(g,'NO HAY DENGUE.',F(900,fitFont('NO HAY DENGUE.',W-120,160)),CX,CY+420,ACC,ex(P(u,.75,.35)),'center',22);
+  T(g,'#HondurasSinDengue',M(54),CX,CY+560,PAPER,ex(P(u,1.4,.3)));
+  T(g,'Compartilo con tu familia.',F(600,44),CX,CY+660,MUTE,ex(P(u,1.8,.3)));
+  T(g,'Datos: Sesal vía El Heraldo (3 nov 2026)',M(22),CX,H-150,GRAY,P(u,2.0,.3));
+  tags(g,t,MUTE,'FIN');film(g,t);
+};
+
+const C=[0,1.49,2.75,4.01,5.63,9.71,12.55,15.35,18.35,20.75,23.39,27.3];   // cortes en segundos, sincronizados con la voz (vo/words.json + 0.3 s)
+K.start({duration:27.3, hud:{show:false},
+  fonts:[F(900,40),F(800,40),F(700,40),F(600,40),M(20)],
+  shots:[
+    [C[0],C[1],s01,{label:'01 PILA',bloom:.45}],
+    [C[1],C[2],s02,{label:'02 LLANTA',bloom:.45}],
+    [C[2],C[3],s03,{label:'03 BOTELLA',bloom:.5}],
+    [C[3],C[4],s04,{label:'04 NACE',bloom:.4,samples:14}],
+    [C[4],C[5],s05,{label:'05 CASOS',bloom:.12}],
+    [C[5],C[6],s06,{label:'06 NIÑOS',bloom:.5}],
+    [C[6],C[7],s07,{label:'07 CICLO',bloom:.08}],
+    [C[7],C[8],s08,{label:'08 SINTOMAS',bloom:.15}],
+    [C[8],C[9],s09,{label:'09 SALUD',bloom:.08}],
+    [C[9],C[10],s10,{label:'10 ACCIONES',bloom:.12}],
+    [C[10],C[11]+.01,s11,{label:'11 FIN',bloom:.55}],
+  ],
+  hits:[[0,1,0],[C[1],1,0],[C[2],1,8],[C[3],1,0],[C[4],1.3,18],[C[5],1,0],[C[6],1,0],[C[6]+.4,.7,8],
+    [C[7],1.2,14],[C[7]+.85,.8,8],[C[7]+1.7,.8,8],[C[8],1,0],[C[8]+1.25,.8,8],
+    [C[9],1,0],[C[9]+.55,.6,0],[C[9]+1.21,.6,0],[C[9]+1.61,.6,0],[C[9]+2.15,.6,0],[C[10],1.2,14]]});
+</script></body></html>

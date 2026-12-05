@@ -7,6 +7,7 @@ Cuatro piezas, cada una en un estilo visual distinto, listas para publicar. Abaj
 | 01 | **SPS: 1,100 toneladas** (denuncia) | Video vertical 9:16, 31 s, música + **voz en off continua en español latino** | Cortes rápidos al ritmo, textura de película, negro y naranja | Canvas + engine de *kinetic-cut-video* (tweenkit) |
 | 02 | **Honduras en datos: remesas** | Video vertical 9:16, 32 s, con música | Infografía editorial animada (barras, waffle, dona) | Remotion (React) |
 | 03 | **Empezá por tu cuadra** (motivación) | Video 4:5, 42 s, con música | Animación de monitos estilo póster | *stick-animation* (sticklore) |
+| 05 | **Sin criaderos, no hay dengue** (prevención) | Video vertical 9:16, 27 s, música + voz en off continua | Mismo estilo que el 01, con acento amarillo | Canvas + kinetic-cut + Kokoro |
 | 04 | **Lo que tenés que saber de la basura en SPS** | Carrusel 4:5, 5 imágenes | Periódico / editorial | HTML + Playwright |
 
 Los archivos finales están en `01-basura-sps/out.mp4`, `02-remesas/out.mp4`, `03-tu-cuadra/out.mp4` y `04-carrusel-sps/slide-1..5.png`.
@@ -22,6 +23,14 @@ Los archivos finales están en `01-basura-sps/out.mp4`, `02-remesas/out.mp4`, `0
 > #SPSLimpia #SanPedroSula #Honduras #Basura #MedioAmbiente
 
 **Gancho del primer comentario (fijado):** "¿Cuántos días lleva tu colonia sin que pase el camión? 👇"
+
+### 05 · Dengue (Reels / TikTok / Facebook)
+**Título:** Una pila destapada puede enfermar a tu familia
+> Casi 13 mil casos de dengue en Honduras este año, y la mayoría son niños de 3 a 15 años. 🦟
+> El zancudo nace en el agua estancada de tu casa. Cada semana: tapá, lavá, volteá y tirá.
+> Si tenés fiebre, dolor de cabeza o dolor detrás de los ojos, andá al centro de salud. No te automediqués.
+> 📌 Datos: Secretaría de Salud vía El Heraldo (3 nov 2026).
+> #HondurasSinDengue #Dengue #Honduras #Salud #Prevención
 
 ### 02 · Remesas (Reels / TikTok / Facebook)
 > En 2025 entraron a Honduras más de $12 mil millones en remesas. 💸 Más del doble que en 2020.
@@ -44,6 +53,7 @@ Los archivos finales están en `01-basura-sps/out.mp4`, `02-remesas/out.mp4`, `0
 ---
 
 ## Fuentes de los datos
+- Dengue 2026: 12,995 casos hasta la semana 43, sobre todo niños de 3 a 15 años; síntomas y eliminación de criaderos: [El Heraldo, 3 nov 2026](https://www.elheraldo.hn/honduras/salud-registra-casi-13-000-casos-dengue-en-lo-que-va-del-2026-honduras-DH32532089)
 - 1,100 t/día, 4 ríos tapados, riesgos de inundación y salud: [La Prensa, 7 ago 2026](https://www.laprensa.hn/sanpedro/basura-rios-san-pedro-sula-riesgo-inundaciones-JH31630889)
 - "Más de una semana" sin recolección (La Unión, La Paz, Satélite): [La Prensa, 2 jul 2026](https://www.laprensa.hn/sanpedro/basura-invade-calles-mercados-colonias-san-pedro-sula-GI31283995)
 - Remesas 2025, $12,212 millones y +25.3 % (cifra del BCH de enero 2026): [Revista E&N](https://www.revistaeyn.com/finanzas/remesas-a-honduras-en-2025-totalizaron-us-12212-millones-un-253-mas-GH28942242), [La Tribuna](https://www.latribuna.hn/2026/01/06/ingreso-de-remesas-en-2025-ascendio-a-12211-millones/)
