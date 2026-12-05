@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>¿Por qué las vías del tren tienen piedras?</title>
+<style>
+@font-face { font-family: Kalam; src: url(fonts/Kalam-Bold.ttf); font-weight: 700; }
+@font-face { font-family: Nunito; src: url(fonts/Nunito.ttf); font-weight: 200 1000; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #fff; }
+#stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+svg { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+#subs { position: absolute; left: 0; right: 0; top: 1610px; display: flex; justify-content: center; }
+#pill { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 14px; max-width: 960px; padding: 14px 34px 18px;
+  font-family: Nunito; font-weight: 1000; font-size: 66px; line-height: 1.12; color: #1d1d1f; text-transform: uppercase; }
+#pill span { display: inline-block; padding: 0 8px; border-radius: 10px; }
+#pill span.on { background: #FFD43B; transform: rotate(-1.5deg) scale(1.06); }
+#pill span.fut { color: rgba(29,29,31,.30); }
+</style>
+</head>
+<body>
+<div id="stage">
+  <svg id="sv" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="n"/>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <radialGradient id="board" cx=".5" cy=".45" r=".75"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#ECEEF0"/></radialGradient>
+      <filter id="smudge"><feGaussianBlur stdDeviation="40"/></filter>
+      <filter id="hs"><feDropShadow dx="-10" dy="14" stdDeviation="12" flood-color="#000" flood-opacity=".22"/></filter>
+    </defs>
+    <rect width="1080" height="1920" fill="url(#board)"/>
+    <g id="cam"><g id="smudges"></g><g id="world" filter="url(#rough)"></g></g>
+    <g id="hand" filter="url(#hs)"></g>
+  </svg>
+  <div id="subs"><div id="pill"></div></div>
+</div>
+<script src="../pizarra/motor.js"></script>
+<script>
+/* ---------- dibujos de este video ---------- */
+function stones(x0, x1, yTop, yBot, seed, n = 40, rMin = 16, rMax = 30, shape = 'mound') {
+  const q = rnd(seed); let s = '';
+  for (let i = 0; i < n; i++) {
+    const y = yTop + q() * (yBot - yTop), k = (y - yTop) / (yBot - yTop);
+    const inset = shape === 'mound' ? (1 - k) * 110 : 0;
+    const x = x0 + inset + q() * (x1 - x0 - 2 * inset);
+    s += `<path d="${stonePoly(x, y, rMin + q() * (rMax - rMin), seed * 100 + i)}" fill="${q() < .5 ? K.stone : '#CED4DA'}" stroke="${K.ink}" stroke-width="4"/>`;
+  }
+  return s;
+}
+function train(x, y, sc = 1) {
+  // locomotora de perfil, ruedas sobre y
+  return `<g transform="translate(${x} ${y}) scale(${sc})">
+    ${st('M-330 -40 L -330 -210 L -170 -210 L -170 -300 L 40 -300 L 40 -210 L 300 -210 Q 340 -210 340 -170 L 340 -40 Z', K.red)}
+    ${st('M-150 -280 H 20 V -220 H -150 Z', '#D0EBFF', 6)}
+    ${st('M-310 -190 H -190 M-310 -150 H 320 M-310 -110 H 320', null, 6)}
+    ${st('M60 -190 H 140 V -140 H 60 Z M170 -190 H 250 V -140 H 170 Z', K.yellow, 6)}
+    ${st('M340 -60 L 400 -20 L 340 -20', K.steelD, 6)}
+    ${st('M-280 -300 V -340 H -230 V -300', K.steelD, 6)}
+    ${circ(-250, -20, 34, K.steelD, 6)}${circ(-160, -20, 34, K.steelD, 6)}${circ(150, -20, 34, K.steelD, 6)}${circ(240, -20, 34, K.steelD, 6)}
+    ${st('M-250 -20 L 240 -20', null, 6)}</g>`;
+}
+function bigQ(x, y, rot, c = K.red) { return tx(x, y, '?', 120, c, 'middle', rot); }
+
+window.SCENES = {
+  hook: s => [
+    { kind: 'pop', at: -.6, dur: .25, svg: tx(540, 180, '¿Por qué las vías del tren', 74) },
+    { kind: 'pop', at: -.5, dur: .3, svg: tx(540, 300, 'tienen PIEDRAS?', 112, K.red) },
+    { kind: 'draw', at: .15, dur: 1.5, svg: train(520, 780, 1.05) },
+    { kind: 'draw', at: 1.3, dur: .5, svg: st('M40 800 H 1040', null, 12) },
+    { kind: 'pop', at: 1.6, dur: .5, svg: stones(60, 1020, 830, 1000, 3, 70) },
+    { kind: 'draw', at: 1.9, dur: .3, svg: st('M40 1010 H 1040', null, 6) },
+    { kind: 'pop', at: W(s, /^descarrila/, 0, -.2), dur: .4, svg: `<g class="wob">${bigQ(170, 1180, -14)}${bigQ(540, 1210, 6, K.orange)}${bigQ(900, 1180, 16)}</g>`,
+      update: (ig, t) => { const g = ig.querySelector('.wob'); g && g.setAttribute('transform', `translate(0 ${8 * Math.sin(t * 6)})`); } },
+    { kind: 'text', at: W(s, /^adorno/, 0, -.3), dur: .6, svg: tx(540, 1320, '¿de adorno? ✗', 70, K.ink) },
+  ],
+  nombre: s => [
+    { kind: 'text', at: 0, dur: .7, svg: tx(540, 330, 'BALASTO', 170, K.navy) },
+    { kind: 'draw', at: .5, dur: .5, svg: arrow(540, 380, 540, 560, K.navy, 0, 9) },
+    { kind: 'pop', at: .8, dur: .5, svg: stones(180, 900, 640, 860, 7, 26, 34, 58, 'flat') },
+    { kind: 'text', at: W(s, /^cuatro/, 0, -.2), dur: .6, svg: tx(540, 1020, '4 trabajos', 96, K.red) },
+    { kind: 'pop', at: W(s, /^cuatro/, 0, .3), dur: .4, svg: badge(240, 1150, '1') + badge(440, 1150, '2', K.orange) + badge(640, 1150, '3', K.navy) + badge(840, 1150, '4', K.green) },
+  ],
+  peso: s => {
+    const tT = W(s, /^toneladas/, 0, -.6), tR = W(s, /^riel/, 0, -.3), tP = W(s, /^piedras/, 0, -.4), tH = W(s, /^hunda/, 0, -.3);
+    let fan = ''; for (let i = -3; i <= 3; i++) fan += arrow(540 + i * 14, 820, 540 + i * 120, 1080, K.red, 0, 6);
+    return [
+      { kind: 'pop', at: 0, dur: .4, svg: badge(205, 172, '1') },
+      { kind: 'text', at: .1, dur: .7, svg: tx(610, 192, 'Reparten el peso', 66, K.ink) },
+      { kind: 'draw', at: tT, dur: .7, svg: st('M380 260 H 700 L 740 400 H 340 Z', K.steelD) },
+      { kind: 'text', at: tT + .5, dur: .6, svg: tx(540, 360, 'MILES DE TON', 46, '#fff') },
+      { kind: 'draw', at: tT + .8, dur: .4, svg: arrow(540, 410, 540, 540, K.red, 0, 10) },
+      { kind: 'draw', at: tR, dur: .8, svg: st('M500 560 H 580 V 580 H 555 V 650 H 590 V 670 H 490 V 650 H 525 V 580 H 500 Z', K.steel) + tx(610, 585, 'riel', 50, K.ink, 'start') },
+      { kind: 'draw', at: tR + .6, dur: .8, svg: rect(250, 672, 580, 60, K.wood) + tx(830, 650, 'durmiente', 42, K.ink, 'end') },
+      { kind: 'pop', at: tP, dur: .5, svg: stones(130, 950, 760, 1060, 11, 60) },
+      { kind: 'draw', at: tP + .3, dur: 1.0, svg: fan },
+      { kind: 'draw', at: tH, dur: .5, svg: st('M60 1080 H 1020', null, 8, col(K.brown)) },
+      { kind: 'text', at: tH + .2, dur: .7, svg: tx(540, 1170, 'el suelo no se hunde ✓', 62, K.green) },
+    ];
+  },
+  agua: s => {
+    const tT = W(s, /^tierra/, 0, -.3);
+    const rain = (x0, x1, seed) => ({ kind: 'anim', at: .6, svg: '<g></g>', update: (ig, t, lt) => {
+      if (lt < 0) { ig.innerHTML = ''; return; } const q = rnd(seed); let o = '';
+      for (let i = 0; i < 14; i++) { const u = (lt * (.7 + q() * .5) + q()) % 1, x = x0 + q() * (x1 - x0), y = 300 + u * 820;
+        o += `<path d="M${x} ${y} q -12 22 0 30 q 12 -8 0 -30 Z" fill="${K.blue}" stroke="${K.ink}" stroke-width="3" opacity="${y > 1060 ? 0 : 1}"/>`; }
+      ig.innerHTML = o; } });
+    return [
+      { kind: 'pop', at: 0, dur: .4, svg: badge(205, 172, '2', K.orange) },
+      { kind: 'text', at: .1, dur: .8, svg: tx(610, 192, 'Dejan pasar el agua', 62, K.ink) },
+      { kind: 'draw', at: .3, dur: .8, svg: st('M120 300 Q 180 240 250 280 Q 300 230 360 280 Q 430 270 420 330 H 130 Q 90 320 120 300 Z', '#E9ECEF') },
+      rain(150, 420, 5),
+      { kind: 'pop', at: .6, dur: .4, svg: stones(80, 500, 700, 1000, 17, 34) },
+      { kind: 'draw', at: 1.4, dur: .6, svg: arrow(290, 1010, 290, 1130, K.blue, 0, 8) },
+      { kind: 'pop', at: 2.0, dur: .4, svg: check(290, 1210, 1.5) },
+      { kind: 'draw', at: tT, dur: .9, svg: st('M580 1000 Q 600 760 800 740 Q 1000 760 1010 1000 Z', '#8D5524') },
+      { kind: 'draw', at: tT + .7, dur: .6, svg: st('M620 760 L 980 830 L 975 870 L 615 800 Z', K.wood) },
+      { kind: 'text', at: tT + .5, dur: .6, svg: tx(800, 1080, 'lodo', 70, K.brown) },
+      { kind: 'pop', at: W(s, /^hundiria/, 0, -.2), dur: .4, svg: cross(800, 1200, 1.6) },
+    ];
+  },
+  calor: s => {
+    const tC = W(s, /^calor/, 0, -.3), tT = W(s, /^torceria/, 0, -.5);
+    let ladder = ''; for (let i = 0; i < 7; i++) ladder += rect(170 + i * 110, 520, 50, 230, K.wood, 6);
+    return [
+      { kind: 'pop', at: 0, dur: .4, svg: badge(205, 172, '3', K.navy) },
+      { kind: 'text', at: .1, dur: .8, svg: tx(610, 192, 'Amarran durmientes', 62, K.ink) },
+      { kind: 'draw', at: .4, dur: 1.2, svg: ladder },
+      { kind: 'draw', at: 1.3, dur: .6, svg: st('M120 580 H 960 M120 690 H 960', null, 12, col(K.steelD)) },
+      { kind: 'pop', at: 1.8, dur: .4, svg: stones(110, 970, 480, 800, 23, 46, 12, 20, 'flat') },
+      { kind: 'draw', at: tC, dur: .7, svg: circ(200, 960, 70, K.yellow) + st('M200 860 V 830 M200 1060 V 1090 M100 960 H 70 M300 960 H 330 M130 890 L 110 870 M270 890 L 290 870 M130 1030 L 110 1050 M270 1030 L 290 1050', null, 7, col(K.orange)) },
+      { kind: 'draw', at: tC + .4, dur: .7, svg: st('M420 860 V 1040', null, 30, col(K.red)) + circ(420, 1070, 34, K.red) + st('M402 860 V 1040 M438 860 V 1040', null, 5) },
+      { kind: 'draw', at: tT, dur: 1.0, svg: st('M520 920 H 640 Q 700 920 720 980 Q 740 1050 800 1050 H 990', null, 14, col(K.red)) },
+      { kind: 'pop', at: tT + .8, dur: .4, svg: cross(880, 940, 1.3) },
+      { kind: 'text', at: tT + .6, dur: .6, svg: tx(760, 1180, 'sin piedras', 62, K.red) },
+    ];
+  },
+  hierba: s => {
+    const tV = W(s, /^vibracion/, 0, -.3);
+    return [
+      { kind: 'pop', at: 0, dur: .4, svg: badge(205, 172, '4', K.green) },
+      { kind: 'text', at: .1, dur: .8, svg: tx(610, 192, 'Sin hierba, sin ruido', 60, K.ink) },
+      { kind: 'draw', at: .3, dur: 1.0, svg: st('M300 720 V 520 M300 600 Q 220 560 200 480 Q 280 500 300 580 M300 560 Q 380 500 420 440 Q 400 530 300 560', K.lime, 8) },
+      { kind: 'pop', at: 1.2, dur: .4, svg: cross(300, 600, 3) },
+      { kind: 'draw', at: tV, dur: .8, svg: circ(780, 640, 70, K.steelD) + st('M870 560 Q 900 640 870 720 M920 520 Q 960 640 920 760 M970 480 Q 1020 640 970 800', null, 7, col(K.orange)) },
+      { kind: 'text', at: tV + .7, dur: .6, svg: tx(780, 880, 'shhh…', 80, K.navy) },
+      { kind: 'pop', at: .9, dur: .4, svg: stones(80, 1000, 960, 1120, 29, 40) },
+    ];
+  },
+  forma: s => {
+    const tP = W(s, /^traban/, 0, -.5), tR = W(s, /^redondas/, 1, -.3);
+    let ang = ''; const q = rnd(31);
+    for (let i = 0; i < 9; i++) { const cx = 160 + (i % 3) * 110 + q() * 20, cy = 560 + Math.floor(i / 3) * 100;
+      ang += `<path d="${stonePoly(cx, cy, 62, 500 + i)}" fill="${i % 2 ? K.stone : '#CED4DA'}" stroke="${K.ink}" stroke-width="5"/>`; }
+    return [
+      { kind: 'text', at: 0, dur: 1.0, svg: tx(540, 190, '¿Picos o redondas?', 96, K.ink) },
+      { kind: 'pop', at: .8, dur: .5, svg: ang },
+      { kind: 'text', at: tP, dur: .6, svg: tx(270, 920, 'se traban', 70, K.green) },
+      { kind: 'pop', at: tP + .5, dur: .4, svg: check(270, 1030, 1.6) },
+      { kind: 'draw', at: tR - .2, dur: .5, svg: st('M600 820 L 1000 960', null, 8) },
+      { kind: 'anim', at: tR, svg: '<g></g>', update: (ig, t, lt) => {
+          if (lt < 0) { ig.innerHTML = ''; return; } let o = '';
+          for (let i = 0; i < 4; i++) { const u = ((lt * .5 + i * .25) % 1), x = 620 + u * 360, y = 790 + u * 126;
+            o += `<g transform="translate(${x} ${y - 8}) rotate(${u * 720})"><circle r="36" fill="${K.stone}" stroke="${K.ink}" stroke-width="5"/><path d="M-20 -10 Q 0 -24 18 -12" stroke="#fff" stroke-width="5" fill="none"/></g>`; }
+          ig.innerHTML = o; } },
+      { kind: 'text', at: tR + .3, dur: .6, svg: tx(800, 1100, '¡ruedan!', 70, K.red) },
+      { kind: 'pop', at: tR + .9, dur: .4, svg: cross(800, 1200, 1.4) },
+    ];
+  },
+  maquina: s => {
+    const tB = W(s, /^bateadora/, 0, -.6), tN = W(s, /^nivelada/, 0, -.4);
+    return [
+      { kind: 'draw', at: .2, dur: 1.4, svg: st('M160 760 V 520 H 420 V 440 H 640 V 520 H 920 V 760 Z', K.yellow) + st('M440 460 H 620 V 510 H 440 Z', '#D0EBFF', 6)
+          + circ(250, 780, 40, K.steelD, 6) + circ(830, 780, 40, K.steelD, 6) + st('M60 822 H 1020', null, 12) },
+      { kind: 'text', at: tB, dur: .8, svg: tx(540, 380, 'BATEADORA', 110, K.orange) },
+      { kind: 'pop', at: .9, dur: .4, svg: stones(60, 1020, 840, 1010, 37, 64) },
+      { kind: 'anim', at: tB, svg: '<g></g>', update: (ig, t, lt) => {
+          if (lt < 0) { ig.innerHTML = ''; return; } let o = '';
+          for (let i = 0; i < 4; i++) { const x = 420 + i * 80, dy = 30 * Math.sin(t * 30 + i), dx = 6 * Math.sin(t * 47 + i);
+            o += `<path d="M${x + dx} 760 V ${880 + dy}" stroke="${K.ink}" stroke-width="16" stroke-linecap="round"/><path d="M${x + dx} 760 V ${880 + dy}" stroke="${K.steelD}" stroke-width="8" stroke-linecap="round"/>`; }
+          o += `<path d="M380 ${960 + 6 * Math.sin(t * 25)} q 20 -14 40 0 t 40 0 t 40 0 t 40 0 t 40 0 t 40 0 t 40 0" stroke="${K.orange}" stroke-width="6" fill="none"/>`;
+          ig.innerHTML = o; } },
+      { kind: 'draw', at: tN, dur: .6, svg: st('M100 1120 H 980', null, 8, col(K.green)) + st('M500 1095 H 580 V 1145 H 500 Z', null, 6, col(K.green)) },
+      { kind: 'pop', at: tN + .5, dur: .4, svg: check(540, 1230, 1.6) },
+    ];
+  },
+  cta: s => [
+    { kind: 'text', at: 0, dur: 1.0, svg: tx(540, 260, '¿Qué te explico', 104, K.ink) },
+    { kind: 'text', at: .8, dur: .8, svg: tx(540, 400, 'mañana?', 130, K.red) },
+    { kind: 'draw', at: 1.5, dur: 1.2, svg: train(540, 860, .75) + st('M120 880 H 960', null, 10) },
+    { kind: 'draw', at: W(s, /^comentarios/, 0, -.6), dur: .7, svg: arrow(540, 980, 540, 1250, K.red, 0, 12) },
+    { kind: 'text', at: W(s, /^comentarios/, 0, -.2), dur: .7, svg: tx(540, 1360, 'comentarios', 80, K.navy) },
+  ],
+};
+</script>
+</body>
+</html>

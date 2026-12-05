@@ -1,0 +1,26 @@
+{
+  "titulo": "¿Por qué las vías del tren tienen PIEDRAS?",
+  "voz": "en-US-BrianMultilingualNeural",
+  "rate": "+8%",
+  "pitch": "+0Hz",
+  "escenas": [
+    {"id": "hook", "tipo": "hook",
+     "texto": "Si quitas estas piedras de las vías, el tren se descarrila. Y no, no están ahí de adorno."},
+    {"id": "nombre", "tipo": "nombre",
+     "texto": "Se llaman balasto, y hacen cuatro trabajos que casi nadie conoce."},
+    {"id": "peso", "tipo": "peso",
+     "texto": "Uno: reparten el peso. Un tren de carga puede pesar miles de toneladas. El riel pasa ese peso a los durmientes, y las piedras lo reparten en el suelo para que la vía no se hunda."},
+    {"id": "agua", "tipo": "agua",
+     "texto": "Dos: dejan pasar el agua. Si debajo hubiera tierra, con la lluvia se haría lodo, y la vía se hundiría."},
+    {"id": "calor", "tipo": "calor",
+     "texto": "Tres: amarran los durmientes. Con el calor, el riel de acero se estira, y sin piedras que lo sujeten, se torcería."},
+    {"id": "hierba", "tipo": "hierba",
+     "texto": "Cuatro: no dejan crecer la hierba, y absorben la vibración y el ruido."},
+    {"id": "forma", "tipo": "forma",
+     "texto": "¿Y por qué tienen picos y no son redondas? Porque las de picos se traban entre sí. Las redondas rodarían como canicas."},
+    {"id": "maquina", "tipo": "maquina",
+     "texto": "Y cuando se aflojan, pasa una máquina llamada bateadora, que las vibra y deja la vía nivelada otra vez."},
+    {"id": "cta", "tipo": "cta",
+     "texto": "¿Qué otra cosa que ves todos los días quieres que te explique? Te leo en los comentarios."}
+  ]
+}
