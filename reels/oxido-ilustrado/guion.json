@@ -1,0 +1,26 @@
+{
+  "titulo": "Las pinzas del abuelo: ¿Coca-Cola o vinagre para el óxido?",
+  "voz": "en-US-BrianMultilingualNeural",
+  "rate": "+2%",
+  "pitch": "+0Hz",
+  "escenas": [
+    {"id": "hook", "tipo": "hook", "titulo": "¿La Coca-Cola quita el óxido?",
+     "texto": "Estas pinzas eran de mi abuelo. Llevan años oxidadas, y nunca quise tirarlas."},
+    {"id": "abuelo", "tipo": "abuelo", "titulo": "",
+     "texto": "Con ellas arregló media casa: la llave del agua, la cerca, mi primera bicicleta."},
+    {"id": "vasos", "tipo": "vasos", "titulo": "Coca-Cola vs. vinagre",
+     "texto": "Dicen que la Coca-Cola las deja como nuevas. ¿Será cierto? Pongamos una en Coca, y otra en vinagre blanco."},
+    {"id": "espera", "tipo": "espera", "titulo": "24 horas después",
+     "texto": "Y las dejamos reposar veinticuatro horas."},
+    {"id": "ciencia", "tipo": "ciencia", "titulo": "¿Por qué funciona?",
+     "texto": "El óxido se disuelve con ácido. La Coca tiene ácido fosfórico, y el vinagre, ácido acético. Los dos van comiéndose el óxido poco a poco."},
+    {"id": "tallar", "tipo": "tallar", "titulo": "Se tallan con papel aluminio",
+     "texto": "Al sacarlas, se tallan con una bolita de papel aluminio. La de Coca suelta algo de óxido, pero queda manchada. La del vinagre sale mucho más limpia."},
+    {"id": "ganador", "tipo": "ganador", "titulo": "Gana el vinagre",
+     "texto": "Gana el vinagre: limpia más, cuesta menos y no deja la herramienta pegajosa."},
+    {"id": "aceite", "tipo": "aceite", "titulo": "El paso que casi nadie hace",
+     "texto": "Y el paso que casi nadie hace: enjuágalas, sécalas bien, y ponles unas gotas de aceite para que no se vuelvan a oxidar."},
+    {"id": "cierre", "tipo": "cierre", "titulo": "",
+     "texto": "Ahora las pinzas de mi abuelo vuelven a trabajar. ¿Qué truco quieres que pruebe después? Te leo en los comentarios."}
+  ]
+}
