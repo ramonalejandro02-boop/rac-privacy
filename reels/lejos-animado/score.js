@@ -19,14 +19,14 @@
   // [inicio escena, fin escena, inicio habla, fin habla] de cada frase
   const SEG = [[0.0, 5.4, 0.15, 4.7], [5.4, 10.24, 5.7, 9.54], [10.24, 14.19, 10.54, 13.49], [14.19, 19.46, 14.49, 18.76], [19.46, 29.96, 19.76, 29.26], [29.96, 35.55, 30.26, 33.25]];
   const LINES = [
-    'Esto es para ti, que sientes que le fallaste a Dios, y crees que ya no tienes perdón.',
-    'Que te avergüenza orar, porque piensas que Él está cansado de ti.',
-    'Y cargas con tu pasado como una sombra que no se va.',
-    'Pero Dios no te mira con enojo. Te espera con los brazos abiertos.',
-    '1 Juan 1:9: Si confesamos nuestros pecados, él es fiel y justo para perdonar nuestros pecados, y limpiarnos de toda maldad.',
-    'Regresa a casa. Para Dios, nunca es demasiado tarde.',
+    'Esto es para ti, que estás lejos de tu tierra y de tu familia.',
+    'Que hablas con ellos por una pantalla, y después el silencio pesa.',
+    'Que trabajas duro en un lugar donde a veces nadie sabe tu nombre.',
+    'Pero Dios sí sabe tu nombre, y te ha acompañado en cada paso del camino.',
+    'Josué 1:9: Mira que te mando que te esfuerces y seas valiente; no temas ni desmayes, porque Jehová tu Dios estará contigo en dondequiera que vayas.',
+    'Donde estés, no estás solo. Dios cuida de ti, y también de los tuyos.',
   ];
-  const KEY = /^(fallaste|perdón|avergüenza|cansado|pasado|sombra|Dios|brazos|abiertos|perdonar|casa|tarde)/i;
+  const KEY = /^(lejos|familia|pantalla|silencio|nombre|Dios|camino|valiente|contigo|solo|tuyos)/i;
 
   // palabras con tiempos estimados (por longitud, con pausa en la puntuación) -> subtítulos en frases cortas
   const subtitles = [];
