@@ -29,7 +29,7 @@ PAUSA = 0.12          # aire entre frases (sin silencios largos)
 INICIO = 0.05
 MULETILLAS = {"eh", "ehh", "em", "mm", "mmm", "este", "ah", "ahh", "ajá", "aja", "osea", "eeh", "hmm"}
 HUECO = (90, 470, 900, 1000)   # dónde va el clip real dentro de la escena "clip" (x, y, ancho, alto)
-PANEL_Y = 750                  # formato split: el creador arriba (0..PANEL_Y), escena/clip abajo
+PANEL_Y = 600                  # formato split: el creador arriba (0..PANEL_Y), escena/clip abajo
 
 
 def poner_creador(video, salida, escenas, titulo, catalogo):

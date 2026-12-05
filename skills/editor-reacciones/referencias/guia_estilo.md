@@ -77,3 +77,5 @@
   unión, y abajo la animación y los clips reales a pantalla completa. Los primeros ~5 s siempre son un clip de la casa.
 - **Más casa, menos dibujo** (regla del creador, 5 dic): las escenas animadas son puentes de UNA frase (2–4 s);
   los clips reales ocupan ~2/3 del video. Encadenar varios momentos virales recientes, no uno solo.
+- **Creador más chico** (5 dic): franja del creador 0–600 px (31 %); la casa ocupa el resto. Motion/animación
+  máx. ~2 s por escena (frase de 4–6 palabras); ~75 % del video son clips de la casa.

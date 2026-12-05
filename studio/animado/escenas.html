@@ -309,8 +309,8 @@ const ESC={
     const s=eb(u*2.2), sp=DATA&&DATA.split, cy=sp?760:960, ty=sp?1150:1390;
     r+=`<g transform="translate(540,${cy}) scale(${s})"><circle r="250" fill="${TEMA.acento}" filter="url(#glow)"/>
       <text x="0" y="110" font-family="Anton" font-size="380" fill="#fff" text-anchor="middle">?</text></g>`;
-    r+=`<text x="540" y="${ty}" font-family="Anton" font-size="120" fill="#fff" text-anchor="middle" opacity="${cl(u*2-.4)}">${esc(e.marca1||'CHISMOTECA')}</text>`;
-    r+=`<text x="540" y="${ty+120}" font-family="Anton" font-size="120" fill="${TEMA.oro}" text-anchor="middle" opacity="${cl(u*2-.6)}">${esc(e.marca2||'CATRACHA')}</text>`;
+    r+=`<text x="540" y="${ty}" font-family="Anton" font-size="120" fill="#fff" text-anchor="middle" opacity="${cl(u*5)}">${esc(e.marca1||'CHISMOTECA')}</text>`;
+    r+=`<text x="540" y="${ty+120}" font-family="Anton" font-size="120" fill="${TEMA.oro}" text-anchor="middle" opacity="${cl(u*5-.3)}">${esc(e.marca2||'CATRACHA')}</text>`;
     return r;
   }
 };
