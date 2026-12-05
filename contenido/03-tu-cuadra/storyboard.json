@@ -1,0 +1,105 @@
+{
+  "title": "Empezá por tu cuadra",
+  "style": "poster",
+  "style_overrides": { "accent": "#0A6FD6", "accent2": "#F0A830" },
+  "scenes": [
+    {
+      "id": "problema", "duration": 6.5, "title": "Mi cuadra",
+      "caption": "Todos los días pasamos frente a la misma basura… y pensamos: «¿y yo qué puedo hacer?»",
+      "actors": [
+        { "id": "ana", "x": 160, "pose": "walk",
+          "keys": [ { "at": 0.2, "x": 520, "pose": "stand" },
+                    { "at": 2.2, "pose": "sad", "expression": "sad" },
+                    { "at": 3.6, "pose": "shrug", "expression": "thinking", "say": "¿Y yo qué?" } ] }
+      ],
+      "props": [
+        { "type": "icon", "name": "house", "x": 1100, "y": 470, "size": 200, "color": "muted", "appear": 0 },
+        { "type": "path", "d": "M10,90 Q5,40 30,30 L35,15 L45,15 L50,30 Q80,40 75,90 Z", "x": 800, "size": 110, "fill": "ink", "label": "basura", "appear": 0.6 },
+        { "type": "path", "d": "M10,90 Q5,40 30,30 L35,15 L45,15 L50,30 Q80,40 75,90 Z", "x": 900, "size": 90, "fill": "ink", "appear": 0.9 },
+        { "type": "path", "d": "M10,90 Q5,40 30,30 L35,15 L45,15 L50,30 Q80,40 75,90 Z", "x": 860, "y": 470, "size": 80, "fill": "ink", "appear": 1.2 },
+        { "type": "icon", "name": "warning", "x": 850, "y": 330, "size": 70, "color": "accent2", "appear": 2.0, "float": 6 }
+      ]
+    },
+    {
+      "id": "una-bolsa", "duration": 7, "title": "Una sola bolsa",
+      "caption": "Un día, alguien decide no esperar más y recoge una sola bolsa.",
+      "actors": [
+        { "id": "ana", "x": 520, "pose": "think", "expression": "thinking",
+          "keys": [ { "at": 1.0, "x": 760, "pose": "carry", "expression": "happy" },
+                    { "at": 2.4, "x": 300, "walk_as": "carry", "pose": "carry" },
+                    { "at": 4.7, "pose": "confident", "expression": "happy", "say": "¡Una menos!" } ] }
+      ],
+      "props": [
+        { "type": "box", "x": 200, "w": 110, "h": 140, "label": "basurero", "fill": "accent", "appear": 0.2 },
+        { "type": "path", "d": "M10,90 Q5,40 30,30 L35,15 L45,15 L50,30 Q80,40 75,90 Z", "x": 800, "size": 110, "fill": "ink", "disappear": 1.6 },
+        { "type": "path", "d": "M10,90 Q5,40 30,30 L35,15 L45,15 L50,30 Q80,40 75,90 Z", "x": 0, "size": 80, "fill": "ink", "held_by": "ana", "appear": 1.6, "enter": "none", "disappear": 4.6 },
+        { "type": "path", "d": "M10,90 Q5,40 30,30 L35,15 L45,15 L50,30 Q80,40 75,90 Z", "x": 900, "size": 90, "fill": "ink" },
+        { "type": "path", "d": "M10,90 Q5,40 30,30 L35,15 L45,15 L50,30 Q80,40 75,90 Z", "x": 980, "size": 80, "fill": "ink" },
+        { "type": "icon", "name": "check", "x": 200, "y": 340, "size": 80, "color": "accent2", "appear": 4.7 }
+      ]
+    },
+    {
+      "id": "vecina", "duration": 7, "title": "Alguien te ve",
+      "caption": "Al día siguiente, una vecina lo ve… y se suma.",
+      "actors": [
+        { "id": "ana", "x": 420, "pose": "carry", "expression": "happy",
+          "keys": [ { "at": 3.6, "pose": "wave", "say": "¡Dale!" }, { "at": 5.4, "pose": "cheer" } ] },
+        { "id": "luis", "x": 1180, "face": "left", "color": "accent2",
+          "keys": [ { "at": 0.6, "x": 760, "pose": "explain", "expression": "happy", "face": "left" },
+                    { "at": 2.6, "say": "¿Te ayudo?" },
+                    { "at": 4.6, "pose": "carry" } ] }
+      ],
+      "props": [
+        { "type": "path", "d": "M10,90 Q5,40 30,30 L35,15 L45,15 L50,30 Q80,40 75,90 Z", "x": 0, "size": 80, "fill": "ink", "held_by": "ana" },
+        { "type": "path", "d": "M10,90 Q5,40 30,30 L35,15 L45,15 L50,30 Q80,40 75,90 Z", "x": 0, "size": 80, "fill": "ink", "held_by": "luis", "appear": 4.7 },
+        { "type": "icon", "name": "heart", "x": 590, "y": 220, "size": 80, "color": "accent", "appear": 5.4 }
+      ]
+    },
+    {
+      "id": "bola-de-nieve", "duration": 7.5, "title": "Así crece",
+      "caption": "Una persona se vuelve dos. Dos se vuelven diez. Así empiezan los cambios de verdad.",
+      "actors": [
+        { "x": 200, "pose": "point", "expression": "happy" }
+      ],
+      "props": [
+        { "type": "bar", "x": 480, "h": 30, "label": "Día 1", "value": "1", "appear": 0.5 },
+        { "type": "bar", "x": 640, "h": 60, "label": "Día 2", "value": "2", "appear": 1.3 },
+        { "type": "bar", "x": 800, "h": 150, "label": "Semana 1", "value": "10", "appear": 2.1 },
+        { "type": "bar", "x": 960, "h": 300, "label": "Mes 1", "value": "¿30?", "appear": 2.9, "color": "accent2" },
+        { "type": "arrow", "x": 450, "y": 520, "x2": 1000, "y2": 230, "bend": -60, "appear": 3.8, "color": "accent2" },
+        { "type": "text", "text": "vecinos ayudando", "x": 720, "y": 650, "size": "s", "appear": 4.4, "color": "muted" }
+      ]
+    },
+    {
+      "id": "colonia", "duration": 7, "title": "Una cuadra distinta",
+      "caption": "No hay que esperar a que alguien más lo haga. Una colonia organizada se nota.",
+      "actors": [
+        { "x": 260, "pose": "cheer", "expression": "happy" },
+        { "x": 470, "pose": "dance", "expression": "happy", "color": "accent2", "scale": 0.85 },
+        { "x": 660, "pose": "cheer", "expression": "happy", "scale": 0.7 },
+        { "x": 820, "pose": "wave", "expression": "happy", "color": "accent2", "scale": 0.9 }
+      ],
+      "props": [
+        { "type": "icon", "name": "house", "x": 1080, "y": 460, "size": 200, "color": "accent", "appear": 0.3 },
+        { "type": "icon", "name": "tree", "x": 960, "size": 120, "color": "accent", "appear": 0.8 },
+        { "type": "icon", "name": "sprout", "x": 1200, "size": 70, "color": "accent2", "appear": 1.2 },
+        { "type": "icon", "name": "sun", "x": 1130, "y": 190, "size": 110, "color": "accent2", "appear": 1.6, "spin": 20 },
+        { "type": "icon", "name": "star", "x": 560, "y": 200, "size": 60, "color": "accent2", "appear": 2.4, "float": 8 }
+      ]
+    },
+    {
+      "id": "cierre", "duration": 7, "title": "Tu turno",
+      "caption": "Etiquetá a ese vecino con el que empezarías. #HondurasSePuede",
+      "actors": [
+        { "x": 230, "pose": "point", "expression": "happy",
+          "keys": [ { "at": 3.5, "pose": "confident" } ] }
+      ],
+      "props": [
+        { "type": "text", "text": "Empezá por", "x": 740, "y": 280, "size": "l", "appear": 0.4 },
+        { "type": "text", "text": "TU CUADRA", "x": 740, "y": 380, "size": 110, "color": "accent", "appear": 1.0, "enter": "type" },
+        { "type": "line", "x": 470, "y": 440, "x2": 1010, "y2": 440, "color": "accent2", "appear": 2.0 },
+        { "type": "text", "text": "#HondurasSePuede", "x": 740, "y": 520, "size": "m", "color": "accent2", "appear": 2.6 }
+      ]
+    }
+  ]
+}

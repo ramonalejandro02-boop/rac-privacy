@@ -1,0 +1,72 @@
+# Paquete de contenido: diciembre 2026
+
+Cuatro piezas, cada una en un estilo visual distinto, listas para publicar. Abajo van el copy para cada red, las fuentes de los datos y cómo volver a generar cada pieza.
+
+| # | Pieza | Formato | Estilo | Herramienta |
+|---|---|---|---|---|
+| 01 | **SPS: 1,100 toneladas** (denuncia) | Video vertical 9:16, 22.5 s, con música | Cortes rápidos al ritmo, textura de película, negro y naranja | Canvas + engine de *kinetic-cut-video* (tweenkit) |
+| 02 | **Honduras en datos: remesas** | Video vertical 9:16, 32 s, con música | Infografía editorial animada (barras, waffle, dona) | Remotion (React) |
+| 03 | **Empezá por tu cuadra** (motivación) | Video 4:5, 42 s, con música | Animación de monitos estilo póster | *stick-animation* (sticklore) |
+| 04 | **Lo que tenés que saber de la basura en SPS** | Carrusel 4:5, 5 imágenes | Periódico / editorial | HTML + Playwright |
+
+Los archivos finales están en `01-basura-sps/out.mp4`, `02-remesas/out.mp4`, `03-tu-cuadra/out.mp4` y `04-carrusel-sps/slide-1..5.png`.
+
+---
+
+## Copy para publicar
+
+### 01 · SPS: 1,100 toneladas (Reels / TikTok / Shorts)
+> 1,100 toneladas de basura al día. 🗑️ Cuatro ríos tapados. Y cuando llueve, el agua no tiene por dónde salir.
+> La basura no desaparece: solo cambia de lugar. ¿Qué vas a hacer vos?
+> 📌 Datos: La Prensa (2 jul y 7 ago 2026), Dsse.
+> #SPSLimpia #SanPedroSula #Honduras #Basura #MedioAmbiente
+
+**Gancho del primer comentario (fijado):** "¿Cuántos días lleva tu colonia sin que pase el camión? 👇"
+
+### 02 · Remesas (Reels / TikTok / Facebook)
+> En 2025 entraron a Honduras más de $12 mil millones en remesas. 💸 Más del doble que en 2020.
+> Detrás de cada envío hay alguien que se tuvo que ir. ¿Qué haría falta para quedarse?
+> 📌 Fuente: Banco Central de Honduras (BCH), vía La Prensa y El Heraldo.
+> #HondurasEnDatos #Remesas #Honduras #Migración #Economía
+
+### 03 · Empezá por tu cuadra (Facebook / Instagram feed)
+> Todo cambio empieza con una persona… y una bolsa. 💪
+> Etiquetá a ese vecino con el que empezarías.
+> #HondurasSePuede #SPSLimpia #Comunidad #Honduras
+
+### 04 · Carrusel (Instagram / Facebook)
+> Lo que tenés que saber de la basura en San Pedro Sula, con datos y sin rodeos. 🧵 Deslizá →
+> Guardalo y compartilo con tu colonia.
+> #SPSLimpia #SanPedroSula #Honduras
+
+**Calendario sugerido:** lunes, carrusel 04 · miércoles, video 01 · viernes, video 02 · domingo, video 03 (el tono positivo funciona bien en fin de semana).
+
+---
+
+## Fuentes de los datos
+- 1,100 t/día, 4 ríos tapados, riesgos de inundación y salud: [La Prensa, 7 ago 2026](https://www.laprensa.hn/sanpedro/basura-rios-san-pedro-sula-riesgo-inundaciones-JH31630889)
+- "Más de una semana" sin recolección (La Unión, La Paz, Satélite): [La Prensa, 2 jul 2026](https://www.laprensa.hn/sanpedro/basura-invade-calles-mercados-colonias-san-pedro-sula-GI31283995)
+- Remesas 2025, $12,212 millones y +25.3 % (cifra del BCH de enero 2026): [Revista E&N](https://www.revistaeyn.com/finanzas/remesas-a-honduras-en-2025-totalizaron-us-12212-millones-un-253-mas-GH28942242), [La Tribuna](https://www.latribuna.hn/2026/01/06/ingreso-de-remesas-en-2025-ascendio-a-12211-millones/)
+- 3.06 millones de receptores y 86.9 % usado en gastos básicos: [El Heraldo, 8 jul 2026](https://www.elheraldo.hn/economia/remesas-honduras-2026-hondurenos-migrantes-IF31347807)
+- Serie 2020–2024 (5.7 / 7.4 / 8.7 / 9.2 / 9.7 mil millones): notas de La Prensa y El Heraldo con cifras del BCH, redondeadas.
+
+**Ojo con estos puntos:**
+- **Remesas 2025.** El BCH también publicó 11,904 millones en otro informe, del 8 jul 2026, así que la cifra fue revisada. En el video uso 12,212 y lo marco como "cifra preliminar". Si prefieren la cifra revisada, se cambia en una línea.
+- **"Casi 1 de cada 3".** Es un cálculo propio: 3.06 millones de receptores sobre unos 10 millones de habitantes.
+- **Mapa de ríos.** Es un esquema ilustrativo y no muestra la geografía real; así lo dice el video.
+
+---
+
+## Cómo volver a generar o editar
+- **01:** editar `01-basura-sps/index.html` (tomas) y `audio.py` (música), y luego `python3 <skill>/scripts/build.py 01-basura-sps render --force`.
+- **02:** editar `02-remesas/src/Remesas.tsx`, y luego `npx remotion render src/index.ts Remesas out.mp4 --browser-executable=<chrome-headless-shell>`. La música está en `music.py` → `public/audio.wav`.
+- **03:** editar `03-tu-cuadra/storyboard.json`, luego `render.py animate` → `animation.html`, después `node record.mjs` y ffmpeg.
+- **04:** editar `04-carrusel-sps/carrusel.html` y luego `node shoot.mjs`.
+
+## Otras herramientas de gráficos y motion disponibles (para variar estilos)
+- **amCharts 5:** mapas de Honduras por departamento y gráficos interactivos.
+- **dataink / dataviz:** infografías estáticas.
+- **tweenkit animation-html:** explicadores paso a paso (por ejemplo, "¿A dónde va tu basura?").
+- **icons8 motion:** iconos animados. Requiere autorizar el conector.
+- **Poppify / creative-claw / cellcog:** reels con voz en off y video con IA. Requieren autorizar el conector.
+- **codesign:** plantillas de marca y adaptación de tamaños.

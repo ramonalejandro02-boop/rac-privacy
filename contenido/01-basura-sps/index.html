@@ -1,0 +1,270 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>*{margin:0;padding:0}html,body{overflow:hidden;background:#000}canvas{display:block}</style></head>
+<body><canvas id="out"></canvas>
+<script>window.KCONF={W:1080,H:1920,FPS:60,
+  palette:{ink:[18,17,15],paper:[236,230,218],accent:[255,90,31],accentHi:[255,150,100],warm:[200,190,170],deep:[40,38,34],shade:[60,57,52],mute:[150,144,132],gray:[92,88,80],cool:[120,128,130]},
+  fonts:{serif:'"Inter Display"',sans:'"Inter Display"',mono:'"JetBrains Mono"'},
+  caBase:1.2, caHit:12, flash:.22, punch:.05, vignette:.42};</script>
+<script src="engine.js"></script>
+<script>
+const {ink:INK,paper:PAPER,accent:ACC,accentHi:ACCHI,deep:DEEP,shade:SHADE,mute:MUTE,gray:GRAY}=PAL;
+const B=60/96;                       // un tiempo a 96 BPM
+const F=(w,s)=>`${w} ${s}px ${FONT.sans}`, M=s=>`500 ${s}px ${FONT.mono}`;
+/* ---------- capa de película + coordenadas (decoración) ---------- */
+function film(g,t,dark=true){
+  const fr=Math.floor(t*24), r=rng(fr*31+7);
+  g.save();
+  for(let i=0;i<7;i++){const x=r()*W,y=r()*H,s=1+r()*3.5;g.fillStyle=rgb(dark?PAPER:INK,.18+r()*.25);g.beginPath();g.arc(x,y,s,0,TAU);g.fill()}
+  if(r()<.35){const x=r()*W;g.fillStyle=rgb(dark?PAPER:INK,.07);g.fillRect(x,0,1.5,H)}
+  g.fillStyle=rgb(dark?[0,0,0]:[60,40,20],.04+.04*r());g.fillRect(-50,-50,W+100,H+100);
+  g.restore();
+}
+function coords(g,t,col,label){
+  const a=.75;g.save();g.font=M(24);g.fillStyle=rgb(col,a);g.textAlign='left';
+  g.fillText('15°30′N  88°01′W',60,96);g.textAlign='right';g.fillText(label,W-60,96);
+  g.textAlign='left';g.fillText('SAN PEDRO SULA · HN',60,H-80);
+  g.textAlign='right';g.fillText(String(Math.floor(t*10)/10).padStart(4,'0')+'s',W-60,H-80);g.restore();
+}
+/* revelado tipo brochazo: barrido con borde irregular */
+function brush(g,str,font,x,y,col,p,align='center',seed=1){
+  if(p<=0)return;g.save();g.font=font;g.textAlign=align;const w=g.measureText(str).width,
+  x0=align==='center'?x-w/2:align==='right'?x-w:x, m=parseInt(font.match(/(\d+)px/)[1]);
+  g.beginPath();const steps=24, edge=x0-40+(w+80)*p;
+  g.moveTo(x0-60,y-m*1.1);
+  for(let k=0;k<=steps;k++){const yy=y-m*1.1+k*(m*1.4/steps);g.lineTo(edge+noise1(k*.7,seed)*40*(p<1?1:0),yy)}
+  g.lineTo(x0-60,y+m*.35);g.closePath();g.clip();
+  g.fillStyle=rgb(col);g.fillText(str,x,y);g.restore();
+}
+function fitFont(str,w,max,weight=900){_m.font=F(weight,100);const k=w/_m.measureText(str).width*100;return Math.min(max,k)}
+function wipeBlock(g,u,col,dir=1,d=.22){ // bloque de color que barre (transición)
+  const p=P(u,0,d);if(p<=0||p>=1)return;const e=eio(p),h=H*1.4;g.fillStyle=rgb(col);
+  g.fillRect(-100,dir>0?lp(-h,H,e):lp(H,-h,e),W+200,h*.5);
+}
+
+/* ============ 01 — CALENDARIO: días sin recolección ============ */
+const DAYS=[1,3,5,8];
+function page(g,x,y,day,last){
+  g.save();g.translate(x,y);
+  g.fillStyle=rgb(PAPER);g.beginPath();g.roundRect(-380,-470,760,940,22);g.fill();
+  g.fillStyle=rgb(last?ACC:INK);g.beginPath();g.roundRect(-380,-470,760,180,[22,22,0,0]);g.fill();
+  T(g,'SIN RECOLECCIÓN',F(900,58),0,-358,PAPER,1);
+  for(let k=0;k<6;k++){g.fillStyle=rgb(PAPER);g.beginPath();g.arc(-300+k*120,-470,16,0,TAU);g.fill();g.fillStyle=rgb(INK);g.beginPath();g.arc(-300+k*120,-470,8,0,TAU);g.fill()}
+  T(g,'DÍA',F(800,90),0,-170,GRAY,1);
+  T(g,String(day),F(900,560),0,330,last?ACC:INK,1);
+  g.restore();
+}
+const s01=(g,t,u)=>{
+  fillAll(g,INK);
+  const k=Math.min(3,Math.floor(u/B)), uk=u-k*B, cy=CY-60+Math.sin(u*1.3)*6;
+  g.save();g.translate(CX,cy);g.rotate(-.025+u*.01);g.translate(-CX,-cy);
+  // hojas restantes debajo (grosor del bloc)
+  for(let j=3;j>=1;j--){g.fillStyle=rgb(mixc(PAPER,INK,.25+j*.12));g.beginPath();g.roundRect(CX-380+j*6,cy-470+j*10,760,940,22);g.fill()}
+  const drop=st(uk,.22,.18);
+  g.save();g.translate(CX,cy);g.scale(drop,drop);g.translate(-CX,-cy);page(g,CX,cy,DAYS[k],k===3);g.restore();
+  // hoja anterior se arranca hacia arriba
+  if(k>0){const p=ei(P(uk,0,.26));if(p<1){g.save();g.translate(CX-380,cy-470);g.rotate(-.5*p);g.translate(0,-1500*p);g.translate(380,470);g.globalAlpha=1-p*.3;page(g,0,0,DAYS[k-1],false);g.restore()}}
+  g.restore();
+  // subtítulo
+  const sp=P(u,1.95,.4);
+  if(sp>0){T(g,typed('…y el camión no pasa.',sp),F(700,64),CX,H-300,PAPER,1)}
+  coords(g,t,MUTE,'COL. LA UNIÓN · LA PAZ · SATÉLITE');film(g,t);
+};
+
+/* ============ 02 — BOLSAS que se amontonan ============ */
+const BAGS=(()=>{const r=rng(12),o=[];const rows=[[9,H-150],[8,H-330],[8,H-500],[7,H-660],[6,H-810]];let i=0;
+  rows.forEach(([n,y],ri)=>{for(let k=0;k<n;k++){o.push({x:60+(k+.5)*(W-120)/n+(r()-.5)*40+(ri%2?40:0),y:y+(r()-.5)*40,s:.9+r()*.45,rot:(r()-.5)*.6,d:ri*.13+r()*.12,seed:i++})}});return o})();
+function bag(g,x,y,s,rot,sq=1){
+  g.save();g.translate(x,y);g.rotate(rot);g.scale(s*(2-sq),s*sq);
+  g.fillStyle='#0b0b0a';g.strokeStyle=rgb(MUTE,.55);g.lineWidth=4;g.beginPath();g.moveTo(-95,40);g.bezierCurveTo(-120,-60,-70,-120,-22,-128);g.lineTo(-12,-160);g.lineTo(12,-160);g.lineTo(22,-128);g.bezierCurveTo(70,-120,120,-60,95,40);g.bezierCurveTo(80,95,-80,95,-95,40);g.fill();g.stroke();
+  g.strokeStyle=rgb(PAPER,.35);g.lineWidth=5;g.beginPath();g.moveTo(-60,-70);g.quadraticCurveTo(-75,-10,-55,40);g.stroke();
+  g.strokeStyle=rgb(PAPER,.15);g.lineWidth=3;g.beginPath();g.moveTo(30,-90);g.quadraticCurveTo(50,-30,40,30);g.stroke();
+  g.fillStyle='#0b0b0a';g.beginPath();g.ellipse(-22,-172,22,12,-.6,0,TAU);g.ellipse(22,-172,22,12,.6,0,TAU);g.fill();
+  g.restore();
+}
+const s02=(g,t,u)=>{
+  fillAll(g,[82,78,70]);
+  // piso
+  g.fillStyle=rgb(DEEP);g.fillRect(-50,H-120,W+100,200);
+  for(const b of BAGS){const p=P(u,b.d,.32);if(p<=0)continue;const y=lp(-260,b.y,ei(p)),sq=p>=1?1-.18*Math.exp(-14*(u-b.d-.32))*Math.cos(30*(u-b.d-.32)):1;bag(g,b.x,y,b.s,b.rot,sq)}
+  brush(g,'MÁS DE',F(800,80),70,330,PAPER,ex(P(u,.05,.3)),'left',2);
+  brush(g,'UNA SEMANA',F(900,fitFont('UNA SEMANA',W-140,200)),70,520,PAPER,ex(P(u,.15,.35)),'left',3);
+  brush(g,'SIN RECOLECCIÓN',F(900,fitFont('SIN RECOLECCIÓN',W-140,140)),70,680,ACC,ex(P(u,.35,.35)),'left',4);
+  T(g,'Fuente: La Prensa, 2 jul 2026',M(24),70,740,MUTE,P(u,.6,.2),'left');
+  wipeBlock(g,u-1.03,ACC,1,.2);
+  coords(g,t,MUTE,'BARRIO MEDINA · 4 AVE');film(g,t);
+};
+
+/* ============ 03 — 1,100 TONELADAS (todo acento) ============ */
+const s03=(g,t,u)=>{
+  fillAll(g,ACC);
+  // regla de báscula que corre
+  g.save();g.strokeStyle=rgb(INK,.55);g.fillStyle=rgb(INK,.55);g.font=M(22);g.textAlign='left';
+  const off=(u*260)%40;for(let y=-40;y<H+40;y+=40){const yy=y+off,idx=Math.round((y)/40),big=((idx%5)+5)%5===0;g.lineWidth=big?4:2;g.beginPath();g.moveTo(0,yy);g.lineTo(big?70:36,yy);g.stroke()}
+  g.restore();
+  const N=Math.round(1100*eo(P(u,0,.9))),s=N.toLocaleString('en-US');
+  const sz=fitFont('1,100',W-90,560),e=st(u,.25,.25);
+  g.save();g.translate(CX,CY-120);g.scale(e,e);g.rotate(-.04);
+  T(g,s,F(900,sz),0,sz*.36,INK,1);g.restore();
+  brush(g,'TONELADAS',F(900,fitFont('TONELADAS',W-160,190)),CX,CY+330,PAPER,ex(P(u,.55,.3)),'center',6);
+  T(g,'de basura al día en San Pedro Sula',F(700,52),CX,CY+430,INK,ex(P(u,.8,.3)));
+  // sello "CADA DÍA" (evento de la segunda mitad)
+  const sp=P(u,1.6,.01);if(sp>0){const k=st(u-1.6,.2,1.6);g.save();g.translate(CX,CY-640);g.rotate(.08);g.scale(k,k);
+    g.fillStyle=rgb(INK);g.fillRect(-300,-90,600,170);T(g,'CADA DÍA',F(900,120),0,40,ACC,1);g.restore()}
+  T(g,'Fuente: Dsse vía La Prensa, 7 ago 2026',M(24),CX,H-150,INK,P(u,1,.3));
+  film(g,t,false);
+};
+
+/* ============ 04 — PLANO INCLINADO: los 4 ríos ============ */
+const RIV=(()=>{const names=['CHAMELECÓN','PIEDRAS','BERMEJO','BLANCO'],o=[];
+  names.forEach((nm,i)=>{const pts=[];const y0=-520+i*330;for(let k=0;k<=60;k++){const f=k/60;pts.push([lp(-900,900,f),y0+noise1(f*3.2,i+3)*150+Math.sin(f*7+i)*40])}o.push({nm,pts})});return o})();
+const TR=(()=>{const r=rng(44);return RIV.map((rv,i)=>Array.from({length:70},()=>{const f=r();const k=Math.floor(f*60);const p=rv.pts[k];return{f,x:p[0]+(r()-.5)*40,y:p[1]+(r()-.5)*40,s:6+r()*14,d:r()}}))})();
+function proj(x,y,a,sq){const c=Math.cos(a),s=Math.sin(a);const X=x*c-y*s,Y=(x*s+y*c)*sq;return[CX+X,CY+80+Y]}
+const s04=(g,t,u)=>{
+  fillAll(g,INK);
+  const a=-.55+u*.06, sq=.62+u*.02;
+  // retícula (lat/lon)
+  g.save();g.strokeStyle=rgb(PAPER,.09);g.lineWidth=2;
+  for(let v=-1000;v<=1000;v+=125){let A=proj(v,-1000,a,sq),Bp=proj(v,1000,a,sq);g.beginPath();g.moveTo(...A);g.lineTo(...Bp);g.stroke();A=proj(-1000,v,a,sq);Bp=proj(1000,v,a,sq);g.beginPath();g.moveTo(...A);g.lineTo(...Bp);g.stroke()}
+  g.restore();
+  RIV.forEach((rv,i)=>{const p=stg(u,i,.18,.7,eio);const pts=rv.pts.map(q=>proj(q[0],q[1],a,sq));
+    drawOn(g,pts,p,PAPER,22,.12);drawOn(g,pts,p,PAPER,7,.9);
+    // basura que tapa
+    for(const q of TR[i]){const ap=P(u,.7+i*.12+q.d*.9,.2);if(ap<=0||q.f>p)continue;const [x,y]=proj(q.x,q.y,a,sq);g.fillStyle=rgb(q.d>.5?ACC:PAPER,.95);g.save();g.translate(x,y);g.rotate(q.d*6);const s=q.s*spr(ap);g.fillRect(-s/2,-s/2,s,s*.7);g.restore()}
+    if(p>.25){const [x,y]=proj(rv.pts[24][0],rv.pts[24][1],a,sq);const lp_=P(u,.25+i*.18,.4);T(g,typed('RÍO '+rv.nm,lp_),M(30),x,y-36,ACCHI,1,'left')}
+  });
+  // título
+  const ts=st(u,.25,.6);g.save();g.translate(CX,330);g.scale(ts,ts);T(g,'4 RÍOS',F(900,260),0,90,PAPER,P(u,0,.05));g.restore();
+  T(g,typed('llenos de bolsas, botellas, llantas y muebles',P(u,.5,.8)),F(600,46),CX,500,MUTE,1);
+  T(g,'esquema ilustrativo',M(22),CX,H-150,GRAY,1);
+  coords(g,t,MUTE,'CUENCA DEL VALLE DE SULA');film(g,t);
+};
+
+/* ============ 05 — CORTE TRANSVERSAL: cauce tapado ============ */
+const JUNK=(()=>{const r=rng(5);return Array.from({length:46},(_,i)=>({x:(r()-.5)*560,y:0,k:Math.floor(r()*3),s:.7+r()*.6,d:r()*.85,rot:r()*TAU,lv:i}))})();
+const s05=(g,t,u)=>{
+  fillAll(g,PAPER);
+  const cy=CY+260, fill=ex(P(u,.05,1.0));  // nivel de basura
+  // agua
+  const wl=cy-60-fill*230;
+  g.fillStyle=rgb(GRAY,.35);g.beginPath();g.moveTo(CX-330,cy+200);
+  for(let x=-330;x<=330;x+=10)g.lineTo(CX+x,wl+Math.sin(x*.03+u*6)*8);
+  g.lineTo(CX+330,cy+200);g.fill();
+  // basura apilada
+  JUNK.forEach((j,i)=>{const p=P(u,j.d*.8,.28);if(p<=0)return;const ty=cy+150-Math.floor(i/7)*48-(i%3)*10,y=lp(-200,ty,ei(p));g.save();g.translate(CX+j.x*.9,y);g.rotate(j.rot+(1-p)*3);g.scale(j.s,j.s);
+    if(j.k===0){g.strokeStyle=rgb(INK);g.lineWidth=16;g.beginPath();g.arc(0,0,34,0,TAU);g.stroke()}            // llanta
+    else if(j.k===1){g.fillStyle=rgb(i%4?INK:ACC);g.beginPath();g.roundRect(-14,-46,28,92,8);g.fill();g.fillRect(-7,-60,14,16)} // botella
+    else{g.fillStyle=rgb(INK);g.beginPath();g.ellipse(0,0,40,30,0,0,TAU);g.fill()}                            // bolsa
+    g.restore()});
+  // cauce (U)
+  g.strokeStyle=rgb(INK);g.lineWidth=18;g.lineCap='round';g.beginPath();g.moveTo(CX-460,cy-320);g.lineTo(CX-340,cy-320);g.lineTo(CX-340,cy+210);g.lineTo(CX+340,cy+210);g.lineTo(CX+340,cy-320);g.lineTo(CX+460,cy-320);g.stroke();
+  // marca de capacidad
+  g.setLineDash([16,14]);g.strokeStyle=rgb(ACC);g.lineWidth=5;g.beginPath();g.moveTo(CX-330,cy-60);g.lineTo(CX+330,cy-60);g.stroke();g.setLineDash([]);
+  T(g,'capacidad normal',M(26),CX+330,cy-80,ACC,1,'right');
+  const k=st(u-.45,.22,1.2);if(u>.45){g.save();g.translate(CX,560);g.scale(k,k);T(g,'TAPADOS.',F(900,fitFont('TAPADOS.',W-100,250)),0,80,INK,1);g.restore()}
+  wipeBlock(g,u-1.03,INK,-1,.2);
+  coords(g,t,GRAY,'CORTE DE UN CAUCE');film(g,t,false);
+};
+
+/* ============ 06 — CLÍMAX: lluvia + inundación ============ */
+const RAIN=(()=>{const r=rng(66);return Array.from({length:160},()=>({x:r()*W*1.4,y:r(),v:.8+r()*.6,l:40+r()*90}))})();
+const HOUSES=(()=>{const r=rng(3),o=[];let x=-40;while(x<W+40){const w=150+r()*120,h=160+r()*170;o.push({x,w,h});x+=w+10}return o})();
+const s06=(g,t,u)=>{
+  fillAll(g,INK);
+  const rise=u<1?0:ex(P(u,1,.5))*.62+P(u,1.5,1)*.08;  // fracción de pantalla
+  // casas
+  const gy=H-160;
+  HOUSES.forEach((h,i)=>{g.fillStyle=rgb(i%2?SHADE:DEEP);g.fillRect(h.x,gy-h.h,h.w,h.h+200);g.fillStyle=rgb(GRAY);g.beginPath();g.moveTo(h.x-14,gy-h.h);g.lineTo(h.x+h.w/2,gy-h.h-70);g.lineTo(h.x+h.w+14,gy-h.h);g.fill();
+    g.fillStyle=rgb(ACCHI,.8);g.fillRect(h.x+h.w*.35,gy-h.h*.6,h.w*.3,h.h*.22)});
+  // lluvia
+  g.save();g.strokeStyle=rgb(PAPER,.45);g.lineWidth=3;for(const d of RAIN){const y=((d.y+u*d.v*1.6)%1)*(H+300)-150,x=d.x-y*.25;g.beginPath();g.moveTo(x,y);g.lineTo(x-d.l*.25,y+d.l);g.stroke()}g.restore();
+  T(g,'CUANDO',F(900,170),CX,380,PAPER,ex(P(u,0,.15)));
+  brush(g,'LLUEVE,',F(900,fitFont('LLUEVE,',W-100,300)),CX,640,PAPER,ex(P(u,.3,.35)),'center',9);
+  // agua que sube (acento)
+  if(rise>0){const yw=H-rise*H;g.fillStyle=rgb(ACC);g.beginPath();g.moveTo(-100,H+100);
+    for(let x=-100;x<=W+100;x+=12)g.lineTo(x,yw+Math.sin(x*.012+u*5)*22+Math.sin(x*.031-u*7)*10);g.lineTo(W+100,H+100);g.fill();
+    g.save();g.beginPath();g.rect(-100,yw+30,W+200,H);g.clip();
+    const k=st(u-1,.25,.5);g.save();g.translate(CX,H-560);g.scale(k,k);T(g,'SE INUNDA',F(900,fitFont('SE INUNDA',W-80,220)),0,0,INK,1);g.restore();
+    brush(g,'TU COLONIA.',F(900,fitFont('TU COLONIA.',W-80,200)),CX,H-330,PAPER,ex(P(u,1.35,.35)),'center',11);g.restore()}
+  coords(g,t,rise>.5?INK:MUTE,'RIESGO DE INUNDACIÓN');film(g,t);
+};
+
+/* ============ 07 — ESTROBO: zancudos / ratas / dengue / mal olor ============ */
+const STRB=[['ZANCUDOS',INK,ACC],['RATAS',PAPER,INK],['DENGUE',ACC,INK],['MAL OLOR',INK,PAPER]];
+function mosquito(g,x,y,s,u){g.save();g.translate(x,y);g.scale(s,s);g.strokeStyle=rgb(PAPER);g.fillStyle=rgb(PAPER);g.lineWidth=4;
+  g.beginPath();g.ellipse(0,0,46,12,-.2,0,TAU);g.fill();g.beginPath();g.arc(-52,8,12,0,TAU);g.fill();g.beginPath();g.moveTo(-60,12);g.lineTo(-100,30);g.stroke();
+  const f=Math.sin(u*120)*.5;g.globalAlpha=.5;g.beginPath();g.ellipse(0,-30,40,14,-.6+f,0,TAU);g.fill();g.beginPath();g.ellipse(14,-26,36,12,-.2-f,0,TAU);g.fill();g.globalAlpha=1;
+  for(let k=0;k<3;k++){g.beginPath();g.moveTo(-10+k*20,6);g.lineTo(-30+k*30,60);g.lineTo(-40+k*34,90);g.stroke()}g.restore()}
+const s07=(g,t,u)=>{
+  const k=Math.min(3,Math.floor(u/(B/2))),uk=u-k*B/2,[tx,bg,fg]=STRB[k];
+  fillAll(g,bg);
+  const e=ex(P(uk,0,.12));g.save();g.translate(CX,CY);g.rotate((k%2?1:-1)*.05*(1-e));g.scale(1.25-.25*e,1.25-.25*e);
+  T(g,tx,F(900,fitFont(tx,W-60,330)),0,110,fg,1);g.restore();
+  // contorno gigante cortado
+  TS(g,tx[0],F(900,1500),k%2?W*.9:W*.1,H*.95,fg,3,.18);
+  // trayecto de zumbido
+  if(k===0){const pts=[];for(let i=0;i<=80;i++){const f=i/80;pts.push([lp(-50,W+50,f),CY-420+Math.sin(f*20)*80+noise1(f*9)*60])}const h=drawOn(g,pts,ex(P(uk,0,.3)),PAPER,3,.6);mosquito(g,h[0],h[1],1.1,u)}
+  T(g,String(k+1)+' / 4',M(30),CX,H-200,fg,.8);
+  coords(g,t,fg,'RIESGO PARA LA SALUD');film(g,t,bg!==PAPER);
+};
+
+/* ============ 08 — MANIFIESTO en plano inclinado ============ */
+const s08=(g,t,u)=>{
+  fillAll(g,INK);
+  const phase=u<B*2?0:1, line=phase?'SOLO CAMBIA DE LUGAR · ':'LA BASURA NO DESAPARECE · ';
+  g.save();g.translate(CX,CY);g.rotate(-.32);g.transform(1,0,-.18,1,0,0);
+  g.font=F(900,150);const uw=g.measureText(line).width,rh=170;
+  for(let r=-7;r<=7;r++){const dir=r%2?1:-1,off=dir*u*420+r*263;let x=((off%uw)+uw)%uw-uw-1400;
+    for(;x<1400;x+=uw){if(r===0){g.fillStyle=rgb(phase?ACC:PAPER);g.fillText(line,x,r*rh+50)}else{g.strokeStyle=rgb(PAPER,.18);g.lineWidth=2.5;g.strokeText(line,x,r*rh+50)}}}
+  g.restore();
+  // cambio de fase: bloque
+  wipeBlock(g,u-(B*2-.11),ACC,1,.22);
+  coords(g,t,MUTE,'MANIFIESTO');film(g,t);
+};
+
+/* ============ 09 — QUÉ PODÉS HACER (hueso) ============ */
+const ACTS=[['No la tirés','al río ni a la calle.'],['Sacala el día','que pasa el camión.'],['Denunciá','los botaderos.']];
+const s09=(g,t,u)=>{
+  fillAll(g,PAPER);
+  brush(g,'¿QUÉ PODÉS',F(900,150),70,330,INK,ex(P(u,0,.3)),'left',21);
+  brush(g,'HACER VOS?',F(900,150),70,490,ACC,ex(P(u,.15,.3)),'left',22);
+  ACTS.forEach((a,i)=>{const t0=.5+i*B*1.25,y=760+i*330,e=ex(P(u,t0,.3));if(e<=0)return;
+    g.save();g.translate((1-e)*-600,0);
+    g.fillStyle=rgb(INK);g.beginPath();g.arc(140,y,70,0,TAU);g.fill();T(g,String(i+1),F(900,90),140,y+32,PAPER,1);
+    T(g,a[0],F(900,88),250,y-6,INK,1,'left');T(g,typed(a[1],P(u,t0+.15,.4)),F(600,58),250,y+70,GRAY,1,'left');g.restore();
+    // palomita a mano
+    const c=P(u,t0+.45,.25);if(c>0){const pts=[[W-200,y-10],[W-160,y+30],[W-80,y-60]];drawOn(g,pts,eo(c),ACC,18,1)}});
+  coords(g,t,GRAY,'ACCIÓN CIUDADANA');film(g,t,false);
+};
+
+/* ============ 10 — CIERRE: basura que forma SPS ============ */
+const LOGO=FX.sample(c=>{c.font='900 0.9px "Inter Display"';c.textAlign='center';c.textBaseline='middle';c.fillText('SPS',0,0)},2400,91);
+const s10=(g,t,u)=>{
+  fillAll(g,INK);
+  FX.assemble(g,LOGO,u,{cx:CX,cy:CY-280,R:430,cols:[PAPER,ACC,MUTE],t,restAl:.9});
+  brush(g,'LIMPIA',F(900,fitFont('LIMPIA',W-200,250)),CX,CY+230,ACC,ex(P(u,1.2,.4)),'center',31);
+  T(g,'#SPSLimpia',M(56),CX,CY+380,PAPER,ex(P(u,1.6,.3)));
+  T(g,'La ciudad es de todos. Compartí este video.',F(600,42),CX,CY+520,MUTE,ex(P(u,2.0,.3)));
+  T(g,'Fuentes: La Prensa (2 jul y 7 ago 2026)',M(22),CX,H-150,GRAY,P(u,2.2,.3));
+  coords(g,t,MUTE,'FIN');film(g,t);
+};
+
+const C=[0,4,6,10,14,16,20,22,26,31,36].map(b=>b*B);   // cortes en tiempos
+K.start({duration:22.5, hud:{show:false},
+  fonts:[F(900,40),F(800,40),F(700,40),F(600,40),M(20)],
+  shots:[
+    [C[0],C[1],s01,{label:'01 CALENDARIO',bloom:.5}],
+    [C[1],C[2],s02,{label:'02 BOLSAS',bloom:.45}],
+    [C[2],C[3],s03,{label:'03 1100',bloom:.13}],
+    [C[3],C[4],s04,{label:'04 RIOS',bloom:.55}],
+    [C[4],C[5],s05,{label:'05 TAPADOS',bloom:.08}],
+    [C[5],C[6],s06,{label:'06 INUNDA',bloom:t=>t<C[5]+1?.55:.15,samples:14}],
+    [C[6],C[7],s07,{label:'07 ESTROBO',bloom:.15}],
+    [C[7],C[8],s08,{label:'08 MANIFIESTO',bloom:.5,samples:14}],
+    [C[8],C[9],s09,{label:'09 ACCION',bloom:.08}],
+    [C[9],C[10]+.01,s10,{label:'10 SPS LIMPIA',bloom:.55}],
+  ],
+  hits:[[0,1,0],[B,.6,0],[2*B,.6,0],[3*B,1,8],
+    [C[1],1,0],[C[2],1.3,18],[C[2]+1.6,.7,8],[C[3],1,0],[C[4],1,0],[C[4]+.45,.6,6],
+    [C[5],1,0],[C[5]+1,1.4,26],[C[6],1,10],[C[6]+B/2,.8,8],[C[6]+B,.8,8],[C[6]+1.5*B,.8,8],
+    [C[7],1,0],[C[7]+2*B,.8,0],[C[8],1,0],[C[9],1.2,14]]});
+</script></body></html>

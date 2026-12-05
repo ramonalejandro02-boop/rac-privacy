@@ -1,0 +1,11 @@
+node_modules/
+frames/
+stills/
+preview.mp4
+*.wav
+!02-remesas/public/audio.wav
+build.log
+render.log
+record.log
+qa_sheet.jpg
+stills_sheet.jpg
