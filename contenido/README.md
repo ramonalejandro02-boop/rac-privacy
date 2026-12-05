@@ -1,16 +1,16 @@
 # Paquete de contenido: diciembre 2026
 
-Cuatro piezas, cada una en un estilo visual distinto, listas para publicar. Abajo van el copy para cada red, las fuentes de los datos y cómo volver a generar cada pieza.
+Cinco piezas, cada una en un estilo visual distinto, listas para publicar. Abajo van el copy para cada red, las fuentes de los datos y cómo volver a generar cada pieza.
 
 | # | Pieza | Formato | Estilo | Herramienta |
 |---|---|---|---|---|
 | 01 | **SPS: 1,100 toneladas** (denuncia) | Video vertical 9:16, 31 s, música + **voz en off continua en español latino** | Cortes rápidos al ritmo, textura de película, negro y naranja | Canvas + engine de *kinetic-cut-video* (tweenkit) |
 | 02 | **Honduras en datos: remesas** | Video vertical 9:16, 32 s, con música | Infografía editorial animada (barras, waffle, dona) | Remotion (React) |
 | 03 | **Empezá por tu cuadra** (motivación) | Video 4:5, 42 s, con música | Animación de monitos estilo póster | *stick-animation* (sticklore) |
-| 05 | **Sin criaderos, no hay dengue** (prevención) | Video vertical 9:16, 27 s, música + voz en off continua | Mismo estilo que el 01, con acento amarillo | Canvas + kinetic-cut + Kokoro |
 | 04 | **Lo que tenés que saber de la basura en SPS** | Carrusel 4:5, 5 imágenes | Periódico / editorial | HTML + Playwright |
+| 05 | **Sin criaderos, no hay dengue** (prevención) | Video vertical 9:16, 27 s, música + voz en off continua | Mismo estilo que el 01, con acento amarillo | Canvas + kinetic-cut + Kokoro |
 
-Los archivos finales están en `01-basura-sps/out.mp4`, `02-remesas/out.mp4`, `03-tu-cuadra/out.mp4` y `04-carrusel-sps/slide-1..5.png`.
+Los archivos finales están en `01-basura-sps/out.mp4`, `02-remesas/out.mp4`, `03-tu-cuadra/out.mp4`, `04-carrusel-sps/slide-1..5.png` y `05-dengue/out.mp4`.
 
 ---
 
@@ -67,7 +67,7 @@ Los archivos finales están en `01-basura-sps/out.mp4`, `02-remesas/out.mp4`, `0
 
 ---
 
-## Voz en off (video 01)
+## Voz en off (videos 01 y 05)
 - Voz neuronal **Kokoro `em_alex`** (masculina), con fonética de **español latinoamericano (es-419, con seseo)**. Se genera sin conexión y tiene licencia Apache-2.0. Reemplaza a la voz anterior (Piper), que sonaba robótica.
 - **Narración continua:** el guion es un solo texto corrido, sin muletillas ni pausas dramáticas, y los silencios entre frases quedan en unos 0.15 s. El guion está en `01-basura-sps/vo/guion.txt`.
 - **Cortes sincronizados con la voz:** cada toma cambia en la primera palabra de su frase, a partir de los tiempos de cada palabra en `vo/words.json`. También coinciden con la voz las hojas del calendario (cada "día"), los nombres de los ríos, la ola en "se inunda", las tarjetas (zancudos, ratas, dengue, mal olor) y las palomitas de cada acción.
