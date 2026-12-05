@@ -4,7 +4,7 @@ Cuatro piezas, cada una en un estilo visual distinto, listas para publicar. Abaj
 
 | # | Pieza | Formato | Estilo | Herramienta |
 |---|---|---|---|---|
-| 01 | **SPS: 1,100 toneladas** (denuncia) | Video vertical 9:16, 45 s, música + **voz en off en español latino** | Cortes rápidos al ritmo, textura de película, negro y naranja | Canvas + engine de *kinetic-cut-video* (tweenkit) |
+| 01 | **SPS: 1,100 toneladas** (denuncia) | Video vertical 9:16, 31 s, música + **voz en off continua en español latino** | Cortes rápidos al ritmo, textura de película, negro y naranja | Canvas + engine de *kinetic-cut-video* (tweenkit) |
 | 02 | **Honduras en datos: remesas** | Video vertical 9:16, 32 s, con música | Infografía editorial animada (barras, waffle, dona) | Remotion (React) |
 | 03 | **Empezá por tu cuadra** (motivación) | Video 4:5, 42 s, con música | Animación de monitos estilo póster | *stick-animation* (sticklore) |
 | 04 | **Lo que tenés que saber de la basura en SPS** | Carrusel 4:5, 5 imágenes | Periódico / editorial | HTML + Playwright |
@@ -58,14 +58,11 @@ Los archivos finales están en `01-basura-sps/out.mp4`, `02-remesas/out.mp4`, `0
 ---
 
 ## Voz en off (video 01)
-- Voz neuronal **Piper `es_MX-claude-high`** (español de México), generada sin conexión. El guion está en `01-basura-sps/vo/lines.txt`, una línea por toma.
-- En el guion de la voz, "día" va sin tilde a propósito. Esta voz pronuncia mal la "í" acentuada y decía "dida". También evité la palabra "río" por la misma razón: en la toma de los ríos, la voz los nombra.
-- Para comprobar que se entiende, transcribí la mezcla final con Whisper: las 10 frases salen bien por encima de la música.
-- La música baja sola cuando habla la voz (ducking). Volumen final: unos -17 LUFS.
-- Para cambiar una frase: editá `vo/lines.txt` y regenerá esa línea con
-  `echo "texto" | python3 -m piper -m es_MX-claude-high.onnx -f vo/lN.wav --length-scale 0.92`.
-  Luego ajustá la duración de la toma en `index.html` (arreglo `C`, en tiempos de 0.625 s) y en `audio.py`.
-- Las voces de Microsoft (Carlos, con acento hondureño) no funcionan desde este entorno porque la red no permite su conexión. Desde una computadora normal sí se pueden usar con `edge-tts --voice es-HN-CarlosNeural`.
+- Voz neuronal **Kokoro `em_alex`** (masculina), con fonética de **español latinoamericano (es-419, con seseo)**. Se genera sin conexión y tiene licencia Apache-2.0. Reemplaza a la voz anterior (Piper), que sonaba robótica.
+- **Narración continua:** el guion es un solo texto corrido, sin muletillas ni pausas dramáticas, y los silencios entre frases quedan en unos 0.15 s. El guion está en `01-basura-sps/vo/guion.txt`.
+- **Cortes sincronizados con la voz:** cada toma cambia en la primera palabra de su frase, a partir de los tiempos de cada palabra en `vo/words.json`. También coinciden con la voz las hojas del calendario (cada "día"), los nombres de los ríos, la ola en "se inunda", las tarjetas (zancudos, ratas, dengue, mal olor) y las palomitas de cada acción.
+- **Verificación:** transcribí la voz con Whisper y todas las palabras salen bien. Volumen final: unos -16 LUFS; la música baja sola cuando habla la voz.
+- **Voz femenina:** también está `ef_dora`. Se genera con `python3 vo/generar_voz.py <carpeta_modelo> ef_dora`; después hay que actualizar los cortes (`C` en `index.html` y `audio.py`) con el nuevo `words.json`.
 
 ## Cómo volver a generar o editar
 - **01:** editar `01-basura-sps/index.html` (tomas) y `audio.py` (música), y luego `python3 <skill>/scripts/build.py 01-basura-sps render --force`.
