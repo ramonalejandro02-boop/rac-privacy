@@ -43,7 +43,8 @@ Según las herramientas disponibles en la sesión:
 
 ## Reglas de calidad
 - Primer fotograma = miniatura: personaje + objeto principal + contraste alto.
-- Subtítulos dentro de la zona segura (evitar 15 % superior y 20 % inferior).
+- **Zona segura de Facebook/Instagram Reels (lienzo 1080×1920):** todo lo importante dentro de x 80–1000, y 260–1670. En la franja y 1240–1670 no pasar de x = 900 (ahí están los botones de la derecha). Subtítulos en y ≈ 1420, centrados en x ≈ 480 y con ancho máximo ≈ 800 px.
+- **Retención:** gancho con una acción para el espectador en el primer segundo (reto, pregunta, "di en voz alta…"), un evento nuevo cada 1–2 s, y un cierre que pida un comentario concreto (un número, una palabra).
 - Nada de marcas, personajes o estilos protegidos de terceros: personajes propios.
 - Datos reales o marcados para verificar. Nada de promesas de resultados.
 
