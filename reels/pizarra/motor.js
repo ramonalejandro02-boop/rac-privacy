@@ -50,7 +50,8 @@ function W(s, re, nth = 0, off = 0) {
 }
 const STROKES = [], FILLS = [], TEXTS = [], POPS = [], ANIMS = [];
 const OFF = i => ({ x: i * 1500, y: (i % 2) * 300 });
-const CAM = { z0: 1.18, z1: 1.26, cy: 690 };
+// Zona segura de Reels de Facebook: arriba ~250px (barra), abajo ~400px (nombre y texto), derecha ~120px (botones).
+const CAM = { z0: .90, z1: .96, cy: 690, sx: 495, sy: 800 };
 
 function build(tl) {
   TL = tl;
@@ -111,7 +112,7 @@ function camAt(t) {
 let CH = null, lastC = -1, EV = null;
 function render(t) {
   const c = camAt(t);
-  document.getElementById('cam').setAttribute('transform', `translate(${540 - c.cx * c.z} ${860 - c.cy * c.z}) scale(${c.z})`);
+  document.getElementById('cam').setAttribute('transform', `translate(${CAM.sx - c.cx * c.z} ${CAM.sy - c.cy * c.z}) scale(${c.z})`);
   let pen = null;
   for (const s of STROKES) { const k = clamp((t - s.a) / Math.max(.001, s.b - s.a)); s.e.style.strokeDashoffset = (s.L + 1) * (1 - k);
     if (k > 0 && k < 1) pen = { e: s.e, l: s.L * k }; }
