@@ -87,7 +87,7 @@
 - 35–40 s. Gancho = primer tramo, la frase más fuerte de ellos. 2–3 comentarios cortos máximo.
 - `"corregir"` en el guion arregla palabras en inglés que whisper traduce (water→agua).
 
-## Formato "relato" (ejemplo del creador, 5 dic) — `python3 studio/relato.py guion.json salida.mp4`
+## FORMATO POR DEFECTO = "relato" (link del creador, 5 dic). NO cambiar ni preguntar; todos los videos así — `python3 studio/relato.py guion.json salida.mp4`
 - La voz cuenta la historia de corrido (gancho fuerte: "y créeme…"), cortes cada ~2 s con zoom suave,
   subtítulos palabra por palabra con claves en verde, etiquetas chicas ("LA VERDAD"), creador en círculo
   arriba a la izquierda. Tramos "real": se calla la voz y suena la casa (frase clave). ~40 s, cierre con pregunta.

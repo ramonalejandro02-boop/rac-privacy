@@ -143,6 +143,11 @@ def main():
             else:
                 animado.HUECO = (0, 0, 720, 1280)
             mp4, au, pw = animado.preparar_clip(r, k, tmp)    # recorta silencios y muletillas
+            fix = {x.lower(): y for x, y in g.get("corregir", {}).items()}
+            for p in pw:
+                limpio = p["t"].lower().strip(".,¡!¿?")
+                if limpio in fix:
+                    p["t"] = p["t"].lower().replace(limpio, fix[limpio])
             d = len(au) / SR
             planos.append(dict(t0=t, dur=d, p=dict(fuente=mp4, recorte=[0, 0, 1, 1], zoom=[1.0, 1.04],
                                                   caja=r.get("caja", False)), desde=0.0))

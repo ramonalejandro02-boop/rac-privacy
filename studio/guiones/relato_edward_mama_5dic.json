@@ -1,0 +1,332 @@
+{
+ "_fuentes": "@casadealofoke 7715943540014058759 (#teamedward, 5 dic 18:02, 11k): Edward cuenta que su mamá Delia murió cuando él tenía 14 (lupus) y su papá cuando tenía 20.",
+ "tramos": [
+  {
+   "voz": "Edward contó hoy algo que pocos sabían. Y créeme, después de esto lo vas a ver con otros ojos.",
+   "verde": [
+    "Edward",
+    "ojos."
+   ],
+   "planos": [
+    {
+     "fuente": "/root/.estudio/clips/2026-12-06/7715943540014058759.mp4",
+     "desde": 8.5,
+     "tapar": [
+      [
+       0,
+       0.525,
+       1,
+       0.62
+      ]
+     ],
+     "foco": [
+      0.5,
+      0.3
+     ]
+    },
+    {
+     "fuente": "/root/.estudio/clips/2026-12-06/7715943540014058759.mp4",
+     "desde": 23.0,
+     "tapar": [
+      [
+       0,
+       0.525,
+       1,
+       0.62
+      ]
+     ],
+     "foco": [
+      0.5,
+      0.3
+     ]
+    }
+   ]
+  },
+  {
+   "real": {
+    "fuente": "/root/.estudio/clips/2026-12-06/7715943540014058759.mp4",
+    "desde": 0.0,
+    "hasta": 4.5,
+    "tapar": [
+     [
+      0,
+      0.525,
+      1,
+      0.62
+     ]
+    ]
+   }
+  },
+  {
+   "voz": "Tenía apenas catorce años cuando su mamá se fue.",
+   "verde": [
+    "catorce"
+   ],
+   "etiqueta": "TENÍA 14 AÑOS",
+   "planos": [
+    {
+     "fuente": "/root/.estudio/clips/2026-12-06/7715943540014058759.mp4",
+     "desde": 8.2,
+     "tapar": [
+      [
+       0,
+       0.525,
+       1,
+       0.62
+      ]
+     ],
+     "foco": [
+      0.5,
+      0.3
+     ]
+    },
+    {
+     "fuente": "/root/.estudio/clips/2026-12-06/7715943540014058759.mp4",
+     "desde": 15.0,
+     "tapar": [
+      [
+       0,
+       0.525,
+       1,
+       0.62
+      ]
+     ],
+     "foco": [
+      0.5,
+      0.3
+     ]
+    }
+   ]
+  },
+  {
+   "voz": "Ella sufría de lupus. Volvió de un viaje, fue al médico, y a los dos días murió.",
+   "verde": [
+    "lupus.",
+    "murió."
+   ],
+   "planos": [
+    {
+     "fuente": "/root/.estudio/clips/2026-12-06/7715943540014058759.mp4",
+     "desde": 20.5,
+     "tapar": [
+      [
+       0,
+       0.525,
+       1,
+       0.62
+      ]
+     ],
+     "foco": [
+      0.5,
+      0.3
+     ]
+    },
+    {
+     "fuente": "/root/.estudio/clips/2026-12-06/7715943540014058759.mp4",
+     "desde": 26.5,
+     "tapar": [
+      [
+       0,
+       0.525,
+       1,
+       0.62
+      ]
+     ],
+     "foco": [
+      0.5,
+      0.3
+     ]
+    },
+    {
+     "fuente": "/root/.estudio/clips/2026-12-06/7715943540014058759.mp4",
+     "desde": 22.5,
+     "tapar": [
+      [
+       0,
+       0.525,
+       1,
+       0.62
+      ]
+     ],
+     "foco": [
+      0.5,
+      0.3
+     ]
+    }
+   ]
+  },
+  {
+   "voz": "Y a los veinte años, también perdió a su papá.",
+   "verde": [
+    "papá."
+   ],
+   "etiqueta": "A LOS 20, SU PAPÁ",
+   "planos": [
+    {
+     "fuente": "/root/.estudio/clips/2026-12-06/7715943540014058759.mp4",
+     "desde": 45.5,
+     "tapar": [
+      [
+       0,
+       0.525,
+       1,
+       0.62
+      ]
+     ],
+     "foco": [
+      0.5,
+      0.3
+     ]
+    },
+    {
+     "fuente": "/root/.estudio/clips/2026-12-06/7715943540014058759.mp4",
+     "desde": 44.5,
+     "tapar": [
+      [
+       0,
+       0.525,
+       1,
+       0.62
+      ]
+     ],
+     "foco": [
+      0.5,
+      0.3
+     ]
+    }
+   ]
+  },
+  {
+   "real": {
+    "fuente": "/root/.estudio/clips/2026-12-06/7715943540014058759.mp4",
+    "desde": 56.8,
+    "hasta": 62.6,
+    "tapar": [
+     [
+      0,
+      0.525,
+      1,
+      0.62
+     ]
+    ]
+   }
+  },
+  {
+   "voz": "Le tocó salir adelante solo, con sus dos hermanas.",
+   "verde": [
+    "solo,"
+   ],
+   "etiqueta": "SALIÓ ADELANTE",
+   "planos": [
+    {
+     "fuente": "/root/.estudio/clips/2026-12-06/7715943540014058759.mp4",
+     "desde": 72.0,
+     "tapar": [
+      [
+       0,
+       0.525,
+       1,
+       0.62
+      ]
+     ],
+     "foco": [
+      0.5,
+      0.3
+     ]
+    },
+    {
+     "fuente": "/root/.estudio/clips/2026-12-06/7715943540014058759.mp4",
+     "desde": 84.0,
+     "tapar": [
+      [
+       0,
+       0.525,
+       1,
+       0.62
+      ]
+     ],
+     "foco": [
+      0.5,
+      0.3
+     ]
+    }
+   ]
+  },
+  {
+   "real": {
+    "fuente": "/root/.estudio/clips/2026-12-06/7715943540014058759.mp4",
+    "desde": 78.3,
+    "hasta": 80.7,
+    "tapar": [
+     [
+      0,
+      0.525,
+      1,
+      0.62
+     ]
+    ]
+   }
+  },
+  {
+   "voz": "Hoy lo vemos en la casa riéndose con todos. Por Delia, ¡arriba, Edward! ¿Qué te dejó su historia? Te leo en los comentarios.",
+   "verde": [
+    "Delia,",
+    "Edward!",
+    "comentarios."
+   ],
+   "planos": [
+    {
+     "fuente": "/root/.estudio/clips/2026-12-06/7715943540014058759.mp4",
+     "desde": 71.0,
+     "tapar": [
+      [
+       0,
+       0.525,
+       1,
+       0.62
+      ]
+     ],
+     "foco": [
+      0.5,
+      0.3
+     ]
+    },
+    {
+     "fuente": "/root/.estudio/clips/2026-12-06/7715943540014058759.mp4",
+     "desde": 86.0,
+     "tapar": [
+      [
+       0,
+       0.525,
+       1,
+       0.62
+      ]
+     ],
+     "foco": [
+      0.5,
+      0.3
+     ]
+    },
+    {
+     "fuente": "/root/.estudio/clips/2026-12-06/7715943540014058759.mp4",
+     "desde": 79.5,
+     "tapar": [
+      [
+       0,
+       0.525,
+       1,
+       0.62
+      ]
+     ],
+     "foco": [
+      0.5,
+      0.3
+     ]
+    }
+   ]
+  }
+ ],
+ "corregir": {
+  "adelia": "Delia"
+ }
+}
