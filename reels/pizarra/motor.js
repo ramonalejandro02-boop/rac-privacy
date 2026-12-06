@@ -33,7 +33,7 @@ function arrow(x1, y1, x2, y2, c = K.ink, bend = 40, w = 7) {
 }
 const check = (x, y, s = 1) => st(`M${x - 22 * s} ${y} L${x - 4 * s} ${y + 20 * s} L${x + 30 * s} ${y - 26 * s}`, null, 10 * s, col(K.green));
 const cross = (x, y, s = 1) => st(`M${x - 26 * s} ${y - 26 * s} L${x + 26 * s} ${y + 26 * s} M${x + 26 * s} ${y - 26 * s} L${x - 26 * s} ${y + 26 * s}`, null, 10 * s, col(K.red));
-const badge = (x, y, n, c = K.red) => circ(x, y, 46, c, 7) + tx(x, y + 22, n, 64, '#fff');
+const badge = (x, y, n, c = K.red) => circ(x, y, 46, c, 7) + tx(x, y + 22, n, 64, c);
 function stonePoly(cx, cy, r, seed, angular = true) {
   const q = rnd(seed), n = angular ? 5 + Math.floor(q() * 3) : 14;
   const pts = Array.from({ length: n }, (_, j) => { const a = j / n * Math.PI * 2 + q() * .3, rr = r * (angular ? .7 + q() * .45 : 1);

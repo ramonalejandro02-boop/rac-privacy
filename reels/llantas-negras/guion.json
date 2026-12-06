@@ -1,0 +1,22 @@
+{
+  "titulo": "¿Por qué las llantas son NEGRAS?",
+  "voz": "en-US-BrianMultilingualNeural",
+  "rate": "+8%",
+  "pitch": "+0Hz",
+  "escenas": [
+    {"id": "hook", "tipo": "hook",
+     "texto": "Las primeras llantas de carro eran blancas. Y se gastaban rapidísimo. Hasta que les echaron un polvo negro."},
+    {"id": "nombre", "tipo": "nombre",
+     "texto": "Ese polvo se llama negro de humo. Es casi puro carbono, como el hollín de una chimenea. Y hace tres cosas."},
+    {"id": "fuerza", "tipo": "fuerza",
+     "texto": "Uno: la hace más fuerte. Sus partículas son tan pequeñas que se pegan a las cadenas del hule, y la llanta aguanta mucho más desgaste."},
+    {"id": "sol", "tipo": "sol",
+     "texto": "Dos: la protege del sol. La luz ultravioleta rompe el hule y lo cuartea. El negro de humo se traga esa luz antes de que haga daño."},
+    {"id": "calor", "tipo": "calor",
+     "texto": "Tres: saca el calor. Al rodar, la llanta se calienta, y el carbono ayuda a que ese calor se vaya."},
+    {"id": "blancas", "tipo": "blancas",
+     "texto": "¿Y las llantas con franja blanca de los carros antiguos? Es puro adorno. La parte que toca el suelo siempre es negra."},
+    {"id": "cta", "tipo": "cta",
+     "texto": "¿Qué otra cosa que ves todos los días quieres que te explique? Te leo en los comentarios."}
+  ]
+}
