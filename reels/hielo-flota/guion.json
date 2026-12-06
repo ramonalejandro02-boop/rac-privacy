@@ -1,0 +1,24 @@
+{
+  "titulo": "¿Por qué el hielo FLOTA?",
+  "voz": "en-US-BrianMultilingualNeural",
+  "rate": "+8%",
+  "pitch": "+0Hz",
+  "escenas": [
+    {"id": "hook", "tipo": "hook",
+     "texto": "Si el hielo no flotara, los lagos se congelarían de abajo hacia arriba, y los peces no sobrevivirían el invierno."},
+    {"id": "raro", "tipo": "raro",
+     "texto": "Y es rarísimo: casi todo en la naturaleza, al volverse sólido, se encoge y se hunde. El agua hace justo lo contrario."},
+    {"id": "molecula", "tipo": "molecula",
+     "texto": "La culpa es de su forma. Cada molécula de agua es como una V: un oxígeno y dos hidrógenos."},
+    {"id": "cristal", "tipo": "cristal",
+     "texto": "Al congelarse, las moléculas se agarran unas de otras formando hexágonos, como un panal, con huecos en medio."},
+    {"id": "espacio", "tipo": "espacio",
+     "texto": "Esos huecos hacen que el hielo ocupe como un nueve por ciento más de espacio. Mismo peso, más espacio: flota."},
+    {"id": "lago", "tipo": "lago",
+     "texto": "Por eso el hielo se queda arriba como una tapa, y abajo el agua se mantiene a unos cuatro grados. Ahí sobreviven los peces."},
+    {"id": "botella", "tipo": "botella",
+     "texto": "Y por eso mismo, una botella llena de agua revienta en el congelador."},
+    {"id": "cta", "tipo": "cta",
+     "texto": "¿Qué otra cosa que ves todos los días quieres que te explique? Te leo en los comentarios."}
+  ]
+}

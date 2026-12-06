@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>¿Por qué el hielo flota?</title>
+<style>
+@font-face { font-family: Kalam; src: url(fonts/Kalam-Bold.ttf); font-weight: 700; }
+@font-face { font-family: Nunito; src: url(fonts/Nunito.ttf); font-weight: 200 1000; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #fff; }
+#stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+svg { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+#subs { position: absolute; left: 60px; right: 140px; top: 1360px; display: flex; justify-content: center; }
+#pill { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 14px; max-width: 880px; padding: 12px 24px 16px;
+  font-family: Nunito; font-weight: 1000; font-size: 60px; line-height: 1.1; color: #1d1d1f; text-transform: uppercase; }
+#pill span { display: inline-block; padding: 0 8px; border-radius: 10px; }
+#pill span.on { background: #FFD43B; transform: rotate(-1.5deg) scale(1.06); }
+#pill span.fut { color: rgba(29,29,31,.30); }
+</style>
+</head>
+<body>
+<div id="stage">
+  <svg id="sv" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="n"/>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <radialGradient id="board" cx=".5" cy=".45" r=".75"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#ECEEF0"/></radialGradient>
+      <filter id="smudge"><feGaussianBlur stdDeviation="40"/></filter>
+      <filter id="hs"><feDropShadow dx="-10" dy="14" stdDeviation="12" flood-color="#000" flood-opacity=".22"/></filter>
+    </defs>
+    <rect width="1080" height="1920" fill="url(#board)"/>
+    <g id="cam"><g id="smudges"></g><g id="world" filter="url(#rough)"></g></g>
+    <g id="hand" filter="url(#hs)"></g>
+  </svg>
+  <div id="subs"><div id="pill"></div></div>
+</div>
+<script src="../pizarra/motor.js"></script>
+<script>
+/* ---------- dibujos de este video ---------- */
+const ICE = '#C5F6FA', WAT = '#A5D8FF', WATD = '#74C0FC';
+const glass = (cx, top, bot, w, lvl) => st(`M${cx - w / 2 + 10} ${lvl} H ${cx + w / 2 - 10} L ${cx + w / 2 - 30} ${bot} H ${cx - w / 2 + 30} Z`, WAT, 0.1)
+  + st(`M${cx - w / 2} ${top} L ${cx - w / 2 + 30} ${bot} H ${cx + w / 2 - 30} L ${cx + w / 2} ${top}`, null, 8);
+const cubeRaw = (x, y, s, rot = 0) => `<g transform="translate(${x} ${y}) rotate(${rot})"><rect x="${-s / 2}" y="${-s / 2}" width="${s}" height="${s}" rx="${s * .14}" fill="${ICE}" stroke="${K.ink}" stroke-width="7"/><path d="M${-s * .28} ${-s * .1} L ${-s * .1} ${-s * .28} M${-s * .26} ${s * .1} L ${s * .1} ${-s * .26}" stroke="#fff" stroke-width="8" stroke-linecap="round"/></g>`;
+const cube = (x, y, s) => rect(x - s / 2, y - s / 2, s, s, ICE, 7) + st(`M${x - s * .28} ${y - s * .1} L ${x - s * .1} ${y - s * .28} M${x - s * .26} ${y + s * .1} L ${x + s * .1} ${y - s * .26}`, null, 8, 'stroke="#fff"');
+const fishRaw = (x, y, s = 1, dir = 1, c = K.orange) => `<g transform="translate(${x} ${y}) scale(${s * dir} ${s})"><path d="M-40 0 L -70 -24 L -70 24 Z" fill="${c}" stroke="${K.ink}" stroke-width="5" stroke-linejoin="round"/><ellipse rx="48" ry="28" fill="${c}" stroke="${K.ink}" stroke-width="5"/><circle cx="24" cy="-6" r="5" fill="${K.ink}"/></g>`;
+function molecule(x, y, s = 1) {
+  const hx = 130 * s, hy = 105 * s;
+  return st(`M${x - hx} ${y + hy} L ${x} ${y} L ${x + hx} ${y + hy}`, null, 14 * s)
+    + circ(x - hx, y + hy, 52 * s, '#F8F9FA', 7) + circ(x + hx, y + hy, 52 * s, '#F8F9FA', 7) + circ(x, y, 82 * s, K.red, 8);
+}
+const molRaw = (x, y, s, rot) => `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})"><path d="M-30 24 L 0 0 L 30 24" stroke="${K.ink}" stroke-width="5" fill="none"/><circle cx="-30" cy="24" r="12" fill="#fff" stroke="${K.ink}" stroke-width="3"/><circle cx="30" cy="24" r="12" fill="#fff" stroke="${K.ink}" stroke-width="3"/><circle r="19" fill="${K.red}" stroke="${K.ink}" stroke-width="4"/></g>`;
+function hexLattice(x0, y0, r, cols, rows) {
+  const w = Math.sqrt(3) * r; let d = '', centers = [], verts = new Set();
+  for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
+    const cx = x0 + i * w + (j % 2) * w / 2, cy = y0 + j * 1.5 * r; centers.push([cx, cy]);
+    for (let k = 0; k < 6; k++) { const a = Math.PI / 6 + k * Math.PI / 3, b = a + Math.PI / 3;
+      d += `M${(cx + r * Math.cos(a)).toFixed(1)} ${(cy + r * Math.sin(a)).toFixed(1)} L ${(cx + r * Math.cos(b)).toFixed(1)} ${(cy + r * Math.sin(b)).toFixed(1)} `;
+      verts.add(`${Math.round(cx + r * Math.cos(a))},${Math.round(cy + r * Math.sin(a))}`); } }
+  return { d, centers, verts: [...verts].map(v => v.split(',').map(Number)) };
+}
+const pulseHole = (pts, at, r0) => ({ kind: 'anim', at, svg: '<g></g>', update: (ig, t, lt) => {
+  if (lt < 0) { ig.innerHTML = ''; return; } const r = r0 * (1 + .18 * Math.sin(t * 7)) * clamp(lt * 3);
+  ig.innerHTML = pts.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${K.yellow}" opacity=".75"/>`).join(''); } });
+
+window.SCENES = {
+  hook: s => {
+    const tL = W(s, /^lagos/, 0, -.3), tA = W(s, /^abajo/, 0, -.3), tP = W(s, /^sobreviviria/, 0, -.2);
+    return [
+      { kind: 'pop', at: -.7, dur: .25, svg: tx(540, 195, '¿Por qué el hielo', 88) },
+      { kind: 'pop', at: -.6, dur: .3, svg: tx(540, 350, 'FLOTA?', 150, K.red) },
+      { kind: 'draw', at: .1, dur: 1.0, svg: glass(310, 480, 860, 300, 560) },
+      { kind: 'anim', at: .5, svg: '<g></g>', update: (ig, t, lt) => { if (lt < 0) { ig.innerHTML = ''; return; }
+          ig.innerHTML = `<g opacity="${clamp(lt * 3)}">${cubeRaw(300, 545 + 8 * Math.sin(t * 2.5), 110, 8 * Math.sin(t * 1.7))}</g>`; } },
+      { kind: 'text', at: tL - .3, dur: .4, svg: tx(780, 455, 'si NO flotara…', 48, K.red) },
+      { kind: 'draw', at: tL, dur: .6, svg: rect(620, 500, 320, 360, WAT, 8) },
+      { kind: 'anim', at: tA, svg: '<g></g>', update: (ig, t, lt) => {
+          if (lt < 0) { ig.innerHTML = ''; return; } const h = 356 * clamp(lt / 2.2);
+          ig.innerHTML = `<rect x="624" y="${856 - h}" width="312" height="${h}" fill="${ICE}"/>` + (h > 10 ? `<path d="M624 ${856 - h} H 936" stroke="#fff" stroke-width="6"/>` : '')
+            + fishRaw(780 + 60 * Math.sin(lt * 2) * (1 - clamp(lt / 2)), 620, .9, Math.cos(lt * 2) > 0 ? 1 : -1, h > 230 ? K.steelD : K.orange); } },
+      { kind: 'draw', at: tA + .1, dur: .5, svg: arrow(600, 840, 600, 560, K.navy, 0, 7) },
+      { kind: 'pop', at: tP, dur: .4, svg: cross(780, 1000, 1.5) },
+      { kind: 'text', at: tP + .2, dur: .5, svg: tx(310, 1010, 'hielo arriba ✓', 54, K.green) },
+    ];
+  },
+  raro: s => {
+    const tS = W(s, /^solido/, 0, -.4), tH = W(s, /^hunde/, 0, -.3), tC = W(s, /^contrario/, 0, -.5);
+    return [
+      { kind: 'text', at: 0, dur: .6, svg: tx(540, 230, '¡Es rarísimo!', 96, K.orange) },
+      { kind: 'draw', at: .8, dur: .9, svg: glass(310, 460, 900, 300, 540) + glass(770, 460, 900, 300, 540) },
+      { kind: 'text', at: 1.2, dur: .5, svg: tx(310, 1000, 'casi todo', 60, K.ink) },
+      { kind: 'anim', at: tS, svg: '<g></g>', update: (ig, t, lt) => {
+          if (lt < 0) { ig.innerHTML = ''; return; } const k = eIO(clamp((lt - .3) / 1.4));
+          ig.innerHTML = `<g opacity="${clamp(lt * 3)}"><g transform="translate(310 ${590 + 240 * k})"><rect x="-55" y="-50" width="110" height="100" rx="12" fill="${K.stone}" stroke="${K.ink}" stroke-width="7"/></g></g>`; } },
+      { kind: 'draw', at: tH, dur: .5, svg: arrow(450, 600, 450, 840, K.red, 0, 8) },
+      { kind: 'text', at: W(s, /^agua/, 0, -.3), dur: .4, svg: tx(770, 1000, 'agua', 60, K.navy) },
+      { kind: 'anim', at: W(s, /^agua/, 0, -.1), svg: '<g></g>', update: (ig, t, lt) => { if (lt < 0) { ig.innerHTML = ''; return; }
+          ig.innerHTML = `<g opacity="${clamp(lt * 3)}">${cubeRaw(770, 528 + 7 * Math.sin(t * 2.5), 110, 6 * Math.sin(t * 1.9))}</g>`; } },
+      { kind: 'draw', at: tC, dur: .5, svg: arrow(915, 840, 915, 600, K.green, 0, 8) },
+      { kind: 'text', at: tC + .2, dur: .6, svg: tx(540, 1150, '¡al revés!', 84, K.red) },
+    ];
+  },
+  molecula: s => {
+    const tM = W(s, /^molecula/, 0, -.3), tV = W(s, /^v$/, 0, -.3), tO = W(s, /^oxigeno/, 0, -.2), tH = W(s, /^hidrogenos/, 0, -.3);
+    return [
+      { kind: 'text', at: 0, dur: .7, svg: tx(540, 230, 'su FORMA', 100, K.navy) },
+      { kind: 'draw', at: tM, dur: 1.0, svg: molecule(540, 600, 1.35) },
+      { kind: 'draw', at: tV, dur: .6, svg: st('M300 820 L 540 990 L 780 820', null, 8, `stroke="${K.orange}" stroke-dasharray="20 14"`) },
+      { kind: 'text', at: tV + .1, dur: .4, svg: tx(540, 1100, 'V', 120, K.orange) },
+      { kind: 'text', at: tO, dur: .3, svg: tx(540, 640, 'O', 100, '#fff') },
+      { kind: 'text', at: tH, dur: .4, svg: tx(365, 777, 'H', 76, K.ink) + tx(715, 777, 'H', 76, K.ink) },
+      { kind: 'text', at: tO + .2, dur: .5, svg: tx(540, 400, 'oxígeno', 54, K.red) },
+      { kind: 'text', at: tH + .2, dur: .6, svg: tx(250, 920, 'hidrógeno', 46, K.steelD) + tx(830, 920, 'hidrógeno', 46, K.steelD) },
+    ];
+  },
+  cristal: s => {
+    const tA = W(s, /^agarran/, 0, -.3), tX = W(s, /^hexagonos/, 0, -.5), tHu = W(s, /^huecos/, 0, -.3);
+    const L = hexLattice(640, 520, 62, 3, 4);
+    return [
+      { kind: 'text', at: 0, dur: .7, svg: tx(540, 230, 'al congelarse…', 84, K.ink) },
+      { kind: 'draw', at: .2, dur: .6, svg: rect(140, 430, 330, 460, WAT, 7) + rect(580, 430, 370, 460, ICE, 7) },
+      { kind: 'text', at: .5, dur: .5, svg: tx(305, 960, 'agua', 60, K.navy) + tx(765, 960, 'hielo', 60, '#0B7285') },
+      { kind: 'anim', at: .4, svg: '<g></g>', update: (ig, t, lt) => {
+          if (lt < 0) { ig.innerHTML = ''; return; } const q = rnd(13); let o = '';
+          for (let i = 0; i < 14; i++) { const x = 190 + q() * 230 + 14 * Math.sin(t * 3 + i), y = 480 + q() * 360 + 14 * Math.cos(t * 2.6 + i * 2);
+            o += molRaw(x, y, .9, (q() * 360 + t * 60 * (q() - .5)) % 360); }
+          ig.innerHTML = `<g opacity="${clamp(lt * 3)}">${o}</g>`; } },
+      { kind: 'draw', at: tA, dur: 1.4, svg: st(L.d, null, 6, col('#0B7285')) },
+      { kind: 'pop', at: tX, dur: .5, svg: L.verts.filter(([x, y]) => x > 585 && x < 945 && y > 435 && y < 885).map(([x, y]) => `<circle cx="${x}" cy="${y}" r="13" fill="${K.red}" stroke="${K.ink}" stroke-width="4"/>`).join('') },
+      { kind: 'text', at: W(s, /^panal/, 0, -.3), dur: .5, svg: tx(765, 380, '⬡ como panal', 50, K.orange) },
+      pulseHole(L.centers.filter(([x, y]) => x > 620 && x < 920 && y < 860), tHu, 26),
+      { kind: 'text', at: tHu + .2, dur: .5, svg: tx(765, 1060, 'con HUECOS', 66, K.red) },
+    ];
+  },
+  espacio: s => {
+    const tN = W(s, /^nueve/, 0, -.3), tP = W(s, /^peso/, 0, -.4), tF = W(s, /^flota/, 0, -.4);
+    return [
+      { kind: 'text', at: 0, dur: .6, svg: tx(540, 230, 'más espacio', 96, K.ink) },
+      { kind: 'draw', at: .3, dur: .7, svg: rect(200, 620, 240, 240, WAT, 8) },
+      { kind: 'draw', at: .8, dur: .7, svg: rect(620, 560, 240, 300, ICE, 8) + st('M650 600 L 700 560 M650 660 L 760 560', null, 7, 'stroke="#fff"') },
+      { kind: 'draw', at: .6, dur: .4, svg: st('M140 860 H 940', null, 8) },
+      { kind: 'text', at: .9, dur: .4, svg: tx(320, 930, 'agua', 54, K.navy) + tx(740, 930, 'hielo', 54, '#0B7285') },
+      { kind: 'draw', at: tN, dur: .5, svg: st('M890 620 H 920 V 560 H 890', null, 6, col(K.red)) },
+      { kind: 'text', at: tN + .3, dur: .5, svg: tx(740, 470, '+9 %', 96, K.red) },
+      { kind: 'text', at: tP, dur: .5, svg: tx(540, 1040, 'mismo peso', 70, K.ink) },
+      { kind: 'text', at: tF, dur: .5, svg: tx(540, 1170, '→ ¡FLOTA!', 96, K.green) },
+    ];
+  },
+  lago: s => {
+    const tT = W(s, /^tapa/, 0, -.4), tG = W(s, /^grados/, 0, -.8), tP = W(s, /^peces/, 0, -.4);
+    const lake = 'M150 520 Q 160 1050 540 1060 Q 920 1050 930 520 Z';
+    return [
+      { kind: 'draw', at: 0, dur: .9, svg: st(lake, WAT, 8) },
+      { kind: 'draw', at: .7, dur: .6, svg: rect(150, 480, 780, 70, ICE, 7) + st('M200 505 L 240 480 M600 520 L 660 480', null, 6, 'stroke="#fff"') },
+      { kind: 'text', at: tT, dur: .6, svg: tx(540, 300, 'una TAPA de hielo', 80, '#0B7285') },
+      { kind: 'draw', at: tT + .3, dur: .5, svg: arrow(540, 330, 540, 465, '#0B7285', 0, 8) },
+      { kind: 'text', at: tG, dur: .6, svg: tx(540, 980, '4 °C', 90, K.navy) },
+      { kind: 'anim', at: tG - .5, svg: '<g></g>', update: (ig, t, lt) => {
+          if (lt < 0) { ig.innerHTML = ''; return; } let o = '';
+          [[0, 700, 1], [1.7, 820, -1], [3.1, 640, 1]].forEach(([ph, y, d], i) => { const x = 540 + 260 * Math.sin(lt * .9 + ph);
+            o += fishRaw(x, y + 10 * Math.sin(t * 3 + i), .8, Math.cos(lt * .9 + ph) > 0 ? 1 : -1, [K.orange, K.yellow, K.red][i]); });
+          ig.innerHTML = `<g opacity="${clamp(lt * 3)}">${o}</g>`; } },
+      { kind: 'pop', at: tP, dur: .4, svg: check(540, 1160, 1.6) },
+    ];
+  },
+  botella: s => {
+    const tB = W(s, /^botella/, 0, -.4), tR = W(s, /^revienta/, 0, -.2);
+    return [
+      { kind: 'draw', at: tB, dur: .9, svg: st('M480 320 H 600 V 420 Q 680 460 680 560 V 1080 Q 680 1120 640 1120 H 440 Q 400 1120 400 1080 V 560 Q 400 460 480 420 Z', ICE, 8) + rect(470, 280, 140, 44, K.navy, 7) },
+      { kind: 'draw', at: tR - .5, dur: .5, svg: arrow(400, 800, 260, 800, K.red, 0, 8) + arrow(680, 800, 820, 800, K.red, 0, 8) },
+      { kind: 'pop', at: tR, dur: .3, svg: `<g class="shk">${st('M680 640 l -40 30 l 30 24 l -36 40 l 28 26', null, 9, col(K.red))}${tx(830, 600, '¡PUM!', 100, K.red, 'middle', -10)}</g>`,
+        update: (ig, t, lt) => { const g = ig.querySelector('.shk'); g && g.setAttribute('transform', lt < 1 ? `translate(${7 * Math.sin(t * 70)} ${5 * Math.cos(t * 53)})` : ''); } },
+      { kind: 'text', at: W(s, /^congelador/, 0, -.3), dur: .5, svg: tx(540, 1220, 'el hielo se expande', 62, K.ink) },
+    ];
+  },
+  cta: s => [
+    { kind: 'text', at: 0, dur: 1.0, svg: tx(540, 260, '¿Qué te explico', 104, K.ink) },
+    { kind: 'text', at: .8, dur: .8, svg: tx(540, 400, 'mañana?', 130, K.red) },
+    { kind: 'draw', at: 1.2, dur: .8, svg: cube(540, 720, 220) },
+    { kind: 'draw', at: W(s, /^comentarios/, 0, -.6), dur: .5, svg: arrow(540, 880, 540, 1100, K.red, 0, 12) },
+    { kind: 'text', at: W(s, /^comentarios/, 0, -.2), dur: .7, svg: tx(540, 1210, 'comentarios', 80, K.navy) },
+  ],
+};
+</script>
+</body>
+</html>

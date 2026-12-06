@@ -87,15 +87,30 @@ function build(tl) {
       if (it.update || it.kind === 'anim') ANIMS.push({ ig, at, dur: it.dur || 0, s, update: it.update });
     });
   });
-  document.getElementById('hand').innerHTML = `
-    <g transform="rotate(-8)">
-      <path d="M0 0 L 26 -6 L 150 118 L 120 148 L -4 26 Z" fill="#343A40" stroke="#111" stroke-width="4"/>
-      <path d="M0 0 L 26 -6 L 14 18 Z" fill="#111"/>
-      <path d="M150 118 L 200 168 L 170 198 L 120 148 Z" fill="#E03131" stroke="#111" stroke-width="4"/>
-      <path d="M95 75 C 130 40 190 60 215 110 C 250 140 300 170 330 230 L 420 420 L 250 470 L 200 330 C 160 300 120 270 100 210 C 80 170 70 120 95 75 Z" fill="${K.skin}" stroke="#7A4E2D" stroke-width="5"/>
-      <path d="M100 110 C 70 100 50 130 80 150 C 100 160 120 150 130 140" fill="${K.skin}" stroke="#7A4E2D" stroke-width="5"/>
-      <path d="M140 200 C 160 215 190 215 205 200 M150 240 C 170 255 200 255 215 240 M170 280 C 190 292 215 290 228 278" fill="none" stroke="#7A4E2D" stroke-width="4" stroke-linecap="round"/>
-    </g>`;
+  document.getElementById('hand').innerHTML = handSVG();
+}
+
+/* Mano que sostiene el marcador: la punta está en (0,0). Dedos hechos con cápsulas (línea gruesa con contorno). */
+function handSVG(skin = K.skin, sleeve = K.navy) {
+  const INK = K.ink, SH = '#DDA470';
+  const cap = (x1, y1, x2, y2, w, c) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${INK}" stroke-width="${w + 11}" stroke-linecap="round"/><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
+  return `<g transform="rotate(38)">
+    ${cap(430, 70, 900, 210, 150, sleeve)}
+    ${cap(300, 50, 430, 72, 112, skin)}
+    <path d="M428 -2 Q 446 70 428 144" stroke="${INK}" stroke-width="6" fill="none"/>
+    <g transform="rotate(-16)">
+      <path d="M0 0 L 34 -12 L 34 12 Z" fill="${INK}"/>
+      <rect x="32" y="-16" width="26" height="32" rx="5" fill="#ADB5BD" stroke="${INK}" stroke-width="5"/>
+      <rect x="56" y="-18" width="250" height="36" rx="8" fill="#343A40" stroke="${INK}" stroke-width="5"/>
+      <rect x="290" y="-20" width="64" height="40" rx="10" fill="#E03131" stroke="${INK}" stroke-width="5"/>
+    </g>
+    ${cap(210, 30, 318, 52, 130, skin)}
+    ${cap(196, 86, 240, 100, 42, skin)}${cap(232, 112, 270, 118, 36, skin)}
+    ${cap(140, 40, 214, 58, 40, skin)}
+    ${cap(104, -40, 226, -24, 38, skin)}
+    <path d="M110 -54 Q 100 -40 112 -26" stroke="${SH}" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <path d="M160 -56 Q 168 -44 160 -30 M246 -6 Q 258 6 250 18 M276 4 Q 288 16 280 28" stroke="${INK}" stroke-width="4" fill="none" stroke-linecap="round"/>
+  </g>`;
 }
 
 function camAt(t) {
