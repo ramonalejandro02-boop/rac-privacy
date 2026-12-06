@@ -1,0 +1,80 @@
+/* gta.css · kit visual «estilo GTA 6» para videos-explicativos-claude (19-11-2026).
+   Estilo PROPIO inspirado en el atardecer de una ciudad costera de Florida (neón, rosas, naranjas, cian): sin logos, sin la
+   tipografía ni piezas de Rockstar. Fuentes libres (OFL): Anton (titulares) y Bebas Neue (etiquetas). Va DESPUÉS de explica.css. */
+@font-face { font-family: 'Anton'; src: url('fuentes/anton-400.woff2'); font-weight: 400; }
+@font-face { font-family: 'Bebas'; src: url('fuentes/bebasneue-400.ttf'); font-weight: 400; }
+:root {
+  --rosa: #FF3D8B; --naranja: #FF8A3D; --sol: #FFC14D; --morado: #6B2FB3; --noche: #1A0B2E; --cian: #3DE4FF; --verde: #45F28A;
+  --acento: #FF3D8B; --linea: #FFF5EC; --tenue: rgba(255,245,236,.55); --tenue2: rgba(255,245,236,.16);
+}
+#lienzo { background: var(--noche); font-family: 'Figtree', sans-serif; }
+/* titulares: condensada enorme, mayúsculas, sombra dura de color (como un cartel) */
+.g-tit { position: absolute; left: 60px; right: 60px; text-align: center; font-family: 'Anton'; font-size: 132px; line-height: .92; text-transform: uppercase;
+  color: var(--linea); letter-spacing: 1px; text-shadow: 6px 6px 0 var(--rosa), 12px 12px 0 rgba(26,11,46,.65); }
+.g-tit em { font-style: normal; color: var(--sol); text-shadow: 6px 6px 0 var(--morado), 12px 12px 0 rgba(26,11,46,.65); }
+.g-sub { position: absolute; left: 80px; right: 80px; text-align: center; font-family: 'Bebas'; font-size: 58px; letter-spacing: 3px; color: var(--cian);
+  text-shadow: 0 0 18px rgba(61,228,255,.55); }
+/* tarjeta de misión: franja inclinada con borde de neón */
+.g-mision { position: absolute; left: 70px; right: 70px; padding: 26px 34px 30px; background: linear-gradient(100deg, rgba(26,11,46,.92), rgba(107,47,179,.88));
+  border-left: 14px solid var(--rosa); transform: skewX(-6deg); box-shadow: 0 30px 60px -20px rgba(0,0,0,.7), 0 0 0 2px rgba(255,61,139,.35) inset; }
+.g-mision > * { transform: skewX(6deg); }
+.g-mision .et { font-family: 'Bebas'; font-size: 40px; letter-spacing: 6px; color: var(--sol); }
+.g-mision .ti { font-family: 'Anton'; font-size: 84px; line-height: 1; text-transform: uppercase; color: var(--linea); margin-top: 4px; }
+.g-mision .su { font-family: 'Figtree'; font-weight: 700; font-size: 38px; color: var(--tenue); margin-top: 10px; }
+/* pasos numerados */
+.g-pasos { position: absolute; left: 70px; right: 70px; display: grid; gap: 22px; }
+.g-paso { display: grid; grid-template-columns: 96px 1fr; align-items: center; gap: 22px; padding: 18px 24px; border-radius: 22px;
+  background: rgba(26,11,46,.86); border: 2px solid rgba(255,245,236,.12); box-shadow: 0 18px 40px -18px rgba(0,0,0,.7); }
+.g-paso .n { width: 96px; height: 96px; border-radius: 50%; display: grid; place-items: center; font-family: 'Anton'; font-size: 58px; color: var(--noche);
+  background: linear-gradient(140deg, var(--sol), var(--naranja)); box-shadow: 0 0 0 4px rgba(255,193,77,.25); }
+.g-paso .x { font-family: 'Figtree'; font-weight: 700; font-size: 44px; line-height: 1.12; color: var(--linea); }
+.g-paso .x b { color: var(--sol); }
+.g-paso.hecho { border-color: var(--verde); }
+.g-paso.hecho .n { background: linear-gradient(140deg, #8CFFB9, var(--verde)); }
+/* ficha (coche, arma, lugar…): datos en dos columnas */
+.g-ficha { position: absolute; left: 70px; right: 70px; padding: 30px 34px; border-radius: 28px; background: rgba(26,11,46,.9); border: 2px solid rgba(61,228,255,.35);
+  box-shadow: 0 0 40px rgba(61,228,255,.18), 0 30px 60px -24px rgba(0,0,0,.75); }
+.g-ficha .ti { font-family: 'Anton'; font-size: 70px; text-transform: uppercase; color: var(--linea); line-height: 1; }
+.g-ficha .fi { display: grid; grid-template-columns: auto 1fr; gap: 10px 26px; margin-top: 20px; font-size: 40px; }
+.g-ficha .fi span { font-family: 'Bebas'; letter-spacing: 3px; color: var(--cian); font-size: 42px; }
+.g-ficha .fi b { font-family: 'Figtree'; font-weight: 700; color: var(--linea); }
+.g-ficha img { width: 100%; border-radius: 18px; margin-top: 22px; display: block; aspect-ratio: 16/9; object-fit: cover; }
+/* sello final: «¡CONSEGUIDO!» */
+.g-sello { position: absolute; left: 50%; top: 50%; padding: 22px 46px; font-family: 'Anton'; font-size: 120px; text-transform: uppercase; color: var(--sol);
+  border: 10px solid var(--sol); border-radius: 18px; transform: translate(-50%, -50%) rotate(-8deg); text-shadow: 0 0 30px rgba(255,193,77,.6);
+  box-shadow: 0 0 60px rgba(255,193,77,.35), inset 0 0 40px rgba(255,193,77,.2); background: rgba(26,11,46,.55); white-space: nowrap; }
+/* estrellas de búsqueda */
+.g-estrellas { position: absolute; right: 70px; display: flex; gap: 10px; }
+.g-estrellas svg { width: 62px; height: 62px; }
+/* captura del juego (b-roll) con marco y zoom lento */
+.g-captura { position: absolute; left: 50px; right: 50px; height: 620px; border-radius: 26px; overflow: hidden; border: 3px solid rgba(255,245,236,.18);
+  box-shadow: 0 40px 80px -30px rgba(0,0,0,.85); background: #000; }
+.g-captura img, .g-captura video { width: 100%; height: 100%; object-fit: cover; display: block; transform-origin: 50% 50%; }
+.g-captura .pie { position: absolute; left: 18px; bottom: 16px; padding: 8px 16px; border-radius: 10px; background: rgba(26,11,46,.82); font-family: 'Bebas'; letter-spacing: 3px; font-size: 34px; color: var(--cian); }
+/* subtítulos (los pinta X.subtitulos): en el estilo del kit */
+#subs .subs { font-family: 'Anton'; font-weight: 400; font-size: 84px; text-transform: uppercase; letter-spacing: 1px; color: #fff;
+  text-shadow: 4px 4px 0 var(--noche), 0 0 24px rgba(26,11,46,.8); }
+#subs .subs .clave { font-family: 'Anton'; color: var(--sol); font-size: 1.12em; letter-spacing: 1px; text-shadow: 4px 4px 0 var(--rosa), 0 0 24px rgba(26,11,46,.8); }
+/* cierre: la cuenta de la persona (logo + nombre) y «Comenta X» */
+.g-cta { position: absolute; inset: 0; z-index: 60; pointer-events: none; }
+.g-cta .velo { position: absolute; inset: 0; background: radial-gradient(800px 700px at 50% 45%, rgba(26,11,46,.55), rgba(26,11,46,.92)); }
+.g-cta .caja { position: absolute; left: 0; right: 0; text-align: center; transform-origin: 50% 40%; }
+.g-cta img { width: 560px; height: 560px; border-radius: 50%; display: block; margin: 0 auto; filter: drop-shadow(0 30px 60px rgba(0,0,0,.6)); }
+.g-cta .comenta { display: inline-block; margin-top: 40px; padding: 22px 44px; border-radius: 24px; background: #FFC14D; color: #14061F; font-family: 'Anton'; font-size: 112px; letter-spacing: 1px; }
+.g-cta .promete { font-family: 'Bricolage'; font-weight: 700; font-size: 58px; color: #fff; margin-top: 26px; text-shadow: 0 6px 24px rgba(0,0,0,.6); }
+.g-cta .nom { font-family: 'Bricolage'; font-weight: 700; font-size: 108px; letter-spacing: -3px; color: #fff; margin-top: 6px; text-shadow: 0 8px 30px rgba(0,0,0,.6); }
+/* planos: imágenes realistas a pantalla completa (G.planos) */
+#planos { position: absolute; inset: 0; overflow: hidden; z-index: 0; }
+.g-plano { position: absolute; inset: 0; overflow: hidden; visibility: hidden; }
+.g-plano img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; will-change: transform; }
+.g-velo { position: absolute; inset: 0; z-index: 99; pointer-events: none;
+  background: linear-gradient(180deg, rgba(26,11,46,.62) 0%, rgba(26,11,46,.15) 26%, rgba(26,11,46,0) 50%, rgba(26,11,46,.25) 70%, rgba(26,11,46,.7) 100%); }
+.g-pin { position: absolute; z-index: 3; display: flex; flex-direction: column; align-items: center; gap: 10px; transform: translate(-50%, -100%); }
+.g-pin span { order: -1; padding: 8px 20px 4px; background: #1A0B2E; color: #FFC14D; font-family: 'Bebas'; font-size: 52px; letter-spacing: 3px; border: 3px solid #FF3D8B; border-radius: 10px; white-space: nowrap; }
+.g-pin i { width: 34px; height: 34px; border-radius: 50%; background: #FF3D8B; border: 6px solid #FFF5EC; }
+
+/* 20-11: clips de gameplay y crédito del creador */
+.g-plano video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; will-change: transform; }
+.g-plano.con-tilt { background: #1A0B2E; }
+.g-credito { position: absolute; left: 40px; bottom: 300px; z-index: 4; padding: 6px 14px 3px; border-radius: 8px; background: rgba(26,11,46,.7);
+  color: rgba(255,245,236,.85); font-family: 'Bebas'; font-size: 30px; letter-spacing: 2px; }

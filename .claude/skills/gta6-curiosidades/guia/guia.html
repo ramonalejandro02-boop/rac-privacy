@@ -1,0 +1,997 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kit GTA 6 con Claude</title>
+<meta name="description" content="Guía gratuita de Viegas Estudio: saca clips verticales de directos y haz vídeos de curiosidades de GTA 6 en automático con Claude Code.">
+<meta property="og:title" content="Kit GTA 6 con Claude · Viegas Estudio">
+<meta property="og:description" content="Clips de directos y vídeos de curiosidades de GTA 6 en automático con Claude Code. Guía y skills gratis.">
+<meta property="og:image" content="img/portada.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Anton&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root {
+  --fondo: #0E0D11; --rejilla: #18171C; --tarjeta: #18171C; --tarjeta2: #1E1C22; --borde: #2B2930;
+  --texto: #F4F2EE; --mute: #A39F98; --suave: #CFCBC5;
+  --claude: #D97757; --claude2: #E78F72;
+  --rosa: #FF3D8B; --naranja: #FF8A3D; --sol: #FFC14D; --lila: #8B4BE0; --morado: #3A1466; --cian: #2FE6E0; --ok: #8FC79A;
+  --display: 'Bricolage Grotesque', system-ui, sans-serif; --body: 'Figtree', 'Segoe UI', system-ui, sans-serif;
+  --mono: 'JetBrains Mono', Consolas, monospace; --gta: 'Anton', 'Bebas Neue', Impact, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; overflow-x: clip; }
+html { scroll-behavior: smooth; scroll-padding-top: 24px; -webkit-text-size-adjust: 100%; }
+body { background-color: var(--fondo); background-image: linear-gradient(var(--rejilla) 1px, transparent 1px), linear-gradient(90deg, var(--rejilla) 1px, transparent 1px); background-size: 70px 70px; color: var(--texto); font-family: var(--body); font-size: 17px; line-height: 1.6; }
+a { color: var(--claude2); }
+img, video, svg { max-width: 100%; }
+.wrap { max-width: 1160px; margin: 0 auto; padding: 28px max(16px, env(safe-area-inset-left, 0px)) 90px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 100px; }
+.wrap > * { min-width: 0; }
+h1, h2, h3 { font-family: var(--display); font-weight: 800; letter-spacing: -.02em; line-height: 1.05; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(36px, 6vw, 72px); }
+h2 { font-size: clamp(30px, 4.4vw, 46px); }
+h3 { font-size: 20px; }
+p { margin: 0; }
+em { font-style: normal; color: var(--sol); }
+code { font-family: var(--mono); font-size: .84em; background: #26232b; padding: 2px 6px; border-radius: 6px; overflow-wrap: anywhere; }
+.mute { color: var(--mute); }
+.kick { font: 600 12px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--naranja); }
+.intro { color: var(--suave); max-width: 66ch; }
+section { display: grid; gap: 24px; min-width: 0; }
+.btns { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font: 700 15px var(--body); padding: 12px 20px; border-radius: 12px; background: linear-gradient(135deg, var(--naranja), var(--rosa)); color: #1a0710; border: 0; max-width: 100%; box-shadow: 0 10px 30px -12px rgba(255,61,139,.6); }
+.btn.ghost { background: transparent; color: var(--texto); border: 1px solid var(--borde); box-shadow: none; }
+.btn.ghost:hover { border-color: var(--naranja); }
+.btn svg { width: 18px; height: 18px; flex: none; }
+:focus-visible { outline: 2px solid var(--sol); outline-offset: 3px; }
+.chip { justify-self: start; font: 600 12px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--sol); border: 1px solid var(--borde); background: var(--tarjeta); padding: 6px 12px; border-radius: 999px; }
+
+/* ------------------------------------------------------------------ portada */
+.hero { display: grid; gap: 26px; }
+.escenario { position: relative; border-radius: 28px; overflow: hidden; border: 1px solid #3b2350; min-height: clamp(380px, 42vw, 520px); display: grid; place-items: center; isolation: isolate; box-shadow: 0 40px 90px -40px rgba(255,61,139,.55); }
+.escenario > svg.fondo { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+.sol-franjas rect { animation: franja 3.2s linear infinite; }
+@keyframes franja { from { transform: translateY(0); } to { transform: translateY(26px); } }
+.reflejo { animation: brilla 3s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
+.reflejo:nth-of-type(2n) { animation-delay: -1.1s; } .reflejo:nth-of-type(3n) { animation-delay: -2s; }
+@keyframes brilla { 0%, 100% { opacity: .25; transform: scaleX(.7); } 50% { opacity: .7; transform: scaleX(1.15); } }
+.palmas { animation: mece 7s ease-in-out infinite; transform-origin: 50% 100%; transform-box: fill-box; }
+@keyframes mece { 0%, 100% { transform: rotate(-1.2deg); } 50% { transform: rotate(1.2deg); } }
+.logos { display: flex; align-items: center; justify-content: center; gap: clamp(14px, 4vw, 46px); padding: 40px 20px 34px; flex-wrap: wrap; }
+.logo-claude { width: clamp(108px, 19vw, 220px); aspect-ratio: 1; border-radius: 30%; display: grid; place-items: center; background: radial-gradient(circle at 35% 30%, #2a1b18, #120c10 70%); border: 1px solid rgba(217,119,87,.45); box-shadow: 0 0 0 8px rgba(217,119,87,.07), 0 0 70px -6px rgba(217,119,87,.75), inset 0 0 40px rgba(217,119,87,.18); animation: lateC 3.6s ease-in-out infinite; }
+.logo-claude svg { width: 64%; height: 64%; animation: gira 16s linear infinite; filter: drop-shadow(0 0 14px rgba(217,119,87,.7)); }
+.logo-claude small { display: none; }
+@keyframes gira { to { transform: rotate(360deg); } }
+@keyframes lateC { 0%, 100% { box-shadow: 0 0 0 8px rgba(217,119,87,.07), 0 0 60px -10px rgba(217,119,87,.7), inset 0 0 40px rgba(217,119,87,.15); } 50% { box-shadow: 0 0 0 14px rgba(217,119,87,.1), 0 0 100px -4px rgba(217,119,87,.9), inset 0 0 50px rgba(217,119,87,.25); } }
+.mas { position: relative; flex: none; width: clamp(44px, 6vw, 70px); aspect-ratio: 1; border-radius: 50%; background: rgba(18,5,31,.72); border: 1px solid rgba(255,255,255,.25); box-shadow: 0 0 30px rgba(255,61,139,.55); animation: latido 1.8s ease-in-out infinite; }
+.escenario .mas { left: clamp(24px, 3.8vw, 46px); }
+.cierre .mas { left: 23px; }
+.mas::before, .mas::after { content: ""; position: absolute; left: 50%; top: 50%; width: 40%; height: 9%; min-height: 3px; border-radius: 99px; background: #fff; transform: translate(-50%, -50%); box-shadow: 0 0 10px rgba(255,255,255,.45); }
+.mas::after { transform: translate(-50%, -50%) rotate(90deg); }
+@keyframes latido { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.18); } }
+.logo-gta { position: relative; width: clamp(180px, 33vw, 400px); filter: drop-shadow(0 18px 30px rgba(20,4,40,.75)) drop-shadow(0 0 26px rgba(255,61,139,.35)); animation: flota 5s ease-in-out infinite; }
+.logo-gta img { display: block; width: 100%; height: auto; }
+.logo-gta::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,.6) 50%, transparent 60%) no-repeat; background-size: 300% 100%; -webkit-mask: url(img/logo-gta6.png) center / contain no-repeat; mask: url(img/logo-gta6.png) center / contain no-repeat; animation: barre 4.5s ease-in-out infinite; pointer-events: none; }
+@keyframes flota { 0%, 100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-8px) rotate(1deg); } }
+@keyframes barre { 0% { background-position: 100% 0; } 55%, 100% { background-position: 0 0; } }
+.franja-kit { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; padding: 12px 14px 16px; background: linear-gradient(180deg, transparent, rgba(11,4,32,.85)); }
+.franja-kit span { font: 600 11.5px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: #FFE7F1; padding: 5px 10px; border-radius: 999px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18); backdrop-filter: blur(6px); }
+.estrellas { position: absolute; top: 16px; right: 18px; display: flex; gap: 4px; }
+.estrellas i { width: 18px; height: 18px; background: var(--sol); clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); opacity: .25; animation: enciende 4s steps(1) infinite; }
+.estrellas i:nth-child(2) { animation-delay: .5s; } .estrellas i:nth-child(3) { animation-delay: 1s; } .estrellas i:nth-child(4) { animation-delay: 1.5s; } .estrellas i:nth-child(5) { animation-delay: 2s; }
+@keyframes enciende { 0% { opacity: .25; } 15%, 70% { opacity: 1; filter: drop-shadow(0 0 6px var(--sol)); } 85% { opacity: .25; } }
+.rec { position: absolute; top: 16px; left: 18px; font: 700 12px var(--mono); letter-spacing: .1em; color: #fff; display: flex; align-items: center; gap: 7px; padding: 5px 10px; border-radius: 8px; background: rgba(0,0,0,.35); }
+.rec b { width: 9px; height: 9px; border-radius: 50%; background: #ff2d4a; animation: parpa 1.2s steps(2) infinite; }
+@keyframes parpa { 50% { opacity: .15; } }
+.lead { color: var(--suave); font-size: 19px; max-width: 62ch; }
+.cifras { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.cifra { border: 1px solid var(--borde); background: var(--tarjeta); border-radius: 16px; padding: 14px 16px; display: grid; gap: 2px; }
+.cifra b { font: 400 30px/1.2 var(--gta); padding-top: 2px; letter-spacing: .02em; background: linear-gradient(135deg, var(--sol), var(--rosa)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.cifra span { font-size: 13.5px; color: var(--mute); line-height: 1.35; }
+
+/* ------------------------------------------------------------------ las dos skills */
+.dos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.skill { position: relative; display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 20px; align-items: start; padding: 22px; border-radius: 22px; border: 1px solid var(--borde); background: var(--tarjeta); overflow: hidden; }
+.skill::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(70% 90% at 0% 0%, var(--g, rgba(255,61,139,.14)), transparent 65%); }
+.skill.cur { --g: rgba(255,138,61,.16); }
+.skill > * { position: relative; }
+.skill .txt { display: grid; gap: 10px; }
+.skill .nom { font: 600 12px var(--mono); color: var(--cian); letter-spacing: .06em; }
+.skill ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 7px; }
+.skill li { padding-left: 24px; position: relative; color: var(--suave); font-size: 15.5px; line-height: 1.45; }
+.skill li::before { content: ""; position: absolute; left: 2px; top: .42em; width: 12px; height: 12px; border-radius: 50%; background: radial-gradient(circle, var(--sol) 30%, transparent 32%), var(--rosa); box-shadow: 0 0 10px rgba(255,61,139,.6); }
+
+/* móvil (marco de teléfono) */
+.movil { position: relative; width: 100%; max-width: 190px; aspect-ratio: 9/16; border-radius: 24px; overflow: hidden; background: #000; border: 5px solid #050506; box-shadow: 0 24px 60px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.1); container-type: inline-size; }
+.movil video, .movil img.cubre { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* maqueta animada de un clip (sin la cara de nadie: es un esquema) */
+.clipm .cam { position: absolute; left: 0; right: 0; top: 0; height: 33.3%; background: radial-gradient(60% 80% at 50% 110%, #5b2a86, #1b1446 70%); overflow: hidden; }
+.clipm .cam svg { position: absolute; left: 50%; bottom: -6%; width: 52%; transform: translateX(-50%); animation: habla 1.4s ease-in-out infinite; }
+@keyframes habla { 0%, 100% { transform: translateX(-50%) rotate(-2deg); } 50% { transform: translateX(-50%) translateY(-3%) rotate(2deg); } }
+.clipm .cam .rotulo { position: absolute; left: 4cqw; bottom: 3cqw; font: 700 4.4cqw var(--mono); color: #fff; background: rgba(0,0,0,.4); padding: 1cqw 2cqw; border-radius: 1.5cqw; }
+.clipm .juego { position: absolute; left: 0; right: 0; bottom: 0; top: 33.3%; overflow: hidden; }
+.clipm .juego svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.clipm .carretera { animation: avanza .9s linear infinite; }
+@keyframes avanza { to { transform: translateY(22px); } }
+.clipm .tit { position: absolute; left: 6%; right: 6%; top: 4%; text-align: center; font: 900 9cqw/1 var(--body); color: #fff; -webkit-text-stroke: 1.6cqw #000; paint-order: stroke fill; animation: titulo 6s steps(1) infinite; z-index: 3; }
+@keyframes titulo { 0% { opacity: 1; } 40%, 100% { opacity: 0; } }
+.clipm .subs { position: absolute; left: 4%; right: 4%; top: 37%; text-align: center; font: 900 10cqw/1 var(--body); color: #fff; -webkit-text-stroke: 1.6cqw #000; paint-order: stroke fill; z-index: 3; height: 12cqw; }
+.clipm .subs span { position: absolute; left: 0; right: 0; opacity: 0; animation: golpe 6s steps(1) infinite; }
+.clipm .subs span b { color: #FFD700; }
+.clipm .subs span:nth-child(1) { animation-delay: 0s; } .clipm .subs span:nth-child(2) { animation-delay: -5s; } .clipm .subs span:nth-child(3) { animation-delay: -4s; }
+.clipm .subs span:nth-child(4) { animation-delay: -3s; } .clipm .subs span:nth-child(5) { animation-delay: -2s; } .clipm .subs span:nth-child(6) { animation-delay: -1s; }
+@keyframes golpe { 0% { opacity: 1; } 16.6%, 100% { opacity: 0; } }
+.clipm .cred { position: absolute; left: 0; right: 0; bottom: 3.5%; text-align: center; font: 700 4.2cqw var(--body); color: #fff; text-shadow: 0 1px 3px #000; z-index: 3; }
+
+/* ------------------------------------------------------------------ diagrama */
+.diagrama { border: 1px solid var(--borde); border-radius: 24px; background: radial-gradient(90% 60% at 50% 0%, rgba(139,75,224,.16), transparent 70%), #121116; padding: 26px clamp(14px, 3vw, 30px) 30px; display: grid; gap: 26px; }
+.carril { display: grid; gap: 12px; }
+.carril-cab { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.carril-cab b { font: 400 22px var(--gta); letter-spacing: .03em; text-transform: uppercase; }
+.carril-cab span { font: 600 12px var(--mono); color: var(--mute); }
+.fila { --n: 6; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 0; position: relative; }
+.fila::before { content: ""; position: absolute; left: 6%; right: 6%; top: 34px; height: 3px; border-radius: 3px; background: repeating-linear-gradient(90deg, var(--c1) 0 10px, transparent 10px 20px); background-size: 40px 3px; animation: corre 1s linear infinite; opacity: .75; }
+@keyframes corre { to { background-position: 40px 0; } }
+.fila .bola { position: absolute; top: 28px; left: 6%; width: 15px; height: 15px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 4px var(--c1), 0 0 22px 6px var(--c1); animation: viaja 6s cubic-bezier(.6,0,.4,1) infinite; z-index: 2; }
+@keyframes viaja { 0% { left: 6%; opacity: 0; } 5% { opacity: 1; } 90% { left: calc(94% - 15px); opacity: 1; } 100% { left: calc(94% - 15px); opacity: 0; } }
+.paso { display: grid; justify-items: center; text-align: center; gap: 8px; padding: 0 6px; position: relative; z-index: 1; }
+.paso .ic { width: 70px; height: 70px; border-radius: 20px; display: grid; place-items: center; background: #1c1a22; border: 1px solid #34303d; color: var(--c1); animation: enc 6s ease-in-out infinite; animation-delay: calc(var(--i) * 0.92s); }
+.paso .ic svg { width: 32px; height: 32px; }
+@keyframes enc { 0%, 18%, 100% { background: #1c1a22; border-color: #34303d; box-shadow: none; transform: none; } 6%, 12% { background: color-mix(in srgb, var(--c1) 22%, #1c1a22); border-color: var(--c1); box-shadow: 0 0 30px -4px var(--c1); transform: translateY(-4px) scale(1.06); } }
+.paso b { font: 800 15px/1.15 var(--display); }
+.paso small { font-size: 12.5px; color: var(--mute); line-height: 1.3; }
+.paso.fin .ic { background: linear-gradient(135deg, var(--naranja), var(--rosa)); color: #1a0710; border: 0; animation: none; box-shadow: 0 0 34px -6px var(--rosa); }
+.clips .fila { --c1: var(--rosa); }
+.curios .fila { --c1: var(--naranja); }
+.curios .fila .bola { animation-delay: -2.2s; }
+.salida { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px; align-items: center; padding: 16px 18px; border-radius: 18px; background: linear-gradient(135deg, rgba(255,138,61,.12), rgba(255,61,139,.12)); border: 1px solid rgba(255,61,139,.35); }
+.salida p { color: var(--suave); }
+.salida p b { color: #fff; }
+.abanico { display: flex; align-items: flex-end; height: 128px; padding-right: 4px; }
+.abanico .mini { width: 66px; aspect-ratio: 9/16; border-radius: 10px; overflow: hidden; border: 2px solid #050506; box-shadow: 0 10px 24px rgba(0,0,0,.55); margin-left: -18px; position: relative; background: #000; animation: sale 6s ease-out infinite; animation-delay: calc(var(--i) * .35s + 4.6s); opacity: 0; transform-origin: 50% 120%; }
+.abanico .mini:first-child { margin-left: 0; }
+.abanico .mini img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.abanico .mini .movil { border: 0; border-radius: 0; max-width: none; box-shadow: none; }
+@keyframes sale { 0% { opacity: 0; transform: translateY(30px) rotate(0) scale(.7); } 12%, 85% { opacity: 1; transform: translateY(0) rotate(calc((var(--i) - 1.5) * 7deg)) scale(1); } 100% { opacity: 0; transform: translateY(-10px) rotate(calc((var(--i) - 1.5) * 7deg)) scale(1); } }
+
+/* ------------------------------------------------------------------ capacidades */
+.capas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.capa { border: 1px solid var(--borde); background: var(--tarjeta); border-radius: 18px; padding: 18px; display: grid; gap: 8px; align-content: start; }
+.capa .t { display: flex; align-items: center; gap: 10px; }
+.capa .t i { width: 38px; height: 38px; flex: none; border-radius: 12px; display: grid; place-items: center; font-style: normal; font-size: 19px; background: rgba(255,61,139,.12); border: 1px solid rgba(255,61,139,.3); }
+.capa.c2 .t i { background: rgba(255,138,61,.12); border-color: rgba(255,138,61,.35); }
+.capa h3 { font-size: 17px; }
+.capa p { color: var(--suave); font-size: 15px; line-height: 1.5; }
+.capa .tag { justify-self: start; font: 600 10.5px var(--mono); letter-spacing: .08em; text-transform: uppercase; padding: 3px 8px; border-radius: 999px; color: var(--rosa); border: 1px solid rgba(255,61,139,.35); }
+.capa.c2 .tag { color: var(--naranja); border-color: rgba(255,138,61,.4); }
+
+/* ------------------------------------------------------------------ instala */
+.instala { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.prog { display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 14px; align-items: start; padding: 14px 16px; border-radius: 16px; border: 1px solid var(--borde); background: var(--tarjeta); }
+.prog .lo { width: 46px; height: 46px; border-radius: 13px; display: grid; place-items: center; font: 800 15px var(--display); color: #fff; background: #2a2731; }
+.prog .cab { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.prog .cab b { font: 800 16.5px var(--display); }
+.prog .cab .tam { font: 600 11.5px var(--mono); color: var(--mute); }
+.prog p { font-size: 14.5px; color: var(--suave); line-height: 1.45; }
+.prog p span { color: var(--mute); }
+.et { display: inline-block; font: 600 10.5px var(--mono); letter-spacing: .06em; text-transform: uppercase; padding: 2px 7px; border-radius: 999px; margin-top: 6px; }
+.et.sola { color: var(--ok); border: 1px solid rgba(143,199,154,.45); }
+.et.dentro { color: var(--cian); border: 1px solid rgba(47,230,224,.4); }
+.et.opc { color: var(--mute); border: 1px solid var(--borde); }
+.et.tuya { color: var(--sol); border: 1px solid rgba(255,193,77,.4); }
+.terminal { border-radius: 18px; overflow: hidden; border: 1px solid #2f2c35; background: #0b0a0d; font: 13.5px/1.6 var(--mono); }
+.terminal .barra { display: flex; gap: 7px; padding: 10px 14px; background: #17161b; border-bottom: 1px solid #26232b; align-items: center; }
+.terminal .barra i { width: 11px; height: 11px; border-radius: 50%; background: #3a3740; }
+.terminal .barra i:nth-child(1) { background: #ff5f57; } .terminal .barra i:nth-child(2) { background: #febc2e; } .terminal .barra i:nth-child(3) { background: #28c840; }
+.terminal .barra span { margin-left: 8px; color: var(--mute); font-size: 12px; }
+.terminal pre { margin: 0; padding: 16px 18px; white-space: pre-wrap; overflow-wrap: anywhere; color: #d9d5ce; }
+.terminal .v { color: var(--ok); } .terminal .x { color: #ff7b7b; } .terminal .d { color: var(--mute); } .terminal .p { color: var(--sol); }
+.permiso { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-radius: 16px; background: rgba(143,199,154,.08); border: 1px solid rgba(143,199,154,.35); color: var(--suave); font-size: 15px; }
+.permiso b { color: #fff; }
+
+/* ------------------------------------------------------------------ cómo se pide */
+/* red de nodos de «Qué instala sola» */
+.red-caja { border: 1px solid var(--borde); border-radius: 24px; background: radial-gradient(70% 70% at 50% 50%, rgba(217,119,87,.13), transparent 70%), radial-gradient(60% 80% at 100% 50%, rgba(255,61,139,.10), transparent 70%), #121116; padding: clamp(10px, 2vw, 22px); overflow: hidden; }
+.red { width: 100%; }
+.red svg { display: block; width: 100%; height: auto; overflow: visible; }
+.red .col { font: 600 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; fill: var(--mute); }
+.red .col.c2 { fill: var(--claude2); } .red .col.c3 { fill: var(--rosa); }
+.red .caja { fill: #18161d; stroke: var(--c); stroke-width: 1.5; animation: nEnc 9s ease-in-out infinite; animation-delay: calc(var(--i) * .45s); }
+.red .ico { font: 800 13px var(--display); fill: #fff; }
+.red .tt { font: 800 14px var(--display); fill: #F4F1EC; }
+.red .st { font: 500 11px var(--mono); fill: var(--mute); }
+.red .chk { animation: nChk 9s ease-in-out infinite; animation-delay: calc(var(--i) * .45s); transform-box: fill-box; transform-origin: center; }
+.red .hilo { fill: none; stroke: rgba(255,255,255,.10); stroke-width: 1.6; }
+.red .flujo { fill: none; stroke: var(--c); stroke-width: 2.2; stroke-linecap: round; stroke-dasharray: 5 11; animation: nFlujo 1.1s linear infinite, nHilo 9s ease-in-out infinite; animation-delay: 0s, calc(var(--i) * .45s); }
+.red .punto { fill: #fff; filter: drop-shadow(0 0 5px var(--c)); }
+.red .nucleo { animation: nLate 2.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.red .aro { fill: none; stroke: var(--claude); stroke-width: 1.5; opacity: 0; animation: nOnda 2.2s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+.red .aro.b { animation-delay: 1.1s; }
+.red .gira { animation: gira 14s linear infinite; transform-box: fill-box; transform-origin: center; }
+.red .sal .caja { fill: url(#red-sal); stroke: var(--c); animation-name: nSal; }
+.red .sal .tt { font-size: 15.5px; }
+.red .emo { font-size: 22px; }
+.red .m .tt { font-size: 12.5px; } .red .m .st { font-size: 10px; } .red .m .ico { font-size: 12px; }
+@keyframes nEnc { 0%, 3% { stroke: #34303d; } 9%, 88% { stroke: var(--c); } 96%, 100% { stroke: #34303d; } }
+@keyframes nChk { 0%, 5% { opacity: 0; transform: scale(.3); } 11%, 88% { opacity: 1; transform: scale(1); } 96%, 100% { opacity: 0; transform: scale(.3); } }
+@keyframes nHilo { 0%, 5% { opacity: 0; } 12%, 88% { opacity: 1; } 96%, 100% { opacity: 0; } }
+@keyframes nFlujo { to { stroke-dashoffset: -16; } }
+@keyframes nLate { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+@keyframes nOnda { 0% { opacity: .7; transform: scale(1); } 100% { opacity: 0; transform: scale(1.55); } }
+@keyframes nSal { 0%, 3% { stroke: #34303d; filter: none; } 9%, 88% { stroke: var(--c); filter: drop-shadow(0 0 14px var(--c)); } 96%, 100% { stroke: #34303d; filter: none; } }
+.red-nota { font-size: 14px; color: var(--mute); text-align: center; margin-top: 2px; }
+.sub-instala { font: 800 19px var(--display); margin-top: 8px; }
+.frase .tipo { display: block; font: 600 10.5px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--cian); margin-bottom: 5px; }
+.frase .txt { display: block; }
+/* aviso de WhatsApp (igual que en las otras guías) */
+.wa { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 22px; align-items: center; padding: 24px 28px; border-radius: 24px; border: 1px solid rgba(37,211,102,.5); background: radial-gradient(80% 140% at 0% 0%, rgba(37,211,102,.16), transparent 60%), #0e1a13; box-shadow: 0 30px 60px -40px rgba(37,211,102,.6); }
+.wa .ico { width: 72px; height: 72px; border-radius: 20px; background: #25D366; display: grid; place-items: center; box-shadow: 0 12px 30px -10px rgba(37,211,102,.8); }
+.wa .ico svg { width: 40px; height: 40px; }
+.wa h3 { font: 800 22px/1.2 var(--display); }
+.wa p { color: #cfe9d8; font-size: 16px; margin-top: 4px; }
+.btn.verde { background: #25D366; color: #06210f; box-shadow: 0 12px 30px -12px rgba(37,211,102,.9); }
+.btn.verde svg { width: 20px; height: 20px; }
+.wa .btn.verde { font-size: 16px; padding: 14px 22px; }
+.wa-flota { position: fixed; right: 16px; bottom: 16px; z-index: 40; padding: 9px 15px; font-size: 13.5px; box-shadow: 0 14px 34px -10px rgba(37,211,102,.9); }
+@media (max-width: 720px) { .wa { grid-template-columns: auto minmax(0, 1fr); padding: 20px; } .wa .btn { grid-column: 1 / -1; justify-self: stretch; justify-content: center; } .wa .ico { width: 56px; height: 56px; border-radius: 16px; } .wa .ico svg { width: 30px; height: 30px; } .wa h3 { font-size: 19px; } .wa p { font-size: 15px; } }
+/* dos caminos */
+.caminos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.camino { position: relative; display: grid; gap: 14px; align-content: start; padding: 26px 24px 24px; border-radius: 24px; border: 1px solid color-mix(in srgb, var(--c) 45%, transparent); background: radial-gradient(90% 70% at 0% 0%, color-mix(in srgb, var(--c) 18%, transparent), transparent 70%), var(--tarjeta); overflow: hidden; }
+.camino .num { position: absolute; right: 18px; top: 8px; font: 400 96px/1 var(--gta); color: var(--c); opacity: .16; }
+.camino .eti { font: 600 12px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--c); }
+.camino h3 { font: 800 clamp(22px, 2.6vw, 28px)/1.15 var(--display); }
+.camino h3 small { display: block; font: 600 15px var(--body); color: var(--suave); margin-top: 6px; }
+.camino dl { margin: 0; display: grid; gap: 9px; }
+.camino dl div { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 10px; font-size: 15px; line-height: 1.45; }
+.camino dt { font: 600 11.5px/1.9 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--mute); }
+.camino dd { margin: 0; color: var(--suave); }
+.camino dd b { color: #F4F1EC; }
+.camino .di { margin-top: 2px; padding: 12px 14px; border-radius: 14px; background: rgba(0,0,0,.28); border: 1px dashed color-mix(in srgb, var(--c) 50%, transparent); font-size: 14.5px; color: #EDE9E3; }
+.camino .di span { display: block; font: 600 10.5px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--c); margin-bottom: 4px; }
+.de-golpe { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px; align-items: start; padding: 20px 22px; border-radius: 20px; border: 1px solid rgba(255,193,77,.4); background: radial-gradient(80% 140% at 0% 0%, rgba(255,193,77,.14), transparent 60%), #17140f; }
+.de-golpe .ray { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; font-size: 24px; background: linear-gradient(135deg, var(--sol), var(--naranja)); }
+.de-golpe h3 { font: 800 19px/1.25 var(--display); }
+.de-golpe p { color: var(--suave); font-size: 15px; margin-top: 6px; }
+.de-golpe ol { margin: 10px 0 0; padding-left: 20px; display: grid; gap: 5px; color: var(--suave); font-size: 15px; }
+.de-golpe b { color: #F4F1EC; }
+/* reproductor de los ejemplos */
+.rep { cursor: pointer; }
+.vitrina .estilo { display: inline-block; justify-self: center; font: 700 9.5px var(--mono); letter-spacing: .08em; text-transform: uppercase; padding: 4px 8px; border-radius: 999px; color: #0E0D11; background: var(--cian); margin-bottom: 4px; }
+.vitrina .estilo.ani { background: var(--sol); }
+.rep .r-play { position: absolute; left: 50%; top: 50%; z-index: 2; width: 58px; height: 58px; margin: -29px 0 0 -29px; border-radius: 50%; border: 1px solid rgba(255,255,255,.35); background: rgba(14,13,17,.62); backdrop-filter: blur(6px); display: grid; place-items: center; cursor: pointer; transition: opacity .25s, transform .25s; padding: 0; }
+.rep .r-play svg { width: 22px; height: 22px; fill: #fff; }
+.rep .r-play .i-pausa { display: none; }
+.rep.sonando .r-play { opacity: 0; transform: scale(.85); }
+.rep.sonando:hover .r-play { opacity: .9; transform: scale(1); }
+.rep.sonando .r-play .i-play { display: none; } .rep.sonando .r-play .i-pausa { display: block; }
+.rep .r-son { position: absolute; left: 50%; bottom: 14px; z-index: 2; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; font: 700 11.5px var(--body); color: #0E0D11; background: #fff; border: 0; border-radius: 999px; padding: 7px 11px; cursor: pointer; box-shadow: 0 8px 20px rgba(0,0,0,.45); }
+.rep .r-son svg { width: 15px; height: 15px; flex: none; }
+.rep .r-son .on { display: none; }
+.rep.con-son .r-son { background: var(--rosa); color: #fff; }
+.rep.con-son .r-son .on { display: inline; } .rep.con-son .r-son .off { display: none; }
+.rep .r-barra { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; z-index: 2; background: rgba(255,255,255,.18); }
+.rep .r-barra i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--naranja), var(--rosa)); }
+.vitrina figcaption b { display: block; color: #F4F1EC; font-weight: 700; }
+/* panel de clips */
+.panel-fotos { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.panel-fotos figure { margin: 0; display: grid; gap: 8px; }
+.panel-fotos img { width: 100%; height: auto; display: block; border-radius: 16px; border: 1px solid var(--borde); box-shadow: 0 24px 60px rgba(0,0,0,.5); }
+.panel-fotos figcaption { font-size: 13.5px; color: var(--mute); }
+.panel-pros { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.panel-pros div { padding: 16px; border-radius: 16px; border: 1px solid var(--borde); background: var(--tarjeta); }
+.panel-pros b { display: block; font: 800 16px/1.25 var(--display); margin: 8px 0 4px; }
+.panel-pros p { margin: 0; font-size: 14px; color: var(--suave); line-height: 1.45; }
+.panel-pros i { font-style: normal; font-size: 22px; }
+.nuevo { display: inline-block; font: 700 10.5px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: #120a10; background: var(--sol); border-radius: 6px; padding: 3px 7px; margin-left: 8px; vertical-align: middle; }
+.btn.skool { background: linear-gradient(135deg, #8B4BE0, #FF3D8B); color: #fff; box-shadow: 0 10px 30px -12px rgba(139,75,224,.8); }
+/* descarga e instalación */
+.descargas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.descarga { display: grid; gap: 10px; align-content: start; padding: 20px; border-radius: 20px; border: 1px solid var(--borde); background: var(--tarjeta); }
+.descarga .eti { font: 600 11.5px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--naranja); }
+.descarga.d2 .eti { color: #B57BFF; }
+.descarga h3 { font: 800 20px/1.2 var(--display); }
+.descarga p { margin: 0; color: var(--suave); font-size: 15px; }
+.descarga .btn { justify-self: start; }
+.antes { padding: 16px 18px; border-radius: 16px; border: 1px dashed rgba(47,230,224,.45); background: rgba(47,230,224,.05); color: var(--suave); font-size: 15px; }
+.antes b { color: #F4F1EC; }
+.pasos-inst { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; counter-reset: pi; }
+.pasos-inst > li { counter-increment: pi; display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 14px; padding: 16px 18px; border-radius: 18px; border: 1px solid var(--borde); background: var(--tarjeta); }
+.pasos-inst > li::before { content: counter(pi); width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; font: 400 22px var(--gta); color: #1a0710; background: linear-gradient(135deg, var(--sol), var(--rosa)); }
+.pasos-inst h3 { font: 800 17px/1.3 var(--display); margin-bottom: 4px; }
+.pasos-inst p { margin: 4px 0 0; color: var(--suave); font-size: 15px; line-height: 1.5; }
+.pasos-inst code, .antes code { font: 600 13px var(--mono); background: rgba(0,0,0,.35); padding: 2px 6px; border-radius: 6px; color: var(--sol); overflow-wrap: anywhere; }
+.so { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 8px; }
+.so div { padding: 10px 12px; border-radius: 12px; background: var(--fondo); border: 1px solid var(--borde); font-size: 14px; color: var(--suave); }
+.so b { display: block; color: #F4F1EC; font-size: 13px; margin-bottom: 2px; }
+/* logos */
+.lo img { width: 26px; height: 26px; filter: brightness(0) invert(1); }
+.plataformas { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.plataformas > span:not(.pla) { font: 600 11px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--mute); margin-right: 2px; }
+.pla { display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px 6px 8px; border-radius: 999px; font: 700 13.5px var(--body); color: #fff; background: var(--c); box-shadow: 0 8px 20px -10px var(--c); }
+.pla img { width: 18px; height: 18px; filter: brightness(0) invert(1); }
+.red .ico-img { filter: brightness(0) invert(1); }
+/* panel interactivo */
+.demo-panel { position: relative; border-radius: 22px; overflow: hidden; border: 1px solid #3b2350; box-shadow: 0 30px 80px -30px rgba(139,75,224,.6); background: #0E0D11; }
+.demo-panel .barra { display: flex; align-items: center; gap: 8px; padding: 10px 14px; background: #17151c; border-bottom: 1px solid var(--borde); font: 600 12px var(--mono); color: var(--mute); }
+.demo-panel .barra i { width: 11px; height: 11px; border-radius: 50%; background: #FF5F57; } .demo-panel .barra i:nth-child(2) { background: #FEBC2E; } .demo-panel .barra i:nth-child(3) { background: #28C840; }
+.demo-panel .barra b { margin-left: 8px; padding: 3px 10px; border-radius: 8px; background: #0E0D11; color: var(--suave); font-weight: 500; }
+.demo-panel .barra em { margin-left: auto; font-style: normal; color: #120a10; background: var(--sol); padding: 3px 8px; border-radius: 6px; font-weight: 700; }
+.demo-panel iframe { display: block; width: 100%; height: 760px; border: 0; }
+.demo-print { display: none; }
+.usos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.uso { padding: 16px; border-radius: 16px; border: 1px solid var(--borde); background: var(--tarjeta); display: grid; gap: 6px; align-content: start; }
+.uso b { font: 800 16px/1.25 var(--display); } .uso p { margin: 0; font-size: 14px; color: var(--suave); line-height: 1.45; }
+.uso i { font-style: normal; font-size: 22px; }
+.uso code { font: 600 12.5px var(--mono); color: var(--sol); background: rgba(0,0,0,.35); padding: 2px 6px; border-radius: 6px; }
+.prompts { display: grid; gap: 8px; padding: 18px; border-radius: 18px; border: 1px solid rgba(255,193,77,.4); background: radial-gradient(80% 140% at 0% 0%, rgba(255,193,77,.12), transparent 60%), #17140f; }
+.prompts h3 { font: 800 18px var(--display); }
+.prompts .frase { padding-top: 12px; padding-bottom: 12px; }
+.mini-fila { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+.mini-fila img { width: 100%; aspect-ratio: 9/16; object-fit: cover; border-radius: 12px; border: 1px solid var(--borde); display: block; }
+/* tu marca */
+.marca-caja { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 26px; align-items: center; padding: 22px; border-radius: 22px; border: 1px solid var(--borde); background: var(--tarjeta); }
+.cierre-movil { position: relative; aspect-ratio: 9/16; border-radius: 24px; overflow: hidden; border: 5px solid #050506; background: linear-gradient(180deg, #2a1745, #120a1f); display: grid; place-items: center; text-align: center; container-type: inline-size; }
+.cierre-movil .av { width: 34cqw; aspect-ratio: 1; border-radius: 50%; margin: 0 auto 4cqw; display: grid; place-items: center; font: 800 5cqw var(--display); color: #120a10; background: conic-gradient(from 200deg, var(--naranja), var(--rosa), var(--lila), var(--naranja)); box-shadow: 0 0 0 1.4cqw rgba(255,255,255,.12); animation: latido 2s ease-in-out infinite; }
+.cierre-movil .nm { font: 800 8cqw var(--display); color: #fff; }
+.cierre-movil .cm { display: inline-block; margin-top: 5cqw; padding: 3cqw 5cqw; border-radius: 3cqw; background: var(--sol); color: #14061F; font: 400 10.5cqw var(--gta); }
+.cierre-movil .pr { font: 700 5.4cqw var(--body); color: #fff; margin-top: 3cqw; padding: 0 6cqw; }
+.marca-caja ol { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 6px; color: var(--suave); font-size: 15px; }
+.marca-caja ol b { color: #F4F1EC; }
+.frases { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.frase { position: relative; border-radius: 16px; padding: 16px 18px 16px 52px; background: var(--tarjeta); border: 1px solid var(--borde); color: #EDE9E3; font-size: 15.5px; line-height: 1.45; cursor: pointer; text-align: left; font-family: var(--body); width: 100%; }
+.frase::before { content: "›"; position: absolute; left: 18px; top: 12px; font: 400 26px/1 var(--gta); color: var(--rosa); }
+.frase small { display: block; color: var(--mute); font-size: 12.5px; margin-top: 6px; }
+.frase:hover { border-color: var(--rosa); }
+.frase .ok { position: absolute; right: 12px; top: 10px; font: 600 11px var(--mono); color: var(--ok); opacity: 0; transition: opacity .2s; }
+.frase.copiada .ok { opacity: 1; }
+
+/* ------------------------------------------------------------------ ejemplos */
+.vitrina { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; justify-items: center; }
+.vitrina figure { margin: 0; display: grid; gap: 8px; justify-items: center; width: 100%; }
+.vitrina .movil { max-width: 220px; }
+.vitrina figcaption { text-align: center; font-size: 13.5px; color: var(--suave); line-height: 1.3; max-width: 220px; }
+.minis { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+.minis figure { margin: 0; display: grid; gap: 6px; }
+.minis img { width: 100%; aspect-ratio: 9/16; object-fit: cover; border-radius: 14px; border: 1px solid #2c2932; display: block; transition: transform .25s; }
+.minis img:hover { transform: translateY(-4px) rotate(-1deg); }
+.minis figcaption { font-size: 12.5px; color: var(--mute); line-height: 1.3; }
+.prueba { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 24px; align-items: center; padding: 22px; border-radius: 22px; border: 1px solid var(--borde); background: var(--tarjeta); }
+.prueba ol { margin: 0; padding-left: 20px; display: grid; gap: 6px; color: var(--suave); }
+.prueba ol b { color: #fff; }
+
+/* ------------------------------------------------------------------ instalar + derechos */
+.pasos3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; counter-reset: p; }
+.p3 { padding: 20px; border-radius: 18px; border: 1px solid var(--borde); background: var(--tarjeta); display: grid; gap: 8px; align-content: start; counter-increment: p; }
+.p3::before { content: counter(p); width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font: 400 22px var(--gta); color: #1a0710; background: linear-gradient(135deg, var(--sol), var(--rosa)); }
+.p3 p { color: var(--suave); font-size: 15px; }
+.derechos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.der { padding: 14px 16px; border-radius: 14px; border: 1px dashed #3a3640; color: var(--suave); font-size: 14.5px; line-height: 1.5; }
+.der b { color: #fff; }
+.cierre { border-radius: 26px; padding: clamp(22px, 4vw, 40px); text-align: center; display: grid; gap: 16px; justify-items: center; background: radial-gradient(70% 120% at 50% 0%, rgba(255,61,139,.22), transparent 70%), #141218; border: 1px solid #3b2350; }
+.cierre .btns { justify-content: center; }
+footer { text-align: center; color: var(--mute); font-size: 13px; line-height: 1.6; display: grid; gap: 6px; }
+footer img, footer svg { width: 34px; height: 34px; justify-self: center; }
+
+/* ------------------------------------------------------------------ móvil */
+@media (max-width: 980px) {
+  .dos { grid-template-columns: minmax(0, 1fr); }
+  .capas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .vitrina { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .minis { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  body { font-size: 16px; }
+  .wrap { gap: 76px; }
+  .escenario { min-height: 360px; border-radius: 22px; }
+  .logos { padding: 58px 10px 70px; gap: 10px; flex-wrap: nowrap; }
+  .logo-claude { width: 88px; border-radius: 28%; }
+  .mas { width: 38px; }
+  .logo-gta { width: 188px; }
+  .franja-kit { gap: 6px; padding: 10px 8px 12px; }
+  .franja-kit span { font-size: 9.5px; padding: 4px 7px; letter-spacing: .06em; }
+  .franja-kit span:nth-child(4) { display: none; }
+  .cifras { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .caminos { grid-template-columns: minmax(0, 1fr); }
+  .usos { grid-template-columns: minmax(0, 1fr); }
+  .mini-fila { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .mini-fila img:nth-child(n+4) { display: none; }
+  .marca-caja { grid-template-columns: minmax(0, 1fr); }
+  .cierre-movil { max-width: 220px; margin: 0 auto; }
+  .demo-panel iframe { height: 820px; }
+  .descargas, .so { grid-template-columns: minmax(0, 1fr); }
+  .pasos-inst > li { grid-template-columns: minmax(0, 1fr); }
+  .panel-fotos { grid-template-columns: minmax(0, 1fr); }
+  .panel-pros { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .camino dl div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .camino .num { font-size: 72px; }
+  .skill { grid-template-columns: minmax(0, 1fr); justify-items: start; }
+  .skill .movil { max-width: 170px; justify-self: center; }
+  .capas, .instala, .frases, .derechos, .pasos3 { grid-template-columns: minmax(0, 1fr); }
+  .minis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .prueba { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+  .prueba .movil { max-width: 180px; }
+  /* el diagrama pasa a vertical */
+  .fila { grid-template-columns: minmax(0, 1fr); gap: 14px; padding-left: 4px; }
+  .fila::before { left: 38px; right: auto; top: 20px; bottom: 20px; width: 3px; height: auto; background: repeating-linear-gradient(180deg, var(--c1) 0 10px, transparent 10px 20px); background-size: 3px 40px; animation: correV 1s linear infinite; }
+  @keyframes correV { to { background-position: 0 40px; } }
+  .fila .bola { left: 31px; top: 14px; animation-name: viajaV; }
+  @keyframes viajaV { 0% { top: 14px; opacity: 0; } 5% { opacity: 1; } 90% { top: calc(100% - 30px); opacity: 1; } 100% { top: calc(100% - 30px); opacity: 0; } }
+  .paso { grid-template-columns: 70px minmax(0, 1fr); justify-items: start; text-align: left; column-gap: 14px; row-gap: 0; align-items: center; }
+  .paso .ic { grid-row: span 2; }
+  .paso b { align-self: end; }
+  .paso small { align-self: start; }
+  .salida { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; } .abanico .mini { opacity: 1; } }
+
+/* ------------------------------------------------------------------ PDF */
+@media print {
+  @page { size: A4; margin: 10mm; }
+  html, body { background: #0E0D11 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-size: 12.5px; }
+  *, *::before, *::after { animation: none !important; }
+  .wrap { padding: 0; gap: 34px; max-width: none; }
+  .abanico .mini { opacity: 1; transform: rotate(calc((var(--i) - 1.5) * 7deg)); }
+  .clipm .subs span:nth-child(1), .clipm .tit { opacity: 1; }
+  .fila .bola { display: none; }
+  .red .punto { display: none; }
+  .no-pdf, .wa-flota, .demo-panel { display: none !important; }
+  .demo-print { display: grid !important; }
+  .wa { break-inside: avoid; }
+  .skill, .capa, .prog, .p3, .der, .frase, .prueba, .salida, .carril, figure, .terminal, .escenario, .cifras, .cierre { break-inside: avoid; }
+  .cifra b { background: none; color: var(--sol); }
+  .vitrina video, .rep .r-play, .rep .r-son, .rep .r-barra { display: none !important; }
+  .vitrina .movil { background: center / cover no-repeat; }
+  h2 { break-after: avoid; }
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="claude" viewBox="0 0 24 24"><path fill="#D97757" d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></symbol>
+  <symbol id="i-baja" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></symbol>
+  <symbol id="i-lupa" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8M7.5 11l1.5-2 1.5 3 1.5-2"/></g></symbol>
+  <symbol id="i-recorte" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M7 9h10"/><circle cx="12" cy="6" r="1.4"/></g></symbol>
+  <symbol id="i-subs" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M6 15h5m3 0h4M6 11.5h3m3 0h6"/></g></symbol>
+  <symbol id="i-listo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></g></symbol>
+  <symbol id="i-tema" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.4 1 1.1 1 1.8V16h5v-.3c0-.7.4-1.4 1-1.8A6 6 0 0 0 12 3Z"/></g></symbol>
+  <symbol id="i-guion" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h5"/></g></symbol>
+  <symbol id="i-voz" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2"/></g></symbol>
+  <symbol id="i-escena" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="m9 15 2-6 4 2-2 6z"/></g></symbol>
+  <symbol id="i-render" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></g></symbol>
+  <symbol id="i-whats" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.8 4.9-1.3A10 10 0 1 0 12 2Zm5.3 14c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.3.5-.5.5c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.2.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.2.5.2.6.4.1.1.1.7-.1 1.3Z"/></symbol>
+</svg>
+
+<main class="wrap">
+
+<!-- ================================================================ PORTADA -->
+<header class="hero">
+  <span class="chip">Guía gratis · Kit GTA&nbsp;6</span>
+  <div class="escenario" role="img" aria-label="Logo de Claude junto al logo de GTA 6 sobre un atardecer con palmeras">
+    <svg class="fondo" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1A0B2E"/><stop offset=".42" stop-color="#6B2FB3"/><stop offset=".7" stop-color="#FF3D8B"/><stop offset=".86" stop-color="#FF8A3D"/><stop offset="1" stop-color="#FFC14D"/></linearGradient>
+        <linearGradient id="solg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE27A"/><stop offset="1" stop-color="#FF5A8A"/></linearGradient>
+        <linearGradient id="marg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A1466"/><stop offset="1" stop-color="#0B0420"/></linearGradient>
+        <mask id="franjas"><rect width="1200" height="520" fill="#fff"/><g class="sol-franjas"><rect x="0" y="300" width="1200" height="5" fill="#000"/><rect x="0" y="326" width="1200" height="7" fill="#000"/><rect x="0" y="352" width="1200" height="9" fill="#000"/><rect x="0" y="378" width="1200" height="11" fill="#000"/><rect x="0" y="274" width="1200" height="3" fill="#000"/></g></mask>
+      </defs>
+      <rect width="1200" height="520" fill="url(#cielo)"/>
+      <circle cx="600" cy="330" r="190" fill="#FF8A3D" opacity=".18"/>
+      <circle cx="600" cy="330" r="135" fill="url(#solg)" mask="url(#franjas)"/>
+      <rect y="396" width="1200" height="124" fill="url(#marg)"/>
+      <g fill="#FF8AB8"><rect class="reflejo" x="520" y="410" width="160" height="4" rx="2"/><rect class="reflejo" x="470" y="430" width="260" height="4" rx="2" fill="#FFC14D"/><rect class="reflejo" x="545" y="452" width="110" height="4" rx="2"/><rect class="reflejo" x="430" y="476" width="340" height="4" rx="2"/><rect class="reflejo" x="560" y="498" width="80" height="4" rx="2" fill="#FFC14D"/></g>
+      <g fill="#14061F">
+        <g class="palmas" transform="translate(110 520) scale(1.05)"><path d="M-8 0 C-4 -180 6 -320 26 -470 L40 -468 C20 -320 12 -180 10 0 Z"/><path d="M36 -470 Q-60 -540 -170 -430 Q-60 -500 44 -462Z"/><path d="M40 -470 Q140 -540 250 -420 Q140 -500 48 -462Z"/><path d="M36 -478 Q80 -600 160 -620 Q60 -560 46 -470Z"/><path d="M30 -476 Q-30 -600 -120 -610 Q-20 -560 40 -468Z"/></g>
+        <g class="palmas" transform="translate(1110 520) scale(.95)" style="animation-delay:-3s"><path d="M-8 0 C-4 -180 6 -320 26 -470 L40 -468 C20 -320 12 -180 10 0 Z"/><path d="M36 -470 Q-60 -540 -170 -430 Q-60 -500 44 -462Z"/><path d="M40 -470 Q140 -540 250 -420 Q140 -500 48 -462Z"/><path d="M36 -478 Q80 -600 160 -620 Q60 -560 46 -470Z"/><path d="M30 -476 Q-30 -600 -120 -610 Q-20 -560 40 -468Z"/></g>
+        <g opacity=".7" transform="translate(250 410) scale(.45)"><path d="M-8 0 C-4 -180 6 -320 26 -470 L40 -468 C20 -320 12 -180 10 0 Z"/><path d="M36 -470 Q-60 -540 -170 -430 Q-60 -500 44 -462Z"/><path d="M40 -470 Q140 -540 250 -420 Q140 -500 48 -462Z"/><path d="M36 -478 Q80 -600 160 -620 Q60 -560 46 -470Z"/></g>
+        <g opacity=".7" transform="translate(960 410) scale(.4)"><path d="M-8 0 C-4 -180 6 -320 26 -470 L40 -468 C20 -320 12 -180 10 0 Z"/><path d="M36 -470 Q-60 -540 -170 -430 Q-60 -500 44 -462Z"/><path d="M40 -470 Q140 -540 250 -420 Q140 -500 48 -462Z"/><path d="M30 -476 Q-30 -600 -120 -610 Q-20 -560 40 -468Z"/></g>
+      </g>
+    </svg>
+    <div class="rec"><b></b>EN DIRECTO</div>
+    <div class="estrellas" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="logos">
+      <div class="logo-claude" title="Claude"><svg aria-hidden="true"><use href="#claude"/></svg></div>
+      <span class="mas" aria-hidden="true"></span>
+      <div class="logo-gta"><img src="img/logo-gta6.png" alt="Logo de Grand Theft Auto VI" width="760" height="582"></div>
+    </div>
+    <div class="franja-kit" aria-hidden="true"><span>Clips de directos</span><span>Curiosidades de GTA 6</span><span>1080×1920 · 60 fps</span><span>Claude Code</span></div>
+  </div>
+  <h1>Clips y vídeos de <em>GTA 6</em> en automático con Claude</h1>
+  <p class="lead">Dos skills gratis para Claude Code. Pegas el enlace de un directo y te devuelve los <b>momentos más graciosos ya recortados en vertical</b>, con subtítulos. O le das un tema y te hace el <b>vídeo de curiosidades</b> entero: investigación con fuentes, guion, voz y animación estilo GTA&nbsp;6.</p>
+  <div class="btns">
+    <a class="btn" href="https://viegasestudio.com/recursos-gratis/r-0ac2925d/archivos/kit-gta6-claude.zip"><svg><use href="#i-baja"/></svg>Descarga el kit GTA 6</a>
+    <a class="btn ghost no-pdf" href="#diagrama">Mira cómo funciona</a>
+    <a class="btn ghost no-pdf" href="guia.pdf">Guía en PDF</a>
+  </div>
+  <p class="mute" style="font-size:14px;margin-top:-6px">¿No te carga la descarga? <a href="https://www.skool.com/viegas-academy-free-2786/classroom/c70de72b?md=102e6a5214d94556a6b2e739964652f3" target="_blank" rel="noopener">Opción 2: descárgalo desde Skool</a> · <a href="#instalar">Cómo instalarlo paso a paso</a></p>
+  <div class="wa" aria-label="Grupo de WhatsApp">
+    <div class="ico"><svg viewBox="0 0 256 258" aria-hidden="true"><path fill="#fff" d="M5.46329987,127.456258 C5.45681909,149.133181 11.1210232,170.299417 21.890788,188.954998 L21.890788,188.954998 L4.43285541,252.697385 L69.6645263,235.593304 C87.6357369,245.388359 107.871333,250.558727 128.464668,250.563912 L128.464668,250.563912 L128.519107,250.563912 C196.334018,250.563912 251.537325,195.380046 251.565851,127.55347 L251.565851,127.55347 C251.578802,94.6855323 238.790922,63.7799755 215.557316,40.5282231 L215.557316,40.5282231 C192.327598,17.2777669 161.43241,4.46655548 128.513922,4.45229776 L128.513922,4.45229776 C60.6912344,4.45229776 5.49181531,59.6322745 5.46329987,127.456258"/><path fill="#25D366" d="M96.6782434,74.1484502 C94.2920192,68.8445776 91.781364,68.7382928 89.5117939,68.6449695 C87.6544015,68.565904 85.5300009,68.5710189 83.4081926,68.5710189 C81.2837921,68.5710189 77.8334233,69.369521 74.9157749,72.5554738 C71.9955342,75.7427228 63.7675324,83.4470773 63.7675324,99.1163139 C63.7675324,114.786847 75.181487,129.928547 76.7718711,132.05554 C78.3648475,134.178645 98.8052363,167.362845 131.176746,180.128691 C158.081068,190.737732 163.556033,188.627589 169.395218,188.096165 C175.234404,187.566037 188.238742,180.394403 190.891975,172.957057 C193.546503,165.521006 193.546503,159.146509 192.750663,157.815356 C191.954823,156.488091 189.830423,155.690955 186.645766,154.099275 C183.459813,152.506298 167.802242,144.800648 164.883297,143.737799 C161.963057,142.676247 159.839952,142.146119 157.715552,145.334664 C155.592447,148.519321 149.492734,155.690955 147.634046,157.815356 C145.776654,159.943645 143.917965,160.209357 140.733309,158.61638 C137.547356,157.018219 127.289573,153.658582 115.121255,142.809751 C105.652831,134.367884 99.2614834,123.942897 97.4027949,120.754351 C95.5454026,117.569695 97.204483,115.84451 98.8013479,114.256719 C100.232305,112.82965 101.987301,110.538045 103.580277,108.679357 C105.169365,106.819372 105.699493,105.492108 106.761045,103.367707 C107.823894,101.242011 107.292469,99.382026 106.496629,97.7890496 C105.699493,96.1960732 99.5103455,80.4464749 96.6782434,74.1484502"/></svg></div>
+    <div><h3>Únete al grupo gratis de WhatsApp</h3><p>Ahí comparto primero las skills nuevas, los prompts y las novedades de GTA&nbsp;6 y Claude. Si te atascas con el kit, pregunta y te ayudamos.</p></div>
+    <a class="btn verde" href="https://grupo.viegasestudio.com/whatsapp" target="_blank" rel="noopener"><svg viewBox="0 0 256 258" aria-hidden="true"><path fill="#06210f" d="M5.46329987,127.456258 C5.45681909,149.133181 11.1210232,170.299417 21.890788,188.954998 L21.890788,188.954998 L4.43285541,252.697385 L69.6645263,235.593304 C87.6357369,245.388359 107.871333,250.558727 128.464668,250.563912 L128.464668,250.563912 L128.519107,250.563912 C196.334018,250.563912 251.537325,195.380046 251.565851,127.55347 L251.565851,127.55347 C251.578802,94.6855323 238.790922,63.7799755 215.557316,40.5282231 L215.557316,40.5282231 C192.327598,17.2777669 161.43241,4.46655548 128.513922,4.45229776 L128.513922,4.45229776 C60.6912344,4.45229776 5.49181531,59.6322745 5.46329987,127.456258"/><path fill="#25D366" d="M96.6782434,74.1484502 C94.2920192,68.8445776 91.781364,68.7382928 89.5117939,68.6449695 C87.6544015,68.565904 85.5300009,68.5710189 83.4081926,68.5710189 C81.2837921,68.5710189 77.8334233,69.369521 74.9157749,72.5554738 C71.9955342,75.7427228 63.7675324,83.4470773 63.7675324,99.1163139 C63.7675324,114.786847 75.181487,129.928547 76.7718711,132.05554 C78.3648475,134.178645 98.8052363,167.362845 131.176746,180.128691 C158.081068,190.737732 163.556033,188.627589 169.395218,188.096165 C175.234404,187.566037 188.238742,180.394403 190.891975,172.957057 C193.546503,165.521006 193.546503,159.146509 192.750663,157.815356 C191.954823,156.488091 189.830423,155.690955 186.645766,154.099275 C183.459813,152.506298 167.802242,144.800648 164.883297,143.737799 C161.963057,142.676247 159.839952,142.146119 157.715552,145.334664 C155.592447,148.519321 149.492734,155.690955 147.634046,157.815356 C145.776654,159.943645 143.917965,160.209357 140.733309,158.61638 C137.547356,157.018219 127.289573,153.658582 115.121255,142.809751 C105.652831,134.367884 99.2614834,123.942897 97.4027949,120.754351 C95.5454026,117.569695 97.204483,115.84451 98.8013479,114.256719 C100.232305,112.82965 101.987301,110.538045 103.580277,108.679357 C105.169365,106.819372 105.699493,105.492108 106.761045,103.367707 C107.823894,101.242011 107.292469,99.382026 106.496629,97.7890496 C105.699493,96.1960732 99.5103455,80.4464749 96.6782434,74.1484502"/></svg>Unirme gratis</a>
+  </div>
+  <div class="cifras">
+    <div class="cifra"><b>1 ENLACE</b><span>y salen los clips verticales solos</span></div>
+    <div class="cifra"><b>4 SEÑALES</b><span>voz, chat, «lo más visto» y risas</span></div>
+    <div class="cifra"><b>60 FPS</b><span>1080×1920 listos para TikTok, Reels y Shorts</span></div>
+    <div class="cifra"><b>−14 LUFS</b><span>el volumen que piden las redes</span></div>
+  </div>
+</header>
+
+<!-- ================================================================ LAS DOS SKILLS -->
+<!-- ================================================================ DOS CAMINOS -->
+<section id="caminos">
+  <span class="kick">Dos caminos</span>
+  <h2>¿Qué quieres hacer? <em>Elige tu camino</em></h2>
+  <p class="intro">El kit trae dos skills y cada una es un camino distinto. Puedes usar una, la otra o las dos.</p>
+  <div class="caminos">
+    <article class="camino" style="--c:#FF8A3D">
+      <span class="num" aria-hidden="true">1</span>
+      <span class="eti">Camino 1 · clips-de-directos</span>
+      <h3>Tengo un directo o un vídeo<small>→ saca los mejores momentos en clips verticales</small></h3>
+      <div class="plataformas"><span>De</span><span class="pla" style="--c:#FF0000"><img src="img/logos/youtube.svg" alt="">YouTube</span><span class="pla" style="--c:#9146FF"><img src="img/logos/twitch.svg" alt="">Twitch</span></div>
+      <dl>
+        <div><dt>Tú pones</dt><dd>El <b>enlace</b> de YouTube o Twitch (o solo un tramo).</dd></div>
+        <div><dt>Te devuelve</dt><dd><b>Varios clips 1080×1920</b> de 15 s a 2 min, sin silencios: cámara arriba, juego abajo, subtítulos, título y crédito. Y un <b>panel</b> con su nota de viralidad, título y descripción.</dd></div>
+        <div><dt>Tu parte</dt><dd>Elegir los clips que más te gustan.</dd></div>
+        <div><dt>¿Sale una cara?</dt><dd>Sí, la del streamer (con su permiso si no eres tú).</dd></div>
+      </dl>
+      <p class="di"><span>Para empezar, dile a Claude</span>«Sácame los 5 momentos más graciosos de este directo: [enlace]»</p>
+    </article>
+    <article class="camino" style="--c:#2FE6E0">
+      <span class="num" aria-hidden="true">2</span>
+      <span class="eti">Camino 2 · gta6-curiosidades</span>
+      <h3>Tengo un tema o una idea<small>→ crea vídeos faceless de curiosidades</small></h3>
+      <div class="plataformas"><span>Para</span><span class="pla" style="--c:#111"><img src="img/logos/tiktok.svg" alt="">TikTok</span><span class="pla" style="--c:#E1306C"><img src="img/logos/instagram.svg" alt="">Reels</span><span class="pla" style="--c:#FF0000"><img src="img/logos/youtubeshorts.svg" alt="">Shorts</span></div>
+      <dl>
+        <div><dt>Tú pones</dt><dd>Un <b>tema</b> («el coche de Brian O'Conner») o pides «10 curiosidades nuevas».</dd></div>
+        <div><dt>Te devuelve</dt><dd><b>El vídeo entero de 30-45 s</b> con voz en off, animación y gameplay, más el guion, las fuentes y la leyenda.</dd></div>
+        <div><dt>Tu parte</dt><dd>Dar el OK al guion y revisar la previa.</dd></div>
+        <div><dt>¿Sale una cara?</dt><dd>No: es <b>faceless</b>, solo voz y animación.</dd></div>
+      </dl>
+      <p class="di"><span>Para empezar, dile a Claude</span>«Hazme un vídeo de cómo conseguir el coche de Brian O'Conner en GTA 6.»</p>
+    </article>
+  </div>
+  <div class="de-golpe">
+    <div class="ray" aria-hidden="true">⚡</div>
+    <div>
+      <h3>¿Se instala todo de golpe? Sí, las dos skills a la vez</h3>
+      <p>Copias las carpetas del zip, le dices a Claude <b>«Comprueba mi equipo para el kit GTA 6 e instala lo que falte»</b> y, con un solo «sí», instala todo lo que falte de los dos caminos. <a href="#instalar">Mira el paso a paso ↓</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ DESCARGA E INSTALA -->
+<section id="instalar">
+  <span class="kick">Descarga e instala</span>
+  <h2>Del zip a tu primer clip, <em>paso a paso</em></h2>
+  <div class="descargas">
+    <div class="descarga"><span class="eti">Opción 1 · desde la web</span><h3>Descarga directa</h3><p>El zip del kit (unos 9 MB): las dos skills, el motor de vídeos y esta guía.</p><a class="btn" href="https://viegasestudio.com/recursos-gratis/r-0ac2925d/archivos/kit-gta6-claude.zip"><svg><use href="#i-baja"/></svg>Descarga el kit GTA 6</a></div>
+    <div class="descarga d2"><span class="eti">Opción 2 · desde Skool</span><h3>¿No te carga la web?</h3><p>En algunos países la web no abre. Entra en la comunidad gratis de Skool y descárgalo en <b>Recursos</b> de la lección del kit GTA 6.</p><a class="btn skool" href="https://www.skool.com/viegas-academy-free-2786/classroom/c70de72b?md=102e6a5214d94556a6b2e739964652f3" target="_blank" rel="noopener">Descargar desde Skool</a></div>
+  </div>
+  <p class="antes"><b>Antes de empezar necesitas:</b> Claude Code (la app de escritorio de Claude o el terminal) con una cuenta de Claude que lo incluya (plan Pro o superior), un ordenador con Windows 10/11 o Mac, unos 4 GB libres y conexión a internet. Lo demás lo instala Claude por ti.</p>
+  <ol class="pasos-inst">
+    <li><div><h3>Descarga el zip</h3><p>Con la opción 1 o la 2. Se guarda en tu carpeta de Descargas como <code>kit-gta6-claude.zip</code>.</p></div></li>
+    <li><div><h3>Descomprímelo</h3><p>En Windows: clic derecho → <b>Extraer todo…</b> En Mac: doble clic. Dentro verás <b>3 carpetas</b> (<code>clips-de-directos</code>, <code>gta6-curiosidades</code> y <code>videos-explicativos-claude</code>) y el archivo <code>LEEME-kit-GTA6.md</code>.</p></div></li>
+    <li><div><h3>Copia las 3 carpetas en tu carpeta de skills</h3><p>Es la carpeta donde Claude Code busca las skills. Si no existe, créala.</p>
+      <div class="so"><div><b>Windows</b>Abre el Explorador de archivos, pega <code>%USERPROFILE%\.claude\skills</code> en la barra de arriba y pulsa Intro. Pega ahí las 3 carpetas.</div><div><b>Mac</b>En el Finder pulsa <code>Cmd + Mayús + G</code>, escribe <code>~/.claude/skills</code> y pulsa Intro. Pega ahí las 3 carpetas.</div></div></div></li>
+    <li><div><h3>Abre Claude Code y deja que lo prepare todo</h3><p>Abre un chat nuevo y escribe: <b>«Comprueba mi equipo para el kit GTA 6 e instala lo que falte»</b>. Te enseña qué tienes, qué falta y para qué sirve cada cosa, y con tu «sí» lo instala todo de una vez (ffmpeg, yt-dlp, Whisper, Node, Chrome…). La primera vez tarda unos minutos. Nunca te pide contraseñas.</p></div></li>
+    <li><div><h3>Solo para los vídeos de curiosidades: la voz</h3><p>Crea tu cuenta de <a href="https://try.elevenlabs.io/1g3b3lh61c6s">ElevenLabs</a> (enlace de afiliado) y conecta el conector de ElevenLabs en Claude (Configuración → Conectores). Para los clips de directos no hace falta.</p></div></li>
+    <li><div><h3>Haz tu primera prueba</h3><p>Clips: <b>«Sácame los 5 momentos más graciosos de este directo: [enlace]»</b> y después <b>«Abre el panel de clips»</b>. Curiosidades: <b>«Hazme un vídeo de cómo conseguir el coche de Brian O'Conner en GTA 6»</b>.</p></div></li>
+  </ol>
+  <p class="intro">¿Algo no va? Pregunta en el <a href="https://grupo.viegasestudio.com/whatsapp">grupo de WhatsApp</a> o en la <a href="https://www.skool.com/viegas-academy-free-2786" target="_blank" rel="noopener">comunidad gratis de Skool</a>.</p>
+</section>
+
+<section id="skills">
+  <span class="kick">Qué trae el kit</span>
+  <h2>Dos skills, un mismo objetivo: <em>publicar más</em> sin editar a mano</h2>
+  <div class="dos">
+    <article class="skill">
+      <div class="movil clipm" aria-label="Esquema animado de un clip: cámara del streamer arriba, juego abajo y subtítulos">
+        <div class="cam">
+          <span class="rotulo">CÁMARA</span>
+          <svg viewBox="0 0 120 100" aria-hidden="true"><path d="M60 14c-15 0-26 11-26 26s11 28 26 28 26-13 26-28-11-26-26-26Z" fill="#8a6bb0"/><path d="M14 100c4-22 22-32 46-32s42 10 46 32Z" fill="#6c4d94"/><path d="M30 42c0-20 14-32 30-32s30 12 30 32" fill="none" stroke="#FF3D8B" stroke-width="6" stroke-linecap="round"/><rect x="22" y="38" width="13" height="22" rx="5" fill="#FF3D8B"/><rect x="85" y="38" width="13" height="22" rx="5" fill="#FF3D8B"/></svg>
+        </div>
+        <div class="juego">
+          <svg viewBox="0 0 180 214" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="180" height="214" fill="#3A1466"/><rect width="180" height="90" fill="url(#cielo)"/><circle cx="90" cy="86" r="30" fill="#FFC14D"/>
+            <path d="M0 214 L78 90 L102 90 L180 214Z" fill="#1b1030"/>
+            <g class="carretera" fill="#FFC14D"><rect x="88" y="96" width="4" height="10"/><rect x="87" y="118" width="6" height="12"/><rect x="86" y="144" width="8" height="16"/><rect x="85" y="176" width="10" height="20"/><rect x="84" y="210" width="12" height="22"/></g>
+            <g fill="#14061F"><path d="M20 120 l3 -40 l3 0 l-1 40z"/><path d="M24 80 q-14 -6 -24 6 q12 -6 26 -2z M24 80 q14 -8 26 2 q-12 -4 -24 0z"/><path d="M158 126 l3 -46 l3 0 l-1 46z"/><path d="M162 80 q-14 -6 -24 6 q12 -6 26 -2z M162 80 q14 -8 26 2 q-12 -4 -24 0z"/></g>
+            <g transform="translate(76 150)"><rect width="28" height="16" rx="4" fill="#FF3D8B"/><rect x="4" y="-6" width="20" height="9" rx="3" fill="#ff7ab0"/><rect x="2" y="14" width="6" height="4" fill="#000"/><rect x="20" y="14" width="6" height="4" fill="#000"/></g>
+          </svg>
+        </div>
+        <div class="tit">¡NO ME LO CREO!</div>
+        <div class="subs" aria-hidden="true"><span><b>MIRA</b> ESTO</span><span>MIRA <b>ESTO</b></span><span><b>ME</b> PERSIGUEN</span><span>ME <b>PERSIGUEN</b></span><span><b>JAJAJA</b></span><span><b>NO</b> PUEDE SER</span></div>
+        <div class="cred">Clip: tu canal · YouTube</div>
+      </div>
+      <div class="txt">
+        <span class="nom">clips-de-directos</span>
+        <div class="plataformas"><span class="pla" style="--c:#FF0000"><img src="img/logos/youtube.svg" alt="">YouTube</span><span class="pla" style="--c:#9146FF"><img src="img/logos/twitch.svg" alt="">Twitch</span></div>
+        <h3>Clips de directos y vídeos</h3>
+        <ul>
+          <li>Baja un directo de <b>YouTube o Twitch</b>, entero o solo un tramo.</li>
+          <li>Encuentra los momentos con <b>subidas de voz, risas del chat, «lo más visto» y risas en lo que se dice</b>.</li>
+          <li>Encuentra la <b>cámara del streamer</b> y monta: cámara arriba, juego abajo.</li>
+          <li><b>Subtítulos palabra a palabra</b>, título gancho, crédito del canal y sonido a −14 LUFS.</li>
+          <li><b>Corta silencios y relleno</b> y hace clips de <b>hasta 2 min</b> si el momento lo merece.</li>
+          <li>Les pone <b>nota de viralidad, título y descripción</b> y te los enseña en un <b>panel</b> para organizarlos.</li>
+        </ul>
+      </div>
+    </article>
+    <article class="skill cur">
+      <div class="movil"><video src="https://viegasestudio.com/recursos-gratis/r-0ac2925d/guias/kit-gta6/vid/g02.mp4" poster="img/p-g02.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Vídeo real: el coche de Brian O'Conner en GTA 6"></video></div>
+      <div class="txt">
+        <span class="nom">gta6-curiosidades</span>
+        <h3>Curiosidades y guías de GTA 6</h3>
+        <ul>
+          <li><b>Investiga</b> en foros, wikis y prensa con <b>una fuente por dato</b>.</li>
+          <li>Escribe el <b>guion con gancho</b> (35-50 s) y pone la <b>voz de David Martin</b> de ElevenLabs.</li>
+          <li>Lo anima con un <b>kit visual estilo GTA 6</b>: minimapa, misión, pasos, ficha, estrellas, gameplay y mapa en 2.5D.</li>
+          <li>Hace <b>muchos de golpe</b> y cierra con el logo de tu cuenta.</li>
+        </ul>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ================================================================ DIAGRAMA -->
+<section id="diagrama">
+  <span class="kick">Cómo funciona</span>
+  <h2>De un enlace a <em>clips y vídeos listos</em></h2>
+  <p class="intro">Tú solo pegas el enlace (o dices el tema). Claude hace cada paso, te enseña lo que ha encontrado y te pide el OK antes de lo importante.</p>
+  <div class="diagrama">
+    <div class="carril clips">
+      <div class="carril-cab"><b>Clips de directos</b><span>clips-de-directos</span></div>
+      <div class="fila">
+        <span class="bola" aria-hidden="true"></span>
+        <div class="paso" style="--i:0"><div class="ic"><svg><use href="#i-link"/></svg></div><b>Enlace</b><small>del directo o del vídeo (YouTube o Twitch)</small></div>
+        <div class="paso" style="--i:1"><div class="ic"><svg><use href="#i-baja"/></svg></div><b>Descarga</b><small>solo el tramo que quieres, con el chat</small></div>
+        <div class="paso" style="--i:2"><div class="ic"><svg><use href="#i-lupa"/></svg></div><b>Busca momentos</b><small>voz + chat + lo más visto + risas</small></div>
+        <div class="paso" style="--i:3"><div class="ic"><svg><use href="#i-recorte"/></svg></div><b>Recorta en vertical</b><small>cámara arriba, juego abajo</small></div>
+        <div class="paso" style="--i:4"><div class="ic"><svg><use href="#i-subs"/></svg></div><b>Subtítulos</b><small>palabra a palabra, título y crédito</small></div>
+        <div class="paso fin" style="--i:5"><div class="ic"><svg><use href="#i-listo"/></svg></div><b>Clips listos</b><small>1080×1920 a 60 fps</small></div>
+      </div>
+    </div>
+    <div class="carril curios">
+      <div class="carril-cab"><b>Curiosidades de GTA 6</b><span>gta6-curiosidades</span></div>
+      <div class="fila">
+        <span class="bola" aria-hidden="true"></span>
+        <div class="paso" style="--i:0"><div class="ic"><svg><use href="#i-tema"/></svg></div><b>Tema</b><small>«cómo conseguir…», secretos, easter eggs</small></div>
+        <div class="paso" style="--i:1"><div class="ic"><svg><use href="#i-lupa"/></svg></div><b>Investiga</b><small>una fuente por dato</small></div>
+        <div class="paso" style="--i:2"><div class="ic"><svg><use href="#i-guion"/></svg></div><b>Guion</b><small>gancho, pasos y cierre</small></div>
+        <div class="paso" style="--i:3"><div class="ic"><svg><use href="#i-voz"/></svg></div><b>Voz</b><small>David Martin, palabra a palabra</small></div>
+        <div class="paso" style="--i:4"><div class="ic"><svg><use href="#i-escena"/></svg></div><b>Animación</b><small>kit GTA 6 en cada palabra</small></div>
+        <div class="paso fin" style="--i:5"><div class="ic"><svg><use href="#i-render"/></svg></div><b>Vídeo listo</b><small>con música y −14 LUFS</small></div>
+      </div>
+    </div>
+    <div class="salida">
+      <p><b>Resultado:</b> una carpeta con los clips y los vídeos en vertical, cada uno con su título, su leyenda y el crédito o las fuentes. Listos para subir a TikTok, Reels y Shorts cuando tú quieras: <b>la skill no publica nada sola</b>.</p>
+      <div class="abanico" aria-hidden="true">
+        <div class="mini" style="--i:0"><div class="movil clipm" style="width:100%"><div class="cam"><svg viewBox="0 0 120 100"><path d="M60 14c-15 0-26 11-26 26s11 28 26 28 26-13 26-28-11-26-26-26Z" fill="#8a6bb0"/><path d="M14 100c4-22 22-32 46-32s42 10 46 32Z" fill="#6c4d94"/><path d="M30 42c0-20 14-32 30-32s30 12 30 32" fill="none" stroke="#FF3D8B" stroke-width="6"/></svg></div><div class="juego"><svg viewBox="0 0 180 214" preserveAspectRatio="xMidYMid slice"><rect width="180" height="214" fill="#3A1466"/><rect width="180" height="90" fill="url(#cielo)"/><circle cx="90" cy="86" r="30" fill="#FFC14D"/><path d="M0 214 L78 90 L102 90 L180 214Z" fill="#1b1030"/></svg></div></div></div>
+        <div class="mini" style="--i:1"><img src="img/mini-03.jpg" alt=""></div>
+        <div class="mini" style="--i:2"><img src="img/mini-05.jpg" alt=""></div>
+        <div class="mini" style="--i:3"><img src="img/mini-07.jpg" alt=""></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ PANEL DE CLIPS -->
+<section id="panel">
+  <span class="kick">Panel de clips <span class="nuevo">Nuevo</span></span>
+  <h2>Todos tus clips en un panel: <em>revisa, pide cambios y publica</em></h2>
+  <p class="intro">Cuando la skill termina, le dices a Claude <b>«Abre el panel de clips»</b> y se abre en tu navegador (solo en tu ordenador, sin cuentas ni nube). <b>Pruébalo aquí abajo</b>: es el panel de verdad con clips de ejemplo. Arrastra los clips entre columnas, ábrelos, dale al play, pide cambios, mira las miniaturas y descárgalas. (En la demo no se guarda nada.)</p>
+  <div class="demo-panel no-pdf">
+    <div class="barra"><i></i><i></i><i></i><b>127.0.0.1:8770 · Panel de clips</b><em>DEMO · pruébalo</em></div>
+    <iframe src="panel-demo.html" title="Demo interactiva del panel de clips" loading="lazy"></iframe>
+  </div>
+  <div class="panel-fotos demo-print">
+    <figure><img src="img/panel-tablero.jpg" alt="Panel de clips: tablero por columnas" width="1440" height="860" loading="lazy"><figcaption>El tablero: arrastra cada clip a su columna.</figcaption></figure>
+    <figure><img src="img/panel-ficha.jpg" alt="Ficha de un clip con nota de viralidad" width="1440" height="860" loading="lazy"><figcaption>La ficha: nota, título, descripción, hashtags y miniatura.</figcaption></figure>
+  </div>
+  <h3 class="sub-instala">Para qué sirve el panel</h3>
+  <div class="usos">
+    <div class="uso"><i>👀</i><b>Revisar</b><p>Todos los clips nuevos entran en <b>Por revisar</b>, ordenados por su nota de viralidad. Ábrelos y míralos con sonido.</p></div>
+    <div class="uso"><i>✂️</i><b>Pedir cambios</b><p>Escribe qué cambiarías («empieza 2 s antes», «título más corto») y pulsa <b>Pedir cambios</b>. Luego dile a Claude: <code>Aplica los cambios que he pedido en el panel de clips</code>.</p></div>
+    <div class="uso"><i>🚀</i><b>Publicar</b><p>Arrastra los buenos a <b>Para publicar</b>, copia título, descripción y hashtags con un clic, descarga el clip y pásalo a <b>Publicados</b>.</p></div>
+    <div class="uso"><i>🖼️</i><b>Miniaturas</b><p>Cada clip trae su <b>miniatura automática</b>: el mejor fotograma, sin subtítulos, con el título grande y tu logo. Vista «Miniaturas» para verlas todas y descargarlas.</p></div>
+    <div class="uso"><i>🔥</i><b>Saber cuál subir primero</b><p>Nota de 0 a 100 (gancho, si se entiende solo, emoción, remate, ritmo y tema) con el motivo. Los de 80+ van primero.</p></div>
+    <div class="uso"><i>⏱️</i><b>Volver al directo</b><p>Cada clip enlaza al minuto exacto del directo original, por si quieres alargarlo o buscar el momento siguiente.</p></div>
+  </div>
+  <div class="prompts">
+    <h3>Lo que le dices a Claude</h3>
+    <button class="frase" type="button"><span class="tipo">Panel</span><span class="txt">Abre el panel de clips.</span><small>Se abre en tu navegador con todos tus clips.</small><span class="ok">copiado</span></button>
+    <button class="frase" type="button"><span class="tipo">Panel</span><span class="txt">Puntúa mis clips nuevos y escríbeles título y descripción.</span><small>Nota de viralidad, título gancho, descripción con crédito y hashtags.</small><span class="ok">copiado</span></button>
+    <button class="frase" type="button"><span class="tipo">Panel</span><span class="txt">Hazles miniatura a mis clips.</span><small>Una portada 1080×1920 por clip, lista para descargar.</small><span class="ok">copiado</span></button>
+    <button class="frase" type="button"><span class="tipo">Panel</span><span class="txt">Aplica los cambios que he pedido en el panel de clips.</span><small>Rehace los clips de la columna «Cambios pedidos».</small><span class="ok">copiado</span></button>
+  </div>
+  <h3 class="sub-instala">Miniaturas automáticas</h3>
+  <div class="mini-fila">
+    <img src="img/mini-02.jpg" alt="Miniatura de ejemplo: el coche de Brian O'Conner" loading="lazy"><img src="img/mini-03.jpg" alt="Miniatura de ejemplo: Bigfoot" loading="lazy"><img src="img/mini-05.jpg" alt="Miniatura de ejemplo: el caza militar" loading="lazy"><img src="img/mini-08.jpg" alt="Miniatura de ejemplo: el perro de la moto de agua" loading="lazy"><img src="img/mini-01.jpg" alt="Miniatura de ejemplo: 3 armas gratis" loading="lazy">
+  </div>
+  <h3 class="sub-instala">Tu marca y «Comenta X» al final de cada vídeo</h3>
+  <div class="marca-caja">
+    <div class="cierre-movil" aria-label="Ejemplo de cierre: tu logo, tu @ y Comenta GTA"><div><div class="av">TU LOGO</div><div class="nm">@tucuenta</div><div class="cm">COMENTA "GTA"</div><div class="pr">y te paso el directo completo</div></div></div>
+    <div>
+      <p style="margin:0;color:var(--suave)">El kit no trae ninguna marca: cada clip y cada vídeo de curiosidades acaba con <b style="color:#F4F1EC">tu logo o tu foto de perfil, tu nombre y un «Comenta X»</b> para que te escriban y les mandes el directo o la guía completa (más comentarios = más alcance). La primera vez Claude te lo pregunta.</p>
+      <ol>
+        <li>Pásale tu logo, o el <b>enlace de tu canal</b> de YouTube, Twitch, Instagram o TikTok: baja la foto de perfil solo.</li>
+        <li>Dile tu <b>@</b> y la <b>palabra</b> (por ejemplo GTA).</li>
+        <li>Prepara la respuesta automática (o contesta a mano) con el enlace que prometes.</li>
+      </ol>
+      <div class="prompts" style="margin-top:12px"><button class="frase" type="button"><span class="tipo">Marca</span><span class="txt">Pon mi marca en los clips: [enlace de mi canal], mi @ es @tucuenta y la palabra es GTA.</span><small>Vale para los clips y para los vídeos de curiosidades.</small><span class="ok">copiado</span></button></div>
+    </div>
+  </div>
+  <div class="btns">
+    <a class="btn skool" href="https://www.skool.com/viegas-academy-free-2786" target="_blank" rel="noopener">🏆 Comparte tus resultados en Skool</a>
+  </div>
+</section>
+
+<!-- ================================================================ QUÉ SABE HACER -->
+<section id="sabe">
+  <span class="kick">Qué sabe hacer</span>
+  <h2>Todo lo que hacen <em>de verdad</em></h2>
+  <p class="intro">Sin humo: esto es lo que hace el código de cada skill hoy.</p>
+  <div class="capas">
+    <div class="capa"><div class="t"><i>⬇️</i><h3>Descarga inteligente</h3></div><p>Baja el directo o solo un tramo (<code>--desde 1:02:00 --hasta 1:20:00</code>). Diez minutos a 1080p ocupan unos 500&nbsp;MB: no hace falta bajar el directo entero.</p><span class="tag">clips</span></div>
+    <div class="capa"><div class="t"><i>📈</i><h3>Cuatro señales para encontrar lo gracioso</h3></div><p>Gritos y subidas de voz, picos y risas del chat (jaja, xd, KEKW, 😂), la gráfica de «lo más visto» de YouTube y risas o exclamaciones en lo que se dice.</p><span class="tag">clips</span></div>
+    <div class="capa"><div class="t"><i>📝</i><h3>Tú eliges los buenos</h3></div><p>Deja una lista de 12 candidatos con su texto y por qué destacan. Claude lee cada uno y afina el principio y el final: empieza en una frase y acaba justo tras la reacción.</p><span class="tag">clips</span></div>
+    <div class="capa"><div class="t"><i>🎥</i><h3>Encuentra la cámara del streamer</h3></div><p>Busca la cara que está siempre en el mismo sitio y decide el diseño: cámara arriba y juego abajo, recorte siguiendo la cara o solo juego con fondo desenfocado.</p><span class="tag">clips</span></div>
+    <div class="capa"><div class="t"><i>💬</i><h3>Subtítulos que retienen</h3></div><p>De una a tres palabras en mayúsculas, la que suena en amarillo, título gancho los primeros 2,6&nbsp;s y crédito del canal abajo.</p><span class="tag">clips</span></div>
+    <div class="capa"><div class="t"><i>⚡</i><h3>Rápido con tarjeta NVIDIA</h3></div><p>Whisper y el MP4 van por la tarjeta si la tienes. Si no, funciona igual por el procesador, solo que más lento.</p><span class="tag">clips</span></div>
+    <div class="capa c2"><div class="t"><i>🔎</i><h3>Investigación con fuentes</h3></div><p>Una URL por dato y su certeza: oficial, comunidad comprobada o rumor. Lo que no tiene fuente no sale. Trae 10 temas ya investigados para empezar.</p><span class="tag">curiosidades</span></div>
+    <div class="capa c2"><div class="t"><i>🎙️</i><h3>Guion y voz de David Martin</h3></div><p>Guion de 35-50&nbsp;s con gancho (te propone 3) y voz de ElevenLabs con sus tiempos palabra a palabra, para que cada animación entre en su palabra.</p><span class="tag">curiosidades</span></div>
+    <div class="capa c2"><div class="t"><i>🗺️</i><h3>Kit visual estilo GTA 6</h3></div><p>Atardecer con palmeras, minimapa con ruta, mapa con pin, tarjeta de misión, pasos, ficha, estrellas, «¡CONSEGUIDO!», capturas y clips de gameplay a pantalla completa con mapa en 2.5D.</p><span class="tag">curiosidades</span></div>
+    <div class="capa c2"><div class="t"><i>🧩</i><h3>Sin tocar código</h3></div><p>Cada vídeo es una ficha (<code>video.json</code>) con sus frases. La skill escribe la escena sola y comprueba que no falte ninguna pieza antes de renderizar.</p><span class="tag">curiosidades</span></div>
+    <div class="capa c2"><div class="t"><i>🎵</i><h3>Música propia y −14 LUFS</h3></div><p>Música outrun, synthwave o trap compuesta por la propia skill (sin derechos de terceros), que baja sola cuando habla la voz.</p><span class="tag">curiosidades</span></div>
+    <div class="capa c2"><div class="t"><i>📦</i><h3>En volumen</h3></div><p>Diez temas de golpe: un OK para todos los guiones, voces, escenas y render final en segundo plano. Cierre con el logo de tu cuenta.</p><span class="tag">curiosidades</span></div>
+  </div>
+</section>
+
+<!-- ================================================================ QUÉ INSTALA -->
+<section id="instala">
+  <span class="kick">Qué instala sola</span>
+  <h2>Comprueba tu equipo y <em>instala lo que falte</em></h2>
+  <p class="intro">La primera vez, Claude ejecuta <code>preparar.py</code>: mira qué tienes, te explica qué falta y para qué sirve, y lo instala todo de una vez con winget (Windows), Homebrew (Mac), pip o npm. Así se conecta todo:</p>
+  <div class="red-caja"><div class="red" id="red" role="img" aria-label="Diagrama: los programas que instala (descarga, escucha, visión, voz, dibujo de fotogramas y montaje) se conectan con Claude y salen clips verticales y vídeos de curiosidades listos para publicar"></div></div>
+  <div class="permiso"><span aria-hidden="true">🔒</span><p><b>Siempre te pide permiso antes de instalar</b> y te dice cuánto ocupa cada cosa. Nunca te pide contraseñas ni claves: la de ElevenLabs la pones tú (o usas el conector, sin claves).</p></div>
+  <h3 class="sub-instala">Uno por uno, qué es cada programa</h3>
+  <div class="instala">
+    <div class="prog"><div class="lo" style="background:#007808"><img src="img/logos/ffmpeg.svg" alt="ffmpeg"></div><div><div class="cab"><b>ffmpeg</b><span class="tam">≈ 200 MB</span></div><p>La navaja suiza del vídeo. <span>Corta, monta, pone los subtítulos y deja el sonido a −14 LUFS.</span></p><span class="et sola">lo instala sola</span></div></div>
+    <div class="prog"><div class="lo" style="background:#FF0000"><img src="img/logos/youtube.svg" alt="YouTube"></div><div><div class="cab"><b>yt-dlp</b><span class="tam">≈ 3 MB</span></div><p>El descargador de YouTube y Twitch. <span>Baja el vídeo o el tramo, el chat y «lo más visto».</span></p><span class="et sola">lo instala sola</span></div></div>
+    <div class="prog"><div class="lo" style="background:#222"><img src="img/logos/deno.svg" alt="Deno"></div><div><div class="cab"><b>Deno</b><span class="tam">≈ 40 MB</span></div><p>Un motor de JavaScript. <span>yt-dlp lo necesita para descargar de YouTube desde noviembre de 2025.</span></p><span class="et sola">lo instala sola</span></div></div>
+    <div class="prog"><div class="lo" style="background:#412991"><img src="img/logos/openai.svg" alt="Whisper (OpenAI)"></div><div><div class="cab"><b>faster-whisper</b><span class="tam">≈ 100 MB + modelo 1,6 GB</span></div><p>La IA que escucha y escribe lo que se dice. <span>Busca risas y hace los subtítulos. El modelo se baja solo la primera vez.</span></p><span class="et sola">lo instala sola</span></div></div>
+    <div class="prog"><div class="lo" style="background:#5C3EE8"><img src="img/logos/opencv.svg" alt="OpenCV"></div><div><div class="cab"><b>OpenCV + numpy</b><span class="tam">≈ 60 MB</span></div><p>Visión por ordenador y cálculo. <span>Encuentra la cara del streamer y mide los picos de voz y de chat.</span></p><span class="et sola">lo instala sola</span></div></div>
+    <div class="prog"><div class="lo" style="background:#3C873A"><img src="img/logos/nodedotjs.svg" alt="Node.js"></div><div><div class="cab"><b>Node.js</b><span class="tam">≈ 80 MB</span></div><p>El programa que mueve las animaciones. <span>Fotografía cada fotograma del vídeo de curiosidades.</span></p><span class="et sola">lo instala sola</span></div></div>
+    <div class="prog"><div class="lo" style="background:#4285F4"><img src="img/logos/googlechrome.svg" alt="Google Chrome"></div><div><div class="cab"><b>Google Chrome + Playwright</b><span class="tam">≈ 410 MB</span></div><p>El navegador «sin ventana» y su mando a distancia. <span>Dibujan cada fotograma a 1080×1920.</span></p><span class="et sola">lo instala sola</span></div></div>
+    <div class="prog"><div class="lo" style="background:#0C55A5"><img src="img/logos/scipy.svg" alt="SciPy"></div><div><div class="cab"><b>numpy + scipy</b><span class="tam">≈ 60 MB</span></div><p>Cálculo y sonido. <span>Componen la música propia y la mezclan bajo la voz.</span></p><span class="et sola">lo instala sola</span></div></div>
+    <div class="prog"><div class="lo" style="background:#EE4C2C"><img src="img/logos/pytorch.svg" alt="PyTorch"></div><div><div class="cab"><b>PyTorch con CUDA</b><span class="tam">≈ 2,5 GB</span></div><p>El puente con tu tarjeta NVIDIA. <span>Whisper unas 10 veces más rápido. Si ya lo tienes en otro Python, te lo dice y no instala nada.</span></p><span class="et opc">opcional</span></div></div>
+    <div class="prog"><div class="lo" style="background:#111;border:1px solid #444"><img src="img/logos/elevenlabs.svg" alt="ElevenLabs"></div><div><div class="cab"><b>Voz de ElevenLabs</b><span class="tam">cuenta propia</span></div><p>La voz en off de David Martin. <span>Crea tu cuenta (<a href="https://try.elevenlabs.io/1g3b3lh61c6s">enlace de afiliado</a>) y conecta el conector en Claude.</span></p><span class="et tuya">lo conectas tú</span></div></div>
+    <div class="prog"><div class="lo" style="background:conic-gradient(from 200deg,#FF8A3D,#FF3D8B,#8B4BE0,#FF8A3D)">TÚ</div><div><div class="cab"><b>Tu logo o foto de perfil</b><span class="tam">opcional</span></div><p>Tu marca al final de cada clip, con «Comenta X». <span>Pásale a Claude tu logo o el enlace de tu canal (YouTube, Twitch, Instagram o TikTok) y baja la foto solo.</span></p><span class="et tuya">lo pones tú</span></div></div>
+    <div class="prog"><div class="lo" style="background:linear-gradient(135deg,#FF8A3D,#FF3D8B)">Aa</div><div><div class="cab"><b>Kit visual y letras</b><span class="tam">dentro del zip</span></div><p>Anton, Bebas Neue, las piezas del kit GTA 6 y el motor de vídeos explicativos. <span>No hay que instalar nada.</span></p><span class="et dentro">viene dentro</span></div></div>
+    <div class="prog"><div class="lo" style="background:#3776AB"><img src="img/logos/python.svg" alt="Python"></div><div><div class="cab"><b>Python 3.10 o más</b><span class="tam">≈ 100 MB</span></div><p>El lenguaje de los scripts. <span>Si no lo tienes, te dice cómo ponerlo (python.org).</span></p><span class="et opc">te guía</span></div></div>
+  </div>
+  <div class="terminal" aria-label="Ejemplo real de la comprobación del equipo">
+    <div class="barra"><i></i><i></i><i></i><span>python preparar.py --kit</span></div>
+<pre><span class="d">Equipo para kit GTA 6 (clips + curiosidades) · Windows 11 · tarjeta: NVIDIA GeForce RTX 5090</span>
+  <span class="v">✅</span> ffmpeg — la navaja suiza del vídeo: corta, monta, pone subtítulos y deja el sonido a −14 LUFS.
+  <span class="v">✅</span> yt-dlp — el descargador de vídeos de YouTube y Twitch.
+  <span class="x">❌</span> Deno — un motor de JavaScript que yt-dlp necesita para YouTube desde noviembre de 2025.
+       <span class="p">→ winget install -e --id DenoLand.Deno</span>  (≈ 40 MB)
+  <span class="v">✅</span> faster-whisper — la IA que escucha y escribe lo que se dice, palabra a palabra.
+  <span class="v">✅</span> Google Chrome — el navegador; se usa «sin ventana» para dibujar cada fotograma.
+  <span class="v">✅</span> Playwright — el «mando a distancia» de Chrome.
+<span class="d">Falta: Deno · Para instalarlo: pide permiso y ejecuta  python preparar.py --instalar --kit</span></pre>
+  </div>
+</section>
+
+<!-- ================================================================ CÓMO SE PIDE -->
+<section id="pedir">
+  <span class="kick">Frases listas para usar</span>
+  <h2>Copia, pega en Claude Code <em>y a por el vídeo</em></h2>
+  <p class="intro">Toca una frase para copiarla, cambia el enlace o el tema por el tuyo y pégala en Claude Code. Son solo ejemplos: puedes pedírselo como quieras, igual que se lo pedirías a un editor.</p>
+  <div class="frases">
+    <button class="frase" type="button"><span class="tipo">Primera vez</span><span class="txt">Comprueba mi equipo para el kit GTA 6 e instala lo que falte.</span><small>Revisa tu ordenador y te pide permiso antes de instalar nada.</small><span class="ok">copiado</span></button>
+    <button class="frase" type="button"><span class="tipo">Clips</span><span class="txt">Sácame los 5 momentos más graciosos de este directo: [enlace]</span><small>Clips verticales con la cámara arriba, el juego abajo y subtítulos.</small><span class="ok">copiado</span></button>
+    <button class="frase" type="button"><span class="tipo">Clips</span><span class="txt">Del VOD de ayer, solo de 1:02:00 a 1:20:00, saca los mejores clips de GTA 6.</span><small>Descarga solo ese tramo, así va mucho más rápido.</small><span class="ok">copiado</span></button>
+    <button class="frase" type="button"><span class="tipo">Clips</span><span class="txt">Pasa este vídeo de YouTube a TikTok, con título gancho y crédito del canal: [enlace]</span><small>También funciona con vídeos normales, no solo con directos.</small><span class="ok">copiado</span></button>
+    <button class="frase" type="button"><span class="tipo">Panel</span><span class="txt">Puntúa mis clips nuevos y escríbeles título y descripción.</span><small>Nota de viralidad de 0 a 100, con su motivo, y textos listos para publicar.</small><span class="ok">copiado</span></button>
+    <button class="frase" type="button"><span class="tipo">Panel</span><span class="txt">Abre el panel de clips.</span><small>Todos tus clips en el navegador para verlos, ordenarlos y copiarlos.</small><span class="ok">copiado</span></button>
+    <button class="frase" type="button"><span class="tipo">Curiosidades</span><span class="txt">Hazme un vídeo de cómo conseguir el coche de Brian O'Conner en GTA 6.</span><small>Investiga, escribe el guion, pone la voz y lo anima.</small><span class="ok">copiado</span></button>
+    <button class="frase" type="button"><span class="tipo">Curiosidades</span><span class="txt">Investiga 10 curiosidades nuevas de GTA 6 y prepárame los guiones para darles el OK juntos.</span><small>Modo volumen: luego hace las voces, las escenas y el render.</small><span class="ok">copiado</span></button>
+  </div>
+</section>
+
+<!-- ================================================================ EJEMPLOS -->
+<section id="ejemplos">
+  <span class="kick">Ejemplos reales</span>
+  <h2>Hechos con el kit, <em>sin tocar un editor</em></h2>
+  <p class="intro">Vídeos de curiosidades que hizo la skill para nuestra cuenta de prueba, «La Explicación» (acaban con su logo: los tuyos acabarán con el tuyo) (19 y 20 de noviembre de 2026), 1080×1920 a 60 fps con la voz de David Martin. Hay <b>dos estilos</b>: con <b>gameplay real</b> del juego de fondo (siempre con el crédito del canal) o <b>solo con la animación</b> del kit. Dale al play y activa el sonido para oír la voz.</p>
+  <div class="vitrina">
+    <figure><div class="movil rep" style="background-image:url(img/p-g02.jpg)"><video src="https://viegasestudio.com/recursos-gratis/r-0ac2925d/guias/kit-gta6/vid/g02.mp4" poster="img/p-g02.jpg" muted loop playsinline preload="none"></video><button class="r-play" type="button" aria-label="Reproducir o pausar"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><svg class="i-pausa" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button><button class="r-son" type="button" aria-label="Activar o quitar el sonido"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9h4l5-4v14l-5-4H4z"/><path class="off" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="m16 9 5 6m0-6-5 6"/><path class="on" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg><span class="off">Activar sonido</span><span class="on">Sonido activado</span></button><div class="r-barra"><i></i></div></div><figcaption><span class="estilo">Gameplay real</span><b>El coche de Brian O'Conner</b>41 s</figcaption></figure>
+    <figure><div class="movil rep" style="background-image:url(img/p-g03.jpg)"><video src="https://viegasestudio.com/recursos-gratis/r-0ac2925d/guias/kit-gta6/vid/g03.mp4" poster="img/p-g03.jpg" muted loop playsinline preload="none"></video><button class="r-play" type="button" aria-label="Reproducir o pausar"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><svg class="i-pausa" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button><button class="r-son" type="button" aria-label="Activar o quitar el sonido"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9h4l5-4v14l-5-4H4z"/><path class="off" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="m16 9 5 6m0-6-5 6"/><path class="on" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg><span class="off">Activar sonido</span><span class="on">Sonido activado</span></button><div class="r-barra"><i></i></div></div><figcaption><span class="estilo">Gameplay real</span><b>Cómo encontrar a Bigfoot</b>39 s</figcaption></figure>
+    <figure><div class="movil rep" style="background-image:url(img/p-g04.jpg)"><video src="https://viegasestudio.com/recursos-gratis/r-0ac2925d/guias/kit-gta6/vid/g04.mp4" poster="img/p-g04.jpg" muted loop playsinline preload="none"></video><button class="r-play" type="button" aria-label="Reproducir o pausar"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><svg class="i-pausa" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button><button class="r-son" type="button" aria-label="Activar o quitar el sonido"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9h4l5-4v14l-5-4H4z"/><path class="off" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="m16 9 5 6m0-6-5 6"/><path class="on" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg><span class="off">Activar sonido</span><span class="on">Sonido activado</span></button><div class="r-barra"><i></i></div></div><figcaption><span class="estilo">Gameplay real</span><b>Los trucos de GTA 6</b>38 s</figcaption></figure>
+    <figure><div class="movil rep" style="background-image:url(img/p-g08.jpg)"><video src="https://viegasestudio.com/recursos-gratis/r-0ac2925d/guias/kit-gta6/vid/g08.mp4" poster="img/p-g08.jpg" muted loop playsinline preload="none"></video><button class="r-play" type="button" aria-label="Reproducir o pausar"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><svg class="i-pausa" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button><button class="r-son" type="button" aria-label="Activar o quitar el sonido"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9h4l5-4v14l-5-4H4z"/><path class="off" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="m16 9 5 6m0-6-5 6"/><path class="on" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg><span class="off">Activar sonido</span><span class="on">Sonido activado</span></button><div class="r-barra"><i></i></div></div><figcaption><span class="estilo">Gameplay real</span><b>El perro de la moto de agua</b>32 s</figcaption></figure>
+    <figure><div class="movil rep" style="background-image:url(img/p-g06.jpg)"><video src="https://viegasestudio.com/recursos-gratis/r-0ac2925d/guias/kit-gta6/vid/g06.mp4" poster="img/p-g06.jpg" muted loop playsinline preload="none"></video><button class="r-play" type="button" aria-label="Reproducir o pausar"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><svg class="i-pausa" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button><button class="r-son" type="button" aria-label="Activar o quitar el sonido"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9h4l5-4v14l-5-4H4z"/><path class="off" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="m16 9 5 6m0-6-5 6"/><path class="on" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg><span class="off">Activar sonido</span><span class="on">Sonido activado</span></button><div class="r-barra"><i></i></div></div><figcaption><span class="estilo">Gameplay real</span><b>Dónde vive Dexter</b>31 s</figcaption></figure>
+    <figure><div class="movil rep" style="background-image:url(img/p-g09.jpg)"><video src="https://viegasestudio.com/recursos-gratis/r-0ac2925d/guias/kit-gta6/vid/g09.mp4" poster="img/p-g09.jpg" muted loop playsinline preload="none"></video><button class="r-play" type="button" aria-label="Reproducir o pausar"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><svg class="i-pausa" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button><button class="r-son" type="button" aria-label="Activar o quitar el sonido"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9h4l5-4v14l-5-4H4z"/><path class="off" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="m16 9 5 6m0-6-5 6"/><path class="on" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg><span class="off">Activar sonido</span><span class="on">Sonido activado</span></button><div class="r-barra"><i></i></div></div><figcaption><span class="estilo">Gameplay real</span><b>La casa escondida desde 2021</b>35 s</figcaption></figure>
+    <figure><div class="movil rep" style="background-image:url(img/p-a05.jpg)"><video src="https://viegasestudio.com/recursos-gratis/r-0ac2925d/guias/kit-gta6/vid/a05.mp4" poster="img/p-a05.jpg" muted loop playsinline preload="none"></video><button class="r-play" type="button" aria-label="Reproducir o pausar"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><svg class="i-pausa" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button><button class="r-son" type="button" aria-label="Activar o quitar el sonido"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9h4l5-4v14l-5-4H4z"/><path class="off" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="m16 9 5 6m0-6-5 6"/><path class="on" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg><span class="off">Activar sonido</span><span class="on">Sonido activado</span></button><div class="r-barra"><i></i></div></div><figcaption><span class="estilo ani">Solo animación</span><b>Cómo robar un caza militar</b>39 s</figcaption></figure>
+    <figure><div class="movil rep" style="background-image:url(img/p-a07.jpg)"><video src="https://viegasestudio.com/recursos-gratis/r-0ac2925d/guias/kit-gta6/vid/a07.mp4" poster="img/p-a07.jpg" muted loop playsinline preload="none"></video><button class="r-play" type="button" aria-label="Reproducir o pausar"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><svg class="i-pausa" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button><button class="r-son" type="button" aria-label="Activar o quitar el sonido"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9h4l5-4v14l-5-4H4z"/><path class="off" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="m16 9 5 6m0-6-5 6"/><path class="on" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg><span class="off">Activar sonido</span><span class="on">Sonido activado</span></button><div class="r-barra"><i></i></div></div><figcaption><span class="estilo ani">Solo animación</span><b>El huevo de Pascua más literal</b>32 s</figcaption></figure>
+  </div>
+  <h3>Las 10 miniaturas de la tanda</h3>
+  <div class="minis">
+    <figure><img src="img/mini-01.jpg" alt="Miniatura: 3 armas gratis nada más empezar GTA 6" loading="lazy"><figcaption>3 armas gratis nada más empezar</figcaption></figure>
+    <figure><img src="img/mini-02.jpg" alt="Miniatura: el coche de Brian O'Conner" loading="lazy"><figcaption>El coche de Brian O'Conner</figcaption></figure>
+    <figure><img src="img/mini-03.jpg" alt="Miniatura: Bigfoot existe y está en GTA 6" loading="lazy"><figcaption>Cómo encontrar a Bigfoot</figcaption></figure>
+    <figure><img src="img/mini-04.jpg" alt="Miniatura: trucos de GTA 6" loading="lazy"><figcaption>Trucos (y el de 250.000 $)</figcaption></figure>
+    <figure><img src="img/mini-05.jpg" alt="Miniatura: roba un caza militar" loading="lazy"><figcaption>Robar un caza militar</figcaption></figure>
+    <figure><img src="img/mini-06.jpg" alt="Miniatura: dónde vive Dexter" loading="lazy"><figcaption>Dónde vive Dexter</figcaption></figure>
+    <figure><img src="img/mini-07.jpg" alt="Miniatura: el huevo más literal" loading="lazy"><figcaption>El huevo de Pascua más literal</figcaption></figure>
+    <figure><img src="img/mini-08.jpg" alt="Miniatura: el perro que te rescata en moto de agua" loading="lazy"><figcaption>El perro de la moto de agua</figcaption></figure>
+    <figure><img src="img/mini-09.jpg" alt="Miniatura: la casa escondida en San Andreas" loading="lazy"><figcaption>La casa escondida desde 2021</figcaption></figure>
+    <figure><img src="img/mini-10.jpg" alt="Miniatura: no pierdas tu dinero del capítulo 1" loading="lazy"><figcaption>El dinero del capítulo 1</figcaption></figure>
+  </div>
+  <div class="prueba">
+    <div class="movil clipm" aria-label="Esquema del clip de la prueba">
+      <div class="cam"><span class="rotulo">CÁMARA</span><svg viewBox="0 0 120 100" aria-hidden="true"><path d="M60 14c-15 0-26 11-26 26s11 28 26 28 26-13 26-28-11-26-26-26Z" fill="#8a6bb0"/><path d="M14 100c4-22 22-32 46-32s42 10 46 32Z" fill="#6c4d94"/><path d="M30 42c0-20 14-32 30-32s30 12 30 32" fill="none" stroke="#FF3D8B" stroke-width="6" stroke-linecap="round"/></svg></div>
+      <div class="juego"><svg viewBox="0 0 180 214" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="180" height="214" fill="#3A1466"/><rect width="180" height="90" fill="url(#cielo)"/><circle cx="90" cy="86" r="30" fill="#FFC14D"/><path d="M0 214 L78 90 L102 90 L180 214Z" fill="#1b1030"/><g class="carretera" fill="#FFC14D"><rect x="88" y="96" width="4" height="10"/><rect x="87" y="118" width="6" height="12"/><rect x="86" y="144" width="8" height="16"/><rect x="85" y="176" width="10" height="20"/></g></svg></div>
+      <div class="tit">TU PRIMERA HORA EN GTA 6</div>
+      <div class="subs" aria-hidden="true"><span><b>CAPÍTULO</b> 1</span><span>DÍA DE <b>PESCA</b></span><span><b>VAMOS</b></span><span><b>TIRA</b></span><span><b>JAJAJA</b></span><span><b>NO</b> PUEDE SER</span></div>
+      <div class="cred">Clip: canal original · YouTube</div>
+    </div>
+    <div style="display:grid;gap:12px">
+      <h3>Prueba real de clips (19-11-2026)</h3>
+      <ol>
+        <li>Enlace: el primer directo de GTA 6 de un streamer español (VOD de casi 4 horas).</li>
+        <li>Descarga <b>solo 10 minutos</b> (de 40:00 a 50:00).</li>
+        <li>Encuentra <b>6 momentos candidatos</b> por la voz y las risas.</li>
+        <li>Encuentra la cámara del streamer con <b>confianza del 100 %</b>.</li>
+        <li>Monta <b>2 clips de 35 s</b> a 1080×1920 y 60 fps, con subtítulos, título y crédito.</li>
+      </ol>
+      <p class="mute" style="font-size:14px">No enseñamos el clip porque el directo no es nuestro: para publicar clips de otra persona hace falta su permiso. Arriba tienes el esquema de cómo queda.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ INSTALAR -->
+
+
+<!-- ================================================================ DERECHOS -->
+<section id="derechos">
+  <span class="kick">Para no tener sustos</span>
+  <h2>Lo que la skill <em>te recuerda</em> siempre</h2>
+  <div class="derechos">
+    <div class="der"><b>Clips de otros streamers:</b> necesitas su permiso para publicarlos. Lo seguro: tus directos, streamers que te dejan o programas de clippers. Siempre con crédito.</div>
+    <div class="der"><b>Música de la radio del juego:</b> puede dar reclamaciones de derechos. Mejor con la radio sin sonido.</div>
+    <div class="der"><b>Datos con fuente:</b> cada dato de un vídeo de curiosidades lleva su enlace. Los rumores se dicen como rumores.</div>
+    <div class="der"><b>Sin destripes:</b> nada de finales de la historia ni montajes de cinemáticas. Y nunca personajes del juego hechos con IA.</div>
+  </div>
+</section>
+
+<!-- ================================================================ CIERRE -->
+<section class="cierre">
+  <div class="logos" style="padding:0">
+    <div class="logo-claude" style="width:86px"><svg aria-hidden="true"><use href="#claude"/></svg></div>
+    <span class="mas" aria-hidden="true"></span>
+    <div class="logo-gta" style="width:190px"><img src="img/logo-gta6.png" alt="Logo de Grand Theft Auto VI" width="760" height="582" loading="lazy"></div>
+  </div>
+  <h2>Publica más GTA 6 <em>sin editar a mano</em></h2>
+  <p class="intro">El kit es gratis para la comunidad de Viegas IA. Si te atascas, pregunta en el grupo de WhatsApp, y cuando publiques tus clips, enséñanos tus resultados en la comunidad gratis de Skool.</p>
+  <div class="btns">
+    <a class="btn" href="https://viegasestudio.com/recursos-gratis/r-0ac2925d/archivos/kit-gta6-claude.zip"><svg><use href="#i-baja"/></svg>Descarga el kit GTA 6</a>
+    <a class="btn ghost" href="https://grupo.viegasestudio.com/whatsapp"><svg><use href="#i-whats"/></svg>Grupo de WhatsApp</a>
+    <a class="btn skool" href="https://www.skool.com/viegas-academy-free-2786" target="_blank" rel="noopener">🏆 Comparte tus resultados en Skool</a>
+  </div>
+</section>
+
+<footer>
+  <svg width="44" height="44" aria-hidden="true"><use href="#claude"/></svg>
+  <p>Guía de <b>Viegas Estudio</b> · 20 de noviembre de 2026 · Hecha con Claude Code.</p>
+  <p>Contenido de fan, sin relación con Rockstar Games ni Take-Two Interactive. Grand Theft Auto, GTA y el logo de GTA VI son marcas de Take-Two Interactive y Rockstar Games: el logo aparece solo para identificar el juego; Claude es una marca de Anthropic. El enlace de ElevenLabs es de afiliado.</p>
+</footer>
+</main>
+<a class="btn verde wa-flota" href="https://grupo.viegasestudio.com/whatsapp" target="_blank" rel="noopener"><svg viewBox="0 0 256 258" aria-hidden="true"><path fill="#06210f" d="M5.46329987,127.456258 C5.45681909,149.133181 11.1210232,170.299417 21.890788,188.954998 L21.890788,188.954998 L4.43285541,252.697385 L69.6645263,235.593304 C87.6357369,245.388359 107.871333,250.558727 128.464668,250.563912 L128.464668,250.563912 L128.519107,250.563912 C196.334018,250.563912 251.537325,195.380046 251.565851,127.55347 L251.565851,127.55347 C251.578802,94.6855323 238.790922,63.7799755 215.557316,40.5282231 L215.557316,40.5282231 C192.327598,17.2777669 161.43241,4.46655548 128.513922,4.45229776 L128.513922,4.45229776 C60.6912344,4.45229776 5.49181531,59.6322745 5.46329987,127.456258"/><path fill="#25D366" d="M96.6782434,74.1484502 C94.2920192,68.8445776 91.781364,68.7382928 89.5117939,68.6449695 C87.6544015,68.565904 85.5300009,68.5710189 83.4081926,68.5710189 C81.2837921,68.5710189 77.8334233,69.369521 74.9157749,72.5554738 C71.9955342,75.7427228 63.7675324,83.4470773 63.7675324,99.1163139 C63.7675324,114.786847 75.181487,129.928547 76.7718711,132.05554 C78.3648475,134.178645 98.8052363,167.362845 131.176746,180.128691 C158.081068,190.737732 163.556033,188.627589 169.395218,188.096165 C175.234404,187.566037 188.238742,180.394403 190.891975,172.957057 C193.546503,165.521006 193.546503,159.146509 192.750663,157.815356 C191.954823,156.488091 189.830423,155.690955 186.645766,154.099275 C183.459813,152.506298 167.802242,144.800648 164.883297,143.737799 C161.963057,142.676247 159.839952,142.146119 157.715552,145.334664 C155.592447,148.519321 149.492734,155.690955 147.634046,157.815356 C145.776654,159.943645 143.917965,160.209357 140.733309,158.61638 C137.547356,157.018219 127.289573,153.658582 115.121255,142.809751 C105.652831,134.367884 99.2614834,123.942897 97.4027949,120.754351 C95.5454026,117.569695 97.204483,115.84451 98.8013479,114.256719 C100.232305,112.82965 101.987301,110.538045 103.580277,108.679357 C105.169365,106.819372 105.699493,105.492108 106.761045,103.367707 C107.823894,101.242011 107.292469,99.382026 106.496629,97.7890496 C105.699493,96.1960732 99.5103455,80.4464749 96.6782434,74.1484502"/></svg>Grupo gratis</a>
+<script>
+document.querySelectorAll('.frase').forEach((b) => b.addEventListener('click', async () => {
+  const t = (b.querySelector('.txt') || b).textContent.trim();
+  try { await navigator.clipboard.writeText(t); } catch (e) { const r = document.createElement('textarea'); r.value = t; document.body.appendChild(r); r.select(); try { document.execCommand('copy'); } catch (_) {} r.remove(); }
+  b.classList.add('copiada'); setTimeout(() => b.classList.remove('copiada'), 1400);
+}));
+// red de nodos: se dibuja en horizontal (escritorio) o en vertical (móvil)
+(() => {
+  const caja = document.getElementById('red'); if (!caja) return;
+  const ent = [
+    ['yt', '#FF0000', 'Descarga', 'yt-dlp + Deno', 'youtube'],
+    ['W', '#412991', 'Escucha', 'faster-whisper', 'openai'],
+    ['cv', '#5C3EE8', 'Ve la cámara', 'OpenCV + numpy', 'opencv'],
+    ['11', '#111111', 'Pone la voz', 'ElevenLabs', 'elevenlabs'],
+    ['◎', '#4285F4', 'Dibuja fotogramas', 'Chrome + Node', 'googlechrome'],
+    ['ff', '#007808', 'Monta y mezcla', 'ffmpeg + scipy', 'ffmpeg'],
+  ];
+  const col = ['#FF4D6D', '#B57BFF', '#4DA3FF', '#C9C4D6', '#FF8A3D', '#5FD38A'];
+  const sal = [
+    ['🎬', '#FF8A3D', 'Clips verticales', '1080×1920 con subtítulos'],
+    ['🎮', '#FF3D8B', 'Vídeos de curiosidades', 'guion, voz y animación'],
+    ['🚀', '#2FE6E0', 'Listos para publicar', 'TikTok · Reels · Shorts'],
+  ];
+  const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  function nodo(x, y, w, h, n, i, c, m) {
+    const k = m ? 30 : 36, tx = m ? 48 : 56, cx = m ? w - 4 : w - 16, cy = m ? 4 : h / 2;
+    return `<g class="n${m ? ' m' : ''}" style="--c:${c};--i:${i}" transform="translate(${x} ${y})"><rect class="caja" width="${w}" height="${h}" rx="14"/>` +
+      `<rect x="10" y="${(h - k) / 2}" width="${k}" height="${k}" rx="9" fill="${n[1]}"/>${n[4] ? `<image class="ico-img" href="img/logos/${n[4]}.svg" x="${10 + k * 0.2}" y="${(h - k) / 2 + k * 0.2}" width="${k * 0.6}" height="${k * 0.6}"/>` : `<text class="ico" x="${10 + k / 2}" y="${h / 2 + 4.5}" text-anchor="middle">${esc(n[0])}</text>`}` +
+      `<text class="tt" x="${tx}" y="${h / 2 - 3}">${esc(n[2])}</text><text class="st" x="${tx}" y="${h / 2 + 13}">${esc(n[3])}</text>` +
+      `<g class="chk"><circle cx="${cx}" cy="${cy}" r="8.5" fill="#8FC79A" stroke="#121116" stroke-width="2"/><path d="M${cx - 4} ${cy} l3 3 5-6" fill="none" stroke="#0E0D11" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g></g>`;
+  }
+  function salida(x, y, w, h, n, i) {
+    return `<g class="n sal" style="--c:${n[1]};--i:${i}" transform="translate(${x} ${y})"><rect class="caja" width="${w}" height="${h}" rx="16"/>` +
+      `<text class="emo" x="16" y="${h / 2 + 8}">${n[0]}</text><text class="tt" x="52" y="${h / 2 - 3}">${esc(n[2])}</text><text class="st" x="52" y="${h / 2 + 14}">${esc(n[3])}</text></g>`;
+  }
+  function hilo(d, c, i, dur) {
+    return `<path class="hilo" d="${d}"/><path class="flujo" style="--c:${c};--i:${i}" d="${d}"/>` +
+      `<circle class="punto" style="--c:${c}" r="3.2"><animateMotion dur="${dur}s" begin="${(i * 0.37) % 2}s" repeatCount="indefinite" path="${d}"/></circle>`;
+  }
+  function hub(cx, cy, r) {
+    return `<circle class="aro" cx="${cx}" cy="${cy}" r="${r}"/><circle class="aro b" cx="${cx}" cy="${cy}" r="${r}"/>` +
+      `<g class="nucleo"><circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#red-hub)" stroke="rgba(217,119,87,.6)" stroke-width="1.5"/>` +
+      `<g class="gira"><use href="#claude" x="${cx - r * .55}" y="${cy - r * .55}" width="${r * 1.1}" height="${r * 1.1}"/></g></g>`;
+  }
+  const defs = '<defs><radialGradient id="red-hub" cx=".35" cy=".3"><stop offset="0" stop-color="#2d1c18"/><stop offset="1" stop-color="#120c10"/></radialGradient>' +
+    '<linearGradient id="red-sal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#221a24"/><stop offset="1" stop-color="#16131b"/></linearGradient></defs>';
+  let modo = '';
+  function pinta() {
+    const v = caja.clientWidth < 680 ? 'v' : 'h';
+    if (v === modo) return; modo = v;
+    let g = '', W, H;
+    if (v === 'h') {
+      W = 1000; H = 470; const nw = 222, nh = 56, top = 40, hx = 500, hy = top + 6 * 68 / 2 - 6, r = 64;
+      g += `<text class="col" x="12" y="18">Lo que instala</text><text class="col c2" x="${hx}" y="18" text-anchor="middle">Claude + las skills</text><text class="col c3" x="988" y="18" text-anchor="end">Lo que obtienes</text>`;
+      ent.forEach((n, i) => { const y = top + i * 68 + nh / 2; g += hilo(`M${12 + nw} ${y} C${370} ${y} ${380} ${hy} ${hx - r} ${hy}`, col[i], i, 2.2); });
+      sal.forEach((n, i) => { const y = hy + (i - 1) * 118; g += hilo(`M${hx + r} ${hy} C${630} ${hy} ${630} ${y} ${732} ${y}`, n[1], i + 6, 1.8); });
+      g += hub(hx, hy, r) + `<text class="st" x="${hx}" y="${hy + r + 24}" text-anchor="middle">las conecta y las usa por ti</text>`;
+      ent.forEach((n, i) => { g += nodo(12, top + i * 68, nw, nh, n, i, col[i]); });
+      sal.forEach((n, i) => { const h = 84; g += salida(732, hy + (i - 1) * 118 - h / 2, 256, h, n, i + 7); });
+    } else {
+      W = 360; const nw = 166, nh = 58, gap = 12, top = 36;
+      const filas = 3, hy = top + filas * (nh + 10) + 70, r = 48, oy = hy + r + 60, oh = 70;
+      H = oy + 3 * (oh + 12) + 4;
+      g += `<text class="col" x="8" y="16">Lo que instala</text>`;
+      ent.forEach((n, i) => { const x = 8 + (i % 2) * (nw + gap), y = top + Math.floor(i / 2) * (nh + 10); g += hilo(`M${x + nw / 2} ${y + nh} C${x + nw / 2} ${hy - 30} ${180} ${hy - r - 30} ${180} ${hy - r}`, col[i], i, 2.2); });
+      sal.forEach((n, i) => { const y = oy + i * (oh + 12) + oh / 2; g += hilo(`M180 ${hy + r} C180 ${hy + r + 26} 14 ${oy - 30} 14 ${oy} L14 ${y} L24 ${y}`, n[1], i + 6, 2); });
+      g += hub(180, hy, r) + `<text class="col c3" x="26" y="${oy - 14}">Lo que obtienes</text>`;
+      ent.forEach((n, i) => { g += nodo(8 + (i % 2) * (nw + gap), top + Math.floor(i / 2) * (nh + 10), nw, nh, n, i, col[i], 1); });
+      sal.forEach((n, i) => { g += salida(24, oy + i * (oh + 12), 328, oh, n, i + 7); });
+    }
+    caja.innerHTML = `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${defs}${g}</svg>`;
+  }
+  pinta(); addEventListener('resize', pinta);
+})();
+// reproductor de los ejemplos: se mueven solos (sin sonido) al verlos; play/pausa y sonido a mano
+(() => {
+  const reps = [...document.querySelectorAll('.rep')]; if (!reps.length) return;
+  const vid = (r) => r.querySelector('video');
+  const marca = (r) => { const v = vid(r); r.classList.toggle('sonando', !v.paused); r.classList.toggle('con-son', !v.muted); };
+  const ver = new IntersectionObserver((es) => es.forEach((e) => {
+    const r = e.target, v = vid(r);
+    if (e.isIntersecting) { if (!r.dataset.parado) v.play().catch(() => {}); } else if (!v.paused) v.pause();
+  }), { threshold: .45 });
+  reps.forEach((r) => {
+    const v = vid(r);
+    ['play', 'pause', 'volumechange'].forEach((ev) => v.addEventListener(ev, () => marca(r)));
+    v.addEventListener('timeupdate', () => { if (v.duration) r.querySelector('.r-barra i').style.width = (v.currentTime / v.duration * 100) + '%'; });
+    const alterna = () => { if (v.paused) { delete r.dataset.parado; v.play().catch(() => {}); } else { r.dataset.parado = '1'; v.pause(); } };
+    r.querySelector('.r-play').addEventListener('click', (e) => { e.stopPropagation(); alterna(); });
+    v.addEventListener('click', alterna);
+    r.querySelector('.r-son').addEventListener('click', (e) => {
+      e.stopPropagation();
+      const poner = v.muted;
+      if (poner) reps.forEach((o) => { if (o !== r) vid(o).muted = true; });
+      v.muted = !poner;
+      if (poner) { if (v.ended || v.currentTime > v.duration - 1) v.currentTime = 0; delete r.dataset.parado; v.play().catch(() => {}); }
+    });
+    ver.observe(r);
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+Aquí va TU marca (logo.png y marca.json). Pídeselo a Claude:
+«Pon mi marca en los clips: [enlace de mi canal o mi logo], mi @ es @tucuenta y la palabra es GTA»
+(lo hace clips-de-directos/scripts/marca.py y vale para los clips y para los vídeos de curiosidades).

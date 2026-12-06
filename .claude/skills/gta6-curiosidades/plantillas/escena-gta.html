@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>GTA 6 · TEMA</title>
+<link rel="stylesheet" href="motor/explica.css">
+<link rel="stylesheet" href="kit/gta.css">
+<script src="voz/timeline.js"></script>
+<script src="motor/explica.js"></script>
+<script src="kit/gta.js"></script>
+</head>
+<body><div id="lienzo">
+  <!-- fondo: atardecer de costa (G.cielo) -->
+  <svg id="fondo-svg" viewBox="0 0 1080 1920" style="position:absolute;inset:0;width:1080px;height:1920px"></svg>
+  <!-- el mundo con cámara: minimapa y mapa -->
+  <svg id="mundo-svg" viewBox="0 0 1080 1920"><g id="cam"><g id="contenido"></g></g></svg>
+  <!-- encima (fijo en pantalla) -->
+  <div id="titular" class="g-tit" style="top:250px">CÓMO CONSEGUIR <em>EL COCHE</em></div>
+  <div id="subt" class="g-sub" style="top:560px">GTA 6 · GUÍA RÁPIDA</div>
+  <div id="ui"></div>
+  <div id="subs"></div>
+  <div id="barra" class="progreso"></div>
+</div>
+<script>
+// PLANTILLA · cambia los textos en MAYÚSCULAS y las palabras ancla por las de voz.txt (X.en('palabra exacta')).
+// Orden típico de una guía (35-50 s): gancho → misión → dónde está (mapa) → pasos → la ficha → la prueba (captura) → ¡conseguido!
+X.listo(() => {
+  const $ = (id) => document.getElementById(id);
+  const fondo = G.cielo($('fondo-svg'));
+  const ui = $('ui');
+  // 1 · anclas (una por idea, con la palabra EXACTA de voz.txt; X.debe para el render si falta)
+  const A = {
+    mision: X.debe(X.en('PALABRA_MISION'), 'misión'),
+    mapa: X.debe(X.en('PALABRA_MAPA'), 'mapa'),
+    paso1: X.debe(X.en('PALABRA_PASO1'), 'paso 1'),
+    paso2: X.debe(X.en('PALABRA_PASO2'), 'paso 2'),
+    paso3: X.debe(X.en('PALABRA_PASO3'), 'paso 3'),
+    ficha: X.debe(X.en('PALABRA_FICHA'), 'ficha'),
+    final: X.debe(X.en('PALABRA_FINAL'), 'final'),
+  };
+  // 2 · piezas
+  const estrellas = G.estrellas(ui, { n: 3, y: 120 });
+  const mm = G.minimapa($('contenido'), { cx: 540, cy: 1050, r: 300, ruta: [[0.18, 0.82], [0.3, 0.6], [0.46, 0.55], [0.55, 0.36], [0.64, 0.3]] });
+  const mision = G.mision(ui, { etiqueta: 'NUEVA MISIÓN', titulo: 'TÍTULO DE LA MISIÓN', sub: 'Lo que vas a conseguir', y: 230 });
+  const mapa = G.mapa($('contenido'), { x: 60, y: 520, w: 960, h: 860, pin: [0.38, 0.5], etiqueta: 'AQUÍ' });
+  const pasos = G.pasos(ui, [
+    { txt: 'Primer paso con la <b>palabra clave</b>', t: A.paso1 },
+    { txt: 'Segundo paso', t: A.paso2 },
+    { txt: 'Tercer paso', t: A.paso3 },
+  ], { y: 520 });
+  const ficha = G.ficha(ui, { titulo: 'NOMBRE DEL COCHE', datos: [['TIPO', 'Deportivo'], ['DÓNDE', 'Barrio / zona'], ['CUÁNDO', 'De noche'], ['PRECIO', 'Gratis']], y: 560 });
+  const sello = G.sello(ui, '¡CONSEGUIDO!');
+  const subs = X.subtitulos($('subs'), { max: 3, y: 1470, claves: ['PALABRA'] });
+  // 3 · cámara del mundo (minimapa → mapa): siempre viva
+  const camaras = [{ t: 0, x: 540, y: 1000, z: 1.0 }, { t: A.mapa, x: 540, y: 950, z: 1.0 }];
+  // 4 · sonidos en cada cambio
+  [A.mision, A.mapa, A.paso1, A.paso2, A.paso3, A.ficha].forEach((t) => X.sonido(t - 0.15, 'whoosh', 0.6));
+  X.sonido(A.final, 'dinero', 0.9);
+  X.grano($('lienzo'), 0.06);
+  return (t) => {
+    fondo.dibuja(t);
+    X.camara($('cam'), t, camaras);
+    $('barra').style.width = (100 * t / X.dur).toFixed(2) + '%';
+    // gancho (fotograma 0): titular + subtítulo + estrellas + minimapa ya en marcha
+    X.anima($('titular'), t, { entra: 0, dur: 0.5, sale: A.mision - 0.25, desde: { y: -40, blur: 18, s: 0.94 } });
+    X.anima($('subt'), t, { entra: 0, dur: 0.5, sale: A.mision - 0.25, desde: { y: 30, blur: 12 } });
+    estrellas.dibuja(t, 0.1, 0.18);
+    mm.g.style.opacity = t < A.mapa ? 1 : Math.max(0, 1 - (t - A.mapa) / 0.3);
+    mm.dibuja(t, 0.2, Math.max(1, A.mapa - 0.3));
+    X.anima(mision, t, { entra: A.mision, dur: 0.6, sale: A.mapa - 0.2, desde: { x: -120, y: 0, blur: 16 } });
+    mapa.g.style.opacity = t < A.mapa ? 0 : Math.min(1, (t - A.mapa) / 0.3) * (t > A.paso1 - 0.2 ? Math.max(0, 1 - (t - A.paso1 + 0.2) / 0.3) : 1);
+    mapa.dibuja(t, A.mapa + 0.1, A.mapa + 0.9);
+    pasos.dibuja(t, A.ficha - 0.25);
+    X.anima(ficha, t, { entra: A.ficha, dur: 0.6, sale: A.final - 0.2, desde: { y: 80, blur: 16, s: 0.94 } });
+    sello.dibuja(t, A.final);
+    subs.dibuja(t);
+  };
+});
+</script></body></html>
