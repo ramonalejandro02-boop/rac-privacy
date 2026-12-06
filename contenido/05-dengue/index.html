@@ -2,14 +2,17 @@
 <style>*{margin:0;padding:0}html,body{overflow:hidden;background:#000}canvas{display:block}</style></head>
 <body><canvas id="out"></canvas>
 <script>window.KCONF={W:1080,H:1920,FPS:60,
-  palette:{ink:[30,38,46],paper:[246,241,230],accent:[244,203,110],accentHi:[250,226,170],warm:[214,200,178],deep:[44,54,62],shade:[66,78,86],mute:[150,156,158],gray:[100,110,116],cool:[120,168,172]},
+  palette:{ink:[18,22,62],paper:[255,248,234],accent:[255,198,0],accentHi:[255,226,110],warm:[255,170,90],deep:[26,36,92],shade:[52,64,130],mute:[160,168,200],gray:[110,120,170],cool:[0,196,190]},
   fonts:{serif:'"Inter Display"',sans:'"Inter Display"',mono:'"JetBrains Mono"'},
   caBase:.25, caHit:2.5, flash:.05, punch:.015, vignette:.25};</script>
 <script src="engine.js"></script>
 <script>
 const {ink:INK,paper:PAPER,accent:ACC,accentHi:ACCHI,deep:DEEP,shade:SHADE,mute:MUTE,gray:GRAY,cool:COOL}=PAL;
 const F=(w,s)=>`${w} ${s}px ${FONT.sans}`, M=s=>`500 ${s}px ${FONT.mono}`;
-const WATER=[70,110,116], WATERHI=[130,176,180];
+const WATER=[0,118,150], WATERHI=[90,220,230], HOT=[255,78,96], TEAL=[0,196,190];
+function bgFill(g,c){const top=c.map(v=>Math.min(255,v+26)),bot=c.map(v=>Math.max(0,v-22));
+  const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,rgb(top));gr.addColorStop(1,rgb(bot));g.fillStyle=gr;g.fillRect(-W*.2,-H*.3,W*1.4,H*1.6);
+  const rg=g.createRadialGradient(CX,CY*.75,0,CX,CY*.75,W*.95);rg.addColorStop(0,rgb([255,255,255],.10));rg.addColorStop(1,rgb([255,255,255],0));g.fillStyle=rg;g.fillRect(0,0,W,H)}
 /* ---------- capa de película + etiquetas (decoración) ---------- */
 function film(g,t,dark=true){
   const fr=Math.floor(t*24), r=rng(fr*31+7);
@@ -32,7 +35,7 @@ function brush(g,str,font,x,y,col,p,align='center',seed=1){
   for(let k=0;k<=steps;k++){const yy=y-m*1.1+k*(m*1.4/steps);g.lineTo(edge+noise1(k*.7,seed)*40*(p<1?1:0),yy)}
   g.lineTo(x0-60,y+m*.35);g.closePath();g.clip();g.fillStyle=rgb(col);g.fillText(str,x,y);g.restore();
 }
-function fitFont(str,w,max,weight=800){_m.font=F(weight,100);const k=w/_m.measureText(str).width*100;return Math.min(max,k)}
+function fitFont(str,w,max,weight=800){_m.font=F(weight,100);const k=Math.min(w,W-240)/_m.measureText(str).width*100;return Math.min(max*.8,k)}
 function stamp(g,u,str,x,y,size,bg,fg,rot=-.015){if(u<0)return;const k=spr(P(u,0,.5),6,7)*.15+.85;g.globalAlpha=Math.min(1,u/.15);g.save();g.translate(x,y);g.rotate(rot);g.scale(k,k);
   g.font=F(800,size);const w=g.measureText(str).width;g.fillStyle=rgb(bg);g.beginPath();g.roundRect(-w/2-34,-size*.85,w+68,size*1.15,size*.4);g.fill();T(g,str,F(800,size),0,size*.1,fg,1);g.restore();g.globalAlpha=1}
 
@@ -54,7 +57,7 @@ function ripples(g,cx,cy,rx,ry,u,col){for(let k=0;k<3;k++){const p=((u*.6+k/3)%1
 
 /* ============ 01 — PILA destapada ============ */
 const s01=(g,t,u)=>{
-  fillAll(g,INK);const z=1+u*.04;g.save();g.translate(CX,CY+250);g.scale(z,z);g.translate(-CX,-(CY+250));
+  bgFill(g,INK);const z=1+u*.04;g.save();g.translate(CX,CY+250);g.scale(z,z);g.translate(-CX,-(CY+250));
   const cx=CX,top=CY+80,w=820,h=520;
   // pila de concreto
   g.fillStyle=rgb([118,116,108]);g.fillRect(cx-w/2,top,w,h);
@@ -73,7 +76,7 @@ const s01=(g,t,u)=>{
 
 /* ============ 02 — LLANTA con agua ============ */
 const s02=(g,t,u)=>{
-  fillAll(g,DEEP);
+  bgFill(g,DEEP);
   const cx=CX,cy=CY-260,rot=u*.08;
   g.save();g.translate(cx,cy);g.rotate(-.12+rot*.2);
   g.fillStyle=rgb([62,72,80]);g.beginPath();g.ellipse(0,0,460,250,0,0,TAU);g.fill();
@@ -89,8 +92,7 @@ const s02=(g,t,u)=>{
 
 /* ============ 03 — BOTELLA tirada ============ */
 const s03=(g,t,u)=>{
-  fillAll(g,INK);
-  T(g,'BOTELLA',F(800,520),CX-200+u*120,CY+180,PAPER,.1,'center');           // palabra gigante cortada de fondo
+  bgFill(g,INK);
   const e=ex(P(u,0,.35));g.save();g.translate(CX+(1-e)*900,CY+40);g.rotate(-.5+(1-e)*1.5);
   g.fillStyle=rgb(COOL,.35);g.strokeStyle=rgb(PAPER,.8);g.lineWidth=6;
   g.beginPath();g.roundRect(-330,-90,520,180,60);g.fill();g.stroke();g.beginPath();g.roundRect(190,-40,160,80,14);g.stroke();
@@ -103,7 +105,7 @@ const s03=(g,t,u)=>{
 
 /* ============ 04 — AHÍ NACE EL ZANCUDO ============ */
 const s04=(g,t,u)=>{
-  fillAll(g,WATER);
+  bgFill(g,WATER);
   // bajo el agua: muchas larvas
   g.save();g.globalAlpha=.9;for(const L of LARV){larva(g,L.x*W,500+L.y*(H-700),L.s*1.1,u,L.seed)}g.restore();
   // superficie y zancudo que emerge y vuela
@@ -121,10 +123,10 @@ const s04=(g,t,u)=>{
 
 /* ============ 05 — 12,995 CASOS (todo acento) ============ */
 const s05=(g,t,u)=>{
-  fillAll(g,ACC);
+  bgFill(g,ACC);
   // retícula de puntos = casos
   g.fillStyle=rgb(INK,.12);for(let y=0;y<H;y+=40)for(let x=(y/40%2)*20;x<W;x+=40){g.beginPath();g.arc(x,y,4,0,TAU);g.fill()}
-  T(g,'EN 2026',F(800,110),CX,560,INK,ex(P(u,0,.25)));
+  T(g,'EN 2026',F(800,84),CX,560,INK,ex(P(u,0,.25)));
   const N=Math.round(12995*eo(P(u,.5,2.4))),s=N.toLocaleString('en-US');
   const sz=fitFont('12,995',W-90,560),e=st(u-.5,.25,.25);
   if(u>.5){g.save();g.translate(CX,CY+60);g.scale(e,e);g.rotate(-.04);T(g,s,F(800,sz),0,sz*.36,INK,1);g.restore()}
@@ -139,15 +141,15 @@ const KIDS=[[3,.48],[6,.6],[9,.72],[12,.84],[15,.96]];
 function kid(g,x,base,h,col){const hd=h*.13;g.fillStyle=rgb(col);g.beginPath();g.arc(x,base-h+hd,hd,0,TAU);g.fill();
   g.beginPath();g.roundRect(x-h*.12,base-h+hd*2.1,h*.24,h*.45,h*.08);g.fill();g.fillRect(x-h*.1,base-h*.44,h*.08,h*.44);g.fillRect(x+h*.02,base-h*.44,h*.08,h*.44)}
 const s06=(g,t,u)=>{
-  fillAll(g,INK);
+  bgFill(g,INK);
   const base=H-330, x0=150;
   // regla de estatura
   g.strokeStyle=rgb(PAPER,.35);g.lineWidth=3;g.beginPath();g.moveTo(x0-60,base);g.lineTo(x0-60,base-900);g.stroke();
   for(let k=0;k<=18;k++){const y=base-k*50;g.beginPath();g.moveTo(x0-60,y);g.lineTo(x0-(k%2?40:20),y);g.stroke()}
-  KIDS.forEach(([age,f],i)=>{const e=spr(P(u-1.0-i*.1,0,.5)),x=x0+60+i*175,h=900*f*e;if(e<=0)return;kid(g,x,base,h,ACC);
+  KIDS.forEach(([age,f],i)=>{const e=spr(P(u-1.0-i*.1,0,.5)),x=x0+50+i*158,h=820*f*e;if(e<=0)return;kid(g,x,base,h,[ACC,HOT,TEAL,ACC,HOT][i]);
     T(g,String(age),F(800,64),x,base+90,PAPER,P(u-1.5-i*.08,0,.2))});
   g.fillStyle=rgb(PAPER,.4);g.fillRect(60,base,W-120,3);
-  brush(g,'LA MAYORÍA:',F(800,120),70,330,PAPER,ex(P(u,0,.3)),'left',14);
+  brush(g,'LA MAYORÍA:',F(800,84),70,330,PAPER,ex(P(u,0,.3)),'left',14);
   brush(g,'NIÑOS',F(800,fitFont('NIÑOS',W-140,300)),70,600,ACC,ex(P(u,.75,.3)),'left',15);
   T(g,'de 3 a 15 años',F(800,90),70,720,PAPER,ex(P(u,1.45,.3)),'left');
   tags(g,t,MUTE,'EDAD MÁS AFECTADA');film(g,t);
@@ -156,7 +158,7 @@ const s06=(g,t,u)=>{
 /* ============ 07 — CICLO: huevo → larva → pupa → zancudo ============ */
 const STG=['HUEVO','LARVA','PUPA','ZANCUDO'];
 const s07=(g,t,u)=>{
-  fillAll(g,PAPER);
+  bgFill(g,PAPER);
   const y=CY+120,xs=[170,400,640,880];
   const lineP=eio(P(u,.1,2.0));g.strokeStyle=rgb(INK);g.lineWidth=6;g.beginPath();g.moveTo(xs[0],y);g.lineTo(lp(xs[0],xs[3],lineP),y);g.stroke();
   STG.forEach((nm,i)=>{const a=spr(P(u-(.1+i*.6),0,.45));if(a<=0)return;g.save();g.translate(xs[i],y);g.scale(a,a);
@@ -167,7 +169,7 @@ const s07=(g,t,u)=>{
     if(i===2){g.fillStyle=rgb(PAPER);g.beginPath();g.arc(-6,-6,24,0,TAU);g.fill();g.beginPath();g.moveTo(10,10);g.quadraticCurveTo(30,40,10,50);g.lineWidth=8;g.strokeStyle=rgb(PAPER);g.stroke()}
     if(i===3)mosquito(g,8,0,.6,u,INK);
     g.restore();T(g,nm,F(800,40),xs[i],y+130,INK,a)});
-  T(g,'EN MENOS DE',F(800,110),CX,470,INK,ex(P(u,0,.2)));
+  T(g,'EN MENOS DE',F(800,84),CX,470,INK,ex(P(u,0,.2)));
   const k=.92+.08*ex(P(u-.4,0,.4));if(u>.4){g.save();g.globalAlpha=Math.min(1,(u-.4)/.15);g.translate(CX,700);g.scale(k,k);T(g,'10 DÍAS',F(800,fitFont('10 DÍAS',W-160,280)),0,0,INK,1);g.restore()}
   T(g,'un huevo se convierte en zancudo',F(700,52),CX,y+300,GRAY,ex(P(u,1.4,.3)));
   tags(g,t,GRAY,'CICLO DE VIDA');film(g,t,false);
@@ -177,7 +179,7 @@ const s07=(g,t,u)=>{
 const SYM=[['FIEBRE',INK,ACC],['DOLOR DE','CABEZA',PAPER,INK],['DETRÁS DE','LOS OJOS',ACC,INK]];
 const s08=(g,t,u)=>{
   const TT=[0,.85,1.7],k=TT.filter(x=>u>=x).length-1,uk=u-TT[k];
-  const [bg,fg]=k===0?[INK,ACC]:k===1?[PAPER,INK]:[ACC,INK];fillAll(g,bg);
+  const [bg,fg]=k===0?[INK,ACC]:k===1?[HOT,PAPER]:[ACC,INK];bgFill(g,bg);
   const e=ex(P(uk,0,.3));g.save();g.globalAlpha=Math.min(1,uk/.12);g.translate(CX,CY-80+(1-e)*40);g.scale(1.06-.06*e,1.06-.06*e);
   if(k===0){T(g,'FIEBRE',F(800,fitFont('FIEBRE',W-80,330)),0,110,fg,1)}
   else{const a=SYM[k][0],b=SYM[k][1];T(g,a,F(800,fitFont(a,W-120,200)),0,-40,fg,1);T(g,b,F(800,fitFont(b,W-80,260)),0,200,fg,1)}
@@ -185,8 +187,8 @@ const s08=(g,t,u)=>{
   // íconos
   if(k===0){const lv=ex(P(uk,.05,.6));g.save();g.translate(CX,CY+520);g.strokeStyle=rgb(PAPER);g.lineWidth=8;g.beginPath();g.roundRect(-30,-260,60,300,30);g.stroke();
     g.fillStyle=rgb(ACC);g.beginPath();g.arc(0,70,50,0,TAU);g.fill();g.fillRect(-14,40-260*lv,28,260*lv);g.restore()}
-  if(k===1){const pul=1+.08*Math.sin(uk*20);for(let j=0;j<3;j++){g.strokeStyle=rgb(INK,.6-j*.18);g.lineWidth=6;g.beginPath();g.arc(CX,CY+500,(110+j*50)*pul,PI*1.15,PI*1.85);g.stroke()}
-    g.fillStyle=rgb(INK);g.beginPath();g.arc(CX,CY+560,90,0,TAU);g.fill()}
+  if(k===1){const pul=1+.08*Math.sin(uk*20);for(let j=0;j<3;j++){g.strokeStyle=rgb(PAPER,.8-j*.22);g.lineWidth=6;g.beginPath();g.arc(CX,CY+500,(110+j*50)*pul,PI*1.15,PI*1.85);g.stroke()}
+    g.fillStyle=rgb(PAPER);g.beginPath();g.arc(CX,CY+560,90,0,TAU);g.fill()}
   if(k===2){[-170,170].forEach(dx=>{g.fillStyle=rgb(INK);g.beginPath();g.ellipse(CX+dx,CY+500,120,62,0,0,TAU);g.fill();g.fillStyle=rgb(ACC);g.beginPath();g.arc(CX+dx,CY+500,34,0,TAU);g.fill()})}
   T(g,'SÍNTOMAS · '+(k+1)+' / 3',M(30),CX,H-200,fg,.8);
   tags(g,t,fg,'¿TENÉS ESTO?');film(g,t,bg!==PAPER);
@@ -194,12 +196,12 @@ const s08=(g,t,u)=>{
 
 /* ============ 09 — CENTRO DE SALUD / NO TE AUTOMEDIQUÉS ============ */
 const s09=(g,t,u)=>{
-  fillAll(g,PAPER);
-  const p=spr(P(u,0,.4)),pul=1+.04*Math.sin(u*8);g.save();g.translate(CX,CY-230);g.scale(p*pul,p*pul);g.fillStyle=rgb(INK);
+  bgFill(g,PAPER);
+  const p=spr(P(u,0,.4)),pul=1+.04*Math.sin(u*8);g.save();g.translate(CX,CY-230);g.scale(p*pul*.85,p*pul*.85);g.fillStyle=rgb(HOT);
   g.fillRect(-60,-200,120,400);g.fillRect(-200,-60,400,120);g.restore();
   brush(g,'ANDÁ AL CENTRO',F(800,fitFont('ANDÁ AL CENTRO',W-120,140)),CX,CY+170,INK,ex(P(u,.05,.3)),'center',17);
   brush(g,'DE SALUD',F(800,fitFont('DE SALUD',W-120,200)),CX,CY+370,INK,ex(P(u,.3,.3)),'center',18);
-  stamp(g,u-1.25,'NO TE AUTOMEDIQUÉS',CX,CY+620,92,INK,ACC,-.05);
+  stamp(g,u-1.25,'NO TE AUTOMEDIQUÉS',CX,CY+620,74,HOT,PAPER,-.02);
   tags(g,t,GRAY,'QUÉ HACER');film(g,t,false);
 };
 
@@ -212,8 +214,8 @@ function icon(g,i,x,y,u){g.save();g.translate(x,y);g.strokeStyle=rgb(INK);g.fill
   if(i===3){g.beginPath();g.roundRect(-70,0,140,110,20);g.stroke();g.fillRect(-90,-20,180,16);const d=ei(P(u,0,.35));g.save();g.translate(0,-160+d*170);g.rotate(d*2);g.strokeRect(-18,-50,36,100);g.restore()} // botella al basurero
   g.restore()}
 const s10=(g,t,u)=>{
-  fillAll(g,ACC);
-  T(g,'CADA SEMANA',F(800,110),CX,260,INK,ex(P(u,0,.25)));
+  bgFill(g,ACC);
+  T(g,'CADA SEMANA',F(800,84),CX,260,INK,ex(P(u,0,.25)));
   ACT.forEach(([w,t0],i)=>{const cx=i%2?W*.75:W*.25,cy=i<2?CY-280:CY+420,e=u-t0+.12;if(e<0){g.strokeStyle=rgb(INK,.25);g.lineWidth=4;g.setLineDash([14,12]);g.beginPath();g.roundRect(cx-220,cy-260,440,600,48);g.stroke();g.setLineDash([]);return}
     const k=.9+.1*spr(P(e,0,.5),6,7);g.save();g.globalAlpha=Math.min(1,e/.15);g.translate(cx,cy);g.scale(k,k);g.fillStyle=rgb(PAPER);g.beginPath();g.roundRect(-220,-260,440,600,48);g.fill();icon(g,i,0,-60,e);
     T(g,w,F(800,fitFont(w,380,130)),0,250,INK,1);g.restore()});
@@ -225,7 +227,7 @@ const MOSQ=FX.sample(c=>{c.save();c.scale(.0185,.0185);c.lineWidth=7;c.lineCap='
   c.beginPath();c.moveTo(-60,12);c.lineTo(-102,30);c.stroke();c.beginPath();c.ellipse(0,-30,42,13,-.6,0,TAU);c.fill();c.beginPath();c.ellipse(14,-26,36,11,-.2,0,TAU);c.fill();
   for(let k=0;k<3;k++){c.beginPath();c.moveTo(-10+k*20,6);c.lineTo(-30+k*30,60);c.lineTo(-40+k*34,96);c.stroke()}c.restore()},2200,51);
 const s11=(g,t,u)=>{
-  fillAll(g,INK);
+  bgFill(g,INK);
   {const a=spr(P(u,0,.45));if(a>0)mosquito(g,CX+60,CY-420+Math.sin(u*3)*10,3.6*a,u,PAPER)}
   const x=eo(P(u,.75,.25));if(x>0){g.strokeStyle=rgb(ACC);g.lineWidth=30;g.lineCap='round';g.beginPath();g.moveTo(CX-330,CY-650);g.lineTo(lp(CX-330,CX+330,x),lp(CY-650,CY-110,x));g.stroke()}
   brush(g,'SIN CRIADEROS,',F(800,fitFont('SIN CRIADEROS,',W-120,150)),CX,CY+220,PAPER,ex(P(u,0,.3)),'center',21);
