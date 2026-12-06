@@ -13,3 +13,4 @@ preview/
 qa_report.txt
 !01-basura-sps/vo/*.wav
 !05-dengue/vo/voz.wav
+!06-sarampion/vo/voz.wav

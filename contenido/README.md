@@ -1,6 +1,6 @@
 # Paquete de contenido: diciembre 2026
 
-Cinco piezas, cada una en un estilo visual distinto, listas para publicar. Abajo van el copy para cada red, las fuentes de los datos y cómo volver a generar cada pieza.
+Seis piezas, cada una en un estilo visual distinto, listas para publicar. Abajo van el copy para cada red, las fuentes de los datos y cómo volver a generar cada pieza.
 
 | # | Pieza | Formato | Estilo | Herramienta |
 |---|---|---|---|---|
@@ -8,9 +8,10 @@ Cinco piezas, cada una en un estilo visual distinto, listas para publicar. Abajo
 | 02 | **Honduras en datos: remesas** | Video vertical 9:16, 32 s, con música | Infografía editorial animada (barras, waffle, dona) | Remotion (React) |
 | 03 | **Empezá por tu cuadra** (motivación) | Video 4:5, 42 s, con música | Animación de monitos estilo póster | *stick-animation* (sticklore) |
 | 04 | **Lo que tenés que saber de la basura en SPS** | Carrusel 4:5, 5 imágenes | Periódico / editorial | HTML + Playwright |
-| 05 | **Sin criaderos, no hay dengue** (prevención) | Video vertical 9:16, 27 s, música + voz en off continua | Mismo estilo que el 01, con acento amarillo | Canvas + kinetic-cut + Kokoro |
+| 05 | **Sin criaderos, no hay dengue** (prevención) | Video vertical 9:16, 27 s, música + voz en off continua | Colores encendidos (índigo, amarillo, coral, turquesa) | Canvas + kinetic-cut + Kokoro |
+| 06 | **Sarampión: vacunarte es proteger a tu familia** (noticia + prevención) | Video vertical 9:16, 33 s, música + voz en off continua | Mismo estilo que el 05 | Canvas + kinetic-cut + Kokoro |
 
-Los archivos finales están en `01-basura-sps/out.mp4`, `02-remesas/out.mp4`, `03-tu-cuadra/out.mp4`, `04-carrusel-sps/slide-1..5.png` y `05-dengue/out.mp4`.
+Los archivos finales están en `01-basura-sps/out.mp4`, `02-remesas/out.mp4`, `03-tu-cuadra/out.mp4`, `04-carrusel-sps/slide-1..5.png` `05-dengue/out.mp4` y `06-sarampion/out.mp4`.
 
 ---
 
@@ -31,6 +32,14 @@ Los archivos finales están en `01-basura-sps/out.mp4`, `02-remesas/out.mp4`, `0
 > Si tenés fiebre, dolor de cabeza o dolor detrás de los ojos, andá al centro de salud. No te automediqués.
 > 📌 Datos: Secretaría de Salud vía El Heraldo (3 nov 2026).
 > #HondurasSinDengue #Dengue #Honduras #Salud #Prevención
+
+### 06 · Sarampión (Reels / TikTok / Facebook)
+**Título:** Sarampión en Honduras: 19 casos en 2026. ¿Tus hijos están vacunados?
+> Salud confirma 19 casos de sarampión en 2026, y los más recientes están en La Ceiba. 💉
+> Es uno de los virus más contagiosos: se transmite al toser, estornudar o hablar.
+> La vacuna es gratis en el centro de salud. Revisá hoy la tarjeta de vacunas de tus hijos.
+> 📌 Datos: Secretaría de Salud vía La Tribuna (1 dic 2026).
+> #VacunateHonduras #Sarampión #Honduras #Salud #LaCeiba
 
 ### 02 · Remesas (Reels / TikTok / Facebook)
 > En 2025 entraron a Honduras más de $12 mil millones en remesas. 💸 Más del doble que en 2020.
@@ -53,6 +62,7 @@ Los archivos finales están en `01-basura-sps/out.mp4`, `02-remesas/out.mp4`, `0
 ---
 
 ## Fuentes de los datos
+- Sarampión 2026: 19 casos confirmados, los 3 más recientes en La Ceiba: [La Tribuna, 1 dic 2026](https://www.latribuna.hn/2026/12/01/salud-confirma-tres-nuevos-casos-de-sarampion-en-la-ceiba-y-cifra-sube-a-19/). "9 de cada 10 contactos cercanos sin vacunar": dato general de contagiosidad del sarampión (OMS/CDC).
 - Dengue 2026: 12,995 casos hasta la semana 43, sobre todo niños de 3 a 15 años; síntomas y eliminación de criaderos: [El Heraldo, 3 nov 2026](https://www.elheraldo.hn/honduras/salud-registra-casi-13-000-casos-dengue-en-lo-que-va-del-2026-honduras-DH32532089)
 - 1,100 t/día, 4 ríos tapados, riesgos de inundación y salud: [La Prensa, 7 ago 2026](https://www.laprensa.hn/sanpedro/basura-rios-san-pedro-sula-riesgo-inundaciones-JH31630889)
 - "Más de una semana" sin recolección (La Unión, La Paz, Satélite): [La Prensa, 2 jul 2026](https://www.laprensa.hn/sanpedro/basura-invade-calles-mercados-colonias-san-pedro-sula-GI31283995)
@@ -67,7 +77,7 @@ Los archivos finales están en `01-basura-sps/out.mp4`, `02-remesas/out.mp4`, `0
 
 ---
 
-## Voz en off (videos 01 y 05)
+## Voz en off (videos 01, 05 y 06)
 - Voz neuronal **Kokoro `em_alex`** (masculina), con fonética de **español latinoamericano (es-419, con seseo)**. Se genera sin conexión y tiene licencia Apache-2.0. Reemplaza a la voz anterior (Piper), que sonaba robótica.
 - **Narración continua:** el guion es un solo texto corrido, sin muletillas ni pausas dramáticas, y los silencios entre frases quedan en unos 0.15 s. El guion está en `01-basura-sps/vo/guion.txt`.
 - **Cortes sincronizados con la voz:** cada toma cambia en la primera palabra de su frase, a partir de los tiempos de cada palabra en `vo/words.json`. También coinciden con la voz las hojas del calendario (cada "día"), los nombres de los ríos, la ola en "se inunda", las tarjetas (zancudos, ratas, dengue, mal olor) y las palomitas de cada acción.

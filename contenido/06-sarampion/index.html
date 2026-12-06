@@ -1,0 +1,229 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>*{margin:0;padding:0}html,body{overflow:hidden;background:#000}canvas{display:block}</style></head>
+<body><canvas id="out"></canvas>
+<script>window.KCONF={W:1080,H:1920,FPS:60,
+  palette:{ink:[18,22,62],paper:[255,248,234],accent:[255,198,0],accentHi:[255,226,110],warm:[255,170,90],deep:[26,36,92],shade:[52,64,130],mute:[160,168,200],gray:[110,120,170],cool:[0,196,190]},
+  fonts:{serif:'"Inter Display"',sans:'"Inter Display"',mono:'"JetBrains Mono"'},
+  caBase:.25, caHit:2.5, flash:.05, punch:.015, vignette:.25};</script>
+<script src="engine.js"></script>
+<script>
+const {ink:INK,paper:PAPER,accent:ACC,accentHi:ACCHI,deep:DEEP,shade:SHADE,mute:MUTE,gray:GRAY,cool:COOL}=PAL;
+const F=(w,s)=>`${w} ${s}px ${FONT.sans}`, M=s=>`500 ${s}px ${FONT.mono}`;
+const WATER=[0,118,150], WATERHI=[90,220,230], HOT=[255,78,96], TEAL=[0,196,190];
+function bgFill(g,c){const top=c.map(v=>Math.min(255,v+26)),bot=c.map(v=>Math.max(0,v-22));
+  const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,rgb(top));gr.addColorStop(1,rgb(bot));g.fillStyle=gr;g.fillRect(-W*.2,-H*.3,W*1.4,H*1.6);
+  const rg=g.createRadialGradient(CX,CY*.75,0,CX,CY*.75,W*.95);rg.addColorStop(0,rgb([255,255,255],.10));rg.addColorStop(1,rgb([255,255,255],0));g.fillStyle=rg;g.fillRect(0,0,W,H)}
+/* ---------- capa de película + etiquetas (decoración) ---------- */
+function film(g,t,dark=true){
+  const fr=Math.floor(t*24), r=rng(fr*31+7);
+  g.save();
+  for(let i=0;i<3;i++){const x=r()*W,y=r()*H,s=1+r()*2;g.fillStyle=rgb(dark?PAPER:INK,.06+r()*.08);g.beginPath();g.arc(x,y,s,0,TAU);g.fill()}
+  if(false){const x=r()*W;g.fillStyle=rgb(dark?PAPER:INK,.07);g.fillRect(x,0,1.5,H)}
+  g.fillStyle=rgb(dark?[0,0,0]:[60,40,20],.04+.04*r());g.fillRect(-50,-50,W+100,H+100);
+  g.restore();
+}
+function tags(g,t,col,label){
+  g.save();g.font=M(24);g.fillStyle=rgb(col,.75);g.textAlign='left';
+  g.fillText('SARAMPIÓN',60,96);g.textAlign='right';g.fillText(label,W-60,96);
+  g.textAlign='left';g.fillText('HONDURAS · 2026',60,H-80);
+  g.textAlign='right';g.fillText(String(Math.floor(t*10)/10).padStart(4,'0')+'s',W-60,H-80);g.restore();
+}
+function brush(g,str,font,x,y,col,p,align='center',seed=1){
+  if(p<=0)return;g.save();g.font=font;g.textAlign=align;const w=g.measureText(str).width,
+  x0=align==='center'?x-w/2:align==='right'?x-w:x, m=parseInt(font.match(/(\d+)px/)[1]);
+  g.beginPath();const steps=24, edge=x0-40+(w+80)*p;g.moveTo(x0-60,y-m*1.1);
+  for(let k=0;k<=steps;k++){const yy=y-m*1.1+k*(m*1.4/steps);g.lineTo(edge+noise1(k*.7,seed)*40*(p<1?1:0),yy)}
+  g.lineTo(x0-60,y+m*.35);g.closePath();g.clip();g.fillStyle=rgb(col);g.fillText(str,x,y);g.restore();
+}
+function fitFont(str,w,max,weight=800){_m.font=F(weight,100);const k=Math.min(w,W-240)/_m.measureText(str).width*100;return Math.min(max*.8,k)}
+function stamp(g,u,str,x,y,size,bg,fg,rot=-.015){if(u<0)return;const k=spr(P(u,0,.5),6,7)*.15+.85;g.globalAlpha=Math.min(1,u/.15);g.save();g.translate(x,y);g.rotate(rot);g.scale(k,k);
+  g.font=F(800,size);const w=g.measureText(str).width;g.fillStyle=rgb(bg);g.beginPath();g.roundRect(-w/2-34,-size*.85,w+68,size*1.15,size*.4);g.fill();T(g,str,F(800,size),0,size*.1,fg,1);g.restore();g.globalAlpha=1}
+
+/* ---------- motivos: virus, persona, escudo ---------- */
+function virus(g,x,y,r,u,col=HOT,core=null){g.save();g.translate(x,y);g.rotate(u*.6);g.strokeStyle=rgb(col);g.fillStyle=rgb(col);g.lineWidth=r*.09;g.lineCap='round';
+  for(let k=0;k<12;k++){const a=k/12*TAU;g.beginPath();g.moveTo(Math.cos(a)*r*.8,Math.sin(a)*r*.8);g.lineTo(Math.cos(a)*r*1.25,Math.sin(a)*r*1.25);g.stroke();g.beginPath();g.arc(Math.cos(a)*r*1.3,Math.sin(a)*r*1.3,r*.13,0,TAU);g.fill()}
+  g.beginPath();g.arc(0,0,r,0,TAU);g.fill();g.fillStyle=rgb(core||PAPER,.35);
+  for(let k=0;k<5;k++){const a=k*1.9;g.beginPath();g.arc(Math.cos(a)*r*.45,Math.sin(a)*r*.45,r*.14,0,TAU);g.fill()}g.restore()}
+function person(g,x,base,h,col){const hd=h*.13;g.fillStyle=rgb(col);g.beginPath();g.arc(x,base-h+hd,hd,0,TAU);g.fill();
+  g.beginPath();g.roundRect(x-h*.12,base-h+hd*2.1,h*.24,h*.45,h*.08);g.fill();g.fillRect(x-h*.1,base-h*.44,h*.08,h*.44);g.fillRect(x+h*.02,base-h*.44,h*.08,h*.44)}
+function shieldPath(g,x,y,s){g.beginPath();g.moveTo(x,y-100*s);g.lineTo(x+85*s,y-70*s);g.lineTo(x+85*s,y+10*s);g.quadraticCurveTo(x+80*s,y+80*s,x,y+115*s);g.quadraticCurveTo(x-80*s,y+80*s,x-85*s,y+10*s);g.lineTo(x-85*s,y-70*s);g.closePath()}
+const SPOTS=(()=>{const r=rng(5);return Array.from({length:70},()=>({x:r(),y:r(),s:.5+r(),d:r()}))})();
+
+/* ============ 01 — SÍNTOMAS ============ */
+const S1=[0,2.34,2.9,3.86];
+const s01=(g,t,u)=>{
+  const k=S1.filter(x=>u>=x).length-1,uk=u-S1[k];
+  const [bg,fg]=[[INK,ACC],[HOT,PAPER],[PAPER,INK],[ACC,INK]][k];bgFill(g,bg);
+  const e=ex(P(uk,0,.3));g.save();g.globalAlpha=Math.min(1,uk/.12);g.translate(CX,CY-200+(1-e)*40);
+  if(k===0){T(g,'PRIMERO',F(800,84),0,-260,PAPER,1);T(g,'FIEBRE',F(800,fitFont('FIEBRE',W,330)),0,0,fg,1);T(g,'ALTA',F(800,fitFont('ALTA',W,200)),0,190,fg,P(uk,.9,.2))}
+  if(k===1)T(g,'TOS',F(800,fitFont('TOS',W,330)),0,60,fg,1);
+  if(k===2){T(g,'OJOS',F(800,fitFont('OJOS',W,260)),0,-40,fg,1);T(g,'ROJOS',F(800,fitFont('ROJOS',W,260)),0,190,HOT,1)}
+  if(k===3){T(g,'MANCHAS',F(800,fitFont('MANCHAS',W,260)),0,-40,fg,1);T(g,'EN LA PIEL',F(800,fitFont('EN LA PIEL',W,170)),0,140,fg,1)}
+  g.restore();
+  const iy=CY+430;
+  if(k===0){const lv=ex(P(uk,.05,.9));g.save();g.translate(CX,iy);g.strokeStyle=rgb(PAPER);g.lineWidth=8;g.beginPath();g.roundRect(-30,-230,60,280,30);g.stroke();
+    g.fillStyle=rgb(HOT);g.beginPath();g.arc(0,70,50,0,TAU);g.fill();g.fillRect(-14,40-240*lv,28,240*lv);g.restore()}
+  if(k===1){g.fillStyle=rgb(PAPER);g.beginPath();g.arc(CX-120,iy,110,0,TAU);g.fill();g.fillStyle=rgb(HOT);g.beginPath();g.ellipse(CX-60,iy+20,28,36,0,0,TAU);g.fill();
+    for(let j=0;j<3;j++){const p=ex(P(uk,.05+j*.06,.3));g.strokeStyle=rgb(PAPER,.9-j*.2);g.lineWidth=12;g.lineCap='round';g.beginPath();g.arc(CX-60,iy+20,70+j*55+p*20,-.5,.5);g.stroke()}}
+  if(k===2){[-180,180].forEach(dx=>{g.fillStyle=rgb([255,255,255]);g.beginPath();g.ellipse(CX+dx,iy,140,72,0,0,TAU);g.fill();
+    g.strokeStyle=rgb(HOT,.8);g.lineWidth=4;for(let j=0;j<5;j++){const a=j*1.26;g.beginPath();g.moveTo(CX+dx+Math.cos(a)*130,iy+Math.sin(a)*60);g.lineTo(CX+dx+Math.cos(a)*70,iy+Math.sin(a)*34);g.stroke()}
+    g.strokeStyle=rgb(INK);g.lineWidth=8;g.beginPath();g.ellipse(CX+dx,iy,140,72,0,0,TAU);g.stroke();g.fillStyle=rgb(INK);g.beginPath();g.arc(CX+dx,iy,36,0,TAU);g.fill()})}
+  if(k===3){g.save();g.beginPath();g.roundRect(CX-380,iy-230,760,460,80);g.fillStyle=rgb([246,196,160]);g.fill();g.clip();
+    SPOTS.forEach((s,i)=>{const a=ex(P(uk-s.d*.8,0,.2));if(a<=0)return;g.fillStyle=rgb(HOT,.85);g.beginPath();g.arc(CX-360+s.x*720,iy-210+s.y*420,(10+s.s*12)*a,0,TAU);g.fill()});g.restore()}
+  T(g,'SÍNTOMAS · '+(k+1)+' / 4',M(30),CX,H-190,k===2?GRAY:fg,.8);
+  tags(g,t,k===2?GRAY:fg,'¿LO RECONOCÉS?');film(g,t,bg!==PAPER&&bg!==ACC);
+};
+
+/* ============ 02 — ASÍ SE PRESENTA EL SARAMPIÓN ============ */
+const s02=(g,t,u)=>{
+  bgFill(g,INK);
+  const a=spr(P(u,0,.6),6,7);if(a>0){virus(g,CX,CY-280,190*a,u,HOT);
+    for(let k=0;k<6;k++){const p=ex(P(u,.2+k*.05,.6)),an=k/6*TAU+.4;virus(g,CX+Math.cos(an)*380*p,CY-280+Math.sin(an)*300*p,34*p,u+k,k%2?ACC:TEAL)}}
+  T(g,'ASÍ SE PRESENTA',F(800,84),CX,CY+260,PAPER,ex(P(u,0,.25)));
+  brush(g,'EL SARAMPIÓN',F(800,fitFont('EL SARAMPIÓN',W,190)),CX,CY+470,ACC,ex(P(u,.4,.35)),'center',3);
+  tags(g,t,MUTE,'VIRUS');film(g,t);
+};
+
+/* ============ 03 — 19 CASOS EN 2026 ============ */
+const s03=(g,t,u)=>{
+  bgFill(g,ACC);
+  T(g,'EN 2026',F(800,84),CX,330,INK,ex(P(u,0,.25)));
+  const N=Math.round(19*eo(P(u,.4,2.1))),sz=fitFont('19',W,420),e=.9+.1*ex(P(u-.4,0,.4));
+  if(u>.4){g.save();g.translate(CX,CY-190);g.scale(e,e);T(g,String(N),F(800,sz),0,sz*.36,INK,1);g.restore()}
+  T(g,'CASOS CONFIRMADOS',F(800,fitFont('CASOS CONFIRMADOS',W,110)),CX,CY+20,INK,ex(P(u,.9,.3)));
+  for(let i=0;i<19;i++){if(i>=N)break;const c=i%5,r=Math.floor(i/5),x=CX-320+c*160,b=CY+330+r*150,a=spr(P(u-.4-i*.1,0,.4));person(g,x,b,120*a,i>=16?HOT:INK)}
+  T(g,'Fuente: Secretaría de Salud vía La Tribuna, 1 dic 2026',M(24),CX,H-150,INK,P(u,2.4,.3));
+  film(g,t,false);
+};
+
+/* ============ 04 — LA CEIBA ============ */
+const s04=(g,t,u)=>{
+  bgFill(g,DEEP);
+  const sy=640;g.fillStyle=rgb(TEAL);g.beginPath();g.moveTo(-50,-50);g.lineTo(W+50,-50);g.lineTo(W+50,sy);
+  for(let x=W+50;x>=-50;x-=10)g.lineTo(x,sy+Math.sin(x*.012+1)*40+Math.sin(x*.004+u)*14);g.closePath();g.fill();
+  g.strokeStyle=rgb(PAPER,.35);g.lineWidth=4;for(let j=0;j<3;j++){g.beginPath();for(let x=-50;x<=W+50;x+=10)g.lineTo(x,200+j*130+Math.sin(x*.02+u*2+j)*10);g.stroke()}
+  T(g,'MAR CARIBE',M(30),CX,280,PAPER,.7);
+  const px=CX+60,py=sy+Math.sin((CX+60)*.012+1)*40+60,d=ex(P(u,.1,.4));
+  for(let k=0;k<3;k++){const p=((u*.8+k/3)%1);g.strokeStyle=rgb(HOT,(1-p)*.8);g.lineWidth=6;g.beginPath();g.ellipse(px,py,40+p*200,14+p*70,0,0,TAU);g.stroke()}
+  g.save();g.translate(px,py-(1-d)*400);g.globalAlpha=Math.min(1,u/.1);g.fillStyle=rgb(HOT);g.beginPath();g.arc(0,-150,70,PI*.85,PI*2.15);g.lineTo(0,0);g.closePath();g.fill();
+  g.fillStyle=rgb(PAPER);g.beginPath();g.arc(0,-150,28,0,TAU);g.fill();g.restore();
+  T(g,'LOS MÁS RECIENTES',F(800,84),CX,CY+250,PAPER,ex(P(u,0,.25)));
+  brush(g,'LA CEIBA',F(800,fitFont('LA CEIBA',W,220)),CX,CY+470,ACC,ex(P(u,.5,.35)),'center',5);
+  T(g,'Atlántida',F(700,70),CX,CY+580,PAPER,ex(P(u,.9,.3)));
+  T(g,'esquema ilustrativo',M(24),CX,H-190,MUTE,.8);
+  tags(g,t,MUTE,'DÓNDE');film(g,t);
+};
+
+/* ============ 05 — DE LOS MÁS CONTAGIOSOS ============ */
+const VP=(()=>{const r=rng(9);return Array.from({length:30},(_,i)=>({a:i*2.4,d:Math.sqrt(i/30),s:.6+r()*.6,c:i%3}))})();
+const s05=(g,t,u)=>{
+  bgFill(g,INK);
+  const n=Math.min(30,Math.floor(1+Math.pow(2,u*2.2)));
+  VP.forEach((v,i)=>{if(i>=n)return;const a=ex(P(u-Math.log2(Math.max(1,i))/2.2,0,.3)),x=CX+Math.cos(v.a)*v.d*430,y=760+Math.sin(v.a)*v.d*420;
+    virus(g,x,y,(i?44:90)*v.s*a,u+i,[HOT,ACC,TEAL][v.c])});
+  {const gr=g.createLinearGradient(0,1150,0,1700);gr.addColorStop(0,rgb(INK,0));gr.addColorStop(.3,rgb(INK,.9));gr.addColorStop(1,rgb(INK,.9));g.fillStyle=gr;g.fillRect(-50,1150,W+100,700)}
+  T(g,'UNO DE LOS VIRUS',F(800,84),CX,CY+330,PAPER,ex(P(u,0,.25)));
+  brush(g,'MÁS CONTAGIOSOS',F(800,fitFont('MÁS CONTAGIOSOS',W,160)),CX,CY+520,ACC,ex(P(u,.6,.35)),'center',7);
+  tags(g,t,MUTE,'CONTAGIO');film(g,t);
+};
+
+/* ============ 06 — 9 DE CADA 10 ============ */
+const s06=(g,t,u)=>{
+  bgFill(g,PAPER);
+  const T9=1.86;
+  if(u<T9){T(g,'UNA PERSONA ENFERMA',F(800,fitFont('UNA PERSONA ENFERMA',W,84)),CX,330,INK,ex(P(u,0,.25)));T(g,'PUEDE CONTAGIAR A',F(800,84),CX,450,INK,ex(P(u,.8,.25)))}
+  else{const k=.9+.1*ex(P(u-T9,0,.4));g.save();g.globalAlpha=Math.min(1,(u-T9)/.15);g.translate(CX,470);g.scale(k,k);T(g,'9 DE CADA 10',F(800,fitFont('9 DE CADA 10',W,200)),0,0,HOT,1);g.restore()}
+  // persona enferma con ondas
+  const sx=CX,sb=950;for(let k=0;k<3;k++){const p=((u*.7+k/3)%1);g.strokeStyle=rgb(HOT,(1-p)*.5);g.lineWidth=5;g.beginPath();g.arc(sx,sb-130,90+p*260,0,TAU);g.stroke()}
+  person(g,sx,sb,260*spr(P(u,0,.5)),HOT);
+  for(let i=0;i<10;i++){const c=i%5,r=Math.floor(i/5),x=CX-340+c*170,b=1290+r*300,a=spr(P(u-.3-i*.05,0,.4));
+    const on=i!==7&&u>T9+.1+i*.07;person(g,x,b,220*a,on?HOT:MUTE)}
+  T(g,'personas cercanas sin vacunar',F(700,52),CX,1700,GRAY,ex(P(u,2.6,.3)));
+  tags(g,t,GRAY,'CONTAGIO');film(g,t,false);
+};
+
+/* ============ 07 — SE TRANSMITE AL TOSER, ESTORNUDAR O HABLAR ============ */
+const BUR=[[1.14,1],[1.66,1.7],[2.28,.55]];
+const DROPS=(()=>{const r=rng(13);return Array.from({length:180},()=>({b:Math.floor(r()*3),a:(r()-.5)*.8,v:.5+r(),d:r()*.15,s:3+r()*7}))})();
+const s07=(g,t,u)=>{
+  bgFill(g,DEEP);
+  T(g,'EL VIRUS',F(800,84),CX,300,PAPER,ex(P(u,0,.25)));T(g,'SE TRANSMITE',F(800,fitFont('SE TRANSMITE',W,130)),CX,430,ACC,ex(P(u,.2,.25)));
+  const hx=250,hy=820;g.fillStyle=rgb(PAPER);g.beginPath();g.arc(hx,hy,150,0,TAU);g.fill();g.beginPath();g.moveTo(hx+140,hy-20);g.lineTo(hx+185,hy+30);g.lineTo(hx+140,hy+40);g.fill();
+  g.fillStyle=rgb(DEEP);g.beginPath();g.arc(hx+60,hy-40,14,0,TAU);g.fill();
+  const mx=hx+150,my=hy+70;let open=0;BUR.forEach(([t0,s])=>{const q=u-t0;if(q>-.1&&q<.35)open=Math.max(open,s*(1-Math.abs(q-.1)/.25))});
+  g.fillStyle=rgb(HOT);g.beginPath();g.ellipse(mx-10,my,14,6+Math.max(0,open)*14,0,0,TAU);g.fill();
+  DROPS.forEach(d=>{const [t0,s]=BUR[d.b],q=u-t0-d.d;if(q<0||q>1.2)return;const r=q*d.v*700*Math.min(1.4,s),x=mx+Math.cos(d.a)*r,y=my+Math.sin(d.a)*r+q*q*60;
+    g.fillStyle=rgb(d.b===1?ACC:TEAL,Math.max(0,1-q/1.2)*.9);g.beginPath();g.arc(x,y,d.s*(d.b===2?.6:1),0,TAU);g.fill()});
+  [['AL TOSER',PAPER],['ESTORNUDAR',ACC],['O HABLAR',PAPER]].forEach(([w,c],i)=>brush(g,w,F(800,fitFont(w,W,140)),CX,1280+i*170,c,ex(P(u-BUR[i][0]+.05,0,.3)),'center',30+i));
+  tags(g,t,MUTE,'CÓMO SE CONTAGIA');film(g,t);
+};
+
+/* ============ 08 — LA VACUNA, GRATIS EN EL CENTRO DE SALUD ============ */
+const s08=(g,t,u)=>{
+  bgFill(g,ACC);
+  T(g,'LA MEJOR PROTECCIÓN',F(800,fitFont('LA MEJOR PROTECCIÓN',W,84)),CX,300,INK,ex(P(u,0,.25)));
+  const a=spr(P(u,.05,.5),6,7);g.save();g.translate(CX,CY-260);g.scale(a,a);shieldPath(g,0,0,3.2);g.fillStyle=rgb(TEAL);g.fill();
+  g.rotate(-.75);g.fillStyle=rgb(PAPER);g.beginPath();g.roundRect(-140,-40,240,80,16);g.fill();g.fillRect(100,-12,90,24);g.fillRect(-190,-55,40,110);g.fillRect(-150,-14,10,28);
+  g.fillStyle=rgb(HOT);g.beginPath();g.roundRect(-110,-24,140*ex(P(u,.3,1)),48,10);g.fill();g.strokeStyle=rgb(PAPER);g.lineWidth=6;g.beginPath();g.moveTo(190,0);g.lineTo(250,0);g.stroke();g.restore();
+  brush(g,'LA VACUNA',F(800,fitFont('LA VACUNA',W,220)),CX,CY+290,INK,ex(P(u,1.0,.35)),'center',9);
+  stamp(g,u-1.92,'ES GRATIS',CX,CY+500,96,HOT,PAPER,-.02);
+  T(g,'en el centro de salud',F(700,60),CX,CY+660,INK,ex(P(u,2.5,.3)));
+  tags(g,t,INK,'PREVENCIÓN');film(g,t,false);
+};
+
+/* ============ 09 — REVISÁ LA TARJETA DE VACUNAS ============ */
+const VAX=['BCG','POLIO','PENTAVALENTE','SRP · SARAMPIÓN'];
+const s09=(g,t,u)=>{
+  bgFill(g,PAPER);
+  brush(g,'REVISÁ HOY',F(800,fitFont('REVISÁ HOY',W,170)),CX,330,INK,ex(P(u,0,.3)),'center',11);
+  T(g,'la tarjeta de vacunas de tus hijos',F(700,52),CX,430,HOT,ex(P(u,.5,.3)));
+  const a=ex(P(u,.2,.45)),cy=1060+(1-a)*300;g.save();g.globalAlpha=a;g.translate(CX,cy);g.rotate(-.03*(1-a));
+  g.fillStyle=rgb([0,0,0],.08);g.beginPath();g.roundRect(-385,-405,790,830,50);g.fill();
+  g.fillStyle=rgb([255,255,255]);g.beginPath();g.roundRect(-400,-420,800,830,50);g.fill();
+  g.fillStyle=rgb(TEAL);g.beginPath();g.roundRect(-400,-420,800,150,[50,50,0,0]);g.fill();
+  T(g,'TARJETA DE VACUNACIÓN',F(800,50),0,-328,PAPER,1);
+  VAX.forEach((v,i)=>{const y=-180+i*150,c=ex(P(u-.8-i*.3,0,.3)),hl=i===3;
+    if(hl){g.fillStyle=rgb(ACC,.45);g.beginPath();g.roundRect(-370,y-60,740,120,24);g.fill()}
+    T(g,v,F(800,hl?54:50),-330,y+18,INK,1,'left');
+    g.strokeStyle=rgb(INK,.3);g.lineWidth=5;g.beginPath();g.roundRect(250,y-40,80,80,18);g.stroke();
+    if(c>0){g.strokeStyle=rgb(hl?HOT:TEAL);g.lineWidth=14;g.lineCap='round';g.beginPath();g.moveTo(262,y);g.lineTo(262+22*Math.min(1,c*2),y+22*Math.min(1,c*2));if(c>.5)g.lineTo(284+40*(c-.5)*2,y+22-52*(c-.5)*2);g.stroke()}});
+  g.restore();
+  tags(g,t,GRAY,'TU FAMILIA');film(g,t,false);
+};
+
+/* ============ 10 — CIERRE: VACUNARTE ES PROTEGER A TU FAMILIA ============ */
+const FAM=[[-240,440,ACC],[-80,300,HOT],[70,250,TEAL],[230,420,ACC]];
+const s10=(g,t,u)=>{
+  bgFill(g,INK);
+  const base=CY-100;
+  {const p=ex(P(u,.4,.9)),pts=[];for(let i=0;i<=80;i++){const f=i/80,an=PI*.5+f*TAU;pts.push([CX+Math.cos(an)*-430,base-250+Math.sin(an)*-380])}
+   drawOn(g,pts,p,TEAL,14,.9)}
+  FAM.forEach(([dx,h,c],i)=>{const a=spr(P(u-.05-i*.08,0,.5));person(g,CX+dx,base,h*a,c)});
+  g.fillStyle=rgb(PAPER,.3);g.fillRect(CX-380,base,760,4);
+  T(g,'VACUNARTE ES',F(800,84),CX,CY+250,PAPER,ex(P(u,0,.25)));
+  brush(g,'PROTEGER A',F(800,fitFont('TU FAMILIA.',W,170)),CX,CY+420,ACC,ex(P(u,.3,.3)),'center',21);
+  brush(g,'TU FAMILIA.',F(800,fitFont('TU FAMILIA.',W,170)),CX,CY+580,ACC,ex(P(u,.9,.35)),'center',22);
+  T(g,'#VacunateHonduras',M(50),CX,CY+700,PAPER,ex(P(u,1.6,.3)));
+  T(g,'Compartilo con tu familia.',F(600,44),CX,CY+775,MUTE,ex(P(u,2.0,.3)));
+  T(g,'Datos: Secretaría de Salud vía La Tribuna (1 dic 2026)',M(22),CX,H-130,GRAY,P(u,2.2,.3));
+  tags(g,t,MUTE,'FIN');film(g,t);
+};
+
+const C=[0,5.0,6.74,10.56,12.54,15.14,20.24,23.04,26.62,29.2,33.3];   // cortes en segundos, sincronizados con la voz (vo/words.json + 0.3 s)
+K.start({duration:33.3, hud:{show:false}, fade:{in:.18,out:.2},
+  fonts:[F(800,40),F(700,40),F(600,40),M(20)],
+  shots:[
+    [C[0],C[1],s01,{label:'01 SINTOMAS',bloom:.15}],
+    [C[1],C[2],s02,{label:'02 SARAMPION',bloom:.25}],
+    [C[2],C[3],s03,{label:'03 CASOS',bloom:.06}],
+    [C[3],C[4],s04,{label:'04 LA CEIBA',bloom:.2}],
+    [C[4],C[5],s05,{label:'05 CONTAGIOSO',bloom:.25}],
+    [C[5],C[6],s06,{label:'06 NUEVE DE DIEZ',bloom:.05}],
+    [C[6],C[7],s07,{label:'07 TRANSMISION',bloom:.2}],
+    [C[7],C[8],s08,{label:'08 VACUNA',bloom:.06}],
+    [C[8],C[9],s09,{label:'09 TARJETA',bloom:.05}],
+    [C[9],C[10]+.01,s10,{label:'10 FIN',bloom:.25}],
+  ],
+  hits:[[0,.4,0],[2.34,.45,0],[2.9,.45,0],[3.86,.45,0],[C[1],.6,0],[C[2],.7,0],[C[2]+2.5,.5,0],[C[3],.6,0],[C[4],.6,0],[C[5],.6,0],[C[5]+1.86,.6,0],
+    [C[6],.6,0],[C[6]+1.66,.45,0],[C[7],.6,0],[C[7]+1.92,.55,0],[C[8],.6,0],[C[9],.7,0]]});
+</script></body></html>
