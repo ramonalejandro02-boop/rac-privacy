@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>¿Por qué las ventanas del avión son redondas?</title>
+<style>
+@font-face { font-family: Kalam; src: url(fonts/Kalam-Bold.ttf); font-weight: 700; }
+@font-face { font-family: Nunito; src: url(fonts/Nunito.ttf); font-weight: 200 1000; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #fff; }
+#stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+svg { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+#subs { position: absolute; left: 0; right: 0; top: 1610px; display: flex; justify-content: center; }
+#pill { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 14px; max-width: 960px; padding: 14px 34px 18px;
+  font-family: Nunito; font-weight: 1000; font-size: 66px; line-height: 1.12; color: #1d1d1f; text-transform: uppercase; }
+#pill span { display: inline-block; padding: 0 8px; border-radius: 10px; }
+#pill span.on { background: #FFD43B; transform: rotate(-1.5deg) scale(1.06); }
+#pill span.fut { color: rgba(29,29,31,.30); }
+</style>
+</head>
+<body>
+<div id="stage">
+  <svg id="sv" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="n"/>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <radialGradient id="board" cx=".5" cy=".45" r=".75"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#ECEEF0"/></radialGradient>
+      <filter id="smudge"><feGaussianBlur stdDeviation="40"/></filter>
+      <filter id="hs"><feDropShadow dx="-10" dy="14" stdDeviation="12" flood-color="#000" flood-opacity=".22"/></filter>
+    </defs>
+    <rect width="1080" height="1920" fill="url(#board)"/>
+    <g id="cam"><g id="smudges"></g><g id="world" filter="url(#rough)"></g></g>
+    <g id="hand" filter="url(#hs)"></g>
+  </svg>
+  <div id="subs"><div id="pill"></div></div>
+</div>
+<script src="../pizarra/motor.js"></script>
+<script>
+/* ---------- dibujos de este video ---------- */
+const GLASS = '#D0EBFF';
+function plane(x, y, sc = 1) {
+  let win = ''; for (let i = 0; i < 9; i++) win += circ(-250 + i * 62, -8, 13, GLASS, 5);
+  return `<g transform="translate(${x} ${y}) scale(${sc})">
+    ${st('M-360 -60 L -440 -210 L -370 -210 L -270 -60 Z', K.navy)}
+    ${st('M-400 -40 Q -400 -60 -360 -60 L 320 -60 Q 420 -60 440 10 Q 420 70 320 70 L -330 70 Q -400 40 -400 -40 Z', '#F8F9FA')}
+    ${st('M360 -30 L 400 -30 L 418 0 L 372 0 Z', GLASS, 5)}
+    ${win}
+    ${st('M-80 30 L 70 30 L -60 170 L -150 170 Z', K.steel)}
+    ${st('M-380 10 L -300 10 L -340 70', K.steel, 5)}</g>`;
+}
+function oval(cx, cy, w, h, fill = GLASS, sw = 9) {
+  const r = w / 2, x0 = cx - r, x1 = cx + r, y0 = cy - h / 2 + r, y1 = cy + h / 2 - r;
+  return st(`M${x0} ${y0} A ${r} ${r} 0 0 1 ${x1} ${y0} V ${y1} A ${r} ${r} 0 0 1 ${x0} ${y1} Z`, fill, sw);
+}
+const shine = (x, y, s = 1) => st(`M${x} ${y} L ${x + 60 * s} ${y - 60 * s} M${x + 30 * s} ${y + 20 * s} L ${x + 110 * s} ${y - 60 * s}`, null, 7, 'stroke="#fff"');
+const crackPath = (x, y, sx = 1, sy = 1) => `M${x} ${y} l ${30 * sx} ${22 * sy} l ${-12 * sx} ${26 * sy} l ${40 * sx} ${18 * sy} l ${-10 * sx} ${30 * sy} l ${44 * sx} ${24 * sy}`;
+const pulse = (cx, cy, r0, at) => ({ kind: 'anim', at, svg: '<g></g>', update: (ig, t, lt) => {
+  if (lt < 0) { ig.innerHTML = ''; return; } const r = r0 * (1 + .25 * Math.sin(t * 9));
+  ig.innerHTML = `<circle cx="${cx}" cy="${cy}" r="${r * 1.8}" fill="${K.orange}" opacity=".25"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="${K.red}" stroke="${K.ink}" stroke-width="5"/>`; } });
+
+window.SCENES = {
+  hook: s => {
+    const tP = W(s, /^partieron/, 0, -.2), tE = W(s, /^esquina/, 0, -.4);
+    return [
+      { kind: 'pop', at: -.7, dur: .25, svg: tx(540, 165, '¿Por qué las ventanas', 74) },
+      { kind: 'pop', at: -.6, dur: .25, svg: tx(540, 255, 'del avión son', 74) },
+      { kind: 'pop', at: -.5, dur: .3, svg: tx(540, 385, 'REDONDAS?', 128, K.red) },
+      { kind: 'text', at: W(s, /^cincuenta/, 0, -.3), dur: .6, svg: tx(540, 530, '1954', 100, K.orange) },
+      { kind: 'draw', at: .4, dur: 2.0, svg: plane(540, 780, .98) },
+      { kind: 'pop', at: tP, dur: .3, svg: `<g class="shk">${st('M560 700 L 520 740 L 575 770 L 525 810 L 560 860', null, 12, col(K.red))}${tx(820, 640, '¡CRACK!', 80, K.red, 'middle', -10)}</g>`,
+        update: (ig, t, lt) => { const g = ig.querySelector('.shk'); g && g.setAttribute('transform', lt < 1.2 ? `translate(${7 * Math.sin(t * 70)} ${5 * Math.cos(t * 53)})` : ''); } },
+      { kind: 'draw', at: W(s, /^culpable/, 0, -.2), dur: .6, svg: rect(580, 975, 200, 150, GLASS, 9) },
+      { kind: 'text', at: tE, dur: .5, svg: tx(330, 1075, 'una ESQUINA', 64, K.ink) },
+      pulse(780, 1125, 20, tE + .2),
+    ];
+  },
+  pregunta: s => {
+    const tC = W(s, /^cuadrada/, 0, -.2), tF = W(s, /^fisica/, 0, -.4);
+    return [
+      { kind: 'text', at: 0, dur: .8, svg: tx(540, 230, '¿Cuadrada o redonda?', 84, K.ink) },
+      { kind: 'draw', at: .2, dur: .8, svg: rect(170, 420, 300, 400, GLASS, 10) + shine(220, 560) },
+      { kind: 'draw', at: .5, dur: .8, svg: oval(770, 620, 300, 400) + shine(700, 560) },
+      { kind: 'pop', at: tC, dur: .4, svg: cross(320, 620, 2.4) },
+      { kind: 'pop', at: tC + .6, dur: .4, svg: check(770, 960, 1.8) },
+      { kind: 'text', at: tF, dur: .7, svg: tx(540, 1150, 'pura FÍSICA', 100, K.navy) },
+    ];
+  },
+  presion: s => {
+    const tD = W(s, /^delgado/, 0, -.3), tA = W(s, /^adentro/, 0, -.2), tPr = W(s, /^presion/, 0, -.3), tI = W(s, /^infla/, 0, -.2);
+    const q = rnd(41); let out = '', inn = '', arr = '';
+    for (let i = 0; i < 400 && out.split('<circle').length < 14; i++) { const x = 150 + q() * 780, y = 560 + q() * 560;
+      if (Math.hypot(x - 540, y - 840) > 300) out += `<circle cx="${x}" cy="${y}" r="9" fill="${K.steel}" stroke="${K.ink}" stroke-width="3"/>`; }
+    for (let i = 0; i < 46; i++) { const a = q() * 6.28, r = 30 + Math.sqrt(q()) * 200;
+      inn += `<circle cx="${540 + Math.cos(a) * r}" cy="${840 + Math.sin(a) * r}" r="9" fill="${K.blue}" stroke="${K.ink}" stroke-width="3"/>`; }
+    for (let i = 0; i < 8; i++) { const a = i / 8 * 6.28 + .2; arr += arrow(540 + Math.cos(a) * 160, 840 + Math.sin(a) * 160, 540 + Math.cos(a) * 330, 840 + Math.sin(a) * 330, K.red, 0, 8); }
+    return [
+      { kind: 'text', at: 0, dur: .7, svg: tx(540, 230, '10 000 m', 110, K.navy) },
+      { kind: 'draw', at: .4, dur: 1.0, svg: plane(540, 400, .42) },
+      { kind: 'draw', at: 1.0, dur: .8, svg: circ(540, 840, 250, '#F8F9FA', 10) },
+      { kind: 'pop', at: tD, dur: .5, svg: out },
+      { kind: 'text', at: tD + .3, dur: .6, svg: tx(200, 1180, 'aire delgado', 50, K.steelD, 'start') },
+      { kind: 'pop', at: tA, dur: .6, svg: inn },
+      { kind: 'draw', at: tPr, dur: .8, svg: arr },
+      { kind: 'anim', at: tI, svg: '<g></g>', update: (ig, t, lt) => {
+          if (lt < 0) { ig.innerHTML = ''; return; } const r = 275 + 30 * Math.abs(Math.sin(lt * 3));
+          ig.innerHTML = `<circle cx="540" cy="840" r="${r}" fill="none" stroke="${K.blue}" stroke-width="8" stroke-dasharray="26 18"/>`; } },
+      { kind: 'text', at: W(s, /^globo/, 0, -.4), dur: .6, svg: tx(540, 1260, '¡como un globo!', 76, K.red) },
+    ];
+  },
+  esquina: s => {
+    const tE = W(s, /^empuja/, 0, -.2), tQ = W(s, /^esquina/, 0, -.3), tM = W(s, /^amontona/, 0, -.3);
+    let push = ''; [[540, 640, 540, 400], [540, 640, 820, 640], [540, 640, 540, 880], [540, 640, 260, 640]].forEach(a => push += arrow(...a, K.red, 0, 9));
+    let conv = ''; [[420, 560], [560, 470], [470, 760], [640, 600], [700, 470], [400, 880]].forEach(([x, y]) => conv += arrow(x, y, 800, 960, K.orange, 30, 6));
+    return [
+      { kind: 'draw', at: 0, dur: .9, svg: rect(240, 340, 600, 640, GLASS, 11) + shine(300, 480, 1.3) },
+      { kind: 'draw', at: tE, dur: .7, svg: push },
+      { kind: 'text', at: tQ, dur: .6, svg: tx(540, 220, 'En la esquina…', 84, K.ink) },
+      { kind: 'draw', at: tM, dur: 1.0, svg: conv },
+      pulse(840, 980, 30, tM + .3),
+      { kind: 'text', at: W(s, /^punto/, 0, -.4), dur: .6, svg: tx(540, 1170, 'todo en un punto', 80, K.red) },
+    ];
+  },
+  fatiga: s => {
+    const tI = W(s, /^infla/, 0, -.3), tG = W(s, /^grieta/, 0, -.4);
+    return [
+      { kind: 'text', at: 0, dur: .6, svg: tx(540, 220, 'vuelo tras vuelo', 84, K.ink) },
+      { kind: 'draw', at: .2, dur: .7, svg: rect(360, 360, 360, 400, GLASS, 10) + shine(410, 470) },
+      { kind: 'anim', at: tI, svg: '<g></g>', update: (ig, t, lt) => {
+          if (lt < 0) { ig.innerHTML = ''; return; } const k = .5 + .5 * Math.sin(lt * 7);
+          let o = ''; [[720, 560, 1], [360, 560, -1]].forEach(([x, y, d]) => o += arrow(x + d * 20, y, x + d * (60 + 90 * k), y, K.red, 0, 8));
+          o += arrow(540, 340, 540, 300 - 80 * k, K.red, 0, 8);
+          ig.innerHTML = o; } },
+      { kind: 'anim', at: W(s, /^miles/, 0, -.5), svg: '<g></g>', update: (ig, t, lt) => {
+          if (lt < 0) { ig.innerHTML = ''; return; } const n = Math.round(Math.min(30000, 1 + Math.pow(lt / 2.6, 3) * 30000));
+          ig.innerHTML = tx(540, 1000, '× ' + n.toLocaleString('es-MX'), 110, K.navy); } },
+      { kind: 'draw', at: tG, dur: .8, svg: st(crackPath(720, 760, 1.2, 1.1), null, 10, col(K.red)) },
+      { kind: 'text', at: tG + .5, dur: .5, svg: tx(560, 1170, '¡GRIETA!', 96, K.red) },
+    ];
+  },
+  curva: s => {
+    const tF = W(s, /^fluye/, 0, -.3), tR = W(s, /^reparte/, 0, -.3);
+    const flows = [];
+    [90, 160, 230].forEach(d => {
+      flows.push(`M540 ${380 - d * .6} C ${330 - d} ${420 - d * .2} ${330 - d} ${980 + d * .2} 540 ${1020 + d * .6}`);
+      flows.push(`M540 ${380 - d * .6} C ${750 + d} ${420 - d * .2} ${750 + d} ${980 + d * .2} 540 ${1020 + d * .6}`);
+    });
+    return [
+      { kind: 'draw', at: 0, dur: .9, svg: oval(540, 700, 400, 540) + shine(440, 600, 1.2) },
+      { kind: 'anim', at: tF, svg: '<g></g>', update: (ig, t, lt) => {
+          if (lt < 0) { ig.innerHTML = ''; return; } const a = Math.min(1, lt * 2);
+          ig.innerHTML = flows.map(d => `<path d="${d}" fill="none" stroke="${K.blue}" stroke-width="8" stroke-linecap="round" stroke-dasharray="34 26" stroke-dashoffset="${-lt * 140}" opacity="${a}"/>`).join(''); } },
+      { kind: 'text', at: tR, dur: .6, svg: tx(540, 1190, 'se reparte', 84, K.green) },
+      { kind: 'pop', at: W(s, /^debil/, 0, -.2), dur: .4, svg: check(860, 1170, 1.5) },
+      { kind: 'text', at: 0, dur: .6, svg: tx(540, 220, 'Redonda = sin punto débil', 64, K.ink) },
+    ];
+  },
+  hoyito: s => {
+    const tH = W(s, /^hoyito/, 0, -.3), tI = W(s, /^iguala/, 0, -.3), tA = W(s, /^aguante/, 0, -.3), tR = W(s, /^respaldo/, 0, -.4);
+    let push = ''; for (let i = 0; i < 4; i++) push += arrow(760, 500 + i * 80, 670, 500 + i * 80, K.red, 0, 6);
+    return [
+      { kind: 'draw', at: 0, dur: .8, svg: oval(290, 600, 250, 360) },
+      { kind: 'pop', at: tH, dur: .4, svg: circ(290, 740, 8, K.ink, 4) },
+      { kind: 'text', at: tH + .2, dur: .5, svg: tx(290, 880, 'el hoyito', 60, K.navy) },
+      { kind: 'draw', at: tH + .4, dur: .6, svg: circ(290, 740, 34, null, 5) + st('M322 728 L 520 640', null, 5) + circ(740, 620, 220, '#F8F9FA', 7) },
+      { kind: 'draw', at: tH + .9, dur: .9, svg: st('M640 480 V 760', null, 18, col(K.navy)) + st('M740 470 V 600 M740 640 V 770', null, 12, col(K.blue)) + st('M830 490 V 750', null, 7, col(K.steelD)) },
+      { kind: 'text', at: tH + 1.6, dur: .8, svg: tx(620, 900, 'afuera', 44, K.navy) + tx(740, 950, 'medio', 44, K.blue) + tx(850, 900, 'adentro', 44, K.steelD) },
+      { kind: 'draw', at: tI, dur: .5, svg: arrow(800, 620, 690, 620, K.blue, 0, 6) },
+      { kind: 'text', at: tI + .2, dur: .6, svg: tx(540, 220, 'Iguala la presión', 84, K.ink) },
+      { kind: 'draw', at: tA, dur: .6, svg: push.replace(/M760/g, 'M690').replace(/670/g, '655') },
+      { kind: 'text', at: tA + .3, dur: .5, svg: tx(320, 1090, 'aguanta ✓', 70, K.navy) },
+      { kind: 'text', at: tR, dur: .5, svg: tx(760, 1090, 'respaldo', 70, K.blue) },
+    ];
+  },
+  cta: s => [
+    { kind: 'text', at: 0, dur: 1.0, svg: tx(540, 260, '¿Qué te explico', 104, K.ink) },
+    { kind: 'text', at: .8, dur: .8, svg: tx(540, 400, 'mañana?', 130, K.red) },
+    { kind: 'draw', at: 1.4, dur: 1.4, svg: plane(540, 760, .85) },
+    { kind: 'draw', at: W(s, /^comentarios/, 0, -.6), dur: .6, svg: arrow(540, 960, 540, 1200, K.red, 0, 12) },
+    { kind: 'text', at: W(s, /^comentarios/, 0, -.2), dur: .7, svg: tx(540, 1320, 'comentarios', 80, K.navy) },
+  ],
+};
+</script>
+</body>
+</html>

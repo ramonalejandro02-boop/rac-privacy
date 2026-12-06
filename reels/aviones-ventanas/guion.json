@@ -1,0 +1,24 @@
+{
+  "titulo": "¿Por qué las ventanas del avión son REDONDAS?",
+  "voz": "en-US-BrianMultilingualNeural",
+  "rate": "+8%",
+  "pitch": "+0Hz",
+  "escenas": [
+    {"id": "hook", "tipo": "hook",
+     "texto": "En mil novecientos cincuenta y cuatro, aviones casi nuevos se partieron en pleno vuelo. ¿El culpable? Una simple esquina."},
+    {"id": "pregunta", "tipo": "pregunta",
+     "texto": "Por eso hoy ninguna ventana de avión es cuadrada. Y la razón es pura física."},
+    {"id": "presion", "tipo": "presion",
+     "texto": "A diez mil metros, el aire de afuera es tan delgado que no podrías respirar. Por eso adentro meten aire a presión, y el avión se infla como un globo."},
+    {"id": "esquina", "tipo": "esquina",
+     "texto": "Esa presión empuja las paredes. Y en una esquina, la fuerza no tiene por dónde repartirse: se amontona en un solo punto."},
+    {"id": "fatiga", "tipo": "fatiga",
+     "texto": "En cada vuelo, el avión se infla y se desinfla. Miles de veces. Hasta que en esa esquina aparece una grieta."},
+    {"id": "curva", "tipo": "curva",
+     "texto": "En una ventana redonda, la fuerza fluye alrededor de la curva y se reparte. No hay punto débil."},
+    {"id": "hoyito", "tipo": "hoyito",
+     "texto": "Y ese hoyito que tiene la ventana tampoco es un defecto. Iguala la presión para que el vidrio de afuera aguante el esfuerzo, y el de en medio quede de respaldo."},
+    {"id": "cta", "tipo": "cta",
+     "texto": "¿Qué otra cosa que ves todos los días quieres que te explique? Te leo en los comentarios."}
+  ]
+}
