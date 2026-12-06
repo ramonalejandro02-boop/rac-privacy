@@ -1,0 +1,22 @@
+{
+  "titulo": "¿Por qué una lata de refresco NO revienta?",
+  "voz": "en-US-BrianMultilingualNeural",
+  "rate": "+8%",
+  "pitch": "+0Hz",
+  "escenas": [
+    {"id": "hook", "tipo": "hook",
+     "texto": "Una lata de refresco cerrada aguanta tanta presión como la llanta de un carro. Y su pared es casi tan delgada como un cabello. ¿Cómo no revienta?"},
+    {"id": "gas", "tipo": "gas",
+     "texto": "El gas del refresco empuja hacia todos lados. Pero la forma de la lata lo controla en tres partes."},
+    {"id": "cilindro", "tipo": "cilindro",
+     "texto": "Uno: es un cilindro. En un tubo redondo, la presión estira la pared parejo, sin esquinas débiles. Por eso no hay latas cuadradas."},
+    {"id": "fondo", "tipo": "fondo",
+     "texto": "Dos: el fondo hundido. Funciona como un arco: la presión lo empuja y él la reparte hacia las orillas. Si fuera plano, se inflaría, y la lata ni se podría parar."},
+    {"id": "cuello", "tipo": "cuello",
+     "texto": "Tres: el cuello más angosto. La tapa es la parte más gruesa de la lata. Al hacerla más chica, se ahorran toneladas de aluminio."},
+    {"id": "truco", "tipo": "truco",
+     "texto": "Por eso una lata cerrada es durísima de aplastar. Pero ábrela, y la aplastas con una mano. Lo que la hacía fuerte no era el aluminio: era el gas."},
+    {"id": "cta", "tipo": "cta",
+     "texto": "¿Qué otra cosa que ves todos los días quieres que te explique? Te leo en los comentarios."}
+  ]
+}

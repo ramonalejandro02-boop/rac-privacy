@@ -167,8 +167,8 @@ window.SCENES = {
     { kind: 'text', at: .8, dur: .8, svg: tx(540, 400, 'mañana?', 130, K.red) },
     { kind: 'anim', at: .8, svg: '<g></g>', update: (ig, t, lt) => { if (lt < 0) { ig.innerHTML = ''; return; } ig.innerHTML = tireRaw(540, 740, 190, lt * 200, RUB, clamp(lt * 3)); } },
     { kind: 'draw', at: 1.2, dur: .5, svg: st('M200 932 H 880', null, 10) },
-    { kind: 'draw', at: W(s, /^comentarios/, 0, -.6), dur: .6, svg: arrow(540, 980, 540, 1180, K.red, 0, 12) },
-    { kind: 'text', at: W(s, /^comentarios/, 0, -.2), dur: .7, svg: tx(540, 1290, 'comentarios', 80, K.navy) },
+    { kind: 'draw', at: W(s, /^comentarios/, 0, -.6), dur: .6, svg: arrow(540, 980, 540, 1110, K.red, 0, 12) },
+    { kind: 'text', at: W(s, /^comentarios/, 0, -.2), dur: .7, svg: tx(540, 1210, 'comentarios', 80, K.navy) },
   ],
 };
 </script>
