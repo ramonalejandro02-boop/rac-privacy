@@ -15,3 +15,6 @@
 - Efectos de sonido solo en transiciones (whoosh y acelerón corto de motor).
 - Cierre: logo MO + Maurito + SÍGUELO; logos secundarios Perzav y Willy Karts (logo vertical) al mismo tamaño visual.
 - Revisar cada video cuadro por cuadro y medir el temblor antes de entregarlo.
+
+## Publicación
+- Con cada video entregar: un título llamativo + 2 hashtags con buen SEO.
