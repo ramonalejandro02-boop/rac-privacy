@@ -13,7 +13,7 @@
 <script src="engine.js"></script>
 <script>
 /* Identidad CONAFEPH: fondo blanco, azul marino #0B2E59, verde esmeralda #0F8A5F, tipografía condensada gruesa */
-const NAVY=[11,46,89], GREEN=[15,138,95], RED=[196,52,52], TXT=[24,30,40], GRY=[96,104,116], LIGHT=[238,243,248], WHITE=[255,255,255];
+const NAVY=[11,46,89], GREEN=[0,168,98], BLUE=[0,88,190], YEL=[255,198,0], RED=[232,58,68], TXT=[24,30,40], GRY=[96,104,116], LIGHT=[238,243,248], WHITE=[255,255,255];
 const F=(w,s)=>`${w} ${s}px "Barlow Condensed"`, I=(w,s)=>`${w} ${s}px "Inter"`;
 const _c=document.createElement('canvas').getContext('2d');
 function fit(str,w,max,wt=900){_c.font=F(wt,100);return Math.min(max,Math.min(w,W-160)/_c.measureText(str).width*100)}
@@ -23,24 +23,26 @@ function pill(g,str,x,y,size,bg,fg,a=1){if(a<=0)return;g.save();g.globalAlpha=a;
   g.fillStyle=rgb(bg);g.beginPath();g.roundRect(-w/2-size*.5,-size*.78,w+size,size*1.2,size*.6);g.fill();T(g,str,F(800,size),0,size*.12,fg,1);g.restore()}
 /* ---------- marco institucional ---------- */
 function chrome(g,label,dark=false){
-  g.save();g.font=F(800,34);const w=g.measureText(label).width;g.fillStyle=rgb(GREEN);g.beginPath();g.roundRect(70,78,w+40,52,26);g.fill();T(g,label,F(800,34),90+w/2,116,WHITE,1);
-  T(g,'CONAFEPH',F(900,52),W-70,120,NAVY,1,'right');g.fillStyle=rgb(GREEN);g.fillRect(W-70-190,134,190,7);g.restore();
+  g.save();g.font=F(800,34);const w=g.measureText(label).width;g.fillStyle=rgb(dark?YEL:GREEN);g.beginPath();g.roundRect(70,78,w+40,52,26);g.fill();T(g,label,F(800,34),90+w/2,116,dark?NAVY:WHITE,1);
+  T(g,'CONAFEPH',F(900,52),W-70,120,dark?WHITE:NAVY,1,'right');g.fillStyle=rgb(dark?YEL:GREEN);g.fillRect(W-70-190,134,190,7);g.restore();
   g.fillStyle=rgb(NAVY);g.fillRect(0,H-108,W,108);T(g,'CONAFEPH  •  Fortaleciendo nuestras comunidades',F(700,40),CX,H-42,WHITE,1);
 }
 function white(g){g.fillStyle='#fff';g.fillRect(-W*.2,-H*.3,W*1.4,H*1.6)}
+function bgc(g,c){const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,rgb(c.map(v=>Math.min(255,v+30))));gr.addColorStop(1,rgb(c.map(v=>Math.max(0,v-25))));g.fillStyle=gr;g.fillRect(-W*.2,-H*.3,W*1.4,H*1.6)}
 /* ---------- calle hondureña en perspectiva ---------- */
 const VPY=860, NY=1510;
 const Sz=z=>1/(1+z), PY=z=>VPY+(NY-VPY)*Sz(z), PX=(x,z)=>CX+x*Sz(z), wp=(x,z,h)=>[PX(x,z),PY(z)-h*Sz(z)];
 function quad(g,a,b,c,d,col){g.fillStyle=typeof col==='string'?col:rgb(col);g.beginPath();g.moveTo(...a);g.lineTo(...b);g.lineTo(...c);g.lineTo(...d);g.closePath();g.fill()}
-const HOUSES=[[150,200,225],[240,170,140],[245,215,120],[160,210,180],[235,232,225],[200,180,220],[250,200,170]];
+const HOUSES=[[70,175,235],[255,130,95],[255,200,50],[80,200,140],[245,110,165],[160,120,235],[255,160,60]];
 const SEG=(()=>{const r=rng(11),o=[];let ci=0;for(const s of[-1,1]){let z=0;for(let i=0;i<9;i++){const L=.9+r()*.5;o.push({s,z0:z,z1:z+L,h:470+r()*170,c:HOUSES[(ci++*3+(s>0?2:0))%HOUSES.length],win:r()>.25,two:r()>.6});z+=L}}return o})();
 function palm(g,x,y,s,u){g.save();g.translate(x,y);g.scale(s,s);g.strokeStyle=rgb([120,95,70]);g.lineWidth=16;g.lineCap='round';g.beginPath();g.moveTo(0,0);g.quadraticCurveTo(20,-160,-10,-320);g.stroke();
-  g.fillStyle=rgb([60,140,80]);for(let k=0;k<7;k++){const a=-PI/2+(k-3)*.45+Math.sin(u*1.5+k)*.04;g.save();g.translate(-10,-320);g.rotate(a);g.beginPath();g.ellipse(70,0,80,16,0,0,TAU);g.fill();g.restore()}g.restore()}
+  g.fillStyle=rgb([30,150,70]);for(let k=0;k<7;k++){const a=-PI/2+(k-3)*.45+Math.sin(u*1.5+k)*.04;g.save();g.translate(-10,-320);g.rotate(a);g.beginPath();g.ellipse(70,0,80,16,0,0,TAU);g.fill();g.restore()}g.restore()}
 function street(g,u,o={}){
   g.save();g.beginPath();g.roundRect(60,440,960,1080,44);g.clip();
-  const sk=g.createLinearGradient(0,440,0,VPY);sk.addColorStop(0,rgb([170,210,240]));sk.addColorStop(1,rgb([232,244,252]));g.fillStyle=sk;g.fillRect(0,440,W,VPY-440+4);
+  {const z=1+u*.035;g.translate(CX,1000);g.scale(z,z);g.translate(-CX+Math.sin(u*.7)*6,-1000)}
+  const sk=g.createLinearGradient(0,440,0,VPY);sk.addColorStop(0,rgb([60,160,245]));sk.addColorStop(1,rgb([190,230,255]));g.fillStyle=sk;g.fillRect(0,440,W,VPY-440+4);
   g.fillStyle=rgb(WHITE,.9);[[300,560,70],[760,520,90]].forEach(([x,y,r])=>{const dx=(u*12)%W;g.beginPath();g.ellipse(x+dx*.3,y,r*1.6,r*.5,0,0,TAU);g.fill()});
-  g.fillStyle=rgb([110,165,120]);g.beginPath();g.moveTo(0,VPY);for(let x=0;x<=W;x+=20)g.lineTo(x,VPY-70-Math.sin(x*.006+1)*45-Math.sin(x*.017)*15);g.lineTo(W,VPY);g.fill();
+  g.fillStyle=rgb([50,165,85]);g.beginPath();g.moveTo(0,VPY);for(let x=0;x<=W;x+=20)g.lineTo(x,VPY-70-Math.sin(x*.006+1)*45-Math.sin(x*.017)*15);g.lineTo(W,VPY);g.fill();
   palm(g,PX(-470,3.2),PY(3.2),Sz(3.2)*1.6,u);palm(g,PX(480,5),PY(5),Sz(5)*1.6,u+2);
   const Z=14;quad(g,[PX(-330,0),NY+40],[PX(330,0),NY+40],[PX(330,Z),PY(Z)],[PX(-330,Z),PY(Z)],[96,102,112]);
   for(const s of[-1,1])quad(g,[PX(330*s,0),NY+40],[PX(400*s,0),NY+40],[PX(400*s,Z),PY(Z)],[PX(330*s,Z),PY(Z)],[205,200,190]);
@@ -88,15 +90,15 @@ const s01=(g,t,u)=>{white(g);
   TX(g,'¿TU COLONIA PUSO UN',F(900,fit('¿TU COLONIA PUSO UN',W,104)),CX,280,NAVY,fin(u,0));
   TX(g,'PORTÓN EN LA CALLE?',F(900,fit('PORTÓN EN LA CALLE?',W,120)),CX,400,GREEN,fin(u,.25));
   street(g,u,{gate:eio(P(u,.7,.55))});
-  pill(g,'CASO DE LA SEMANA',CX,1640,48,NAVY,WHITE,fin(u,1.0));
+  pill(g,'CASO DE LA SEMANA',CX,1640,48,YEL,NAVY,fin(u,1.0));
   chrome(g,'CONVIVENCIA');};
 /* ============ 02 — DOS FORMAS DE VERLO ============ */
 const s02=(g,t,u)=>{white(g);
   TX(g,'DOS FORMAS DE VERLO',F(900,fit('DOS FORMAS DE VERLO',W,110)),CX,300,NAVY,fin(u,0));
-  [[GREEN,'PARA UNOS',['SEGURIDAD'],.25,500],[NAVY,'PARA OTROS',['UNA CALLE','PÚBLICA CERRADA'],1.3,1120]].forEach(([c,a,b,t0,y],i)=>{const e=fin(u,t0,.35);if(e<=0)return;
-    g.save();g.globalAlpha=e;g.translate((1-e)*(i?-200:200),0);g.fillStyle=rgb(c);g.beginPath();g.roundRect(60,y,960,540,40);g.fill();
+  [[GREEN,'PARA UNOS',['SEGURIDAD'],.25,500],[BLUE,'PARA OTROS',['UNA CALLE','PÚBLICA CERRADA'],1.3,1120]].forEach(([c,a,b,t0,y],i)=>{const e=fin(u,t0,.35);if(e<=0)return;
+    g.save();g.globalAlpha=e;g.translate((1-e)*(i?-200:200),Math.sin(u*2.2+i*1.6)*8);g.fillStyle=rgb(c);g.beginPath();g.roundRect(60,y,960,540,40);g.fill();
     T(g,a,F(700,60),110,y+130,WHITE,.85,'left');b.forEach((l,j)=>T(g,l,F(900,fit(b[b.length-1],600,130)),110,y+(b.length>1?280:320)+j*130,WHITE,1,'left'));
-    if(i===0){shield(g,850,y+270,1.5,[255,255,255]);g.fillStyle=rgb(c);g.beginPath();g.roundRect(815,y+270,70,58,8);g.fill();g.strokeStyle=rgb(c);g.lineWidth=12;g.beginPath();g.arc(850,y+270,26,PI,TAU);g.stroke()}
+    if(i===0){g.save();g.translate(850,y+270);g.scale(1+.05*Math.sin(u*4),1+.05*Math.sin(u*4));g.translate(-850,-(y+270));shield(g,850,y+270,1.5,[255,255,255]);g.fillStyle=rgb(c);g.beginPath();g.roundRect(815,y+270,70,58,8);g.fill();g.strokeStyle=rgb(c);g.lineWidth=12;g.beginPath();g.arc(850,y+270,26,PI,TAU);g.stroke();g.restore()}
     else{g.strokeStyle='#fff';g.lineWidth=8;for(let k=0;k<7;k++){g.beginPath();g.moveTo(760+k*30,y+370);g.lineTo(760+k*30,y+170);g.stroke()}g.beginPath();g.moveTo(745,y+170);g.lineTo(955,y+170);g.moveTo(745,y+370);g.lineTo(955,y+370);g.stroke()}
     g.restore()});
   chrome(g,'CONVIVENCIA');};
@@ -109,26 +111,26 @@ const s03=(g,t,u)=>{white(g);
   chrome(g,'CONVIVENCIA');};
 /* ============ 04 — EN CONTRA ============ */
 const s04=(g,t,u)=>{white(g);
-  pill(g,'EN CONTRA',CX,250,64,NAVY,WHITE,fin(u,0));TX(g,'Los que se oponen dicen:',I(600,44),CX,360,GRY,fin(u,.2));
+  pill(g,'EN CONTRA',CX,250,64,BLUE,WHITE,fin(u,0));TX(g,'Los que se oponen dicen:',I(600,44),CX,360,GRY,fin(u,.2));
   const az=lp(6,1.25,eo(P(u,2.4,1.5)));
-  street(g,u,{gate:1,amb:az,people:g=>{if(u>4.1){const k=spr(P(u,4.1,.4));g.save();g.translate(CX+250,PY(GZ)-330);g.scale(k,k);g.fillStyle='#fff';g.beginPath();g.arc(0,0,70,0,TAU);g.fill();
+  street(g,u,{gate:1,amb:az,people:g=>{if(u>3.8){const k=spr(P(u,3.8,.4));g.save();g.translate(CX+250,PY(GZ)-330);g.scale(k,k);g.fillStyle='#fff';g.beginPath();g.arc(0,0,70,0,TAU);g.fill();
     g.strokeStyle=rgb(RED);g.lineWidth=10;g.beginPath();g.arc(0,0,58,0,TAU);g.stroke();g.lineCap='round';g.beginPath();g.moveTo(0,0);g.lineTo(0,-38);g.moveTo(0,0);g.lineTo(28,12);g.stroke();g.restore()}}});
-  quote(g,['La calle es de todos. Un portón','cerrado puede atrasar a una','ambulancia o a los bomberos.'],NAVY,fin(u,.4));
+  quote(g,['La calle es de todos. Un portón','cerrado puede atrasar a una','ambulancia o a los bomberos.'],BLUE,fin(u,.4));
   chrome(g,'CONVIVENCIA');};
 /* ============ 05 — ¿QUIÉN TIENE RAZÓN? ============ */
-const s05=(g,t,u)=>{white(g);
-  TX(g,'¿QUIÉN TIENE',F(900,fit('¿QUIÉN TIENE',W,190)),CX,470,NAVY,fin(u,0));TX(g,'RAZÓN?',F(900,fit('RAZÓN?',W,230)),CX,680,NAVY,fin(u,.1));
-  const tl=Math.sin(u*3)*.18*(1-fin(u,1.1,.8));g.save();g.translate(CX,1150);g.fillStyle=rgb(NAVY);g.fillRect(-12,-200,24,330);g.fillRect(-120,120,240,26);
-  g.rotate(tl);g.fillRect(-300,-210,600,18);[[-300,GREEN],[300,NAVY]].forEach(([x,c])=>{g.save();g.translate(x,-200);g.rotate(-tl);g.strokeStyle=rgb(NAVY);g.lineWidth=5;g.beginPath();g.moveTo(0,0);g.lineTo(-80,150);g.moveTo(0,0);g.lineTo(80,150);g.stroke();
+const s05=(g,t,u)=>{bgc(g,BLUE);
+  TX(g,'¿QUIÉN TIENE',F(900,fit('¿QUIÉN TIENE',W,190)),CX,470,WHITE,fin(u,0));TX(g,'RAZÓN?',F(900,fit('RAZÓN?',W,230)),CX,680,YEL,fin(u,.1));
+  const tl=Math.sin(u*3)*.18*(1-fin(u,1.1,.8));g.save();g.translate(CX,1150);g.fillStyle=rgb(WHITE);g.fillRect(-12,-200,24,330);g.fillRect(-120,120,240,26);
+  g.rotate(tl);g.fillRect(-300,-210,600,18);[[-300,GREEN],[300,YEL]].forEach(([x,c])=>{g.save();g.translate(x,-200);g.rotate(-tl);g.strokeStyle=rgb(WHITE);g.lineWidth=5;g.beginPath();g.moveTo(0,0);g.lineTo(-80,150);g.moveTo(0,0);g.lineTo(80,150);g.stroke();
     g.fillStyle=rgb(c);g.beginPath();g.ellipse(0,155,110,26,0,0,PI);g.fill();g.restore()});g.restore();
-  pill(g,'DEPENDE DE TU MUNICIPIO',CX,1560,72,GREEN,WHITE,fin(u,.6,.35));
-  chrome(g,'CONVIVENCIA');};
+  pill(g,'DEPENDE DE TU MUNICIPIO',CX,1560,72,YEL,NAVY,fin(u,.6,.35));
+  chrome(g,'CONVIVENCIA',true);};
 /* ============ 06/07 — LO QUE HAN HECHO LAS ALCALDÍAS ============ */
 function cityCard(g,u,city,lines,ok,src){white(g);
   TX(g,'¿QUÉ HAN HECHO LAS ALCALDÍAS?',F(800,fit('¿QUÉ HAN HECHO LAS ALCALDÍAS?',W,72)),CX,260,GRY,fin(u,0));
   const e=fin(u,.1,.4);g.save();g.globalAlpha=e;g.translate(0,(1-e)*60);
   g.fillStyle=rgb(LIGHT);g.beginPath();g.roundRect(60,360,960,1300,44);g.fill();
-  pin(g,170,560,.9,ok?GREEN:NAVY);T(g,city,F(900,fit(city,720,110)),250,520,NAVY,1,'left');
+  pin(g,170,560,.9,ok?GREEN:BLUE);T(g,city,F(900,fit(city,720,110)),250,520,NAVY,1,'left');
   // ilustración: portón con sello
   const cx=CX,cy=900;g.strokeStyle=rgb([52,60,72]);g.lineWidth=10;g.beginPath();g.moveTo(cx-260,cy+120);g.lineTo(cx+260,cy+120);g.moveTo(cx-260,cy-120);g.lineTo(cx+260,cy-120);g.stroke();
   g.lineWidth=6;const lift=ok?0:ei(P(u,1.2,.8))*80;for(let x=-240;x<=240;x+=34){g.beginPath();g.moveTo(cx+x,cy+120-lift);g.lineTo(cx+x,cy-140-lift);g.stroke()}
@@ -143,13 +145,13 @@ function cityCard(g,u,city,lines,ok,src){white(g);
 const s06=(g,t,u)=>cityCard(g,u,'SAN PEDRO SULA',['Ha retirado portones','instalados sin permiso.'],false,'Fuentes: Tiempo (may 2026), La Prensa');
 const s07=(g,t,u)=>cityCard(g,u,'TEGUCIGALPA',['Ha autorizado circuitos de seguridad','en algunos barrios, pero con','permiso y condiciones.'],true,'Fuente: El Heraldo');
 /* ============ 08 — CONSULTÁ EN TU ALCALDÍA ============ */
-const s08=(g,t,u)=>{white(g);
-  TX(g,'ANTES DE CERRAR UNA CALLE',F(800,fit('ANTES DE CERRAR UNA CALLE',W,84)),CX,300,GRY,fin(u,0));
-  const a=spr(P(u,.2,.5));g.save();g.translate(CX,930);g.scale(a,a);g.fillStyle=rgb(NAVY);g.beginPath();g.moveTo(-330,-170);g.lineTo(0,-330);g.lineTo(330,-170);g.closePath();g.fill();
+const s08=(g,t,u)=>{bgc(g,GREEN);
+  TX(g,'ANTES DE CERRAR UNA CALLE',F(800,fit('ANTES DE CERRAR UNA CALLE',W,84)),CX,300,WHITE,fin(u,0));
+  const a=spr(P(u,.2,.5));g.save();g.translate(CX,930);g.scale(a,a);g.fillStyle=rgb(WHITE);g.beginPath();g.moveTo(-330,-170);g.lineTo(0,-330);g.lineTo(330,-170);g.closePath();g.fill();
   g.fillRect(-330,-150,660,40);for(let k=0;k<5;k++)g.fillRect(-280+k*130,-90,60,300);g.fillRect(-360,220,720,50);
-  g.fillStyle=rgb(GREEN);g.beginPath();g.arc(0,-225,40,0,TAU);g.fill();g.restore();
-  TX(g,'CONSULTÁ',F(900,fit('CONSULTÁ',W,200)),CX,1420,GREEN,fin(u,.5));TX(g,'EN TU ALCALDÍA',F(900,fit('EN TU ALCALDÍA',W,150)),CX,1590,NAVY,fin(u,.8));
-  chrome(g,'QUÉ HACER');};
+  g.fillStyle=rgb(YEL);g.beginPath();g.arc(0,-225,40,0,TAU);g.fill();g.restore();
+  TX(g,'CONSULTÁ',F(900,fit('CONSULTÁ',W,200)),CX,1420,YEL,fin(u,.5));TX(g,'EN TU ALCALDÍA',F(900,fit('EN TU ALCALDÍA',W,150)),CX,1590,WHITE,fin(u,.8));
+  chrome(g,'QUÉ HACER',true);};
 /* ============ 09 — EL PATRONATO ============ */
 const s09=(g,t,u)=>{white(g);
   TX(g,'EL PATRONATO',F(900,fit('EL PATRONATO',W,170)),CX,360,NAVY,fin(u,0));
@@ -161,21 +163,30 @@ const s09=(g,t,u)=>{white(g);
   chrome(g,'QUÉ HACER');};
 /* ============ 10 — ¿Y VOS? ============ */
 const s10=(g,t,u)=>{white(g);
-  TX(g,'¿Y VOS?',F(900,fit('¿Y VOS?',W,300)),CX,560,NAVY,fin(u,0));
-  [[GREEN,'A FAVOR',CX-235,.4],[NAVY,'EN CONTRA',CX+235,.6]].forEach(([c,s,x,t0])=>{const k=spr(P(u,t0,.5));if(k<=0)return;const pu=1+.03*Math.sin(u*5+x);g.save();g.translate(x,880);g.scale(k*pu,k*pu);
+  TX(g,'¿Y VOS?',F(900,fit('¿Y VOS?',W,300)),CX,620,NAVY,fin(u,0));
+  [[GREEN,'A FAVOR',CX-235,.6],[BLUE,'EN CONTRA',CX+235,.85]].forEach(([c,s,x,t0])=>{const k=spr(P(u,t0,.5));if(k<=0)return;const pu=1+.03*Math.sin(u*5+x);g.save();g.translate(x,960);g.scale(k*pu,k*pu);
     g.fillStyle=rgb(c);g.beginPath();g.roundRect(-205,-110,410,220,110);g.fill();T(g,s,F(900,84),0,28,WHITE,1);g.restore()});
-  TX(g,'CONTANOS EN LOS COMENTARIOS',F(800,fit('CONTANOS EN LOS COMENTARIOS',W,90)),CX,1180,GREEN,fin(u,1.6));
-  g.save();g.globalAlpha=fin(u,2.0);g.fillStyle=rgb(LIGHT);g.beginPath();g.roundRect(110,1300,860,220,30);g.fill();
-  T(g,'Ejemplo educativo. Las reglas cambian según',I(500,34),CX,1385,GRY,1);T(g,'cada municipio: consultá siempre en tu alcaldía.',I(500,34),CX,1440,GRY,1);g.restore();
+  TX(g,'CONTANOS EN LOS',F(800,96),CX,1300,GREEN,fin(u,1.7));TX(g,'COMENTARIOS',F(900,130),CX,1430,GREEN,fin(u,1.85));
   chrome(g,'CONVIVENCIA');};
 
-const C=[0,2.26,5.82,10.46,16.14,18.32,22.3,27.8,30.74,35.52,41.0];   // cortes sincronizados con la voz (vo/words.json + 0.3 s)
-K.start({duration:41.0, hud:{show:false}, fade:{in:.15,out:.4},
+/* ============ 11 — CONSULTAS Y ASESORÍA CON CONAFEPH ============ */
+const s11=(g,t,u)=>{bgc(g,BLUE);
+  TX(g,'¿TENÉS UN CASO',F(900,fit('¿TENÉS UN CASO',W,150)),CX,330,WHITE,fin(u,0));TX(g,'PARECIDO?',F(900,fit('¿TENÉS UN CASO',W,150)),CX,470,WHITE,fin(u,.15));
+  const a=spr(P(u,.4,.5));g.save();g.translate(CX,800);g.scale(a,a);g.fillStyle='#fff';g.beginPath();g.roundRect(-230,-150,460,270,50);g.fill();g.beginPath();g.moveTo(-120,110);g.lineTo(-170,190);g.lineTo(-40,110);g.fill();
+  g.fillStyle=rgb(BLUE);for(let k=0;k<3;k++){const b=Math.sin(u*6-k*.8)*.5+.5;g.beginPath();g.arc(-100+k*100,-15-b*12,30,0,TAU);g.fill()}g.restore();
+  TX(g,'ESCRIBILE A',F(800,90),CX,1150,WHITE,fin(u,1.4));
+  const k=spr(P(u,1.5,.5));if(k>0){g.save();g.translate(CX,1300);g.scale(k,k);g.fillStyle=rgb(YEL);g.beginPath();g.roundRect(-330,-95,660,170,85);g.fill();T(g,'CONAFEPH',F(900,130),0,28,NAVY,1);g.restore()}
+  TX(g,'Consultas y asesoría para tu comunidad',I(700,46),CX,1490,WHITE,fin(u,2.7));
+  TX(g,'Ejemplo educativo: las reglas cambian según cada municipio.',I(500,28),CX,1660,[200,220,250],fin(u,3.4));
+  chrome(g,'ORIENTACIÓN',true);};
+
+const C=[0,2.22,5.70,10.26,15.70,17.92,21.98,27.60,30.62,35.30,38.66,45.0];   // cortes sincronizados con la voz (vo/words.json + 0.3 s)
+K.start({duration:45.0, hud:{show:false}, fade:{in:.15,out:.4},
   fonts:[F(900,40),F(800,40),F(700,40),I(600,40),I(500,40)],
   shots:[
     [C[0],C[1],s01,{label:'01 GANCHO'}],[C[1],C[2],s02,{label:'02 DOS VISIONES'}],[C[2],C[3],s03,{label:'03 A FAVOR'}],
     [C[3],C[4],s04,{label:'04 EN CONTRA'}],[C[4],C[5],s05,{label:'05 QUIEN TIENE RAZON'}],[C[5],C[6],s06,{label:'06 SPS'}],
-    [C[6],C[7],s07,{label:'07 TGU'}],[C[7],C[8],s08,{label:'08 ALCALDIA'}],[C[8],C[9],s09,{label:'09 PATRONATO'}],[C[9],C[10]+.01,s10,{label:'10 Y VOS'}],
+    [C[6],C[7],s07,{label:'07 TGU'}],[C[7],C[8],s08,{label:'08 ALCALDIA'}],[C[8],C[9],s09,{label:'09 PATRONATO'}],[C[9],C[10],s10,{label:'10 Y VOS'}],[C[10],C[11]+.01,s11,{label:'11 CONAFEPH'}],
   ],
-  hits:[[1.25,.5,0],[C[1],.4,0],[C[2],.4,0],[C[3],.4,0],[C[4],.5,0],[C[5],.4,0],[C[6],.4,0],[C[7],.4,0],[C[8],.4,0],[C[9],.5,0]]});
+  hits:[[1.25,.5,0],[C[1],.4,0],[C[2],.4,0],[C[3],.4,0],[C[4],.5,0],[C[5],.4,0],[C[6],.4,0],[C[7],.4,0],[C[8],.4,0],[C[9],.5,0],[C[10],.5,0],[C[10]+1.5,.5,0]]});
 </script></body></html>

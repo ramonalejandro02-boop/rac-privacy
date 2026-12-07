@@ -9,7 +9,7 @@ Siete piezas, cada una en un estilo visual distinto, listas para publicar. Abajo
 | 03 | **Empezá por tu cuadra** (motivación) | Video 4:5, 42 s, con música | Animación de monitos estilo póster | *stick-animation* (sticklore) |
 | 04 | **Lo que tenés que saber de la basura en SPS** | Carrusel 4:5, 5 imágenes | Periódico / editorial | HTML + Playwright |
 | 05 | **Sin criaderos, no hay dengue** (prevención) | Video vertical 9:16, 27 s, música + voz en off continua | Colores encendidos (índigo, amarillo, coral, turquesa) | Canvas + kinetic-cut + Kokoro |
-| 07 | **¿Portón en la calle de tu colonia?** (serie educativa de convivencia) | Reel vertical 9:16, 41 s, música + voz en off | Ilustración plana institucional: fondo blanco, azul #0B2E59 y verde #0F8A5F, Barlow Condensed | Canvas + kinetic-cut + Kokoro |
+| 07 | **¿Portón en la calle de tu colonia?** (serie educativa de convivencia) | Reel vertical 9:16, 45 s, música + voz en off, cierre con consultas y asesoría de CONAFEPH | Ilustración plana institucional con colores vivos (azul, verde, amarillo), Barlow Condensed | Canvas + kinetic-cut + Kokoro |
 | 06 | **Sarampión: vacunarte es proteger a tu familia** (noticia + prevención) | Video vertical 9:16, 33 s, música + voz en off continua | Mismo estilo que el 05 | Canvas + kinetic-cut + Kokoro |
 
 Los archivos finales están en `01-basura-sps/out.mp4`, `02-remesas/out.mp4`, `03-tu-cuadra/out.mp4`, `04-carrusel-sps/slide-1..5.png` `05-dengue/out.mp4` y `06-sarampion/out.mp4`.
@@ -41,6 +41,7 @@ Los archivos finales están en `01-basura-sps/out.mp4`, `02-remesas/out.mp4`, `0
 > ¿Portón en la calle: seguridad o calle cerrada? 🚧
 > En muchas colonias es tema de pleito. Antes de cerrar, consultá en tu alcaldía: el patronato organiza y gestiona, pero no autoriza.
 > ¿Vos estás a favor o en contra? 👇
+> ¿Tenés un caso parecido? Escribile a CONAFEPH para una consulta o asesoría.
 > #CONAFEPH #Convivencia #Honduras #Patronatos
 
 ### 06 · Sarampión (Reels / TikTok / Facebook)
