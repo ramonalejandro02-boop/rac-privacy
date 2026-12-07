@@ -1,0 +1,180 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>*{margin:0;padding:0}html,body{overflow:hidden;background:#fff}canvas{display:block}
+@font-face{font-family:'Barlow Condensed';font-weight:700;src:url(fonts/barlow-condensed-latin-700-normal.woff2)}
+@font-face{font-family:'Barlow Condensed';font-weight:800;src:url(fonts/barlow-condensed-latin-800-normal.woff2)}
+@font-face{font-family:'Barlow Condensed';font-weight:900;src:url(fonts/barlow-condensed-latin-900-normal.woff2)}
+</style></head>
+<body><canvas id="out"></canvas>
+<script>window.KCONF={W:1080,H:1920,FPS:60,SAMPLES:8,
+  palette:{ink:[24,30,40],paper:[255,255,255],accent:[0,168,98],accentHi:[255,198,0],deep:[11,46,89],shade:[60,80,110],mute:[150,158,170],gray:[96,104,116],cool:[200,228,245]},
+  fonts:{serif:'"Barlow Condensed"',sans:'"Barlow Condensed"',mono:'"Inter"'},
+  caBase:0, caHit:3, flash:.08, punch:.035, vignette:.12};</script>
+<script src="engine.js"></script>
+<script>
+/* Serie de convivencia CONAFEPH, versión "sticker pop": colores vivos, contornos blancos, explosiones y patrones en movimiento */
+const NAVY=[11,46,89], GREEN=[0,168,98], BLUE=[0,96,210], YEL=[255,200,0], RED=[235,50,60], MAG=[225,45,140], ORG=[255,120,20], TXT=[20,26,36], WHITE=[255,255,255], DARK=[28,32,40];
+const F=(w,s)=>`${w} ${s}px "Barlow Condensed"`, I=(w,s)=>`${w} ${s}px "Inter"`;
+const _c=document.createElement('canvas').getContext('2d');
+function fit(str,w,max,wt=900){_c.font=F(wt,100);return Math.min(max,Math.min(w,W-170)/_c.measureText(str).width*100)}
+const fin=(u,a,d=.3)=>ex(P(u,a,d));
+const pop=(u,a)=>u<a?0:spr(P(u,a,.45),7,9);
+/* ---------- fondos con movimiento ---------- */
+function bg(g,c,u,pat='dots'){const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,rgb(c.map(v=>Math.min(255,v+28))));gr.addColorStop(1,rgb(c.map(v=>Math.max(0,v-28))));g.fillStyle=gr;g.fillRect(-W*.2,-H*.3,W*1.4,H*1.6);
+  g.save();g.fillStyle=rgb(WHITE,.09);g.strokeStyle=rgb(WHITE,.08);
+  if(pat==='dots'){const o=(u*40)%60;for(let y=-60;y<H+60;y+=60)for(let x=-60+((y/60)%2)*30;x<W+60;x+=60){g.beginPath();g.arc(x+o,y+o,7,0,TAU);g.fill()}}
+  if(pat==='stripes'){g.lineWidth=46;const o=(u*90)%140;for(let x=-H;x<W+H;x+=140){g.beginPath();g.moveTo(x+o,-20);g.lineTo(x+o-H,H+20);g.stroke()}}
+  g.restore()}
+function rays(g,x,y,col,a,u,n=16){g.save();g.translate(x,y);g.rotate(u*.35);g.fillStyle=rgb(col,a);for(let k=0;k<n;k++){g.beginPath();g.moveTo(0,0);g.arc(0,0,1800,k/n*TAU,(k+.5)/n*TAU);g.closePath();g.fill()}g.restore()}
+/* ---------- tipografía sticker ---------- */
+function stk(g,str,size,x,y,fill,k=1,rot=0,o={}){if(k<=0)return;g.save();g.translate(x,y);g.rotate(rot);g.scale(k,k);g.font=F(900,size);g.textAlign=o.align||'center';g.lineJoin='round';
+  g.fillStyle=rgb([0,0,0],.28);g.fillText(str,8,10);g.strokeStyle=rgb(o.outline||WHITE);g.lineWidth=o.lw||size*.16;g.strokeText(str,0,0);g.fillStyle=rgb(fill);g.fillText(str,0,0);g.restore()}
+function tag(g,str,size,x,y,bgc,fg,k=1,rot=0){if(k<=0)return;g.save();g.translate(x,y);g.rotate(rot);g.scale(k,k);g.font=F(900,size);const w=g.measureText(str).width,h=size*1.2;
+  g.fillStyle=rgb([0,0,0],.25);g.beginPath();g.roundRect(-w/2-size*.4+8,-h*.72+10,w+size*.8,h,size*.25);g.fill();
+  g.fillStyle=rgb(WHITE);g.beginPath();g.roundRect(-w/2-size*.4-8,-h*.72-8,w+size*.8+16,h+16,size*.3);g.fill();
+  g.fillStyle=rgb(bgc);g.beginPath();g.roundRect(-w/2-size*.4,-h*.72,w+size*.8,h,size*.25);g.fill();T(g,str,F(900,size),0,size*.12,fg,1);g.restore()}
+function burst(g,x,y,r,col,k,rot=0,n=14){if(k<=0)return;g.save();g.translate(x,y);g.rotate(rot);g.scale(k,k);const path=()=>{g.beginPath();for(let i=0;i<n*2;i++){const a=i/(n*2)*TAU,rr=i%2?r*.72:r;g.lineTo(Math.cos(a)*rr,Math.sin(a)*rr*.62)}g.closePath()};
+  g.translate(10,12);path();g.fillStyle=rgb([0,0,0],.25);g.fill();g.translate(-10,-12);path();g.lineWidth=18;g.strokeStyle='#fff';g.lineJoin='round';g.stroke();g.fillStyle=rgb(col);g.fill();g.restore()}
+function card(g,x,y,w,h,col=WHITE,r=40){g.fillStyle=rgb([0,0,0],.22);g.beginPath();g.roundRect(x+10,y+12,w,h,r);g.fill();g.fillStyle=rgb(col);g.beginPath();g.roundRect(x,y,w,h,r);g.fill()}
+function checkM(g,x,y,s,col,p){g.strokeStyle=rgb(col);g.lineWidth=14*s;g.lineCap='round';g.lineJoin='round';g.beginPath();g.moveTo(x-30*s,y);g.lineTo(x-30*s+22*s*Math.min(1,p*2),y+22*s*Math.min(1,p*2));if(p>.5)g.lineTo(x-8*s+44*s*(p-.5)*2,y+22*s-60*s*(p-.5)*2);g.stroke()}
+function crossM(g,x,y,s,col,p){g.strokeStyle=rgb(col);g.lineWidth=16*s;g.lineCap='round';const a=Math.min(1,p*2),b=Math.max(0,p*2-1);g.beginPath();g.moveTo(x-30*s,y-30*s);g.lineTo(x-30*s+60*s*a,y-30*s+60*s*a);if(b>0){g.moveTo(x+30*s,y-30*s);g.lineTo(x+30*s-60*s*b,y-30*s+60*s*b)}g.stroke()}
+/* ---------- ilustraciones ---------- */
+const OL=[30,34,44];
+function car(g,x,y,s,col,u,spin=0){g.save();g.translate(x,y);g.scale(s,s);g.lineJoin='round';g.lineWidth=7;g.strokeStyle=rgb(OL);
+  g.fillStyle=rgb(col);g.beginPath();g.moveTo(-150,-80);g.lineTo(-95,-160);g.lineTo(100,-160);g.lineTo(160,-80);g.closePath();g.fill();g.stroke();
+  g.fillStyle=rgb([170,220,250]);g.beginPath();g.moveTo(-125,-86);g.lineTo(-85,-145);g.lineTo(-10,-145);g.lineTo(-10,-86);g.closePath();g.fill();g.stroke();g.beginPath();g.moveTo(8,-86);g.lineTo(8,-145);g.lineTo(92,-145);g.lineTo(135,-86);g.closePath();g.fill();g.stroke();
+  g.fillStyle=rgb(col);g.beginPath();g.roundRect(-235,-90,470,100,34);g.fill();g.stroke();
+  g.fillStyle=rgb([255,230,120]);g.beginPath();g.roundRect(196,-70,30,22,8);g.fill();g.fillStyle=rgb(RED);g.beginPath();g.roundRect(-228,-70,22,22,6);g.fill();
+  [-140,140].forEach(wx=>{g.save();g.translate(wx,14);g.rotate(spin);g.fillStyle=rgb(OL);g.beginPath();g.arc(0,0,50,0,TAU);g.fill();g.fillStyle=rgb([200,205,212]);g.beginPath();g.arc(0,0,22,0,TAU);g.fill();g.fillStyle=rgb(OL);g.fillRect(-4,-20,8,40);g.restore()});g.restore()}
+function tow(g,x,y,s,u){g.save();g.translate(x,y);g.scale(s,s);g.lineWidth=7;g.strokeStyle=rgb(OL);g.lineJoin='round';
+  g.fillStyle=rgb(ORG);g.beginPath();g.roundRect(-260,-90,330,100,16);g.fill();g.stroke();g.beginPath();g.roundRect(70,-190,170,200,24);g.fill();g.stroke();
+  g.fillStyle=rgb([170,220,250]);g.beginPath();g.roundRect(150,-170,70,70,10);g.fill();g.stroke();
+  const bl=Math.floor(u*8)%2;g.fillStyle=rgb(bl?YEL:ORG);g.fillRect(120,-215,80,26);g.strokeRect(120,-215,80,26);
+  g.strokeStyle=rgb(OL);g.lineWidth=12;g.beginPath();g.moveTo(-200,-90);g.lineTo(-300,-210);g.stroke();g.lineWidth=5;g.beginPath();g.moveTo(-300,-210);g.lineTo(-330,-40);g.stroke();
+  [-170,160].forEach(wx=>{g.fillStyle=rgb(OL);g.beginPath();g.arc(wx,14,50,0,TAU);g.fill();g.fillStyle=rgb([200,205,212]);g.beginPath();g.arc(wx,14,20,0,TAU);g.fill()});g.restore()}
+const GROUND=1330;
+function scene(g,u,o={}){
+  // casa con garaje (vista de frente), acera y calle
+  g.fillStyle=rgb([0,0,0],.18);g.fillRect(110+12,770+12,860,GROUND-770);
+  g.fillStyle=rgb([255,246,232]);g.fillRect(110,770,860,GROUND-770);g.lineWidth=8;g.strokeStyle=rgb(OL);g.strokeRect(110,770,860,GROUND-770);
+  g.fillStyle=rgb([150,150,150]);g.fillRect(90,740,900,40);g.strokeRect(90,740,900,40);
+  g.fillStyle=rgb([255,150,90]);g.fillRect(110,1150,860,30);
+  // ventana con balcón y puerta
+  g.fillStyle=rgb([120,190,235]);g.fillRect(170,860,250,170);g.strokeRect(170,860,250,170);g.lineWidth=6;for(let k=0;k<=6;k++){g.beginPath();g.moveTo(170+k*250/6,860);g.lineTo(170+k*250/6,1030);g.stroke()}
+  g.lineWidth=8;g.fillStyle=rgb([150,95,60]);g.fillRect(440,1060,90,GROUND-1060);g.strokeRect(440,1060,90,GROUND-1060);
+  // portón del garaje (se abre hacia arriba)
+  const gx=560,gw=380,gy=920,gh=GROUND-920,op=o.open||0;
+  g.fillStyle=rgb([60,60,70]);g.fillRect(gx,gy,gw,gh);
+  if(o.inside){car(g,gx+gw/2,GROUND-40,.62,o.inside,u,o.inSpin||0)}
+  g.fillStyle=rgb(BLUE);g.fillRect(gx,gy,gw,gh*(1-op));g.strokeRect(gx,gy,gw,gh);g.lineWidth=5;for(let y=gy+30;y<gy+gh*(1-op);y+=38){g.beginPath();g.moveTo(gx,y);g.lineTo(gx+gw,y);g.stroke()}
+  g.lineWidth=8;g.strokeRect(gx,gy,gw,gh);
+  // acera, bordillo y calle
+  g.fillStyle=rgb([200,196,188]);g.fillRect(0,GROUND,W,40);g.fillStyle=rgb([90,94,104]);g.fillRect(0,GROUND+40,W,280);
+  g.fillStyle=rgb([240,236,220]);for(let x=-((o.scroll||0)%200);x<W;x+=200)g.fillRect(x,GROUND+250,110,14);
+  if(o.paint)o.paint(g);
+  if(o.tow!==undefined)tow(g,o.tow,GROUND+200,.95,u);
+  if(o.carX!==undefined)car(g,o.carX,GROUND+200,.95,o.carCol||RED,u,o.spin||0);
+  if(o.extra)o.extra(g);
+}
+function chrome(g,label,dark=true){g.save();g.font=F(900,34);const w=g.measureText(label).width;g.fillStyle=rgb(WHITE);g.beginPath();g.roundRect(70,78,w+40,52,26);g.fill();T(g,label,F(900,34),90+w/2,116,NAVY,1);
+  T(g,'CONAFEPH',F(900,54),W-70,122,dark?WHITE:NAVY,1,'right');g.fillStyle=rgb(dark?YEL:GREEN);g.fillRect(W-70-196,136,196,7);g.restore();
+  g.fillStyle=rgb(NAVY);g.fillRect(0,H-108,W,108);T(g,'CONAFEPH  •  Fortaleciendo nuestras comunidades',F(700,40),CX,H-42,WHITE,1)}
+function src(g,s,a,col=WHITE){T(g,s,I(500,24),CX,H-140,col,a*.8)}
+
+/* ============ 01 — ¡OTRA VEZ! ============ */
+const s01=(g,t,u)=>{bg(g,YEL,u,'dots');rays(g,CX,420,WHITE,.12,u);
+  const arr=eo(P(u,.35,.9)),cx=lp(1500,760,arr),brake=u>1.0&&u<1.5;
+  scene(g,u,{carX:cx,spin:-arr*14,extra:g=>{if(brake){g.strokeStyle=rgb(OL,.5);g.lineWidth=10;for(let k=0;k<3;k++){g.beginPath();g.moveTo(cx+250,GROUND+150+k*30);g.lineTo(cx+250+160*(1.5-u)*2,GROUND+150+k*30);g.stroke()}}
+    if(u>1.25&&u<2.4){const k=pop(u,1.25);tag(g,'¡PII PII!',54,cx-200,GROUND+20,RED,WHITE,k,-.12)}}});
+  const b=pop(u,.15)*(u<2.25?1:Math.max(0,1-(u-2.25)*5));burst(g,CX,400,400,RED,b,-.05);stk(g,'¡OTRA VEZ!',150,CX,450,YEL,b,-.05,{outline:WHITE});
+  const q=pop(u,2.3);stk(g,'¿LO PUEDEN',120,CX,330,WHITE,q,-.03,{outline:NAVY,lw:22});stk(g,'MULTAR?',190,CX,520,RED,q,-.03,{outline:WHITE,lw:24});
+  chrome(g,'CONVIVENCIA',false);};
+/* ============ 02 — MITO ============ */
+const s02=(g,t,u)=>{bg(g,RED,u,'stripes');
+  tag(g,'MITO',130,CX,330,NAVY,WHITE,pop(u,0),-.06);
+  const q=fin(u,.3);T(g,'“El espacio de la calle frente',F(800,72),CX,560+(1-q)*30,WHITE,q);T(g,'a mi casa es mío”',F(800,72),CX,650+(1-q)*30,WHITE,q);
+  g.save();g.translate(0,80);card(g,110,820,860,560,[90,94,104],40);
+  g.setLineDash([30,20]);g.strokeStyle=rgb(YEL);g.lineWidth=12;g.strokeRect(220,930,640,340);g.setLineDash([]);
+  T(g,'MI PARQUEO',F(900,110),CX,1140,YEL,fin(u,.6));
+  const x=fin(u,2.2,.3);if(x>0){g.strokeStyle='#fff';g.lineWidth=44;g.lineCap='round';g.beginPath();g.moveTo(200,900);g.lineTo(200+680*x,900+400*x);g.stroke();g.strokeStyle=rgb(RED);g.lineWidth=28;g.beginPath();g.moveTo(200,900);g.lineTo(200+680*x,900+400*x);g.stroke()}
+  g.restore();
+  chrome(g,'CONVIVENCIA');};
+/* ============ 03 — REALIDAD ============ */
+const s03=(g,t,u)=>{bg(g,BLUE,u,'dots');
+  tag(g,'REALIDAD',120,CX,330,GREEN,WHITE,pop(u,0),.05);
+  stk(g,'LA CALLE',200,CX,640,WHITE,pop(u,.15),-.02,{outline:NAVY,lw:26});stk(g,'ES PÚBLICA',200,CX,830,YEL,pop(u,.3),-.02,{outline:NAVY,lw:26});
+  g.fillStyle=rgb([90,94,104]);g.fillRect(0,1150,W,330);g.fillStyle=rgb([240,236,220]);for(let x=-((u*900)%200);x<W;x+=200)g.fillRect(x,1310,110,14);
+  car(g,lp(-300,1400,P(u,0,1.4)),1420,.75,YEL,u,u*20);car(g,lp(1400,-300,P(u,.1,1.3)),1260,.6,GREEN,u,-u*20);
+  chrome(g,'CONVIVENCIA');};
+/* ============ 04 — LA REGLA EN TEGUCIGALPA ============ */
+const s04=(g,t,u)=>{bg(g,[245,247,250],u,'dots');g.fillStyle=rgb(GREEN);g.fillRect(0,0,W,500);
+  stk(g,'EN TEGUCIGALPA',120,CX,330,WHITE,pop(u,0),-.02,{outline:NAVY,lw:20});
+  [['Ahí se permite estacionar',1.0],['No hay restricción','(por ejemplo, bordillo amarillo)',2.0]].forEach(([a,b,t0],i)=>{if(typeof b==='number'){t0=b;b=null}const e=pop(u,t0);if(e<=0)return;
+    g.save();g.translate(0,(1-Math.min(1,e))*60);card(g,90,600+i*250,900,200,WHITE,36);g.fillStyle=rgb(GREEN);g.beginPath();g.arc(200,700+i*250,62,0,TAU);g.fill();checkM(g,206,696+i*250,1.1,WHITE,fin(u,t0+.15));
+    T(g,a,F(800,b?64:70),300,b?690+i*250:722+i*250,TXT,1,'left');if(b)T(g,b,I(600,34),300,750+i*250,[100,108,120],1,'left');g.restore()});
+  T(g,'parquearse frente a una casa ajena…',F(800,66),CX,1200,NAVY,fin(u,3.3));
+  const k=pop(u,4.6);if(k>0){burst(g,CX,1440,380,GREEN,k,.04);stk(g,'NO ES INFRACCIÓN',110,CX,1480,WHITE,k,.04,{outline:NAVY,lw:18})}
+  src(g,'Fuente: Tu Nota (25 ago 2026), reglas del Distrito Central',fin(u,1),[90,98,110]);
+  chrome(g,'LA LEY DICE',false);};
+/* ============ 05 — PERO SI BLOQUEA TU GARAJE ============ */
+const s05=(g,t,u)=>{bg(g,NAVY,u,'stripes');const al=Math.floor(u*4)%2;rays(g,CX,1000,al?RED:BLUE,.12,u);
+  const tw=u>5.0?eo(P(u,5.0,.6)):0;
+  scene(g,u,{open:fin(u,1.0,.8),inside:GREEN,inSpin:Math.sin(u*20)*.2*(u>1.6?1:0),carX:760-tw*1400,carCol:RED,tow:u>4.9?lp(-500,420,eo(P(u,4.9,.35)))-tw*1400:undefined,
+    extra:g=>{if(u>4.3&&tw<.2){const k=pop(u,4.3);g.save();g.translate(800,GROUND+60);g.rotate(-.12);g.scale(k,k);g.fillStyle='#fff';g.fillRect(-90,-120,180,220);g.lineWidth=6;g.strokeStyle=rgb(OL);g.strokeRect(-90,-120,180,220);
+      g.fillStyle=rgb(RED);g.fillRect(-90,-120,180,56);T(g,'MULTA',F(900,50),0,-76,WHITE,1);g.fillStyle=rgb([150,150,160]);for(let i=0;i<4;i++)g.fillRect(-60,-30+i*30,120-(i%2)*40,10);g.restore()}}});
+  const p=pop(u,0)*(u<.9?1:1);stk(g,'PERO…',170,CX,330,YEL,p,-.04,{outline:RED,lw:24});
+  T(g,'SI BLOQUEA LA SALIDA DE TU GARAJE',F(900,fit('SI BLOQUEA LA SALIDA DE TU GARAJE',W,76)),CX,460,WHITE,fin(u,.6));
+  const k=pop(u,3.5);if(k>0)tag(g,'¡PUEDE SER SANCIONADO!',72,CX,640,RED,WHITE,k,-.04);
+  if(u>4.4)T(g,'MULTA  O  GRÚA',F(900,90),CX,1760-80,YEL,fin(u,4.4));
+  src(g,'Fuentes: La Prensa (DNVT, San Pedro Sula), Tu Nota (Tegucigalpa)',fin(u,1));
+  chrome(g,'LA LEY DICE');};
+/* ============ 06 — ¡OJO! CONOS, CADENAS Y "PARQUEO PRIVADO" ============ */
+function cone(g,x,y,s){g.save();g.translate(x,y);g.scale(s,s);g.lineWidth=6;g.strokeStyle=rgb(OL);g.lineJoin='round';g.fillStyle=rgb(ORG);g.beginPath();g.moveTo(-50,0);g.lineTo(-14,-170);g.lineTo(14,-170);g.lineTo(50,0);g.closePath();g.fill();g.stroke();
+  g.fillStyle='#fff';g.beginPath();g.moveTo(-38,-50);g.lineTo(38,-50);g.lineTo(31,-80);g.lineTo(-31,-80);g.closePath();g.fill();g.fillStyle=rgb(ORG);g.fillRect(-70,-8,140,16);g.strokeRect(-70,-8,140,16);g.restore()}
+const s06=(g,t,u)=>{bg(g,YEL,u,'stripes');
+  const b=pop(u,0);burst(g,CX,360,280,RED,b,.05,12);stk(g,'¡OJO!',150,CX,410,WHITE,b,.05,{outline:NAVY,lw:22});
+  card(g,60,640,960,700,[90,94,104],40);
+  if(u>1.5){const p=fin(u,1.5,.6);g.save();g.beginPath();g.rect(60,640,960*p,700);g.clip();g.save();g.translate(CX,1170);g.scale(1,.55);T(g,'PARQUEO PRIVADO',F(900,130),0,0,[255,255,255],.85);g.restore();g.restore()}
+  [[230,.55],[850,.65]].forEach(([x,t0])=>{const k=pop(u,t0);if(k>0)cone(g,x,1000,1.1*k)});
+  if(u>1.1){const p=fin(u,1.1,.4);g.strokeStyle=rgb([200,200,210]);g.lineWidth=14;g.setLineDash([26,14]);g.beginPath();g.moveTo(290,880);g.quadraticCurveTo(CX,880+120*p,lp(290,790,p),880);g.stroke();g.setLineDash([])}
+  T(g,'Conos · Cadenas · Pintura en la calle',F(800,64),CX,1450,NAVY,fin(u,.6));
+  const k=pop(u,3.2);if(k>0)tag(g,'SIN PERMISO MUNICIPAL',70,CX,1580,RED,WHITE,k,-.03);
+  const x=fin(u,4.7,.3);if(x>0){crossM(g,CX,990,7,RED,x);T(g,'TAMBIÉN PUEDE SER SANCIONADO',F(900,fit('TAMBIÉN PUEDE SER SANCIONADO',W,74)),CX,1700,NAVY,fin(u,4.8))}
+  src(g,'Tegucigalpa: Plan de Arbitrios, vía Tu Nota (ago 2026)',fin(u,1),NAVY);
+  chrome(g,'OJO',false);};
+/* ============ 07 — ¿QUÉ HACER? ============ */
+const s07=(g,t,u)=>{bg(g,GREEN,u,'dots');
+  stk(g,'¿QUÉ HACER?',170,CX,350,WHITE,pop(u,0),-.03,{outline:NAVY,lw:24});
+  [['1','HABLÁ CON TU VECINO','Conversando se resuelve mucho.',.35,560],['2','SI TE BLOQUEAN LA SALIDA','Llamá a tránsito o a la alcaldía.',2.0,1020]].forEach(([n,a,b,t0,y],i)=>{const e=pop(u,t0);if(e<=0)return;
+    g.save();g.translate(CX,y+190);g.scale(Math.min(1.05,e),Math.min(1.05,e));g.translate(-CX,-(y+190));card(g,80,y,920,380,WHITE,44);
+    g.fillStyle=rgb(i?BLUE:GREEN);g.beginPath();g.arc(200,y+190,85,0,TAU);g.fill();T(g,n,F(900,120),200,y+232,WHITE,1);
+    T(g,a,F(900,fit(a,640,86)),320,y+170,NAVY,1,'left');T(g,b,I(600,34),320,y+240,[90,98,110],1,'left');
+    if(i===0){[[800,y+315,GREEN],[900,y+335,BLUE]].forEach(([bx,by,c],j)=>{const bb=pop(u,t0+.3+j*.25);if(bb<=0)return;g.save();g.translate(bx,by);g.scale(bb*.7,bb*.7);g.fillStyle=rgb(c);g.beginPath();g.roundRect(-80,-50,160,90,30);g.fill();g.fillStyle='#fff';for(let d=0;d<3;d++){g.beginPath();g.arc(-40+d*40,-5,10,0,TAU);g.fill()}g.restore()})}
+    else{const r=Math.sin(u*30)*.12*(u>4.1?1:0);g.save();g.translate(880,y+300);g.rotate(r);g.fillStyle=rgb(NAVY);g.beginPath();g.roundRect(-36,-62,72,124,14);g.fill();g.fillStyle=rgb([170,220,250]);g.fillRect(-26,-46,52,80);g.restore()}
+    g.restore()});
+  if(u>4.1)tag(g,'TRÁNSITO  ·  ALCALDÍA',70,CX,1560,YEL,NAVY,pop(u,4.1),.02);
+  chrome(g,'QUÉ HACER');};
+/* ============ 08 — ¿TE HA PASADO? ============ */
+const s08=(g,t,u)=>{bg(g,MAG,u,'dots');rays(g,CX,800,WHITE,.08,u);
+  stk(g,'¿TE HA',210,CX,640,WHITE,pop(u,0),-.04,{outline:NAVY,lw:28});stk(g,'PASADO?',240,CX,880,YEL,pop(u,.12),-.04,{outline:NAVY,lw:30});
+  for(let i=0;i<6;i++){const tt=(u*.9+i/6)%1,x=180+((i*317)%720),y=1600-tt*420,a=Math.sin(tt*PI);g.save();g.globalAlpha=a;g.fillStyle='#fff';g.beginPath();g.roundRect(x-70,y-40,140,80,30);g.fill();g.fillStyle=rgb(MAG);for(let d=0;d<3;d++){g.beginPath();g.arc(x-34+d*34,y,9,0,TAU);g.fill()}g.restore()}
+  tag(g,'CONTANOS EN LOS COMENTARIOS',62,CX,1130,NAVY,WHITE,pop(u,.5),.02);
+  chrome(g,'TU OPINIÓN');};
+/* ============ 09 — CONSULTAS Y ASESORÍA CON CONAFEPH ============ */
+const s09=(g,t,u)=>{bg(g,BLUE,u,'stripes');
+  stk(g,'¿TENÉS UN CASO',120,CX,320,WHITE,pop(u,0),-.02,{outline:NAVY,lw:20});stk(g,'PARECIDO?',150,CX,480,YEL,pop(u,.15),-.02,{outline:NAVY,lw:22});
+  const a=pop(u,.4);g.save();g.translate(CX,800);g.scale(a,a);card(g,-230,-150,460,270,WHITE,50);g.fillStyle='#fff';g.beginPath();g.moveTo(-120,110);g.lineTo(-170,190);g.lineTo(-40,110);g.fill();
+  g.fillStyle=rgb(BLUE);for(let k=0;k<3;k++){const b=Math.sin(u*6-k*.8)*.5+.5;g.beginPath();g.arc(-100+k*100,-15-b*12,30,0,TAU);g.fill()}g.restore();
+  T(g,'ESCRIBILE A',F(900,90),CX,1130,WHITE,fin(u,1.3));
+  tag(g,'CONAFEPH',140,CX,1300,YEL,NAVY,pop(u,1.45),-.03);
+  T(g,'Consultas y asesoría para tu comunidad',I(700,46),CX,1490,WHITE,fin(u,2.6));
+  T(g,'Ejemplo educativo: las reglas cambian según cada municipio.',I(500,28),CX,1640,[200,220,250],fin(u,3.2));
+  chrome(g,'ORIENTACIÓN');};
+
+const C=[0,3.62,6.64,8.02,14.06,19.72,25.34,31.18,33.48,40.5];   // cortes sincronizados con la voz (vo/words.json + 0.3 s)
+K.start({duration:40.5, hud:{show:false}, fade:{in:.1,out:.4},
+  fonts:[F(900,40),F(800,40),F(700,40),I(700,40),I(600,40),I(500,40)],
+  shots:[[C[0],C[1],s01,{label:'01 OTRA VEZ'}],[C[1],C[2],s02,{label:'02 MITO'}],[C[2],C[3],s03,{label:'03 REALIDAD'}],[C[3],C[4],s04,{label:'04 REGLA TGU'}],
+    [C[4],C[5],s05,{label:'05 BLOQUEO'}],[C[5],C[6],s06,{label:'06 OJO'}],[C[6],C[7],s07,{label:'07 QUE HACER'}],[C[7],C[8],s08,{label:'08 TE HA PASADO'}],[C[8],C[9]+.01,s09,{label:'09 CONAFEPH'}]],
+  hits:[[.15,.9,6],[1.25,.8,8],[2.3,1,6],[C[1],1,4],[C[1]+2.2,.8,6],[C[2],1,4],[C[3],.8,0],[C[3]+4.6,1,6],[C[4],1,4],[C[4]+3.5,.9,8],[C[4]+5.0,.7,4],
+    [C[5],1,6],[C[5]+3.2,.7,0],[C[5]+4.7,.9,6],[C[6],.9,4],[C[6]+2.0,.6,0],[C[7],1,6],[C[8],.9,4],[C[8]+1.45,.9,4]]});
+</script></body></html>

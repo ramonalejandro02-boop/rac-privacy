@@ -1,6 +1,6 @@
 # Paquete de contenido: diciembre 2026
 
-Siete piezas, cada una en un estilo visual distinto, listas para publicar. Abajo van el copy para cada red, las fuentes de los datos y cómo volver a generar cada pieza.
+Ocho piezas, cada una en un estilo visual distinto, listas para publicar. Abajo van el copy para cada red, las fuentes de los datos y cómo volver a generar cada pieza.
 
 | # | Pieza | Formato | Estilo | Herramienta |
 |---|---|---|---|---|
@@ -9,6 +9,7 @@ Siete piezas, cada una en un estilo visual distinto, listas para publicar. Abajo
 | 03 | **Empezá por tu cuadra** (motivación) | Video 4:5, 42 s, con música | Animación de monitos estilo póster | *stick-animation* (sticklore) |
 | 04 | **Lo que tenés que saber de la basura en SPS** | Carrusel 4:5, 5 imágenes | Periódico / editorial | HTML + Playwright |
 | 05 | **Sin criaderos, no hay dengue** (prevención) | Video vertical 9:16, 27 s, música + voz en off continua | Colores encendidos (índigo, amarillo, coral, turquesa) | Canvas + kinetic-cut + Kokoro |
+| 08 | **¿Te pueden multar por parquearte frente a una casa?** (serie de convivencia) | Reel vertical 9:16, 40 s, música + voz en off, cierre con CONAFEPH | "Sticker pop": colores fuertes, contornos blancos, explosiones, mito contra realidad | Canvas + kinetic-cut + Kokoro |
 | 07 | **¿Portón en la calle de tu colonia?** (serie educativa de convivencia) | Reel vertical 9:16, 45 s, música + voz en off, cierre con consultas y asesoría de CONAFEPH | Ilustración plana institucional con colores vivos (azul, verde, amarillo), Barlow Condensed | Canvas + kinetic-cut + Kokoro |
 | 06 | **Sarampión: vacunarte es proteger a tu familia** (noticia + prevención) | Video vertical 9:16, 33 s, música + voz en off continua | Mismo estilo que el 05 | Canvas + kinetic-cut + Kokoro |
 
@@ -33,6 +34,15 @@ Los archivos finales están en `01-basura-sps/out.mp4`, `02-remesas/out.mp4`, `0
 > Si tenés fiebre, dolor de cabeza o dolor detrás de los ojos, andá al centro de salud. No te automediqués.
 > 📌 Datos: Secretaría de Salud vía El Heraldo (3 nov 2026).
 > #HondurasSinDengue #Dengue #Honduras #Salud #Prevención
+
+### 08 · Parqueo frente a tu casa (Facebook / Reels)
+**Título:** ¿El carro del vecino frente a tu casa? Esto dice la regla (y no es lo que muchos creen)
+**Resumen educativo:** Mucha gente cree que el espacio de la calle frente a su casa es suyo, pero la calle es pública. En Tegucigalpa, si en ese lugar se permite estacionar y no hay una restricción (por ejemplo, un bordillo amarillo), parquearse frente a una casa ajena no es infracción. Lo que sí puede sancionarse es bloquear la entrada o salida de un garaje: la autoridad puede multar o retirar el vehículo con grúa. También puede sancionarse poner conos, cadenas o pintar "parqueo privado" en la calle sin permiso municipal. Lo recomendable es hablar primero con el vecino y, si te bloquean la salida, llamar a tránsito o a la alcaldía.
+**Texto corto:**
+> 🚗 ¿Te parquean frente a la casa? Ojo: la calle es pública.
+> Lo que sí se sanciona es bloquear tu garaje… y también poner conos o cadenas sin permiso.
+> ¿Te ha pasado? Contanos 👇 ¿Tenés un caso parecido? Escribile a CONAFEPH para una consulta o asesoría.
+> #CONAFEPH #Convivencia #Honduras #Patronatos
 
 ### 07 · Portones en las calles (Facebook / Reels)
 **Título:** ¿Tu colonia puso portón en la calle? Unos dicen seguridad, otros dicen calle pública
@@ -73,6 +83,7 @@ Los archivos finales están en `01-basura-sps/out.mp4`, `02-remesas/out.mp4`, `0
 ---
 
 ## Fuentes de los datos
+- Parqueo: [Tu Nota, 25 ago 2026 (reglas del Distrito Central)](https://www.tunota.com/honduras-hoy/puede-estacionarse-frente-casa-leyes-2026-08-25), [La Prensa, 20 jul 2025 (DNVT, San Pedro Sula: salidas de garaje)](https://www.laprensa.hn/sanpedro/dnvt-operativos-parqueo-indebido-san-pedro-sula-GF26672040), [El Mundo (Distrito Central)](https://elmundo.hn/estacionar-frente-a-una-casa-no-siempre-es-ilegal/), [El Heraldo, 10 abr 2024](https://www.elheraldo.hn/tegucigalpa/que-hago-si-un-vehiculo-obstruye-la-salida-de-mi-estacionamiento-BO18526142). Las fuentes no coinciden en el artículo exacto ni en quién retira el vehículo; por eso el video no cita montos ni artículos.
 - Portones: [Tiempo, 6 may 2026 (colonia Zerón, SPS)](https://tiempo.hn/san-pedro-sula/2026/05/06/alcaldia-reabre-calles-colonia-zeron-vecinos-cierran-nuevamente/), [La Prensa (colonia Universidad, SPS)](https://www.laprensa.hn/honduras/derriban-portones-en-colonia-universidad-de-san-pedro-sula-NTLP787802), [El Heraldo (circuitos de seguridad autorizados, Tegucigalpa)](https://www.elheraldo.hn/tegucigalpa/honduras-la-capital-tiene-203-barrios-con-circuito-de-seguridad-autorizado-DF9106731). Las notas de Tegucigalpa son de años anteriores; conviene confirmar el reglamento vigente con la AMDC.
 - Sarampión 2026: 19 casos confirmados, los 3 más recientes en La Ceiba: [La Tribuna, 1 dic 2026](https://www.latribuna.hn/2026/12/01/salud-confirma-tres-nuevos-casos-de-sarampion-en-la-ceiba-y-cifra-sube-a-19/). "9 de cada 10 contactos cercanos sin vacunar": dato general de contagiosidad del sarampión (OMS/CDC).
 - Dengue 2026: 12,995 casos hasta la semana 43, sobre todo niños de 3 a 15 años; síntomas y eliminación de criaderos: [El Heraldo, 3 nov 2026](https://www.elheraldo.hn/honduras/salud-registra-casi-13-000-casos-dengue-en-lo-que-va-del-2026-honduras-DH32532089)
