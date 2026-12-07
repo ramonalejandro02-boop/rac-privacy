@@ -1,0 +1,22 @@
+{
+  "titulo": "¿Por qué los pájaros no se electrocutan?",
+  "voz": "en-US-BrianMultilingualNeural",
+  "rate": "+8%",
+  "pitch": "+0Hz",
+  "escenas": [
+    {"id": "hook", "tipo": "hook",
+     "texto": "Este pájaro está parado sobre un cable con miles de voltios, y no le pasa absolutamente nada. Pero si toca otro cable, se electrocuta."},
+    {"id": "desnivel", "tipo": "desnivel",
+     "texto": "La electricidad solo corre cuando hay una diferencia de voltaje entre dos puntos. Como el agua: si no hay desnivel, no se mueve."},
+    {"id": "patas", "tipo": "patas",
+     "texto": "Las dos patas del pájaro están en el mismo cable, al mismo voltaje. No hay desnivel. Y la corriente sigue por el metal, que es muchísimo más fácil."},
+    {"id": "peligro", "tipo": "peligro",
+     "texto": "Pero si con un ala toca otro cable, o el poste, ahora sí hay diferencia, y la corriente pasa por su cuerpo. Por eso las aves de alas largas son las que más sufren."},
+    {"id": "humano", "tipo": "humano",
+     "texto": "Y a ti te pasaría igual: el peligro no es solo tocar el cable, sino tocar el cable y el suelo al mismo tiempo."},
+    {"id": "helicoptero", "tipo": "helicoptero",
+     "texto": "Por eso hay técnicos que reparan cables vivos colgados de un helicóptero: se ponen al mismo voltaje del cable. Eso sí: nunca lo intentes."},
+    {"id": "cta", "tipo": "cta",
+     "texto": "¿Qué otra cosa que ves todos los días quieres que te explique? Te leo en los comentarios."}
+  ]
+}
