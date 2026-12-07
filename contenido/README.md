@@ -1,6 +1,6 @@
 # Paquete de contenido: diciembre 2026
 
-Seis piezas, cada una en un estilo visual distinto, listas para publicar. Abajo van el copy para cada red, las fuentes de los datos y cómo volver a generar cada pieza.
+Siete piezas, cada una en un estilo visual distinto, listas para publicar. Abajo van el copy para cada red, las fuentes de los datos y cómo volver a generar cada pieza.
 
 | # | Pieza | Formato | Estilo | Herramienta |
 |---|---|---|---|---|
@@ -9,6 +9,7 @@ Seis piezas, cada una en un estilo visual distinto, listas para publicar. Abajo 
 | 03 | **Empezá por tu cuadra** (motivación) | Video 4:5, 42 s, con música | Animación de monitos estilo póster | *stick-animation* (sticklore) |
 | 04 | **Lo que tenés que saber de la basura en SPS** | Carrusel 4:5, 5 imágenes | Periódico / editorial | HTML + Playwright |
 | 05 | **Sin criaderos, no hay dengue** (prevención) | Video vertical 9:16, 27 s, música + voz en off continua | Colores encendidos (índigo, amarillo, coral, turquesa) | Canvas + kinetic-cut + Kokoro |
+| 07 | **¿Portón en la calle de tu colonia?** (serie educativa de convivencia) | Reel vertical 9:16, 41 s, música + voz en off | Ilustración plana institucional: fondo blanco, azul #0B2E59 y verde #0F8A5F, Barlow Condensed | Canvas + kinetic-cut + Kokoro |
 | 06 | **Sarampión: vacunarte es proteger a tu familia** (noticia + prevención) | Video vertical 9:16, 33 s, música + voz en off continua | Mismo estilo que el 05 | Canvas + kinetic-cut + Kokoro |
 
 Los archivos finales están en `01-basura-sps/out.mp4`, `02-remesas/out.mp4`, `03-tu-cuadra/out.mp4`, `04-carrusel-sps/slide-1..5.png` `05-dengue/out.mp4` y `06-sarampion/out.mp4`.
@@ -32,6 +33,15 @@ Los archivos finales están en `01-basura-sps/out.mp4`, `02-remesas/out.mp4`, `0
 > Si tenés fiebre, dolor de cabeza o dolor detrás de los ojos, andá al centro de salud. No te automediqués.
 > 📌 Datos: Secretaría de Salud vía El Heraldo (3 nov 2026).
 > #HondurasSinDengue #Dengue #Honduras #Salud #Prevención
+
+### 07 · Portones en las calles (Facebook / Reels)
+**Título:** ¿Tu colonia puso portón en la calle? Unos dicen seguridad, otros dicen calle pública
+**Resumen educativo:** Cerrar una calle con portón o pluma divide opiniones. Quienes lo instalan buscan seguridad: menos extraños y más control. Quienes se oponen recuerdan que la calle es un espacio público y que un portón cerrado puede atrasar ambulancias o bomberos. La respuesta depende de cada municipio: en San Pedro Sula la alcaldía ha retirado portones instalados sin permiso, y en Tegucigalpa ha autorizado circuitos de seguridad en algunos barrios con permiso y condiciones. Antes de cerrar una calle hay que consultar en la alcaldía. El patronato puede organizar a los vecinos y hacer la solicitud, pero no tiene facultad para autorizar el cierre.
+**Texto corto:**
+> ¿Portón en la calle: seguridad o calle cerrada? 🚧
+> En muchas colonias es tema de pleito. Antes de cerrar, consultá en tu alcaldía: el patronato organiza y gestiona, pero no autoriza.
+> ¿Vos estás a favor o en contra? 👇
+> #CONAFEPH #Convivencia #Honduras #Patronatos
 
 ### 06 · Sarampión (Reels / TikTok / Facebook)
 **Título:** Sarampión en Honduras: 19 casos en 2026. ¿Tus hijos están vacunados?
@@ -62,6 +72,7 @@ Los archivos finales están en `01-basura-sps/out.mp4`, `02-remesas/out.mp4`, `0
 ---
 
 ## Fuentes de los datos
+- Portones: [Tiempo, 6 may 2026 (colonia Zerón, SPS)](https://tiempo.hn/san-pedro-sula/2026/05/06/alcaldia-reabre-calles-colonia-zeron-vecinos-cierran-nuevamente/), [La Prensa (colonia Universidad, SPS)](https://www.laprensa.hn/honduras/derriban-portones-en-colonia-universidad-de-san-pedro-sula-NTLP787802), [El Heraldo (circuitos de seguridad autorizados, Tegucigalpa)](https://www.elheraldo.hn/tegucigalpa/honduras-la-capital-tiene-203-barrios-con-circuito-de-seguridad-autorizado-DF9106731). Las notas de Tegucigalpa son de años anteriores; conviene confirmar el reglamento vigente con la AMDC.
 - Sarampión 2026: 19 casos confirmados, los 3 más recientes en La Ceiba: [La Tribuna, 1 dic 2026](https://www.latribuna.hn/2026/12/01/salud-confirma-tres-nuevos-casos-de-sarampion-en-la-ceiba-y-cifra-sube-a-19/). "9 de cada 10 contactos cercanos sin vacunar": dato general de contagiosidad del sarampión (OMS/CDC).
 - Dengue 2026: 12,995 casos hasta la semana 43, sobre todo niños de 3 a 15 años; síntomas y eliminación de criaderos: [El Heraldo, 3 nov 2026](https://www.elheraldo.hn/honduras/salud-registra-casi-13-000-casos-dengue-en-lo-que-va-del-2026-honduras-DH32532089)
 - 1,100 t/día, 4 ríos tapados, riesgos de inundación y salud: [La Prensa, 7 ago 2026](https://www.laprensa.hn/sanpedro/basura-rios-san-pedro-sula-riesgo-inundaciones-JH31630889)
