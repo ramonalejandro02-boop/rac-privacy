@@ -1,0 +1,22 @@
+{
+  "titulo": "¿Por qué el mar es SALADO?",
+  "voz": "en-US-BrianMultilingualNeural",
+  "rate": "+8%",
+  "pitch": "+0Hz",
+  "escenas": [
+    {"id": "hook", "tipo": "hook",
+     "texto": "Todos los ríos llevan agua dulce al mar. Y aun así, el mar es salado. ¿De dónde sale toda esa sal?"},
+    {"id": "roca", "tipo": "roca",
+     "texto": "Empieza con la lluvia. El agua de lluvia es ligeramente ácida, y poco a poco va disolviendo las rocas, que tienen minerales y sales."},
+    {"id": "rio", "tipo": "rio",
+     "texto": "Los ríos arrastran esas sales hasta el mar. Sí llevan sal, pero tan poquita que no la sientes."},
+    {"id": "sol", "tipo": "sol",
+     "texto": "En el mar, el sol evapora el agua. Pero la sal no se evapora: se queda. El agua sube, vuelve a llover, y el ciclo se repite."},
+    {"id": "tiempo", "tipo": "tiempo",
+     "texto": "Así, durante millones de años, el mar ha ido juntando más y más sal."},
+    {"id": "dato", "tipo": "dato",
+     "texto": "Si sacaras toda la sal del océano y la regaras sobre los continentes, formaría una capa de más de ciento cincuenta metros. Como un edificio de cincuenta pisos."},
+    {"id": "cta", "tipo": "cta",
+     "texto": "¿Qué otra cosa que ves todos los días quieres que te explique? Te leo en los comentarios."}
+  ]
+}

@@ -51,7 +51,7 @@ function W(s, re, nth = 0, off = 0) {
 const STROKES = [], FILLS = [], TEXTS = [], POPS = [], ANIMS = [];
 const OFF = i => ({ x: i * 1500, y: (i % 2) * 300 });
 // Zona segura de Reels de Facebook: arriba ~250px (barra), abajo ~400px (nombre y texto), derecha ~120px (botones).
-const CAM = { z0: .90, z1: .96, cy: 690, sx: 495, sy: 800 };
+const CAM = { z0: .90, z1: .96, cy: 690, sx: 540, sy: 800 };
 
 function build(tl) {
   TL = tl;

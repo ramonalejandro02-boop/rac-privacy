@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>¿Por qué el mar es salado?</title>
+<style>
+@font-face { font-family: Kalam; src: url(fonts/Kalam-Bold.ttf); font-weight: 700; }
+@font-face { font-family: Nunito; src: url(fonts/Nunito.ttf); font-weight: 200 1000; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #fff; }
+#stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+svg { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+#subs { position: absolute; left: 100px; right: 100px; top: 1360px; display: flex; justify-content: center; }
+#pill { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 14px; max-width: 820px; padding: 12px 24px 16px;
+  font-family: Nunito; font-weight: 1000; font-size: 60px; line-height: 1.1; color: #1d1d1f; text-transform: uppercase; }
+#pill span { display: inline-block; padding: 0 8px; border-radius: 10px; }
+#pill span.on { background: #FFD43B; transform: rotate(-1.5deg) scale(1.06); }
+#pill span.fut { color: rgba(29,29,31,.30); }
+</style>
+</head>
+<body>
+<div id="stage">
+  <svg id="sv" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="n"/>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <radialGradient id="board" cx=".5" cy=".45" r=".75"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#ECEEF0"/></radialGradient>
+      <filter id="smudge"><feGaussianBlur stdDeviation="40"/></filter>
+      <filter id="hs"><feDropShadow dx="-10" dy="14" stdDeviation="12" flood-color="#000" flood-opacity=".22"/></filter>
+    </defs>
+    <rect width="1080" height="1920" fill="url(#board)"/>
+    <g id="cam"><g id="smudges"></g><g id="world" filter="url(#rough)"></g></g>
+    <g id="hand" filter="url(#hs)"></g>
+  </svg>
+  <div id="subs"><div id="pill"></div></div>
+</div>
+<script src="../pizarra/motor.js"></script>
+<script>
+/* ---------- dibujos de este video ---------- */
+const SEA = '#74C0FC', WAT = '#A5D8FF', SALT = '#FFFFFF';
+const sea = (y, y2 = 1230) => st(`M130 ${y} Q 230 ${y - 26} 330 ${y} T 530 ${y} T 730 ${y} T 930 ${y} L 950 ${y} V ${y2} H 130 Z`, SEA, 7);
+const river = d => st(d, null, 46) + st(d, null, 32, col(WAT));
+const cloud = (x, y, s = 1) => st(`M${x - 120 * s} ${y + 30 * s} Q ${x - 150 * s} ${y - 30 * s} ${x - 80 * s} ${y - 30 * s} Q ${x - 60 * s} ${y - 90 * s} ${x} ${y - 70 * s} Q ${x + 60 * s} ${y - 100 * s} ${x + 90 * s} ${y - 30 * s} Q ${x + 150 * s} ${y - 20 * s} ${x + 120 * s} ${y + 30 * s} Z`, '#E9ECEF', 7);
+const sun = (x, y, r) => { let d = ''; for (let i = 0; i < 10; i++) { const a = i / 10 * 6.283; d += `M${x + Math.cos(a) * (r + 16)} ${y + Math.sin(a) * (r + 16)} L${x + Math.cos(a) * (r + 46)} ${y + Math.sin(a) * (r + 46)} `; }
+  return circ(x, y, r, K.yellow) + st(d, null, 8, col(K.orange)); };
+const rain = (x0, x1, y0, y1, at, seed = 3, n = 12) => ({ kind: 'anim', at, svg: '<g></g>', update: (ig, t, lt) => {
+  if (lt < 0) { ig.innerHTML = ''; return; } const q = rnd(seed); let o = '';
+  for (let i = 0; i < n; i++) { const u = (lt * (.8 + q() * .4) + q()) % 1, x = x0 + q() * (x1 - x0), y = y0 + u * (y1 - y0);
+    o += `<path d="M${x} ${y} q -10 20 0 26 q 10 -6 0 -26 Z" fill="${K.blue}" stroke="${K.ink}" stroke-width="3"/>`; }
+  ig.innerHTML = o; } });
+const saltDots = (x0, x1, y0, y1, n, seed, size = 12) => { const q = rnd(seed); let o = '';
+  for (let i = 0; i < n; i++) { const x = x0 + q() * (x1 - x0), y = y0 + q() * (y1 - y0);
+    o += `<rect x="${x}" y="${y}" width="${size}" height="${size}" fill="${SALT}" stroke="${K.ink}" stroke-width="3" transform="rotate(${q() * 90} ${x + size / 2} ${y + size / 2})"/>`; } return o; };
+function shaker(x, y, s = 1) {
+  const P = (dx, dy) => `${x + dx * s} ${y + dy * s}`;
+  return st(`M${P(-70, -120)} Q ${P(-90, 60)} ${P(-60, 120)} H ${x + 60 * s} Q ${P(90, 60)} ${P(70, -120)} Z`, '#F8F9FA', 8)
+    + st(`M${P(-74, -120)} Q ${P(0, -210)} ${P(74, -120)} Z`, K.steel, 8)
+    + circ(x - 22 * s, y - 150 * s, 7 * s, K.ink, 4) + circ(x + 22 * s, y - 150 * s, 7 * s, K.ink, 4) + circ(x, y - 170 * s, 7 * s, K.ink, 4)
+    + st(`M${P(-60, 0)} H ${x + 60 * s}`, null, 6, col(K.steelD)) ;
+}
+
+window.SCENES = {
+  hook: s => {
+    const tD = W(s, /^dulce/, 0, -.4), tS = W(s, /^salado/, 0, -.3), tQ = W(s, /^sal$/, 0, -.3);
+    return [
+      { kind: 'pop', at: -.7, dur: .25, svg: tx(540, 190, '¿Por qué el mar', 88) },
+      { kind: 'pop', at: -.6, dur: .3, svg: tx(540, 335, 'es SALADO?', 138, K.red) },
+      { kind: 'draw', at: .1, dur: .8, svg: st('M150 640 L 290 430 L 400 600 L 470 500 L 600 640 Z', '#8CE99A', 7) + st('M250 490 L 290 430 L 330 490 Q 290 470 250 490 Z', '#fff', 5) },
+      { kind: 'draw', at: .5, dur: 1.2, svg: river('M380 630 Q 520 700 440 790 Q 360 880 540 940') },
+      { kind: 'draw', at: .3, dur: .6, svg: sea(940) },
+      { kind: 'text', at: tD, dur: .5, svg: tx(760, 760, 'agua dulce', 60, K.navy) },
+      { kind: 'draw', at: tD + .3, dur: .4, svg: arrow(680, 770, 520, 800, K.navy, 20, 6) },
+      { kind: 'text', at: tS, dur: .6, svg: tx(540, 1130, '¡SALADO!', 96, '#fff') },
+      { kind: 'draw', at: tQ - .6, dur: .7, svg: shaker(800, 600, .9) },
+      { kind: 'pop', at: tQ, dur: .4, svg: tx(620, 520, '¿?', 110, K.orange) },
+    ];
+  },
+  roca: s => {
+    const tA = W(s, /^acida/, 0, -.4), tD = W(s, /^disolviendo/, 0, -.3), tM = W(s, /^minerales/, 0, -.4);
+    const rocks = [[330, 900, 120, 3], [600, 880, 150, 7], [820, 930, 90, 11]];
+    return [
+      { kind: 'draw', at: 0, dur: .9, svg: cloud(540, 380, 1.4) },
+      rain(360, 720, 440, 800, .7, 5, 14),
+      { kind: 'draw', at: .8, dur: 1.0, svg: rocks.map(([x, y, r, sd]) => `<path d="${stonePoly(x, y, r, sd)}" data-fill="${K.stone}" stroke="${K.ink}" stroke-width="8" fill="none" stroke-linejoin="round"/>`).join('') },
+      { kind: 'text', at: tA, dur: .5, svg: tx(540, 210, 'lluvia un poquito ácida', 60, K.navy) },
+      { kind: 'anim', at: tD, svg: '<g></g>', update: (ig, t, lt) => {
+          if (lt < 0) { ig.innerHTML = ''; return; } const q = rnd(21); let o = '';
+          for (let i = 0; i < 24; i++) { const [x, y, r] = rocks[i % 3], a = q() * 6.28, u = (lt * .35 + q()) % 1, d = r * .6 + u * 120;
+            o += `<rect x="${x + Math.cos(a) * d}" y="${y + Math.sin(a) * d * .6 + u * 40}" width="12" height="12" fill="${[SALT, K.yellow, '#FFC9C9'][i % 3]}" stroke="${K.ink}" stroke-width="3" opacity="${Math.sin(Math.PI * u)}"/>`; }
+          ig.innerHTML = o; } },
+      { kind: 'text', at: tM, dur: .6, svg: tx(540, 1170, 'minerales y sales', 72, K.orange) },
+    ];
+  },
+  rio: s => {
+    const tA = W(s, /^arrastran/, 0, -.3), tP = W(s, /^poquita/, 0, -.4);
+    const RX = u => 540 + 190 * Math.sin(u * 2.6 * Math.PI), RY = u => 360 + u * 640;
+    let d = `M${RX(0)} ${RY(0)}`; for (let i = 1; i <= 40; i++) d += ` L ${RX(i / 40).toFixed(1)} ${RY(i / 40).toFixed(1)}`;
+    return [
+      { kind: 'draw', at: 0, dur: .6, svg: sea(1000) },
+      { kind: 'draw', at: .2, dur: 1.2, svg: river(d) },
+      { kind: 'anim', at: tA, svg: '<g></g>', update: (ig, t, lt) => {
+          if (lt < 0) { ig.innerHTML = ''; return; } let o = '';
+          for (let i = 0; i < 9; i++) { const u = (lt * .22 + i / 9) % 1; o += `<rect x="${RX(u) - 6}" y="${RY(u) - 6}" width="12" height="12" fill="${SALT}" stroke="${K.ink}" stroke-width="3"/>`; }
+          ig.innerHTML = o; } },
+      { kind: 'text', at: tA + .3, dur: .5, svg: tx(540, 260, 'arrastran las sales', 70, K.ink) },
+      { kind: 'draw', at: tP - .3, dur: .6, svg: circ(780, 560, 100, '#F8F9FA', 7) + st('M850 630 L 920 700', null, 14) },
+      { kind: 'pop', at: tP, dur: .4, svg: saltDots(740, 820, 520, 600, 3, 9, 10) },
+      { kind: 'text', at: tP + .3, dur: .5, svg: tx(780, 760, 'muy poquita', 54, K.orange) },
+      { kind: 'text', at: W(s, /^sientes/, 0, -.3), dur: .5, svg: tx(540, 1150, 'no se siente', 70, '#fff') },
+    ];
+  },
+  sol: s => {
+    const tS = W(s, /^sol/, 0, -.3), tE = W(s, /^evapora/, 0, -.3), tQ = W(s, /^queda/, 0, -.5), tL = W(s, /^llover/, 0, -.4), tC = W(s, /^ciclo/, 0, -.4);
+    return [
+      { kind: 'draw', at: 0, dur: .6, svg: sea(820) },
+      { kind: 'pop', at: .3, dur: .5, svg: saltDots(170, 910, 880, 1200, 26, 4) },
+      { kind: 'draw', at: tS, dur: .7, svg: sun(250, 340, 70) },
+      { kind: 'anim', at: tE, svg: '<g></g>', update: (ig, t, lt) => {
+          if (lt < 0) { ig.innerHTML = ''; return; } let o = '';
+          for (let i = 0; i < 6; i++) { const u = (lt * .5 + i / 6) % 1, x = 560 + i * 60 + 12 * Math.sin(t * 3 + i), y = 800 - u * 380;
+            o += `<path d="M${x} ${y} q -10 20 0 26 q 10 -6 0 -26 Z" fill="${K.blue}" stroke="${K.ink}" stroke-width="3" opacity="${Math.sin(Math.PI * u)}"/>`; }
+          ig.innerHTML = o; } },
+      { kind: 'text', at: tE + .4, dur: .5, svg: tx(380, 640, 'agua ↑', 60, K.navy) },
+      { kind: 'pop', at: tQ, dur: .5, svg: `<rect x="250" y="1100" width="580" height="100" rx="20" fill="#fff" stroke="${K.ink}" stroke-width="6"/>` + tx(540, 1172, 'la sal se QUEDA', 70, K.red) },
+      { kind: 'draw', at: W(s, /^sube/, 0, -.3), dur: .7, svg: cloud(760, 330, 1.1) },
+      rain(680, 860, 380, 560, tL, 8, 8),
+      { kind: 'draw', at: tC, dur: .8, svg: arrow(590, 300, 330, 470, K.green, 60, 7) },
+    ];
+  },
+  tiempo: s => {
+    const tM = W(s, /^millones/, 0, -.3);
+    return [
+      { kind: 'draw', at: 0, dur: .6, svg: sea(700) },
+      { kind: 'draw', at: .1, dur: .8, svg: st('M440 300 H 640 M440 600 H 640 M460 300 Q 460 420 540 450 Q 620 420 620 300 M460 600 Q 460 480 540 450 Q 620 480 620 600', null, 8) },
+      { kind: 'anim', at: .5, svg: '<g></g>', update: (ig, t, lt) => {
+          if (lt < 0) { ig.innerHTML = ''; return; } const k = clamp(lt / 4.2); const n = Math.round(6 + k * 120);
+          ig.innerHTML = `<path d="M${470 + 60 * k} ${310 + 120 * k} H ${610 - 60 * k} L 540 440 Z" fill="${K.yellow}"/><path d="M470 590 Q 540 ${590 - 120 * k} 610 590 Z" fill="${K.yellow}"/>` + saltDots(160, 920, 760, 1220, n, 12); } },
+      { kind: 'text', at: tM, dur: .7, svg: tx(540, 230, 'millones de años', 80, K.orange) },
+    ];
+  },
+  dato: s => {
+    const tC = W(s, /^continentes/, 0, -.4), tCap = W(s, /^capa/, 0, -.4), tM = W(s, /^metros/, 0, -.8), tE = W(s, /^edificio/, 0, -.4), tP = W(s, /^pisos/, 0, -.5);
+    let floors = ''; for (let i = 1; i < 16; i++) floors += `M690 ${1000 - i * 30} H 870 `;
+    return [
+      { kind: 'text', at: 0, dur: .8, svg: tx(540, 230, 'toda la sal del mar…', 76, K.ink) },
+      { kind: 'draw', at: tC, dur: .7, svg: rect(130, 1000, 820, 90, '#8CE99A', 7) },
+      { kind: 'text', at: tC + .3, dur: .5, svg: tx(540, 1170, 'continentes', 60, K.green) },
+      { kind: 'anim', at: tCap, svg: '<g></g>', update: (ig, t, lt) => {
+          if (lt < 0) { ig.innerHTML = ''; return; } const h = 480 * eIO(clamp(lt / 1.8));
+          ig.innerHTML = `<rect x="180" y="${1000 - h}" width="440" height="${h}" fill="#fff" stroke="${K.ink}" stroke-width="7"/>` + (h > 60 ? saltDots(200, 600, 1010 - h, 980, Math.round(h / 12), 3, 10) : ''); } },
+      { kind: 'text', at: tM, dur: .6, svg: tx(400, 460, '+150 m', 90, K.red) },
+      { kind: 'draw', at: tE, dur: 1.0, svg: rect(690, 520, 180, 480, '#DEE2E6', 7) + st(floors, null, 4, col(K.steelD)) },
+      { kind: 'text', at: tP, dur: .5, svg: tx(780, 470, '50 pisos', 54, K.navy) },
+    ];
+  },
+  cta: s => [
+    { kind: 'text', at: 0, dur: 1.0, svg: tx(540, 260, '¿Qué te explico', 104, K.ink) },
+    { kind: 'text', at: .8, dur: .8, svg: tx(540, 400, 'mañana?', 130, K.red) },
+    { kind: 'draw', at: 1.2, dur: .9, svg: shaker(540, 760, .9) },
+    { kind: 'draw', at: W(s, /^comentarios/, 0, -.6), dur: .5, svg: arrow(540, 900, 540, 1100, K.red, 0, 12) },
+    { kind: 'text', at: W(s, /^comentarios/, 0, -.2), dur: .7, svg: tx(540, 1210, 'comentarios', 80, K.navy) },
+  ],
+};
+</script>
+</body>
+</html>
