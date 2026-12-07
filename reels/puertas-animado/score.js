@@ -14,10 +14,10 @@
   const STYLE = 'watercolor';
   const clock = makeClock({ bpm: 84, offset: 0 }); // tierno y lento: 1 compás = 3.33 s
   const { T, BEAT } = clock;
-  const DURATION = 36.07;
+  const DURATION = 34.87;
 
   // [inicio escena, fin escena, inicio habla, fin habla] de cada frase
-  const SEG = [[0.0, 5.9, 0.15, 5.2], [5.9, 11.24, 6.2, 10.54], [11.24, 15.22, 11.54, 14.52], [15.22, 18.81, 15.52, 18.11], [18.81, 29.51, 19.11, 28.81], [29.51, 36.07, 29.81, 33.97]];
+  const SEG = [[0.0, 4.76, 0.15, 4.06], [4.76, 10.57, 5.06, 9.87], [10.57, 14.0, 10.87, 13.3], [14.0, 19.98, 14.3, 19.28], [19.98, 28.87, 20.28, 28.17], [28.87, 34.87, 29.17, 32.57]];
   const LINES = [
     'Si has tocado muchas puertas, y todas se te han cerrado, escucha esto.',
     'Te dijeron que no. Te dejaron fuera. Y aun así, te levantaste otra vez.',
