@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>¿Cómo flota un barco de acero?</title>
+<style>
+@font-face { font-family: Kalam; src: url(fonts/Kalam-Bold.ttf); font-weight: 700; }
+@font-face { font-family: Nunito; src: url(fonts/Nunito.ttf); font-weight: 200 1000; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #fff; }
+#stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+svg { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+#subs { position: absolute; left: 60px; right: 140px; top: 1360px; display: flex; justify-content: center; }
+#pill { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 14px; max-width: 880px; padding: 12px 24px 16px;
+  font-family: Nunito; font-weight: 1000; font-size: 60px; line-height: 1.1; color: #1d1d1f; text-transform: uppercase; }
+#pill span { display: inline-block; padding: 0 8px; border-radius: 10px; }
+#pill span.on { background: #FFD43B; transform: rotate(-1.5deg) scale(1.06); }
+#pill span.fut { color: rgba(29,29,31,.30); }
+</style>
+</head>
+<body>
+<div id="stage">
+  <svg id="sv" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="n"/>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <radialGradient id="board" cx=".5" cy=".45" r=".75"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#ECEEF0"/></radialGradient>
+      <filter id="smudge"><feGaussianBlur stdDeviation="40"/></filter>
+      <filter id="hs"><feDropShadow dx="-10" dy="14" stdDeviation="12" flood-color="#000" flood-opacity=".22"/></filter>
+    </defs>
+    <rect width="1080" height="1920" fill="url(#board)"/>
+    <g id="cam"><g id="smudges"></g><g id="world" filter="url(#rough)"></g></g>
+    <g id="hand" filter="url(#hs)"></g>
+  </svg>
+  <div id="subs"><div id="pill"></div></div>
+</div>
+<script src="../pizarra/motor.js"></script>
+<script>
+/* ---------- dibujos de este video ---------- */
+const WAT = '#A5D8FF', HULL = '#1C7ED6', FOIL = '#CED4DA';
+const water = (y, y2 = 1230) => rect(130, y, 820, y2 - y, WAT, 7);
+function ship(x, deck, s = 1) {
+  const P = (dx, dy) => `${(x + dx * s).toFixed(1)} ${(deck + dy * s).toFixed(1)}`;
+  const C = [K.red, K.yellow, K.green, K.orange, K.navy, '#F783AC'];
+  let cont = '';
+  for (let r = 0; r < 2; r++) for (let i = 0; i < 5 - r; i++) cont += rect(x + (-120 + i * 74 + r * 37) * s, deck + (-58 - r * 56) * s, 70 * s, 54 * s, C[(i + r * 2) % 6], 5);
+  return st(`M${P(-250, 0)} L ${P(300, -24)} L ${P(230, 110)} H ${x - 232 * s} Z`, HULL, 8)
+    + st(`M${P(244, 80)} L ${P(230, 110)} H ${x - 232 * s} L ${P(-240, 80)} Z`, K.red, 6)
+    + cont + rect(x - 240 * s, deck - 130 * s, 90 * s, 130 * s, '#F8F9FA', 7) + st(`M${P(-228, -100)} H ${x - 162 * s}`, null, 10, col(K.navy))
+    + rect(x - 214 * s, deck - 180 * s, 36 * s, 50 * s, K.orange, 6);
+}
+const nutRaw = (x, y, r) => { let d = ''; for (let i = 0; i < 6; i++) { const a = i / 6 * 6.283 + .52; d += (i ? 'L' : 'M') + `${(x + r * Math.cos(a)).toFixed(1)} ${(y + r * Math.sin(a)).toFixed(1)} `; }
+  return `<path d="${d}Z" fill="${K.steelD}" stroke="${K.ink}" stroke-width="7" stroke-linejoin="round"/><circle cx="${x}" cy="${y}" r="${r * .45}" fill="#F1F3F5" stroke="${K.ink}" stroke-width="6"/>`; };
+const bubbles = (x, y0, lt) => { let o = ''; for (let i = 0; i < 5; i++) { const u = (lt * .9 + i / 5) % 1; o += `<circle cx="${x + 18 * Math.sin(i * 2 + lt * 5)}" cy="${y0 - u * 260}" r="${7 + i * 2}" fill="#fff" stroke="${K.ink}" stroke-width="3" opacity="${1 - u}"/>`; } return o; };
+const sinkY = (lt, t0, y0, y1, d = .9) => lerp(y0, y1, eIO(clamp((lt - t0) / d)));
+const upArrows = (xs, y1, y2, c = K.green, w = 9) => xs.map(x => arrow(x, y1, x, y2, c, 0, w)).join('');
+
+window.SCENES = {
+  hook: s => {
+    const tM = W(s, /^miles/, 0, -.4), tT = W(s, /^tuerca/, 0, -.3), tH = W(s, /^hunde/, 0, -.3), tF = W(s, /^flota/, 0, -.4);
+    return [
+      { kind: 'pop', at: -.7, dur: .25, svg: tx(540, 190, '¿Cómo flota un barco', 82) },
+      { kind: 'pop', at: -.6, dur: .3, svg: tx(540, 335, 'de ACERO?', 136, K.red) },
+      { kind: 'draw', at: .1, dur: .5, svg: water(780) },
+      { kind: 'draw', at: .3, dur: 1.6, svg: ship(420, 760, .95) },
+      { kind: 'text', at: tM, dur: .7, svg: tx(420, 470, 'cientos de miles de toneladas', 46, K.navy) },
+      { kind: 'anim', at: tT, svg: '<g></g>', update: (ig, t, lt) => {
+          if (lt < 0) { ig.innerHTML = ''; return; } const y = sinkY(lt, tH - tT, 650, 1150, 1.0);
+          ig.innerHTML = `<g opacity="${clamp(lt * 3)}">${nutRaw(830, y, 44)}${y > 790 ? bubbles(830, y - 50, lt) : ''}</g>`; } },
+      { kind: 'text', at: tT + .2, dur: .4, svg: tx(830, 570, 'tuerca', 54, K.steelD) },
+      { kind: 'pop', at: tH + .9, dur: .4, svg: tx(830, 1200, '¡se hunde!', 46, K.red) },
+      { kind: 'pop', at: tF, dur: .4, svg: tx(420, 600, '¿?', 120, K.orange) },
+    ];
+  },
+  empuje: s => {
+    const tE = W(s, /^empuja/, 0, -.2), tA = W(s, /^aparta/, 0, -.4), tP = W(s, /^peso/, 0, -.4);
+    return [
+      { kind: 'draw', at: 0, dur: .5, svg: water(560, 1000) },
+      { kind: 'draw', at: .2, dur: .7, svg: rect(420, 440, 240, 240, '#E9ECEF', 8) },
+      { kind: 'draw', at: tE + .2, dur: .7, svg: upArrows([460, 540, 620], 880, 700) },
+      { kind: 'text', at: tE + .5, dur: .5, svg: tx(540, 960, 'EMPUJE', 76, K.green) },
+      { kind: 'draw', at: W(s, /^empuja/, 1, -.2), dur: .5, svg: st('M420 560 H 660 V 680 H 420 Z', null, 7, `stroke="${K.navy}" stroke-dasharray="18 12"`) },
+      { kind: 'text', at: tA, dur: .5, svg: tx(540, 300, 'agua apartada', 66, K.navy) },
+      { kind: 'draw', at: tA + .3, dur: .4, svg: arrow(540, 330, 540, 430, K.navy, 0, 7) },
+      { kind: 'text', at: tP - .6, dur: .5, svg: tx(540, 1100, 'empuje =', 66, K.green) },
+      { kind: 'text', at: tP + .2, dur: .8, svg: tx(540, 1200, 'peso del agua apartada', 62, K.navy) },
+    ];
+  },
+  tuerca: s => {
+    const tA = W(s, /^aparta/, 0, -.3), tP = W(s, /^peso/, 0, -.3), tE = W(s, /^empuje/, 0, -.3), tH = W(s, /^hunde/, 0, -.6);
+    return [
+      { kind: 'draw', at: 0, dur: .5, svg: water(560, 1200) },
+      { kind: 'anim', at: .1, svg: '<g></g>', update: (ig, t, lt) => {
+          if (lt < 0) { ig.innerHTML = ''; return; } const y = sinkY(lt, tH, 620, 1080, 1.2);
+          let o = nutRaw(540, y, 90);
+          if (lt > tA) o += `<circle cx="540" cy="${y}" r="120" fill="none" stroke="${K.navy}" stroke-width="6" stroke-dasharray="16 12"/>`;
+          if (lt > tP) o += arrow(640, y, 640, y + 230 * clamp((lt - tP) * 3), K.red, 0, 12);
+          if (lt > tE) o += arrow(440, y + 40, 440, y - 40 * clamp((lt - tE) * 3), K.green, 0, 7);
+          ig.innerHTML = `<g opacity="${clamp(lt * 3)}">${o}${lt > tH ? bubbles(540, y - 100, lt) : ''}</g>`; } },
+      { kind: 'text', at: .3, dur: .6, svg: tx(540, 280, 'pequeña y compacta', 66, K.ink) },
+      { kind: 'text', at: tA + .4, dur: .5, svg: tx(250, 440, 'poquita agua', 48, K.navy) },
+      { kind: 'text', at: tP + .3, dur: .4, svg: tx(830, 700, 'peso', 56, K.red) },
+      { kind: 'text', at: tE + .3, dur: .4, svg: tx(300, 700, 'empuje', 50, K.green) },
+    ];
+  },
+  barco: s => {
+    const tAc = W(s, /^acero/, 0, -.3), tAi = W(s, /^aire/, 0, -.4), tAp = W(s, /^aparta/, 0, -.3), tG = W(s, /^gigante/, 0, -.6), tS = W(s, /^sostiene/, 0, -.3);
+    return [
+      { kind: 'draw', at: 0, dur: .5, svg: water(700) },
+      { kind: 'draw', at: .2, dur: 1.0, svg: st('M250 480 V 830 Q 250 910 330 910 H 750 Q 830 910 830 830 V 480 Z', '#F8F9FA', 16, col('#343A40')) },
+      { kind: 'text', at: tAc, dur: .5, svg: tx(540, 300, 'acero por fuera', 70, '#343A40') },
+      { kind: 'draw', at: tAc + .3, dur: .4, svg: arrow(400, 330, 270, 470, '#343A40', 20, 7) },
+      { kind: 'text', at: tAi, dur: .5, svg: tx(540, 660, 'AIRE', 120, '#ADB5BD') },
+      { kind: 'draw', at: tAp, dur: .6, svg: st('M238 700 V 830 Q 238 922 330 922 H 750 Q 842 922 842 830 V 700', null, 7, `stroke="${K.navy}" stroke-dasharray="18 12"`) },
+      { kind: 'text', at: tAp + .5, dur: .6, svg: tx(540, 1010, 'aparta MUCHA agua', 62, K.navy) },
+      { kind: 'draw', at: tG, dur: .8, svg: upArrows([320, 430, 540, 650, 760], 1200, 1050, K.green, 11) },
+      { kind: 'pop', at: tS, dur: .4, svg: check(900, 420, 1.5) },
+    ];
+  },
+  prueba: s => {
+    const tB = W(s, /^bola/, 0, -.3), tH = W(s, /^hunde/, 0, -.3), tBa = W(s, /^barquito/, 0, -.3), tF = W(s, /^flota/, 0, -.3);
+    const tub = x => st(`M${x} 600 V 1000 H ${x + 340} V 600`, null, 8) + rect(x + 4, 700, 332, 296, WAT, 0.1);
+    return [
+      { kind: 'text', at: 0, dur: .7, svg: tx(540, 250, 'Haz la prueba', 92, K.orange) },
+      { kind: 'draw', at: .3, dur: .8, svg: tub(150) + tub(590) },
+      { kind: 'anim', at: tB, svg: '<g></g>', update: (ig, t, lt) => {
+          if (lt < 0) { ig.innerHTML = ''; return; } const y = sinkY(lt, tH - tB, 560, 940, 1.0);
+          ig.innerHTML = `<g opacity="${clamp(lt * 3)}"><circle cx="320" cy="${y}" r="52" fill="${FOIL}" stroke="${K.ink}" stroke-width="7"/><path d="M290 ${y - 20} l 20 14 l 18 -16 l 16 20 M286 ${y + 14} l 24 -6 l 14 20 l 20 -12" stroke="#868E96" stroke-width="5" fill="none"/></g>`; } },
+      { kind: 'text', at: tB + .3, dur: .4, svg: tx(320, 1080, 'bola', 60, K.ink) },
+      { kind: 'pop', at: tH + .9, dur: .4, svg: cross(320, 1180, 1.3) },
+      { kind: 'anim', at: tBa, svg: '<g></g>', update: (ig, t, lt) => {
+          if (lt < 0) { ig.innerHTML = ''; return; } const y = 676 + 6 * Math.sin(t * 2.5), r = 4 * Math.sin(t * 1.8);
+          ig.innerHTML = `<g opacity="${clamp(lt * 3)}" transform="rotate(${r} 760 ${y})"><path d="M670 ${y - 30} H 850 L 820 ${y + 30} H 700 Z" fill="${FOIL}" stroke="${K.ink}" stroke-width="7" stroke-linejoin="round"/><path d="M700 ${y - 10} l 30 10 l 30 -8 l 30 10" stroke="#868E96" stroke-width="5" fill="none"/></g>`; } },
+      { kind: 'text', at: tBa + .3, dur: .4, svg: tx(760, 1080, 'barquito', 60, K.ink) },
+      { kind: 'pop', at: tF, dur: .4, svg: check(760, 1180, 1.5) },
+    ];
+  },
+  hunde: s => {
+    const tE = W(s, /^entra/, 0, -.3), tAi = W(s, /^aire/, 0, -.4), tP = W(s, /^pesa/, 0, -.3);
+    return [
+      { kind: 'draw', at: 0, dur: .5, svg: water(700) },
+      { kind: 'anim', at: .1, svg: '<g></g>', update: (ig, t, lt) => {
+          if (lt < 0) { ig.innerHTML = ''; return; } const fill = clamp((lt - tE) / 3.2), dy = 300 * eIO(clamp((lt - tE - .6) / 3)), rot = 6 * eIO(clamp((lt - tE - .6) / 3));
+          const hullD = 'M250 480 V 830 Q 250 910 330 910 H 750 Q 830 910 830 830 V 480';
+          const wl = 900 - fill * 400;
+          ig.innerHTML = `<g opacity="${clamp(lt * 3)}" transform="translate(0 ${dy}) rotate(${rot} 540 700)"><defs><clipPath id="hc"><path d="${hullD} Z"/></clipPath></defs>
+            <path d="${hullD} Z" fill="#F8F9FA"/><rect x="240" y="${wl}" width="600" height="500" fill="${WAT}" clip-path="url(#hc)"/>
+            <path d="${hullD}" fill="none" stroke="#343A40" stroke-width="16" stroke-linejoin="round"/>${lt > tE ? `<path d="M740 ${560} l 40 40 l -20 10 l 30 40" stroke="${K.red}" stroke-width="8" fill="none"/>` : ''}</g>`; } },
+      { kind: 'text', at: tE, dur: .5, svg: tx(540, 300, 'le entra agua', 80, K.navy) },
+      { kind: 'text', at: tAi + .2, dur: .5, svg: tx(540, 400, 'agua en lugar de aire', 54, K.ink) },
+      { kind: 'text', at: tP, dur: .5, svg: tx(540, 520, 'pesa más → se hunde', 64, K.red) },
+    ];
+  },
+  cta: s => [
+    { kind: 'text', at: 0, dur: 1.0, svg: tx(540, 260, '¿Qué te explico', 104, K.ink) },
+    { kind: 'text', at: .8, dur: .8, svg: tx(540, 400, 'mañana?', 130, K.red) },
+    { kind: 'draw', at: 1.0, dur: .4, svg: water(800, 900) },
+    { kind: 'draw', at: 1.2, dur: 1.2, svg: ship(520, 780, .8) },
+    { kind: 'draw', at: W(s, /^comentarios/, 0, -.6), dur: .5, svg: arrow(540, 930, 540, 1100, K.red, 0, 12) },
+    { kind: 'text', at: W(s, /^comentarios/, 0, -.2), dur: .7, svg: tx(540, 1210, 'comentarios', 80, K.navy) },
+  ],
+};
+</script>
+</body>
+</html>

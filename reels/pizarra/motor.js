@@ -20,7 +20,7 @@ const K = { ink: '#1d1d1f', red: '#E03131', orange: '#E8590C', brown: '#8D5524',
 const SW = 7;
 
 /* ---------- primitivas de dibujo ---------- */
-const st = (d, fill, w = SW, extra = '') => `<path d="${d}" ${fill ? `data-fill="${fill}"` : ''} stroke="${K.ink}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round" ${extra}/>`;
+const st = (d, fill, w = SW, extra = '') => `<path d="${d}" ${fill ? `data-fill="${fill}"` : ''} ${/\bstroke=/.test(extra) ? '' : `stroke="${K.ink}"`} stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round" ${extra}/>`;
 const circ = (cx, cy, r, fill, w = SW, extra = '') => st(`M${cx - r} ${cy} a${r} ${r} 0 1 0 ${2 * r} 0 a${r} ${r} 0 1 0 ${-2 * r} 0`, fill, w, extra);
 const rect = (x, y, w, h, fill, sw = SW, extra = '') => st(`M${x} ${y} H ${x + w} V ${y + h} H ${x} Z`, fill, sw, extra);
 const tx = (x, y, s, size = 64, col = K.ink, anchor = 'middle', rot = 0) =>

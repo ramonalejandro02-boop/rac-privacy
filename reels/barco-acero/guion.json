@@ -1,0 +1,22 @@
+{
+  "titulo": "¿Cómo flota un barco de ACERO?",
+  "voz": "en-US-BrianMultilingualNeural",
+  "rate": "+8%",
+  "pitch": "+0Hz",
+  "escenas": [
+    {"id": "hook", "tipo": "hook",
+     "texto": "Un barco de carga pesa cientos de miles de toneladas y está hecho de acero. Pero una simple tuerca de acero se hunde al instante. ¿Entonces cómo flota el barco?"},
+    {"id": "empuje", "tipo": "empuje",
+     "texto": "El agua empuja hacia arriba todo lo que metes en ella. Y empuja con una fuerza igual al peso del agua que ese objeto aparta."},
+    {"id": "tuerca", "tipo": "tuerca",
+     "texto": "La tuerca es pequeña y compacta: aparta muy poquita agua, y su peso le gana al empuje. Se hunde."},
+    {"id": "barco", "tipo": "barco",
+     "texto": "El barco es acero por fuera, pero por dentro es casi puro aire. Su forma aparta una cantidad enorme de agua, y ese empuje gigante lo sostiene."},
+    {"id": "prueba", "tipo": "prueba",
+     "texto": "Haz la prueba: una bola bien apretada de papel aluminio se hunde. Con el mismo papel haz un barquito, y flota."},
+    {"id": "hunde", "tipo": "hunde",
+     "texto": "Y por eso un barco se hunde cuando le entra agua: el agua ocupa el lugar del aire, y el barco ya pesa más que el agua que aparta."},
+    {"id": "cta", "tipo": "cta",
+     "texto": "¿Qué otra cosa que ves todos los días quieres que te explique? Te leo en los comentarios."}
+  ]
+}
