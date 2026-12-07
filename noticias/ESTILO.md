@@ -29,7 +29,7 @@ Cada video usa un estilo distinto al anterior (catálogo: `.claude/skills/fabric
 | 20 | Bajan combustibles: ¿y la promesa de bajar precios? | Caricatura de los años 30 en blanco y negro, grano de película, personajes etiqueta propios, ascensor vs. escaleras (/cine11) |
 | 21 | Basura en colonias de San Pedro Sula | Grabado en linóleo (afiche de protesta: tinta negra con gubia, un rojo, papel) — estilo propio nuevo; versión alterna en mapa ilustrado (/ilustracion6) |
 | 22 | Reformas electorales: confianza en el conteo | Acta electoral: papel cuadriculado, tinta azul a mano, dedo entintado violeta, sellos (estilo propio nuevo) |
-| 23 | Focalizar el congelamiento de la tarifa eléctrica | Teatro de sombras: pantalla de tela iluminada, siluetas en varillas, telón rojo (estilo propio nuevo) |
+| 23 | Focalizar el congelamiento de la tarifa eléctrica | Recibo térmico que sale de una impresora, letra de máquina, sellos y amarillo eléctrico (estilo propio nuevo). Teatro de sombras RECHAZADO por el usuario |
 
 Siguientes a usar: ver el orden de rotación en `CATALOGO_ESTILOS.md` (empieza por pop sticker e isométrico amarillo/negro).
 
@@ -77,6 +77,8 @@ Ya usados en estos videos de noticias (se pueden repetir más adelante, sin segu
 - Lados: Facebook recorta ~60–70 px por lado. Todo lo importante dentro de x 80–1000.
 - Subtítulos a y ≈ 1420, dentro de x 80–900 (centro ≈ 490, ancho máx. ≈ 800) para no chocar con los botones.
 - Nunca inventar precios, cifras o datos de ejemplo (p. ej. un recibo): si no hay dato real, usar íconos (↑) o texto genérico.
+
+- Estilos rechazados por el usuario: teatro de sombras (video 23).
 
 ## Reglas añadidas (video 20)
 - Sin nombres de personas en voz, pantalla ni pie de post (usar el rol).
