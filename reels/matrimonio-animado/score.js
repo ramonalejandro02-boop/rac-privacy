@@ -14,10 +14,10 @@
   const STYLE = 'watercolor';
   const clock = makeClock({ bpm: 72, offset: 0 }); // tierno y lento: 1 compás = 3.33 s
   const { T, BEAT } = clock;
-  const DURATION = 38.78;
+  const DURATION = 36.07;
 
   // [inicio escena, fin escena, inicio habla, fin habla] de cada frase
-  const SEG = [[0.0, 4.54, 0.15, 3.84], [4.54, 9.72, 4.84, 9.02], [9.72, 15.19, 10.02, 14.49], [15.19, 20.69, 15.49, 19.99], [20.69, 31.53, 20.99, 30.83], [31.53, 38.78, 31.83, 36.68]];
+  const SEG = [[0.0, 5.9, 0.15, 5.2], [5.9, 11.24, 6.2, 10.54], [11.24, 15.22, 11.54, 14.52], [15.22, 18.81, 15.52, 18.11], [18.81, 29.51, 19.11, 28.81], [29.51, 36.07, 29.81, 33.97]];
   const LINES = [
     'Esto es para ti, que duermes al lado de alguien, pero se sienten lejos.',
     'Las palabras se volvieron frías, y el silencio llena la casa.',

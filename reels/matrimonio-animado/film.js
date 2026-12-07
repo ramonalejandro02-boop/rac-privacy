@@ -105,7 +105,7 @@
     grade(ctx, '#3A4A8A', 0.38);
   }
   function scene4(ctx, t) { // entra la luz; Jesús toma la mano de cada uno y los acerca
-    const lt = t - SEG[3][0], light = sm(lt, 0, 1.3), reach = sm(lt, 1.0, 2.0), close = sm(lt, 2.0, 3.6);
+    const lt = t - SEG[3][0], light = sm(lt, 0, 0.9), reach = sm(lt, 0.7, 1.5), close = sm(lt, 1.5, 3.0);
     interior(ctx, t, light * 0.6); glow(ctx, 540, 600, 700, '255,214,160', 0.5 * light);
     const wx = lerp(230, 330, close), hx = lerp(850, 750, close);
     Ch.person(ctx, { x: wx, y: GROUND, s: 1.25, pose: 'stand', style: WIF, eyes: close > 0.3 ? 'normal' : 'closed', brows: 'up', mouth: close > 0.5 ? 'smile' : 'flat', look: 1, handR: reach > 0 ? [lerp(92, 150, reach), lerp(-90, -170, reach)] : undefined });
