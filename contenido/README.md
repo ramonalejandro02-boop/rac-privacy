@@ -129,4 +129,4 @@ La música va bajita y siempre por debajo de la voz: unos 16 dB menos que la voz
 
 Cada vez que se entrega un video, se acompaña de un título llamativo para publicarlo en redes: corto (unas 6 a 8 palabras) y sin pedir interacción (nada de "contanos", "comentá" o "¿te ha pasado?").
 
-- 08 · Parqueo: **¿Te pueden multar por parquearte aquí? 🚗** — alternativas: "La calle frente a tu casa no es tuya" · "¿Te bloquean el garaje? Esto dice la norma"
+- 08 · Parqueo: **¿Multa por parquear frente a una casa? 🚗** — alternativas: "La calle frente a tu casa no es tuya" · "¿Te bloquean el garaje? Esto dice la norma"
