@@ -124,3 +124,9 @@ Los archivos finales están en `01-basura-sps/out.mp4`, `02-remesas/out.mp4`, `0
 ## Regla de audio (todos los videos)
 
 La música va bajita y siempre por debajo de la voz: unos 16 dB menos que la voz antes del ducking, y baja todavía más cuando habla el narrador. Se mide con `ffmpeg -af ebur128` antes de entregar.
+
+## Regla de entrega (todos los videos)
+
+Cada vez que se entrega un video, se acompaña de un título llamativo para publicarlo en redes, más opciones alternativas.
+
+- 08 · Parqueo: **¿Te pueden multar por parquearte frente a una casa ajena? 🚗** — alternativas: "Ese espacio frente a tu casa… ¿es tuyo? 🤔" · "Te bloquean el garaje: esto es lo que podés hacer"
