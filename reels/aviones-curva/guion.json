@@ -1,0 +1,22 @@
+{
+  "titulo": "¿Por qué los aviones vuelan en CURVA?",
+  "voz": "en-US-BrianMultilingualNeural",
+  "rate": "+8%",
+  "pitch": "+0Hz",
+  "escenas": [
+    {"id": "hook", "tipo": "hook",
+     "texto": "En el mapa, este avión parece dar una vuelta enorme. Pero en realidad está tomando el camino más corto."},
+    {"id": "mapa", "tipo": "mapa",
+     "texto": "El problema no es la ruta: es el mapa. La Tierra es una bola, y para aplanarla en un papel hay que estirarla."},
+    {"id": "estira", "tipo": "estira",
+     "texto": "Cerca de los polos, el mapa se estira muchísimo. Groenlandia se ve casi del tamaño de África, y en realidad África es como catorce veces más grande."},
+    {"id": "hilo", "tipo": "hilo",
+     "texto": "Haz la prueba con un globo terráqueo: estira un hilo entre dos ciudades. Ese hilo es el camino más corto, y en el mapa plano se curva hacia el polo."},
+    {"id": "ejemplo", "tipo": "ejemplo",
+     "texto": "Por eso un vuelo de Nueva York a Tokio no cruza el Pacífico en línea recta: sube por Canadá y Alaska, y se ahorra cientos de kilómetros."},
+    {"id": "nombre", "tipo": "nombre",
+     "texto": "Esa ruta se llama círculo máximo, y la usan aviones y barcos desde hace siglos."},
+    {"id": "cta", "tipo": "cta",
+     "texto": "Mañana, otra cosa que ves todos los días y no sabías por qué."}
+  ]
+}

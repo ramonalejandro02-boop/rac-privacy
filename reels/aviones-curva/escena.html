@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>¿Por qué los aviones vuelan en curva?</title>
+<style>
+@font-face { font-family: Kalam; src: url(fonts/Kalam-Bold.ttf); font-weight: 700; }
+@font-face { font-family: Nunito; src: url(fonts/Nunito.ttf); font-weight: 200 1000; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #fff; }
+#stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+svg { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+#subs { position: absolute; left: 100px; right: 100px; top: 1360px; display: flex; justify-content: center; }
+#pill { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 14px; max-width: 820px; padding: 12px 24px 16px;
+  font-family: Nunito; font-weight: 1000; font-size: 60px; line-height: 1.1; color: #1d1d1f; text-transform: uppercase; }
+#pill span { display: inline-block; padding: 0 8px; border-radius: 10px; }
+#pill span.on { background: #FFD43B; transform: rotate(-1.5deg) scale(1.06); }
+#pill span.fut { color: rgba(29,29,31,.30); }
+</style>
+</head>
+<body>
+<div id="stage">
+  <svg id="sv" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="n"/>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <radialGradient id="board" cx=".5" cy=".45" r=".75"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#ECEEF0"/></radialGradient>
+      <filter id="smudge"><feGaussianBlur stdDeviation="40"/></filter>
+      <filter id="hs"><feDropShadow dx="-10" dy="14" stdDeviation="12" flood-color="#000" flood-opacity=".22"/></filter>
+    </defs>
+    <rect width="1080" height="1920" fill="url(#board)"/>
+    <g id="cam"><g id="smudges"></g><g id="world" filter="url(#rough)"></g></g>
+    <g id="hand" filter="url(#hs)"></g>
+  </svg>
+  <div id="subs"><div id="pill"></div></div>
+</div>
+<script src="../pizarra/motor.js"></script>
+<script>
+/* ---------- dibujos de este video ---------- */
+const OCEAN = '#D0EBFF', LAND = '#8CE99A', GRID = '#74C0FC';
+function mapRect(x0, y0, x1, y1, rows = 5, cols = 7, stretch = false) {
+  let g = '';
+  for (let i = 1; i < cols; i++) { const x = x0 + (x1 - x0) * i / cols; g += `M${x.toFixed(1)} ${y0} V ${y1} `; }
+  for (let j = 1; j < rows; j++) { let k = j / rows; if (stretch) k = .5 + Math.sign(k - .5) * Math.pow(Math.abs(k - .5) * 2, .6) / 2; const y = y0 + (y1 - y0) * k; g += `M${x0} ${y.toFixed(1)} H ${x1} `; }
+  return rect(x0, y0, x1 - x0, y1 - y0, OCEAN, 8) + st(g, null, 3, col(GRID));
+}
+function globe(x, y, r) {
+  let g = '';
+  [.35, .7].forEach(k => g += `M${x - r * k} ${y} A ${r * k} ${r} 0 1 0 ${x + r * k} ${y} A ${r * k} ${r} 0 1 0 ${x - r * k} ${y} `);
+  g += `M${x} ${y - r} V ${y + r} `;
+  [-.5, 0, .5].forEach(k => { const yy = y + r * k, w = r * Math.sqrt(1 - k * k); g += `M${x - w} ${yy} H ${x + w} `; });
+  return circ(x, y, r, OCEAN, 8) + st(g, null, 3, col(GRID));
+}
+const solid = h => h.replace(/data-fill="([^"]+)"(.*?)fill="none"/g, '$2fill="$1"');
+const dot = (x, y, c = K.red) => circ(x, y, 16, c, 6);
+const bez = (P0, C, P2, u) => [(1 - u) ** 2 * P0[0] + 2 * u * (1 - u) * C[0] + u * u * P2[0], (1 - u) ** 2 * P0[1] + 2 * u * (1 - u) * C[1] + u * u * P2[1]];
+const planeTop = (x, y, rot, s = 1) => `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})"><path d="M-34 0 Q -34 -8 -24 -8 H 30 Q 42 -8 44 0 Q 42 8 30 8 H -24 Q -34 8 -34 0 Z M-4 -6 L -16 -40 H -4 L 14 -6 Z M-4 6 L -16 40 H -4 L 14 6 Z M-30 -4 L -40 -18 H -32 L -22 -4 Z M-30 4 L -40 18 H -32 L -22 4 Z" fill="#fff" stroke="${K.ink}" stroke-width="5" stroke-linejoin="round"/></g>`;
+const flyer = (P0, C, P2, at, dur = 2.6) => ({ kind: 'anim', at, svg: '<g></g>', update: (ig, t, lt) => {
+  if (lt < 0) { ig.innerHTML = ''; return; } const u = (lt / dur) % 1, [x, y] = bez(P0, C, P2, u), [x2, y2] = bez(P0, C, P2, Math.min(1, u + .01));
+  ig.innerHTML = planeTop(x, y, Math.atan2(y2 - y, x2 - x) * 57.3, 1); } });
+const GROEN = (x, y, s) => st(`M${x - 90 * s} ${y - 40 * s} Q ${x - 40 * s} ${y - 90 * s} ${x + 40 * s} ${y - 70 * s} Q ${x + 100 * s} ${y - 40 * s} ${x + 70 * s} ${y + 20 * s} Q ${x + 30 * s} ${y + 80 * s} ${x - 10 * s} ${y + 60 * s} Q ${x - 70 * s} ${y + 30 * s} ${x - 90 * s} ${y - 40 * s} Z`, '#F8F9FA', 7);
+const AFRICA = (x, y, s) => st(`M${x - 90 * s} ${y - 110 * s} Q ${x} ${y - 140 * s} ${x + 70 * s} ${y - 100 * s} Q ${x + 110 * s} ${y - 40 * s} ${x + 90 * s} ${y - 10 * s} Q ${x + 60 * s} ${y + 40 * s} ${x + 30 * s} ${y + 120 * s} Q ${x} ${y + 150 * s} ${x - 20 * s} ${y + 90 * s} Q ${x - 40 * s} ${y + 10 * s} ${x - 110 * s} ${y - 30 * s} Q ${x - 130 * s} ${y - 80 * s} ${x - 90 * s} ${y - 110 * s} Z`, '#FFD8A8', 7);
+
+window.SCENES = {
+  hook: s => {
+    const tV = W(s, /^vuelta/, 0, -.3), tC = W(s, /^corto/, 0, -.4);
+    const P0 = [260, 860], C = [540, 420], P2 = [820, 860];
+    return [
+      { kind: 'pop', at: -.7, dur: .25, svg: tx(540, 190, '¿Por qué los aviones', 80) },
+      { kind: 'pop', at: -.6, dur: .3, svg: tx(540, 330, 'vuelan en CURVA?', 112, K.red) },
+      { kind: 'draw', at: .1, dur: .8, svg: mapRect(150, 480, 930, 1040) },
+      { kind: 'pop', at: .6, dur: .4, svg: solid(dot(260, 860) + dot(820, 860)) },
+      { kind: 'draw', at: .9, dur: 1.0, svg: st(`M260 860 Q 540 420 820 860`, null, 9, `stroke="${K.green}" stroke-dasharray="22 14"`) },
+      flyer(P0, C, P2, 1.0, 2.8),
+      { kind: 'text', at: tV, dur: .5, svg: tx(540, 560, '¿vuelta enorme?', 56, K.orange) },
+      { kind: 'draw', at: tC - 1.2, dur: .6, svg: st('M260 860 H 820', null, 7, `stroke="${K.red}" stroke-dasharray="14 12"`) },
+      { kind: 'text', at: tC, dur: .5, svg: tx(540, 1150, 'la curva es MÁS CORTA', 70, K.green) },
+    ];
+  },
+  mapa: s => {
+    const tB = W(s, /^bola/, 0, -.4), tA = W(s, /^aplanarla/, 0, -.3), tE = W(s, /^estirarla/, 0, -.4);
+    return [
+      { kind: 'text', at: .2, dur: .6, svg: tx(540, 260, 'el problema es el MAPA', 74, K.red) },
+      { kind: 'draw', at: tB - .5, dur: 1.0, svg: globe(540, 560, 190) },
+      { kind: 'draw', at: tA, dur: .5, svg: arrow(540, 770, 540, 880, K.ink, 0, 8) },
+      { kind: 'draw', at: tA + .4, dur: .8, svg: mapRect(300, 900, 780, 1180) },
+      { kind: 'draw', at: tE, dur: .7, svg: arrow(300, 900, 210, 840, K.orange, 0, 8) + arrow(780, 900, 870, 840, K.orange, 0, 8) + arrow(300, 1180, 210, 1240, K.orange, 0, 8) + arrow(780, 1180, 870, 1240, K.orange, 0, 8) },
+      { kind: 'text', at: tE + .3, dur: .4, svg: tx(900, 1060, 'estirar', 48, K.orange, 'end') },
+    ];
+  },
+  estira: s => {
+    const tP = W(s, /^polos/, 0, -.3), tG = W(s, /^groenlandia/, 0, -.3), tAf = W(s, /^africa/, 0, -.3), tR = W(s, /^realidad/, 0, -.3), tC = W(s, /^catorce/, 0, -.3);
+    return [
+      { kind: 'draw', at: 0, dur: .8, svg: mapRect(150, 300, 930, 1100, 6, 7, true) },
+      { kind: 'draw', at: tP, dur: .6, svg: arrow(540, 380, 540, 320, K.orange, 0, 7) + arrow(540, 1020, 540, 1080, K.orange, 0, 7) },
+      { kind: 'draw', at: tG, dur: .8, svg: GROEN(400, 470, 1.4) },
+      { kind: 'text', at: tG + .3, dur: .4, svg: tx(400, 480, 'Groenlandia', 40, K.ink) },
+      { kind: 'draw', at: tAf, dur: .8, svg: AFRICA(620, 800, 1.2) },
+      { kind: 'text', at: tAf + .3, dur: .4, svg: tx(610, 780, 'África', 44, K.ink) },
+      { kind: 'pop', at: tR, dur: .5, svg: solid(rect(220, 540, 640, 520, '#fff', 8) + GROEN(330, 760, .5) + AFRICA(620, 820, 1.55)) + tx(540, 610, 'tamaño real', 54, K.navy) + tx(330, 860, 'Groenlandia', 34, K.ink) + tx(620, 1010, 'África', 40, K.ink) },
+      { kind: 'text', at: tC, dur: .5, svg: tx(540, 1210, 'África = 14 Groenlandias', 64, K.red) },
+    ];
+  },
+  hilo: s => {
+    const tH = W(s, /^hilo/, 0, -.3), tC = W(s, /^corto/, 0, -.4), tM = W(s, /^plano/, 0, -.5), tP = W(s, /^polo/, 0, -.6);
+    return [
+      { kind: 'text', at: 0, dur: .6, svg: tx(540, 260, 'Haz la prueba', 88, K.orange) },
+      { kind: 'draw', at: .6, dur: 1.0, svg: globe(320, 680, 190) },
+      { kind: 'pop', at: tH, dur: .4, svg: dot(220, 740) + dot(420, 720) },
+      { kind: 'draw', at: tH + .3, dur: .8, svg: st('M220 740 Q 310 600 420 720', null, 8, col(K.red)) },
+      { kind: 'text', at: tC, dur: .5, svg: tx(320, 950, 'el más corto', 52, K.red) },
+      { kind: 'draw', at: tM - .6, dur: .8, svg: mapRect(590, 520, 930, 860, 4, 4, true) },
+      { kind: 'pop', at: tM, dur: .4, svg: dot(640, 760) + dot(880, 760) },
+      { kind: 'draw', at: tM + .4, dur: .8, svg: st('M640 760 Q 760 520 880 760', null, 8, col(K.red)) },
+      { kind: 'text', at: tP, dur: .4, svg: tx(760, 480, 'polo ↑', 52, K.navy) },
+      { kind: 'text', at: tM + .2, dur: .4, svg: tx(760, 950, 'en el mapa', 52, K.ink) },
+    ];
+  },
+  ejemplo: s => {
+    const tR = W(s, /^recta/, 0, -.5), tS = W(s, /^sube/, 0, -.3), tK = W(s, /^kilometros/, 0, -.6);
+    const P0 = [250, 840], C = [560, 380], P2 = [840, 800];
+    return [
+      { kind: 'draw', at: 0, dur: .8, svg: mapRect(150, 420, 930, 1020) },
+      { kind: 'pop', at: .8, dur: .4, svg: dot(840, 800) },
+      { kind: 'text', at: .9, dur: .4, svg: tx(840, 880, 'Nueva York', 44, K.ink) },
+      { kind: 'pop', at: 1.3, dur: .4, svg: dot(250, 840) },
+      { kind: 'text', at: 1.4, dur: .4, svg: tx(250, 920, 'Tokio', 44, K.ink) },
+      { kind: 'text', at: 2.0, dur: .4, svg: tx(540, 960, 'Pacífico', 48, K.navy) },
+      { kind: 'draw', at: tR, dur: .6, svg: st('M250 840 L 840 800', null, 7, `stroke="${K.red}" stroke-dasharray="14 12"`) },
+      { kind: 'draw', at: tS, dur: 1.0, svg: st('M250 840 Q 560 380 840 800', null, 9, col(K.green)) },
+      { kind: 'text', at: tS + .4, dur: .5, svg: tx(545, 570, 'Alaska · Canadá', 44, K.green) },
+      flyer(P2, C, P0, tS + .6, 2.6),
+      { kind: 'text', at: tK, dur: .6, svg: tx(540, 1170, 'cientos de km menos', 70, K.green) },
+    ];
+  },
+  nombre: s => {
+    const tC = W(s, /^circulo/, 0, -.3), tA = W(s, /^aviones/, 0, -.3), tB = W(s, /^barcos/, 0, -.3);
+    return [
+      { kind: 'draw', at: 0, dur: .9, svg: globe(540, 700, 260) },
+      { kind: 'draw', at: tC - .2, dur: .9, svg: st('M290 760 Q 540 380 790 640', null, 12, col(K.green)) },
+      { kind: 'text', at: tC, dur: .6, svg: tx(540, 300, 'CÍRCULO MÁXIMO', 92, K.green) },
+      { kind: 'pop', at: tA, dur: .4, svg: planeTop(540, 545, -20, 1.4) },
+      { kind: 'pop', at: tB, dur: .4, svg: solid(rect(290, 1060, 80, 40, '#fff', 6) + st('M240 1100 H 420 L 390 1150 H 270 Z', K.navy, 6)) },
+      { kind: 'text', at: tB + .4, dur: .5, svg: tx(700, 1130, 'desde hace siglos', 54, K.ink) },
+    ];
+  },
+  cta: s => [
+    { kind: 'text', at: 0, dur: .9, svg: tx(540, 300, 'Mañana,', 110, K.red) },
+    { kind: 'text', at: .8, dur: 1.0, svg: tx(540, 430, 'otra cosa que ves', 80, K.ink) },
+    { kind: 'text', at: 1.6, dur: .9, svg: tx(540, 530, 'todos los días…', 80, K.ink) },
+    { kind: 'draw', at: 1.2, dur: 1.0, svg: globe(540, 820, 190) },
+    { kind: 'text', at: W(s, /^sabias/, 0, -.4), dur: .7, svg: tx(540, 1150, '¿y no sabías por qué?', 72, K.navy) },
+  ],
+};
+</script>
+</body>
+</html>
