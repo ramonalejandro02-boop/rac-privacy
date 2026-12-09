@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>¿Por qué los puentes tienen ranuras?</title>
+<style>
+@font-face { font-family: Kalam; src: url(fonts/Kalam-Bold.ttf); font-weight: 700; }
+@font-face { font-family: Nunito; src: url(fonts/Nunito.ttf); font-weight: 200 1000; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #fff; }
+#stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+svg { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+#subs { position: absolute; left: 100px; right: 100px; top: 1360px; display: flex; justify-content: center; }
+#pill { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 14px; max-width: 820px; padding: 12px 24px 16px;
+  font-family: Nunito; font-weight: 1000; font-size: 60px; line-height: 1.1; color: #1d1d1f; text-transform: uppercase; }
+#pill span { display: inline-block; padding: 0 8px; border-radius: 10px; }
+#pill span.on { background: #FFD43B; transform: rotate(-1.5deg) scale(1.06); }
+#pill span.fut { color: rgba(29,29,31,.30); }
+</style>
+</head>
+<body>
+<div id="stage">
+  <svg id="sv" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="n"/>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <radialGradient id="board" cx=".5" cy=".45" r=".75"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#ECEEF0"/></radialGradient>
+      <filter id="smudge"><feGaussianBlur stdDeviation="40"/></filter>
+      <filter id="hs"><feDropShadow dx="-10" dy="14" stdDeviation="12" flood-color="#000" flood-opacity=".22"/></filter>
+    </defs>
+    <rect width="1080" height="1920" fill="url(#board)"/>
+    <g id="cam"><g id="smudges"></g><g id="world" filter="url(#rough)"></g></g>
+    <g id="hand" filter="url(#hs)"></g>
+  </svg>
+  <div id="subs"><div id="pill"></div></div>
+</div>
+<script src="../pizarra/motor.js"></script>
+<script>
+/* ---------- dibujos de este video ---------- */
+const CONC = '#CED4DA', STEEL = '#868E96', SKY = '#E7F5FF';
+const solid = h => h.replace(/data-fill="([^"]+)"(.*?)fill="none"/g, '$2fill="$1"');
+const sun = (x, y, r) => { let d = ''; for (let i = 0; i < 10; i++) { const a = i / 10 * 6.283; d += `M${(x + Math.cos(a) * (r + 14)).toFixed(1)} ${(y + Math.sin(a) * (r + 14)).toFixed(1)} L${(x + Math.cos(a) * (r + 40)).toFixed(1)} ${(y + Math.sin(a) * (r + 40)).toFixed(1)} `; }
+  return circ(x, y, r, K.yellow) + st(d, null, 7, col(K.orange)); };
+const snow = (x, y, r) => { let d = ''; for (let i = 0; i < 3; i++) { const a = i / 3 * Math.PI; d += `M${x - Math.cos(a) * r} ${y - Math.sin(a) * r} L ${x + Math.cos(a) * r} ${y + Math.sin(a) * r} `; } return st(d, null, 8, col(K.blue)); };
+const carRaw = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-90 -20 V -50 Q -86 -62 -70 -62 L -40 -62 L -16 -96 H 40 L 66 -62 H 84 Q 96 -60 96 -46 V -20 Z" fill="${K.red}" stroke="${K.ink}" stroke-width="6" stroke-linejoin="round"/><path d="M-30 -66 L -12 -90 H 10 V -66 Z M18 -66 V -90 H 36 L 54 -66 Z" fill="#D0EBFF" stroke="${K.ink}" stroke-width="4"/><circle cx="-52" cy="-18" r="20" fill="#343A40" stroke="${K.ink}" stroke-width="5"/><circle cx="56" cy="-18" r="20" fill="#343A40" stroke="${K.ink}" stroke-width="5"/><circle cx="-52" cy="-18" r="7" fill="${K.steel}"/><circle cx="56" cy="-18" r="7" fill="${K.steel}"/></g>`;
+function combRaw(cx, y, gap, h = 340, n = 4, tooth = 150) {
+  const tw = h / (2 * n), Lx = cx - tooth / 2 - gap / 2, Rx = cx + tooth / 2 + gap / 2; let o = '';
+  o += `<rect x="${Lx - 240}" y="${y - h / 2}" width="240" height="${h}" fill="${CONC}" stroke="${K.ink}" stroke-width="7"/>`;
+  o += `<rect x="${Rx}" y="${y - h / 2}" width="240" height="${h}" fill="${CONC}" stroke="${K.ink}" stroke-width="7"/>`;
+  for (let i = 0; i < n; i++) { const y0 = y - h / 2 + i * 2 * tw + tw * .15;
+    o += `<rect x="${Lx - 6}" y="${y0}" width="${tooth + 6}" height="${tw * .7}" rx="6" fill="${STEEL}" stroke="${K.ink}" stroke-width="5"/>`;
+    o += `<rect x="${Rx - tooth}" y="${y0 + tw}" width="${tooth + 6}" height="${tw * .7}" rx="6" fill="${STEEL}" stroke="${K.ink}" stroke-width="5"/>`; }
+  return o;
+}
+function bridge(y, gapX = 540) {
+  return st(`M150 ${y} H ${gapX - 6} V ${y + 50} H 150 Z`, CONC, 7) + st(`M${gapX + 6} ${y} H 930 V ${y + 50} H ${gapX + 6} Z`, CONC, 7)
+    + rect(300, y + 50, 60, 300, CONC, 7) + rect(720, y + 50, 60, 300, CONC, 7) + st(`M120 ${y + 350} H 960`, null, 8, col(K.brown));
+}
+
+window.SCENES = {
+  hook: s => {
+    const tT = W(s, /^tac/, 0, -.4), tR = W(s, /^ranuras/, 0, -.4), tRo = W(s, /^romperia/, 0, -.3);
+    return [
+      { kind: 'pop', at: -.7, dur: .25, svg: tx(540, 190, '¿Por qué los puentes', 82) },
+      { kind: 'pop', at: -.6, dur: .3, svg: tx(540, 330, 'tienen RANURAS?', 112, K.red) },
+      { kind: 'draw', at: .1, dur: 1.2, svg: bridge(720) },
+      { kind: 'anim', at: .3, svg: '<g></g>', update: (ig, t, lt) => {
+          if (lt < 0) { ig.innerHTML = ''; return; } const x = 130 + ((lt * 230) % 900), near = Math.abs(x - 52 - 540) < 22 || Math.abs(x + 56 - 540) < 22;
+          ig.innerHTML = carRaw(x, 720 - (near ? 6 : 0), 1) + (near ? tx(540, 560, 'tac', 70, K.orange, 'middle', -8) : ''); } },
+      { kind: 'draw', at: tR, dur: .5, svg: circ(540, 745, 50, null, 7, col(K.red)) + arrow(540, 950, 540, 800, K.red, 0, 7) },
+      { kind: 'text', at: tR + .3, dur: .5, svg: tx(540, 1010, 'ranura', 62, K.red) },
+      { kind: 'text', at: tRo, dur: .6, svg: tx(540, 1220, 'sin ella… se rompería', 66, K.ink) },
+    ];
+  },
+  calor: s => {
+    const tC = W(s, /^calor/, 0, -.3), tE = W(s, /^estiran/, 0, -.3), tF = W(s, /^frio/, 0, -.3), tEn = W(s, /^encogen/, 0, -.3), tFu = W(s, /^fuerza/, 0, -.4);
+    return [
+      { kind: 'draw', at: tC, dur: .6, svg: sun(250, 380, 60) },
+      { kind: 'draw', at: tF, dur: .5, svg: snow(830, 380, 60) },
+      { kind: 'anim', at: .3, svg: '<g></g>', update: (ig, t, lt) => {
+          if (lt < 0) { ig.innerHTML = ''; return; }
+          const k = lt < tE ? 0 : lt < tEn ? eIO(clamp((lt - tE) / .8)) : 1 - 2 * eIO(clamp((lt - tEn) / .8));
+          const w = 520 + 110 * k, x = 540 - w / 2;
+          ig.innerHTML = `<g opacity="${clamp(lt * 3)}"><rect x="${x}" y="620" width="${w}" height="110" fill="${CONC}" stroke="${K.ink}" stroke-width="8"/><path d="M${x + 30} 700 H ${x + w - 30}" stroke="${STEEL}" stroke-width="10"/></g>`
+            + (k > .05 ? `<path d="M${x - 10} 675 h -70 m 24 -18 l -24 18 l 24 18 M${x + w + 10} 675 h 70 m -24 -18 l 24 18 l -24 18" stroke="${K.red}" stroke-width="7" fill="none"/>` : '')
+            + (k < -.05 ? `<path d="M${x - 80} 675 h 64 m -24 -18 l 24 18 l -24 18 M${x + w + 80} 675 h -64 m 24 -18 l -24 18 l 24 18" stroke="${K.blue}" stroke-width="7" fill="none"/>` : ''); } },
+      { kind: 'text', at: tE, dur: .5, svg: tx(540, 860, 'se ESTIRA', 76, K.red) },
+      { kind: 'text', at: tEn, dur: .5, svg: tx(540, 970, 'se ENCOGE', 76, K.blue) },
+      { kind: 'text', at: tFu, dur: .6, svg: tx(540, 1170, 'poquito… con fuerza enorme', 60, K.ink) },
+    ];
+  },
+  cuanto: s => {
+    const tM = W(s, /^metros/, 0, -.5), tCe = W(s, /^centimetros/, 0, -.6), tV = W(s, /^verano/, 0, -.5);
+    return [
+      { kind: 'draw', at: 0, dur: .9, svg: rect(150, 600, 780, 60, CONC, 7) + rect(260, 660, 50, 200, CONC, 6) + rect(770, 660, 50, 200, CONC, 6) },
+      { kind: 'draw', at: tM, dur: .6, svg: arrow(160, 540, 920, 540, K.navy, 0, 6) + arrow(920, 540, 160, 540, K.navy, 0, 6) },
+      { kind: 'text', at: tM + .2, dur: .5, svg: tx(540, 500, '100 metros', 70, K.navy) },
+      { kind: 'text', at: tCe, dur: .6, svg: tx(540, 330, '+5 cm', 150, K.red) },
+      { kind: 'draw', at: tCe + .3, dur: .5, svg: rect(930, 600, 20, 60, K.red, 5) },
+      { kind: 'text', at: tV - .8, dur: .8, svg: tx(540, 1050, 'invierno → verano', 72, K.ink) },
+      { kind: 'draw', at: tV - .6, dur: .5, svg: snow(250, 1170, 40) },
+      { kind: 'draw', at: tV, dur: .5, svg: sun(830, 1170, 38) },
+    ];
+  },
+  sin: s => {
+    const tP = W(s, /^pegado/, 0, -.3), tD = W(s, /^doblaria/, 0, -.4), tA = W(s, /^agrietaria/, 0, -.3);
+    return [
+      { kind: 'draw', at: 0, dur: .8, svg: rect(130, 560, 90, 420, '#ADB5BD', 7) + rect(860, 560, 90, 420, '#ADB5BD', 7) },
+      { kind: 'text', at: tP, dur: .5, svg: tx(540, 300, 'pegado de punta a punta', 64, K.ink) },
+      { kind: 'anim', at: .5, svg: '<g></g>', update: (ig, t, lt) => {
+          if (lt < 0) { ig.innerHTML = ''; return; } const k = eIO(clamp((lt - tD + .3) / 1.0)), b = 150 * k;
+          ig.innerHTML = `<g opacity="${clamp(lt * 3)}"><path d="M220 700 Q 540 ${700 - 2 * b} 860 700 L 860 760 Q 540 ${760 - 2 * b} 220 760 Z" fill="${CONC}" stroke="${K.ink}" stroke-width="8"/></g>`
+            + (k > .3 ? `<path d="M700 ${700 - b * .8} l 30 -30 l -16 -10 l 26 -40 M560 ${700 - b * 1.6} l -20 -40 l 20 -10" stroke="${K.red}" stroke-width="7" fill="none"/>` : ''); } },
+      { kind: 'text', at: tD, dur: .5, svg: tx(540, 950, 'se dobla', 76, K.red) },
+      { kind: 'text', at: tA, dur: .5, svg: tx(540, 1060, 'o se agrieta', 76, K.red) },
+      { kind: 'pop', at: tA + .5, dur: .4, svg: cross(540, 1180, 1.4) },
+    ];
+  },
+  junta: s => {
+    const tJ = W(s, /^juntas/, 0, -.3), tA = W(s, /^abren/, 0, -.3), tF = W(s, /^frio/, 0, -.3), tC = W(s, /^cierran/, 0, -.3), tCa = W(s, /^calor/, 0, -.3), tT = W(s, /^tac/, 0, -.4);
+    return [
+      { kind: 'text', at: tJ, dur: .7, svg: tx(540, 280, 'junta de dilatación', 74, K.navy) },
+      { kind: 'text', at: tJ + .5, dur: .4, svg: tx(540, 380, '(vista desde arriba)', 44, K.steelD) },
+      { kind: 'anim', at: .2, svg: '<g></g>', update: (ig, t, lt) => {
+          if (lt < 0) { ig.innerHTML = ''; return; }
+          const open = lt < tA ? .4 : lt < tC ? .4 + .6 * eIO(clamp((lt - tA) / .7)) : 1 - eIO(clamp((lt - tC) / .7));
+          ig.innerHTML = `<g opacity="${clamp(lt * 3)}">${combRaw(540, 720, 10 + 100 * open)}</g>`; } },
+      { kind: 'draw', at: tF - .2, dur: .5, svg: snow(200, 1000, 40) },
+      { kind: 'text', at: tF, dur: .4, svg: tx(320, 1015, 'se abre', 56, K.blue, 'start') },
+      { kind: 'draw', at: tCa - .2, dur: .5, svg: sun(200, 1130, 34) },
+      { kind: 'text', at: tCa, dur: .4, svg: tx(320, 1145, 'se cierra', 56, K.red, 'start') },
+      { kind: 'pop', at: tT, dur: .3, svg: tx(820, 560, '¡tac-tac!', 64, K.orange, 'middle', -10) },
+    ];
+  },
+  eiffel: s => {
+    const tE = W(s, /^eiffel/, 0, -.6), tV = W(s, /^verano/, 0, -.3), tQ = W(s, /^quince/, 0, -.3);
+    return [
+      { kind: 'draw', at: 0, dur: 1.6, svg: st('M380 1180 Q 470 900 510 560 L 528 360 L 540 260 L 552 360 L 570 560 Q 610 900 700 1180', '#B07D48', 8)
+          + st('M450 1180 Q 540 1030 630 1180 M440 960 H 640 M490 700 H 590 M520 440 H 560', null, 7) + st('M420 1080 L 660 1000 M430 1000 L 650 1080 M470 860 L 610 780 M475 780 L 605 860', null, 4, col('#7A4E2D')) },
+      { kind: 'text', at: tE, dur: .5, svg: tx(800, 420, 'Torre Eiffel', 50, K.ink) },
+      { kind: 'draw', at: tV, dur: .5, svg: sun(250, 380, 55) },
+      { kind: 'draw', at: tQ - .2, dur: .5, svg: arrow(760, 1180, 760, 240, K.red, 0, 7) },
+      { kind: 'text', at: tQ, dur: .6, svg: tx(840, 700, '+15 cm', 80, K.red) },
+    ];
+  },
+  banqueta: s => {
+    const tR = W(s, /^rayas/, 0, -.3), tA = W(s, /^agrieten/, 0, -.3), tRa = W(s, /^raya$/, 0, -.3);
+    return [
+      { kind: 'draw', at: 0, dur: .9, svg: st('M330 380 H 750 L 930 1180 H 150 Z', CONC, 8) },
+      { kind: 'draw', at: tR, dur: .8, svg: st('M300 520 H 780 M250 720 H 830 M200 940 H 880', null, 7, col(K.navy)) },
+      { kind: 'text', at: tR + .2, dur: .5, svg: tx(540, 290, 'las rayas', 70, K.navy) },
+      { kind: 'draw', at: tA, dur: .8, svg: st('M260 720 l 60 6 l 50 -8 l 60 10 l 70 -6 l 60 8 l 70 -8 l 80 6 l 60 -4', null, 7, col(K.red)) },
+      { kind: 'text', at: tRa, dur: .5, svg: tx(540, 1245, '¡se agrieta en la raya!', 58, K.green) },
+      { kind: 'pop', at: tRa + .4, dur: .4, svg: check(880, 640, 1.4) },
+    ];
+  },
+  cta: s => [
+    { kind: 'text', at: 0, dur: .9, svg: tx(540, 300, 'Mañana,', 110, K.red) },
+    { kind: 'text', at: .8, dur: 1.0, svg: tx(540, 430, 'otra cosa que ves', 80, K.ink) },
+    { kind: 'text', at: 1.6, dur: .9, svg: tx(540, 530, 'todos los días…', 80, K.ink) },
+    { kind: 'draw', at: 1.2, dur: 1.0, svg: bridge(760) },
+    { kind: 'text', at: W(s, /^sabias/, 0, -.4), dur: .7, svg: tx(540, 1230, '¿y no sabías por qué?', 72, K.navy) },
+  ],
+};
+</script>
+</body>
+</html>

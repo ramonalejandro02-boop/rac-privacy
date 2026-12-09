@@ -1,0 +1,24 @@
+{
+  "titulo": "¿Por qué los puentes tienen RANURAS?",
+  "voz": "en-US-BrianMultilingualNeural",
+  "rate": "+8%",
+  "pitch": "+0Hz",
+  "escenas": [
+    {"id": "hook", "tipo": "hook",
+     "texto": "Ese tac-tac que sientes al cruzar un puente en carro no es un defecto. Sin esas ranuras, el puente se rompería solito."},
+    {"id": "calor", "tipo": "calor",
+     "texto": "Con el calor, el concreto y el acero se estiran. Con el frío, se encogen. Es poquito, pero con una fuerza enorme."},
+    {"id": "cuanto", "tipo": "cuanto",
+     "texto": "Un puente de cien metros puede crecer unos cinco centímetros entre el invierno y el verano."},
+    {"id": "sin", "tipo": "sin",
+     "texto": "Si estuviera pegado de punta a punta, no tendría para dónde crecer: se doblaría, o se agrietaría."},
+    {"id": "junta", "tipo": "junta",
+     "texto": "Por eso le dejan juntas de dilatación: dientes de metal que se abren con el frío y se cierran con el calor. Ahí es donde sientes el tac-tac."},
+    {"id": "eiffel", "tipo": "eiffel",
+     "texto": "Pasa hasta con la torre Eiffel: en verano puede medir unos quince centímetros más."},
+    {"id": "banqueta", "tipo": "banqueta",
+     "texto": "Y por eso las banquetas tienen rayas: para que, si se agrietan, se agrieten en la raya y no donde sea."},
+    {"id": "cta", "tipo": "cta",
+     "texto": "Mañana, otra cosa que ves todos los días y no sabías por qué."}
+  ]
+}
