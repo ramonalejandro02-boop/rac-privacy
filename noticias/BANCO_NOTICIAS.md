@@ -10,4 +10,4 @@ Solo temas que afectan a la población en general. Se usa UNA por video, cuando 
 | E | Aguinaldo | Trabajadores públicos y privados | Por ley se paga en la primera quincena de diciembre; atrasos a empleados públicos y docentes en 2025 | La Prensa / El Heraldo (dic 2025) | Falta dato 2026 |
 | F | Cortes de luz ENEE | Varios sectores de Tegucigalpa | Cortes de hasta 9 horas anunciados | El Heraldo (nov 2026) | Poco contenido |
 
-Usadas: —
+Usadas: salario mínimo 2027 (video 24)

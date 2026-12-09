@@ -30,6 +30,7 @@ Cada video usa un estilo distinto al anterior (catálogo: `.claude/skills/fabric
 | 21 | Basura en colonias de San Pedro Sula | Grabado en linóleo (afiche de protesta: tinta negra con gubia, un rojo, papel) — estilo propio nuevo; versión alterna en mapa ilustrado (/ilustracion6) |
 | 22 | Reformas electorales: confianza en el conteo | Acta electoral: papel cuadriculado, tinta azul a mano, dedo entintado violeta, sellos (estilo propio nuevo) |
 | 23 | Focalizar el congelamiento de la tarifa eléctrica | Recibo térmico que sale de una impresora, letra de máquina, sellos y amarillo eléctrico (estilo propio nuevo). Teatro de sombras RECHAZADO por el usuario |
+| 24 | Salario mínimo 2027: ¿alcanza? | Debate cinético VS: textos que golpean con sacudida, barras en carrera, medidor, pantalla dividida con VS, barridos de color (estilo propio nuevo, más dinámico) |
 
 Siguientes a usar: ver el orden de rotación en `CATALOGO_ESTILOS.md` (empieza por pop sticker e isométrico amarillo/negro).
 
