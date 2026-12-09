@@ -1,6 +1,6 @@
 # Paquete de contenido: diciembre 2026
 
-Ocho piezas, cada una en un estilo visual distinto, listas para publicar. Abajo van el copy para cada red, las fuentes de los datos y cómo volver a generar cada pieza.
+Nueve piezas, cada una en un estilo visual distinto, listas para publicar. Abajo van el copy para cada red, las fuentes de los datos y cómo volver a generar cada pieza.
 
 | # | Pieza | Formato | Estilo | Herramienta |
 |---|---|---|---|---|
@@ -10,6 +10,7 @@ Ocho piezas, cada una en un estilo visual distinto, listas para publicar. Abajo 
 | 04 | **Lo que tenés que saber de la basura en SPS** | Carrusel 4:5, 5 imágenes | Periódico / editorial | HTML + Playwright |
 | 05 | **Sin criaderos, no hay dengue** (prevención) | Video vertical 9:16, 27 s, música + voz en off continua | Colores encendidos (índigo, amarillo, coral, turquesa) | Canvas + kinetic-cut + Kokoro |
 | 08 | **¿Te pueden multar por parquearte frente a una casa?** (serie de convivencia) | Reel vertical 9:16, 40 s, música + voz en off, cierre con CONAFEPH | Institucional: blanco, azul marino y verde CONAFEPH (rojo solo para "sanción"), texto dentro de la zona segura de Reels, música bajita por debajo de la voz | Canvas + kinetic-cut + Kokoro |
+| 09 | **¿Música alta del vecino a medianoche?** (serie de convivencia) | Reel vertical 9:16, 39.5 s, música bajita + voz en off, cierre con CONAFEPH | Institucional con más movimiento: barridos de color entre escenas, texto palabra por palabra, marcador, ondas de sonido al ritmo, líneas que se dibujan | Canvas + kinetic-cut + Kokoro |
 | 07 | **¿Portón en la calle de tu colonia?** (serie educativa de convivencia) | Reel vertical 9:16, 45 s, música + voz en off, cierre con consultas y asesoría de CONAFEPH | Ilustración plana institucional con colores vivos (azul, verde, amarillo), Barlow Condensed | Canvas + kinetic-cut + Kokoro |
 | 06 | **Sarampión: vacunarte es proteger a tu familia** (noticia + prevención) | Video vertical 9:16, 33 s, música + voz en off continua | Mismo estilo que el 05 | Canvas + kinetic-cut + Kokoro |
 
@@ -34,6 +35,16 @@ Los archivos finales están en `01-basura-sps/out.mp4`, `02-remesas/out.mp4`, `0
 > Si tenés fiebre, dolor de cabeza o dolor detrás de los ojos, andá al centro de salud. No te automediqués.
 > 📌 Datos: Secretaría de Salud vía El Heraldo (3 nov 2026).
 > #HondurasSinDengue #Dengue #Honduras #Salud #Prevención
+
+### 09 · Música alta del vecino (Facebook / Reels)
+**Título:** ¿Música a todo volumen a medianoche? 🔊
+Alternativas: "Fiesta del vecino: ¿hasta qué hora?" · "Ruido a medianoche: esto dice la ley"
+**Resumen educativo:** En diciembre hay fiestas y celebrar no es un delito. Pero la Ley de Policía y de Convivencia Social sanciona las reuniones ruidosas que molestan a los vecinos después de la medianoche, y en Tegucigalpa el escándalo público puede ser multado por la alcaldía (Plan de Arbitrios del Distrito Central). Lo recomendable es hablar primero con el vecino, con respeto. Si el ruido sigue en ese momento, se puede llamar al 911; para darle seguimiento, acudir a la alcaldía (justicia municipal o conciliación). El patronato puede ayudar a dialogar, pero no es una autoridad para sancionar.
+**Texto corto:**
+> 🔊 Celebrar no es delito, pero después de la medianoche el ruido que molesta a los vecinos sí puede sancionarse.
+> Primero hablá con tu vecino. Si sigue, 911. Para seguimiento: alcaldía.
+> ¿Tenés un caso parecido? Escribile a CONAFEPH para una consulta o asesoría.
+> #CONAFEPH #Convivencia #Honduras #Diciembre
 
 ### 08 · Parqueo frente a tu casa (Facebook / Reels)
 **Título:** ¿El carro del vecino frente a tu casa? Esto dice la regla (y no es lo que muchos creen)
@@ -83,6 +94,7 @@ Los archivos finales están en `01-basura-sps/out.mp4`, `02-remesas/out.mp4`, `0
 ---
 
 ## Fuentes de los datos
+- Ruido: [El Heraldo, 18 ago 2026 (Plan de Arbitrios del DC y art. 153 de la Ley de Policía y de Convivencia Social)](https://www.elheraldo.hn/tegucigalpa/multa-escandalo-publico-distrito-central-FA31755527), [Tu Nota, 24 nov 2026 (diciembre, 911, Gestión Ambiental AMDC)](https://www.tunota.com/honduras-hoy/puede-tu-vecino-poner-musica-todo-volumen-diciembre-horario-que-hacer-2026-11-24), [Tu Nota, 19 sep 2026 (diálogo, 911, justicia municipal y conciliación)](https://www.tunota.com/honduras-hoy/tu-vecino-hace-ruido-madrugada-esta-es-la-hora-limite-honduras-2026-09-19), [La Prensa, 7 ago 2026 (SPS: mediación y conciliación)](https://www.laprensa.hn/sanpedro/resolver-problemas-con-vecinos-denuncias-san-pedro-sula-LH31509165). Las fuentes no coinciden en montos; el video no cita cifras.
 - Parqueo: [Tu Nota, 25 ago 2026 (reglas del Distrito Central)](https://www.tunota.com/honduras-hoy/puede-estacionarse-frente-casa-leyes-2026-08-25), [La Prensa, 20 jul 2025 (DNVT, San Pedro Sula: salidas de garaje)](https://www.laprensa.hn/sanpedro/dnvt-operativos-parqueo-indebido-san-pedro-sula-GF26672040), [El Mundo (Distrito Central)](https://elmundo.hn/estacionar-frente-a-una-casa-no-siempre-es-ilegal/), [El Heraldo, 10 abr 2024](https://www.elheraldo.hn/tegucigalpa/que-hago-si-un-vehiculo-obstruye-la-salida-de-mi-estacionamiento-BO18526142). Las fuentes no coinciden en el artículo exacto ni en quién retira el vehículo; por eso el video no cita montos ni artículos.
 - Portones: [Tiempo, 6 may 2026 (colonia Zerón, SPS)](https://tiempo.hn/san-pedro-sula/2026/05/06/alcaldia-reabre-calles-colonia-zeron-vecinos-cierran-nuevamente/), [La Prensa (colonia Universidad, SPS)](https://www.laprensa.hn/honduras/derriban-portones-en-colonia-universidad-de-san-pedro-sula-NTLP787802), [El Heraldo (circuitos de seguridad autorizados, Tegucigalpa)](https://www.elheraldo.hn/tegucigalpa/honduras-la-capital-tiene-203-barrios-con-circuito-de-seguridad-autorizado-DF9106731). Las notas de Tegucigalpa son de años anteriores; conviene confirmar el reglamento vigente con la AMDC.
 - Sarampión 2026: 19 casos confirmados, los 3 más recientes en La Ceiba: [La Tribuna, 1 dic 2026](https://www.latribuna.hn/2026/12/01/salud-confirma-tres-nuevos-casos-de-sarampion-en-la-ceiba-y-cifra-sube-a-19/). "9 de cada 10 contactos cercanos sin vacunar": dato general de contagiosidad del sarampión (OMS/CDC).
@@ -129,4 +141,5 @@ La música va bajita y siempre por debajo de la voz: unos 16 dB menos que la voz
 
 Cada vez que se entrega un video, se acompaña de un título llamativo para publicarlo en redes: corto (unas 6 a 8 palabras) y sin pedir interacción (nada de "contanos", "comentá" o "¿te ha pasado?").
 
+- 09 · Ruido: **¿Música a todo volumen a medianoche? 🔊**
 - 08 · Parqueo: **¿Multa por parquear frente a una casa? 🚗** — alternativas: "La calle frente a tu casa no es tuya" · "¿Te bloquean el garaje? Esto dice la norma"
