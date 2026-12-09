@@ -1,0 +1,22 @@
+{
+  "titulo": "¿Por qué las tapas de alcantarilla son REDONDAS?",
+  "voz": "en-US-BrianMultilingualNeural",
+  "rate": "+8%",
+  "pitch": "+0Hz",
+  "escenas": [
+    {"id": "hook", "tipo": "hook",
+     "texto": "Si esta tapa de alcantarilla fuera cuadrada, podría caerse por su propio hoyo. Justo encima de quien esté trabajando abajo."},
+    {"id": "cuadrada", "tipo": "cuadrada",
+     "texto": "Un cuadrado mide más en diagonal que de lado. Si lo giras y lo pones de canto, cabe por el hoyo, y se va para abajo."},
+    {"id": "redonda", "tipo": "redonda",
+     "texto": "Un círculo mide lo mismo para donde lo midas. Lo gires como lo gires, nunca cabe por su propio hoyo."},
+    {"id": "rodar", "tipo": "rodar",
+     "texto": "Además, pueden pesar más de cincuenta kilos. Siendo redondas, en vez de cargarlas, se pueden rodar."},
+    {"id": "encaja", "tipo": "encaja",
+     "texto": "Y no importa cómo la pongas: siempre encaja. No hay que buscarle la posición."},
+    {"id": "reuleaux", "tipo": "reuleaux",
+     "texto": "Pero el círculo no es la única forma que lo logra. Este triángulo de lados curvos tampoco se cae, y en algunas ciudades sí hay tapas así."},
+    {"id": "cta", "tipo": "cta",
+     "texto": "Mañana, otra cosa que ves todos los días y no sabías por qué."}
+  ]
+}
