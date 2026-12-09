@@ -14,10 +14,10 @@
   const STYLE = 'watercolor';
   const clock = makeClock({ bpm: 84, offset: 0 }); // tierno y lento: 1 compás = 3.33 s
   const { T, BEAT } = clock;
-  const DURATION = 34.87;
+  const DURATION = 36.37;
 
   // [inicio escena, fin escena, inicio habla, fin habla] de cada frase
-  const SEG = [[0.0, 4.76, 0.15, 4.06], [4.76, 10.57, 5.06, 9.87], [10.57, 14.0, 10.87, 13.3], [14.0, 19.98, 14.3, 19.28], [19.98, 28.87, 20.28, 28.17], [28.87, 34.87, 29.17, 32.57]];
+  const SEG = [[0.0, 5.68, 0.15, 4.98], [5.68, 10.0, 5.98, 9.3], [10.0, 12.36, 10.3, 11.66], [12.36, 18.09, 12.66, 17.39], [18.09, 28.51, 18.39, 27.81], [28.51, 36.37, 28.81, 34.07]];
   const LINES = [
     'Si nadie cree en ti, si se burlan de tus sueños, este video es para ti.',
     'Te dijeron que no ibas a poder, que eso no era para ti.',
