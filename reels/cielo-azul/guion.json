@@ -1,0 +1,24 @@
+{
+  "titulo": "¿Por qué el cielo es AZUL?",
+  "voz": "en-US-BrianMultilingualNeural",
+  "rate": "+8%",
+  "pitch": "+0Hz",
+  "escenas": [
+    {"id": "hook", "tipo": "hook",
+     "texto": "La luz del sol es blanca. Entonces, ¿por qué el cielo es azul? Y más raro todavía: ¿por qué al atardecer se pone naranja?"},
+    {"id": "blanca", "tipo": "blanca",
+     "texto": "La luz blanca en realidad es una mezcla de todos los colores, como un arcoíris junto."},
+    {"id": "choque", "tipo": "choque",
+     "texto": "Cuando esa luz entra en el aire, choca con moléculas de nitrógeno y oxígeno. Y no todos los colores rebotan igual."},
+    {"id": "azul", "tipo": "azul",
+     "texto": "El azul viaja en ondas cortitas, y rebota unas cinco veces más que el rojo. Sale disparado para todos lados, y te llega desde todo el cielo."},
+    {"id": "violeta", "tipo": "violeta",
+     "texto": "¿Y el violeta, que rebota todavía más? El sol manda menos violeta, y tus ojos lo captan peor. Por eso gana el azul."},
+    {"id": "atardecer", "tipo": "atardecer",
+     "texto": "Al atardecer, la luz cruza mucho más aire para llegar a ti. En el camino, el azul se dispersa y se pierde, y solo llegan el naranja y el rojo."},
+    {"id": "marte", "tipo": "marte",
+     "texto": "Y en Marte pasa al revés: el cielo de día es color caramelo, y los atardeceres son azules."},
+    {"id": "cta", "tipo": "cta",
+     "texto": "Mañana, otra cosa que ves todos los días y no sabías por qué."}
+  ]
+}
