@@ -1,14 +1,43 @@
 {
- "voz": "en-US-BrianMultilingualNeural", "rate": "+8%", "pitch": "+0Hz",
+ "voz": "en-US-BrianMultilingualNeural",
+ "rate": "+8%",
+ "pitch": "+0Hz",
  "escenas": [
-  {"id": "hook", "texto": "Tu celular sabe dónde estás aunque no tengas internet ni saldo. Y si no fuera por Einstein, cada día te mandaría diez kilómetros más lejos."},
-  {"id": "satelites", "texto": "A veinte mil kilómetros de altura giran más de treinta satélites GPS. Ninguno te rastrea. Solo repiten, sin parar, el mismo mensaje: soy este satélite, y esta es mi hora exacta."},
-  {"id": "escucha", "texto": "Tu celular solo escucha. La señal viaja a la velocidad de la luz, así que mide cuánto tardó en llegar y calcula la distancia."},
-  {"id": "cuatro", "texto": "Con cuatro satélites, cruza esas distancias y encuentra tu punto exacto en el mapa."},
-  {"id": "giro", "texto": "Pero todo depende de la hora. Un error de apenas una millonésima de segundo te mueve trescientos metros."},
-  {"id": "einstein", "texto": "Y aquí entra Einstein. Allá arriba la gravedad es más débil, y el tiempo corre más rápido. La velocidad del satélite lo frena un poco, pero gana la gravedad."},
-  {"id": "error", "texto": "Sus relojes se adelantan treinta y ocho millonésimas de segundo cada día. Sin corregirlo, tu ubicación se iría desviando unos diez kilómetros diarios."},
-  {"id": "solucion", "texto": "Por eso, antes del lanzamiento, ajustan esos relojes atómicos para que corran un poco más lento. Ya en órbita, marcan la hora exacta."},
-  {"id": "cierre", "texto": "Cada vez que abres el mapa, llevas la teoría de la relatividad en la palma de tu mano."}
+  {
+   "id": "hook",
+   "texto": "Tu celular sabe dónde estás aunque no tengas datos ni saldo. Y si no fuera por Einstein, cada día te mandaría diez kilómetros más lejos."
+  },
+  {
+   "id": "satelites",
+   "texto": "A veinte mil kilómetros de altura giran más de treinta satélites GPS. Ninguno te rastrea. Solo repiten, sin parar, el mismo mensaje: soy este satélite, y esta es mi hora exacta."
+  },
+  {
+   "id": "escucha",
+   "texto": "Tu celular solo recibe. La señal viaja a la velocidad de la luz, así que mide cuánto tardó en llegar y calcula la distancia."
+  },
+  {
+   "id": "cuatro",
+   "texto": "Con cuatro satélites, cruza esas distancias y encuentra tu punto exacto en el mapa."
+  },
+  {
+   "id": "giro",
+   "texto": "Pero todo depende de la hora. Un error de apenas una millonésima de segundo te mueve trescientos metros."
+  },
+  {
+   "id": "einstein",
+   "texto": "Y aquí entra Einstein. Allá arriba la gravedad es más débil, y el tiempo corre más rápido. La velocidad del satélite lo frena un poco, pero gana la gravedad."
+  },
+  {
+   "id": "error",
+   "texto": "Sus relojes se adelantan treinta y ocho millonésimas de segundo cada día. Sin corregirlo, tu ubicación se iría desviando unos diez kilómetros diarios."
+  },
+  {
+   "id": "solucion",
+   "texto": "Por eso, antes del lanzamiento, ajustan esos relojes atómicos para que corran un poco más lento. Ya en órbita, marcan la hora exacta."
+  },
+  {
+   "id": "cierre",
+   "texto": "Cada vez que abres el mapa, llevas la teoría de la relatividad en la palma de tu mano."
+  }
  ]
 }
