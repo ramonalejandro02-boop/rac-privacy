@@ -31,7 +31,7 @@ Cada video usa un estilo distinto al anterior (catálogo: `.claude/skills/fabric
 | 22 | Reformas electorales: confianza en el conteo | Acta electoral: papel cuadriculado, tinta azul a mano, dedo entintado violeta, sellos (estilo propio nuevo) |
 | 23 | Focalizar el congelamiento de la tarifa eléctrica | Recibo térmico que sale de una impresora, letra de máquina, sellos y amarillo eléctrico (estilo propio nuevo). Teatro de sombras RECHAZADO por el usuario |
 | 24 | Salario mínimo 2027: ¿alcanza? | Debate cinético VS: textos que golpean con sacudida, barras en carrera, medidor, pantalla dividida con VS, barridos de color (estilo propio nuevo, más dinámico) |
-| 25 | Honduras vuelve a la Cuenta del Milenio | Tablero de aeropuerto con letras que giran (split-flap), luces de indicadores, estelas de luz (estilo propio nuevo) |
+| 25 | Honduras vuelve a la Cuenta del Milenio | Explicador ilustrado en fondo blanco: dibujos planos grandes que se arman con la voz, cámara suave, cortes con círculo de color (estilo propio nuevo). Tablero de aeropuerto RECHAZADO por el usuario |
 
 Siguientes a usar: ver el orden de rotación en `CATALOGO_ESTILOS.md` (empieza por pop sticker e isométrico amarillo/negro).
 
@@ -80,7 +80,7 @@ Ya usados en estos videos de noticias (se pueden repetir más adelante, sin segu
 - Subtítulos a y ≈ 1420, dentro de x 80–900 (centro ≈ 490, ancho máx. ≈ 800) para no chocar con los botones.
 - Nunca inventar precios, cifras o datos de ejemplo (p. ej. un recibo): si no hay dato real, usar íconos (↑) o texto genérico.
 
-- Estilos rechazados por el usuario: teatro de sombras (video 23).
+- Estilos rechazados por el usuario: teatro de sombras (video 23), tablero de aeropuerto (video 25).
 
 ## Reglas añadidas (video 20)
 - Sin nombres de personas en voz, pantalla ni pie de post (usar el rol).
