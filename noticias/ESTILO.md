@@ -89,6 +89,6 @@ Ya usados en estos videos de noticias (se pueden repetir más adelante, sin segu
 - Si el MP4 pasa de 100 MB (grano de película), recomprimir con crf 28.
 
 ## Voz (desde video 25)
-- Voz: **en-US-AndrewMultilingualNeural** hablando español (más natural y humana que es-HN-CarlosNeural), rate +0%.
+- Voz: **es-MX-JorgeNeural**, acento latino neutro, rate +4%. (Andrew Multilingual se descartó: el usuario lo sintió con acento de España.)
 - Se sintetiza **todo el guion de una sola vez** (herramientas/voz.py) para que la entonación fluya entre frases; luego tighten.py con MAXGAP=.16 (ninguna pausa pasa de ~0.18 s).
 - Las escenas se cortan por las marcas de palabra (timeline continuo), sin pausas añadidas entre escenas; cierre +1.2 s.
