@@ -2,7 +2,7 @@
 
 ## Al entregar un video terminado
 Siempre que se mande un video ya terminado, acompañarlo de:
-1. **Un solo título**, el mejor: muy llamativo y corto (que se lea completo en la vista previa de Facebook, ~45-60 caracteres). Debe generar curiosidad con un dato concreto o un contraste (algo conocido + algo inesperado), sin clickbait vacío ni mentiras. Puede llevar 1 emoji.
+1. **Un solo título**, el mejor: muy llamativo, de largo medio (~65-80 caracteres: un poco más largo que un titular corto, sin volverse párrafo). Debe generar curiosidad con un dato concreto o un contraste (algo conocido + algo inesperado), sin clickbait vacío ni mentiras. Puede llevar 1 emoji.
 2. **Exactamente 2 hashtags** elegidos con SEO de Facebook: uno amplio del nicho con mucho volumen en español (ej. #DatosCuriosos) y uno específico del tema (ej. #Ciencia, #Tecnología, #Historia).
 3. Una línea breve de por qué ese título funciona.
 
