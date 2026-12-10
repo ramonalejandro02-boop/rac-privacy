@@ -14,11 +14,6 @@ def ding(fr=1046):
 # solo 3 efectos
 put(ev['selecciono'],click()); put(ev['renovo'],thump()); put(ev['calle'],ding(520))
 x=np.clip(sfx,-1,1); w=wave.open('sfx.wav','wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((x*32767).astype('<i2').tobytes()); w.close()
-inp=[];flt=[]
-for i,s in enumerate(S):
-    inp+=['-i',f's{i+1}_t.wav']; ms=int(s*1000); flt.append(f'[{i}:a]aresample=48000,adelay={ms}|{ms}[v{i}]')
-inp+=['-i','sfx.wav']; k=len(S)
-flt.append(''.join(f'[v{i}]' for i in range(k))+f'amix=inputs={k}:normalize=0,apad[voice]')
-flt.append(f'[voice][{k}:a]amix=inputs=2:normalize=0,alimiter=limit=0.95[out]')
+inp=['-i','s1_t.wav','-i','sfx.wav'];flt=['[0:a]aresample=48000,apad[voice]','[voice][1:a]amix=inputs=2:normalize=0,alimiter=limit=0.95[out]']
 subprocess.run(['ffmpeg','-y','-loglevel','error',*inp,'-filter_complex',';'.join(flt),'-map','[out]','-t',str(tl['total']),'-c:a','aac','-b:a','192k','audio.m4a'],check=True)
 print('ok')
