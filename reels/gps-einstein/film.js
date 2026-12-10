@@ -747,7 +747,7 @@ function sceneError(ctx, t) {
     const km = drift * 10;
     chip(ctx, `desvío: ${km.toFixed(1)} km`, W / 2, y + 120, pop(t, 54.6), C.red, 46);
   }
-  label(ctx, [[['10 km', true], [' por día']]], W / 2, 1640, pop(t, 57.05), 84);
+  label(ctx, [[['10 km', true], [' por día']]], W / 2, 1240, pop(t, 57.05), 84);
 }
 
 // H. fix 58.8 - 67.5
@@ -811,7 +811,7 @@ function sceneClose(ctx, t) {
 
 // ------------------------------------------------------------------ edit
 // transitions: A->B tilt up (both shots on screen), C->D push into the phone map, H->I tilt down.
-function draw(ctx, u, t) {
+function drawScenes(ctx, t) {
   if (t < 8.55) return sceneHook(ctx, t);
   if (t < 9.1) { // tilt up: street slides down, space comes in from the top
     const k = E.inOutCubic(prog(t, 8.55, 9.1));
@@ -840,6 +840,92 @@ function draw(ctx, u, t) {
     return;
   }
   sceneClose(ctx, t);
+}
+
+// ------------------------------------------------------------------ polish layer (techniques learned from the news reels)
+// word-by-word captions, punch-in zooms on key beats, light rays behind hero moments, rare keyword flashes
+let GROUPS = [];
+async function loadWords() {
+  const tl = await fetch('audio/timeline.json').then((r) => r.json());
+  const words = tl.scenes.flatMap((s) => s.words);
+  let g = [];
+  const flush = () => { if (g.length) GROUPS.push({ words: g, t0: g[0].t, t1: g[g.length - 1].t + g[g.length - 1].d }); g = []; };
+  words.forEach((w, i) => {
+    const len = g.reduce((a, x) => a + x.w.length + 1, 0) + w.w.length;
+    const gapBefore = g.length && w.t - (g[g.length - 1].t + g[g.length - 1].d) > 0.25;
+    if (g.length >= 3 || len > 17 || gapBefore) flush();
+    g.push({ w: w.w, t: w.t, d: w.d });
+    if (/[.,:?!]$/.test(w.w)) flush();
+  });
+  flush();
+  GROUPS.forEach((gr, i) => { gr.end = i + 1 < GROUPS.length ? Math.min(GROUPS[i + 1].t0, gr.t1 + 0.6) : gr.t1 + 0.8; });
+}
+const KEYW = new Set(['Einstein', 'GPS', 'luz', 'cuatro', 'hora', 'millonésima', 'trescientos', 'gravedad', 'rápido', 'diez', 'treinta', 'ocho', 'lento', 'exacta', 'relatividad', 'satélites', 'datos', 'saldo', 'recibe']);
+function captions(ctx, t) {
+  const gr = GROUPS.find((g) => t >= g.t0 - 0.05 && t < g.end);
+  if (!gr) return;
+  const size = 74, f = font(size, 800, DISPLAY);
+  ctx.save(); ctx.font = f; ctx.textBaseline = 'alphabetic';
+  const sp = ctx.measureText(' ').width * 2.2;
+  const ws = gr.words.map((w) => ({ ...w, txt: w.w.toUpperCase(), wd: ctx.measureText(w.w.toUpperCase()).width }));
+  const total = ws.reduce((a, w) => a + w.wd, 0) + sp * (ws.length - 1);
+  const d = t - gr.t0;
+  const k = d < 0.075 ? lerp(0.75, 1.04, d / 0.075) : d < 0.15 ? lerp(1.04, 1, (d - 0.075) / 0.075) : 1;
+  const cy = 1452;
+  ctx.translate(W / 2, cy); ctx.scale(k, k);
+  let x = -total / 2;
+  for (const w of ws) {
+    const active = t >= w.t - 0.03 && t < w.t + Math.max(w.d, 0.18);
+    const key = KEYW.has(w.w.replace(/[.,:?!]/g, ''));
+    const sc = active ? 1.12 : 1;
+    ctx.save(); ctx.translate(x + w.wd / 2, 0); ctx.scale(sc, sc);
+    ctx.lineJoin = 'round'; ctx.lineWidth = 14; ctx.strokeStyle = 'rgba(0,0,0,0.9)';
+    glow(ctx, 'rgba(0,0,0,0.7)', 18); ctx.strokeText(w.txt, -w.wd / 2, 0); noGlow(ctx);
+    ctx.fillStyle = active ? (key ? C.cyan : C.yellow) : C.white;
+    if (active) glow(ctx, ctx.fillStyle, 22);
+    ctx.fillText(w.txt, -w.wd / 2, 0); noGlow(ctx);
+    ctx.restore();
+    x += w.wd + sp;
+  }
+  ctx.restore();
+}
+// punch-ins: [time, amount]
+const PUNCH = [[0.05, 0.05], [4.65, 0.06], [6.6, 0.05], [13.15, 0.04], [21.75, 0.05], [27.5, 0.04], [31.95, 0.07], [35.7, 0.05], [38.8, 0.05], [39.8, 0.07], [48.25, 0.05], [50.4, 0.04], [57.05, 0.06], [63.35, 0.05], [66.55, 0.06], [70.1, 0.06]];
+const smooth = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
+function punchZoom(t) {
+  let z = 1;
+  for (const [t0, a] of PUNCH) { const dd = t - t0; if (dd < -0.05 || dd > 1.7) continue; z += a * Math.min(smooth((dd + 0.05) / 0.18), 1 - smooth((dd - 1.1) / 0.5)); }
+  return z;
+}
+function rays(ctx, x, y, t, a, color = '255,220,120', n = 12, R = 900) {
+  if (a <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.rotate(t * 0.31);
+  const g = ctx.createRadialGradient(0, 0, 0, 0, 0, R); g.addColorStop(0, `rgba(${color},${0.22 * a})`); g.addColorStop(1, `rgba(${color},0)`);
+  ctx.fillStyle = g;
+  for (let i = 0; i < n; i++) { const an = (i / n) * TAU; ctx.beginPath(); ctx.moveTo(0, 0); ctx.arc(0, 0, R, an, an + TAU / n / 2.2); ctx.closePath(); ctx.fill(); }
+  ctx.restore();
+}
+function sparkles(ctx, x, y, t, t0, color = '255,230,140') {
+  const d = t - t0; if (d < 0 || d > 1.6) return;
+  for (let i = 0; i < 18; i++) {
+    const an = (i / 18) * TAU + M.hash01(i, 3), sp = 260 + 260 * M.hash01(i, 5), r = sp * E.outCubic(clamp(d / 1.2));
+    ctx.fillStyle = `rgba(${color},${(1 - d / 1.6) * 0.9})`;
+    ctx.beginPath(); ctx.arc(x + Math.cos(an) * r, y + Math.sin(an) * r, 3 + 4 * M.hash01(i, 7) * (1 - d / 1.6), 0, TAU); ctx.fill();
+  }
+}
+const FLASH = [39.8, 70.1];
+function draw(ctx, u, t) {
+  const z = punchZoom(t);
+  ctx.save(); ctx.translate(W / 2, H * 0.46); ctx.scale(z, z); ctx.translate(-W / 2, -H * 0.46);
+  drawScenes(ctx, t);
+  // hero accents behind/over key moments
+  if (t > 31.9 && t < 33.6) { rays(ctx, PINP[0], PINP[1] - 90, t, ease(t, 31.9, 32.3) * (1 - ease(t, 33.2, 33.6))); sparkles(ctx, PINP[0], PINP[1] - 60, t, 31.95); }
+  if (t > 66.4 && t < 67.3) { rays(ctx, 540, 720, t, ease(t, 66.4, 66.7), '61,255,154'); sparkles(ctx, 540, 720, t, 66.55, '61,255,154'); }
+  if (t > 70.0) rays(ctx, W / 2, 400, t, ease(t, 70.0, 70.5) * 0.7);
+  if (t > 57.0 && t < 58.7) sparkles(ctx, W / 2, 1240, t, 57.05, '255,90,100');
+  ctx.restore();
+  for (const f0 of FLASH) { const d = t - f0; if (d >= 0 && d < 0.14) { ctx.fillStyle = `rgba(255,255,255,${0.5 * (1 - d / 0.14)})`; ctx.fillRect(0, 0, W, H); } }
+  captions(ctx, t);
 }
 
 // film grade after motion blur: vignette + fine grain (seeded per frame)
@@ -913,7 +999,7 @@ M.film({
   fonts: [font(100, 800, DISPLAY), font(40, 700, UI)],
   hits: HITS,
   samples: 4,
-  init() { buildStreet(); buildGrain(); },
+  async init() { buildStreet(); buildGrain(); await loadWords(); },
   post,
   draw,
 });
