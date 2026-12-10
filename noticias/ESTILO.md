@@ -92,3 +92,13 @@ Ya usados en estos videos de noticias (se pueden repetir más adelante, sin segu
 - Voz: **es-MX-JorgeNeural**, acento latino neutro, rate +4%. (Andrew Multilingual se descartó: el usuario lo sintió con acento de España.)
 - Se sintetiza **todo el guion de una sola vez** (herramientas/voz.py) para que la entonación fluya entre frases; luego tighten.py con MAXGAP=.16 (ninguna pausa pasa de ~0.18 s).
 - Las escenas se cortan por las marcas de palabra (timeline continuo), sin pausas añadidas entre escenas; cierre +1.2 s.
+
+## Márgenes nuevos (desde video 25, tomados del chat "Video para datos curiosos", versión fondo blanco)
+- Zona útil: x 70–950 (derecha ~120 px libres para botones), y 250–1520 (abajo 400 px libres).
+- Subtítulos: centro x≈510, y≈1410, ancho máx. ~800 (equivale a left/right 100, top 1360 de ese chat).
+- Barra de progreso a y≈1490 (dentro de la zona).
+- El contenido principal se escala (~0.82) para que quepa en la zona útil.
+
+## Banda de animaciones (desde video 25)
+- Franja y 1160–1340 con animaciones grandes sincronizadas a palabras clave del guion (avión, banderas, regalo/monedas, checks, plano, carretera con camión, milpa creciendo, sello, puerta con luz, balanza, casas, lupa, calle con gente).
+- Reemplaza a los íconos chiquitos sobre el subtítulo. Cada animación dura hasta la siguiente palabra clave.
