@@ -32,7 +32,7 @@ Cada video usa un estilo distinto al anterior (catálogo: `.claude/skills/fabric
 | 23 | Focalizar el congelamiento de la tarifa eléctrica | Recibo térmico que sale de una impresora, letra de máquina, sellos y amarillo eléctrico (estilo propio nuevo). Teatro de sombras RECHAZADO por el usuario |
 | 24 | Salario mínimo 2027: ¿alcanza? | Debate cinético VS: textos que golpean con sacudida, barras en carrera, medidor, pantalla dividida con VS, barridos de color (estilo propio nuevo, más dinámico) |
 | 25 | Honduras vuelve a la Cuenta del Milenio | Explicador ilustrado en fondo blanco: dibujos planos grandes que se arman con la voz, cámara suave, cortes con círculo de color (estilo propio nuevo). Tablero de aeropuerto RECHAZADO por el usuario |
-| 26 | Aguinaldo: ¿disfrutar o aguantar enero? | Plastilina / clay: objetos redondeados con luz suave, rebote con estiramiento, fondo crema (estilo propio nuevo) |
+| 26 | Aguinaldo: ¿disfrutar o aguantar enero? | Editorial cinético (skill Motion Reel): papel claro, tipografía enorme con resorte, un solo acento naranja, barridos de cámara entre escenas, desenfoque de movimiento. Plastilina RECHAZADA |
 
 Siguientes a usar: ver el orden de rotación en `CATALOGO_ESTILOS.md` (empieza por pop sticker e isométrico amarillo/negro).
 
@@ -81,7 +81,7 @@ Ya usados en estos videos de noticias (se pueden repetir más adelante, sin segu
 - Subtítulos a y ≈ 1420, dentro de x 80–900 (centro ≈ 490, ancho máx. ≈ 800) para no chocar con los botones.
 - Nunca inventar precios, cifras o datos de ejemplo (p. ej. un recibo): si no hay dato real, usar íconos (↑) o texto genérico.
 
-- Estilos rechazados por el usuario: teatro de sombras (video 23), tablero de aeropuerto (video 25).
+- Estilos rechazados por el usuario: teatro de sombras (video 23), tablero de aeropuerto (video 25), plastilina (video 26).
 
 ## Reglas añadidas (video 20)
 - Sin nombres de personas en voz, pantalla ni pie de post (usar el rol).
@@ -90,7 +90,7 @@ Ya usados en estos videos de noticias (se pueden repetir más adelante, sin segu
 - Si el MP4 pasa de 100 MB (grano de película), recomprimir con crf 28.
 
 ## Voz (desde video 25)
-- Voz: **es-MX-JorgeNeural**, acento latino neutro, rate +4%. (Andrew Multilingual se descartó: el usuario lo sintió con acento de España.)
+- Voz: **es-MX-JorgeNeural**, acento latino neutro, rate +9%, MAXGAP .11 (pausas máx. ~0.13 s). (Andrew Multilingual se descartó: el usuario lo sintió con acento de España.)
 - Se sintetiza **todo el guion de una sola vez** (herramientas/voz.py) para que la entonación fluya entre frases; luego tighten.py con MAXGAP=.16 (ninguna pausa pasa de ~0.18 s).
 - Las escenas se cortan por las marcas de palabra (timeline continuo), sin pausas añadidas entre escenas; cierre +1.2 s.
 
@@ -108,3 +108,6 @@ Ya usados en estos videos de noticias (se pueden repetir más adelante, sin segu
 ## Portada dentro del video (desde video 26)
 - Primer cuadro = portada vertical (3–5 palabras grandes, alto contraste, un elemento visual fuerte, dentro de la zona segura) durante 0.3 s y fundido rápido al gancho.
 - También se incrusta como miniatura del MP4 (stream attached_pic) y se guarda portada.jpg en la carpeta.
+
+## Skill de diseño (desde video 26)
+- Usar las reglas de estudio de la skill **motion-reel** (ya instalada): resortes en vez de fundidos, desenfoque de movimiento (3 sub-cuadros), barridos con las dos escenas en pantalla, nada de título centrado sobre degradado, un solo color de acento, algo nuevo cada 2–4 s, revisar hojas de fotogramas antes de entregar.
