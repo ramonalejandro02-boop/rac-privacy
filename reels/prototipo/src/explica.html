@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Inter;src:url(fonts/inter.woff2) format('woff2');font-weight:100 900}
+@font-face{font-family:Fraunces;src:url(fonts/fraunces.woff2) format('woff2');font-weight:100 900}
+@font-face{font-family:Mono;src:url(fonts/mono.woff2) format('woff2');font-weight:100 900}
+:root{--bg:#f3ede1;--ink:#1d2a44;--blue:#1f4fbf;--coral:#e2574c;--green:#2e9e6b;--mute:#7a7468}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg)}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Inter,sans-serif;color:var(--ink)}
+.abs{position:absolute}
+#bg{inset:0;background:radial-gradient(1100px 900px at 50% 40%,#fbf7ef 0%,#f0e8da 75%)}
+#cam{position:absolute;inset:0;transform-origin:50% 45%}
+.shot{position:absolute;inset:0;visibility:hidden}
+.shot svg.sc{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:visible}
+.ttl{position:absolute;left:80px;width:820px;font:900 92px/0.98 Inter;letter-spacing:-.035em;text-transform:uppercase}
+.mask{display:block;overflow:hidden;padding-top:.14em;margin-top:-.14em}.mask>span{display:block;white-space:nowrap}
+.bub{position:absolute;background:#fff;border:5px solid var(--ink);border-radius:36px;padding:26px 36px;font:800 52px/1.1 Inter;box-shadow:8px 8px 0 var(--ink)}
+.bub:after{content:'';position:absolute;bottom:-34px;width:40px;height:40px;background:#fff;border-right:5px solid var(--ink);border-bottom:5px solid var(--ink);transform:rotate(45deg)}
+.bub.l:after{left:60px}.bub.r:after{right:60px}
+.tag{position:absolute;padding:14px 26px;border-radius:14px;font:800 40px Inter;color:#fff}
+.stamp{position:absolute;padding:14px 26px;border:7px solid currentColor;border-radius:14px;font:900 52px Inter;letter-spacing:.04em;transform:rotate(-8deg);background:rgba(255,255,255,.9)}
+#cap{left:80px;width:820px;top:1360px;height:120px;display:flex;justify-content:center;align-items:center;gap:0 18px;z-index:6}
+#cap span{white-space:nowrap;font:800 58px/1.15 Inter;color:var(--ink);opacity:.28}#cap span.on{opacity:1;color:var(--blue)}#cap span.done{opacity:1}
+#hdr{left:80px;top:276px;font:700 24px Mono;letter-spacing:.16em;color:var(--mute);display:flex;gap:16px;align-items:center;z-index:5}#hdr i{width:50px;height:3px;background:var(--blue);display:block}
+#flash{inset:0;background:#fff;opacity:0}
+#cover{inset:0;display:none;z-index:50;background:var(--blue)}
+body.cover #cover{display:block}
+</style></head><body>
+<div id="stage">
+ <div id="bg" class="abs"></div>
+ <div id="hdr" class="abs"><i></i>DATO LEGAL · HONDURAS</div>
+ <div id="cam"></div>
+ <div id="cap" class="abs"></div>
+ <div id="flash" class="abs"></div>
+ <div id="cover" class="abs"></div>
+</div>
+<script src="gsap.min.js"></script>
+<script>
+const TL=__TIMELINE__; const S=Object.fromEntries(TL.scenes.map(s=>[s.id,s]));
+const clean=w=>w.toLowerCase().replace(/[¿?,.¡!:;…"]/g,'');
+function wt(id,pre,n=1){const w=S[id].words.filter(x=>clean(x.w).startsWith(pre));return (w[n-1]||w[0]||{s:S[id].start}).s}
+const $=q=>document.querySelector(q), $$=(q,r=document)=>[...r.querySelectorAll(q)];
+const tl=gsap.timeline({paused:true}),E='power3.out',B='back.out(1.8)',HITS=[],UPD=[],SHOTS=[];
+const C={ink:'#1d2a44',blue:'#1f4fbf',coral:'#e2574c',green:'#2e9e6b',skin1:'#e9b48a',skin2:'#c98d62',skin3:'#8d5a3b',paper:'#fff'};
+// ---------- character kit ----------
+function person(o){o=Object.assign({skin:C.skin1,hair:'#2b211c',shirt:'#3a7bd5',pants:'#2a3550',tie:null,glasses:false,hairStyle:'short',beard:false},o);
+ const hair=o.hairStyle==='bald'?'<path d="M58 78 Q60 50 72 46 M128 46 Q140 50 142 78" stroke="#8a8a8a" stroke-width="10" fill="none" stroke-linecap="round"/>'
+  :o.hairStyle==='long'?`<path d="M54 92 Q50 36 100 38 Q150 36 146 92 L150 150 Q130 120 132 80 Q100 70 68 80 Q70 120 50 150 Z" fill="${o.hair}"/>`
+  :`<path d="M56 86 Q54 40 100 40 Q146 40 144 86 Q132 62 100 60 Q72 60 56 86 Z" fill="${o.hair}"/>`;
+ return `<g class="who">
+  <g class="legL"><rect x="74" y="262" width="24" height="118" rx="11" fill="${o.pants}"/><ellipse cx="84" cy="382" rx="22" ry="11" fill="${C.ink}"/></g>
+  <g class="legR"><rect x="102" y="262" width="24" height="118" rx="11" fill="${o.pants}"/><ellipse cx="116" cy="382" rx="22" ry="11" fill="${C.ink}"/></g>
+  <g class="armL"><rect x="44" y="150" width="24" height="104" rx="12" fill="${o.shirt}"/><circle cx="56" cy="258" r="13" fill="${o.skin}"/></g>
+  <rect x="58" y="138" width="84" height="134" rx="30" fill="${o.shirt}"/>
+  <path d="M84 140 L100 162 L116 140" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="5"/>
+  ${o.tie?`<path d="M96 146 L104 146 L108 200 L100 212 L92 200 Z" fill="${o.tie}"/>`:''}
+  <rect x="90" y="118" width="20" height="26" rx="6" fill="${o.skin}"/>
+  <g class="head"><circle cx="56" cy="92" r="9" fill="${o.skin}"/><circle cx="144" cy="92" r="9" fill="${o.skin}"/>
+   <circle cx="100" cy="88" r="44" fill="${o.skin}"/>${hair}
+   ${o.beard?`<path d="M62 100 Q100 150 138 100 Q130 128 100 132 Q70 128 62 100Z" fill="${o.hair}"/>`:''}
+   <g class="eyes"><ellipse cx="84" cy="92" rx="5.5" ry="7" fill="${C.ink}"/><ellipse cx="116" cy="92" rx="5.5" ry="7" fill="${C.ink}"/></g>
+   ${o.glasses?`<g fill="none" stroke="${C.ink}" stroke-width="4"><circle cx="84" cy="92" r="13"/><circle cx="116" cy="92" r="13"/><path d="M97 92 H103"/></g>`:''}
+   <path class="browL" d="M74 76 L94 74" stroke="${C.ink}" stroke-width="5" stroke-linecap="round"/><path class="browR" d="M106 74 L126 76" stroke="${C.ink}" stroke-width="5" stroke-linecap="round"/>
+   <circle cx="72" cy="106" r="7" fill="#e86a5a" opacity=".25"/><circle cx="128" cy="106" r="7" fill="#e86a5a" opacity=".25"/>
+   <path class="m-happy" d="M86 108 Q100 122 114 108" stroke="${C.ink}" stroke-width="5" fill="none" stroke-linecap="round"/>
+   <path class="m-sad" d="M86 116 Q100 104 114 116" stroke="${C.ink}" stroke-width="5" fill="none" stroke-linecap="round" opacity="0"/>
+   <path class="m-o" d="M100 112 m-7 0 a7 8 0 1 0 14 0 a7 8 0 1 0 -14 0" fill="${C.ink}" opacity="0"/></g>
+  <g class="armR"><rect x="132" y="150" width="24" height="104" rx="12" fill="${o.shirt}"/><circle cx="144" cy="258" r="13" fill="${o.skin}"/><g class="hold"></g></g>
+ </g>`}
+const place=(id,x,y,s,inner,flip=false)=>`<g id="${id}" transform="translate(${x},${y}) scale(${flip?-s:s},${s})">${inner}</g>`;
+function mood(sel,m,t){const map={happy:[1,0,0],sad:[0,1,0],o:[0,0,1],neutral:[0,0,0]}[m];
+ tl.to(sel+' .m-happy',{opacity:map[0],duration:.15},t);tl.to(sel+' .m-sad',{opacity:map[1],duration:.15},t);tl.to(sel+' .m-o',{opacity:map[2],duration:.15},t);
+ tl.to(sel+' .browL',{rotation:m==='sad'?-14:m==='o'?-8:0,y:m==='o'?-6:0,transformOrigin:'100% 50%',duration:.2},t);tl.to(sel+' .browR',{rotation:m==='sad'?14:m==='o'?8:0,y:m==='o'?-6:0,transformOrigin:'0% 50%',duration:.2},t);
+ tl.to(sel+' .head',{rotation:m==='sad'?6:0,y:m==='sad'?6:0,transformOrigin:'50% 90%',duration:.3},t)}
+function blinks(sel,t0,t1){for(let t=t0+.8;t<t1-.2;t+=2.3){tl.to(sel+' .eyes',{scaleY:.1,transformOrigin:'50% 50%',duration:.06},t);tl.to(sel+' .eyes',{scaleY:1,duration:.08},t+.08)}}
+function idle(sel,t0,t1){tl.fromTo(sel+' .who',{y:0},{y:-5,duration:.9,repeat:Math.max(1,Math.floor((t1-t0)/.9)),yoyo:true,ease:'sine.inOut',immediateRender:false},t0);blinks(sel,t0,t1)}
+function walk(sel,dx,t,d){const steps=Math.max(2,Math.round(d/.32));tl.to(sel+' .who',{x:'+='+dx,duration:d,ease:'none'},t);
+ tl.fromTo(sel+' .legL',{rotation:-18},{rotation:18,transformOrigin:'50% 4%',duration:d/steps,repeat:steps-1,yoyo:true,ease:'sine.inOut',immediateRender:false},t);
+ tl.fromTo(sel+' .legR',{rotation:18},{rotation:-18,transformOrigin:'50% 4%',duration:d/steps,repeat:steps-1,yoyo:true,ease:'sine.inOut',immediateRender:false},t);
+ tl.fromTo(sel+' .armL',{rotation:14},{rotation:-14,transformOrigin:'50% 6%',duration:d/steps,repeat:steps-1,yoyo:true,ease:'sine.inOut',immediateRender:false},t);
+ tl.to([sel+' .legL',sel+' .legR',sel+' .armL'],{rotation:0,duration:.15},t+d)}
+const arm=(sel,side,deg,t,d=.3)=>tl.to(`${sel} .arm${side}`,{rotation:deg,transformOrigin:'50% 6%',duration:d,ease:E},t);
+function wave(sel,t){tl.to(sel+' .armR',{keyframes:[{rotation:-150},{rotation:-120},{rotation:-150},{rotation:-120},{rotation:-150}],transformOrigin:'50% 6%',duration:1.1},t)}
+// ---------- props ----------
+const desk=(x,y)=>`<g transform="translate(${x},${y})"><rect x="0" y="0" width="360" height="26" rx="8" fill="#8b5e3c"/><rect x="20" y="26" width="18" height="150" fill="#6f4a2f"/><rect x="322" y="26" width="18" height="150" fill="#6f4a2f"/><g class="laptop"><rect x="110" y="-96" width="150" height="96" rx="8" fill="${C.ink}"/><rect x="120" y="-86" width="130" height="76" rx="4" fill="#9cc0ff"/><rect x="90" y="-6" width="190" height="10" rx="5" fill="#33405e"/></g></g>`;
+const windowW=(x,y)=>`<g transform="translate(${x},${y})"><rect width="230" height="200" rx="14" fill="#cfe3ff" stroke="${C.ink}" stroke-width="6"/><path d="M115 0 V200 M0 100 H230" stroke="${C.ink}" stroke-width="6"/><circle cx="60" cy="60" r="22" fill="#fff4c4"/></g>`;
+const letter=(id,x,y,s=1)=>`<g id="${id}" transform="translate(${x},${y}) scale(${s})"><rect x="-70" y="-48" width="140" height="96" rx="8" fill="#fff" stroke="${C.ink}" stroke-width="5"/><path d="M-70 -48 L0 8 L70 -48" fill="none" stroke="${C.ink}" stroke-width="5"/></g>`;
+const hourglass=(id,x,y,s=1)=>`<g id="${id}" transform="translate(${x},${y}) scale(${s})"><rect x="-70" y="-110" width="140" height="16" rx="6" fill="#8b5e3c"/><rect x="-70" y="94" width="140" height="16" rx="6" fill="#8b5e3c"/><path d="M-52 -94 C-52 -30 -8 -14 -8 0 C-8 14 -52 30 -52 94 H52 C52 30 8 14 8 0 C8 -14 52 -30 52 -94 Z" fill="#eaf2ff" stroke="${C.ink}" stroke-width="5"/><path class="sandT" d="M-40 -80 H40 L4 -6 H-4 Z" fill="#f2b84b"/><rect class="stream" x="-3" y="-6" width="6" height="88" fill="#f2b84b"/><path class="sandB" d="M-44 90 Q0 30 44 90 Z" fill="#f2b84b"/></g>`;
+const calendar=(id,x,y)=>`<g id="${id}" transform="translate(${x},${y})"><rect x="-210" y="-230" width="420" height="460" rx="24" fill="#fff" stroke="${C.ink}" stroke-width="6"/><rect x="-210" y="-230" width="420" height="96" rx="24" fill="${C.blue}"/><rect x="-210" y="-160" width="420" height="26" fill="${C.blue}"/><text class="calTop" x="0" y="-166" text-anchor="middle" style="font:800 44px Inter;fill:#fff">PLAZO</text><text class="calNum" x="0" y="80" text-anchor="middle" style="font:800 230px Fraunces;fill:${C.ink}">60</text><text x="0" y="170" text-anchor="middle" style="font:700 40px Mono;fill:${C.ink};letter-spacing:4px">DÍAS</text></g>`;
+const building=(x,y)=>`<g transform="translate(${x},${y})"><rect x="0" y="80" width="420" height="380" fill="#fff" stroke="${C.ink}" stroke-width="6"/><path d="M-20 90 L210 0 L440 90 Z" fill="${C.blue}" stroke="${C.ink}" stroke-width="6"/>${[40,130,250,340].map(c=>`<rect x="${c}" y="130" width="40" height="230" fill="#e9eef8" stroke="${C.ink}" stroke-width="4"/>`).join('')}<rect x="170" y="330" width="80" height="130" fill="${C.ink}"/><text x="210" y="70" text-anchor="middle" style="font:800 26px Inter;fill:#fff">SECRETARÍA</text></g>`;
+const folder=(id,x,y,s=1)=>`<g id="${id}" transform="translate(${x},${y}) scale(${s})"><path d="M-60 -40 H-14 L-4 -28 H60 V44 H-60 Z" fill="#f2b84b" stroke="${C.ink}" stroke-width="5"/></g>`;
+const door=(id,x,y)=>`<g id="${id}" transform="translate(${x},${y})"><rect x="-110" y="-200" width="220" height="400" rx="10" fill="#e3d6c3" stroke="${C.ink}" stroke-width="6"/><g class="leaf"><rect x="-100" y="-190" width="200" height="380" rx="6" fill="#8b5e3c" stroke="${C.ink}" stroke-width="5"/><circle cx="70" cy="10" r="10" fill="#f2b84b"/></g></g>`;
+const think=(id,x,y,html)=>`<div id="${id}" class="bub" style="left:${x}px;top:${y}px;border-radius:60px;opacity:0">${html}</div>`;
+const floor=y=>`<rect x="-200" y="${y}" width="1480" height="900" fill="#e8dcc8"/><path d="M-200 ${y} H1280" stroke="${C.ink}" stroke-width="5"/>`;
+function shot(html,t0,t1,{cam=1}={}){const d=document.createElement('div');d.className='shot';d.innerHTML=html;$('#cam').appendChild(d);SHOTS.push([d,t0,t1]);
+ tl.set(d,{visibility:'visible'},t0);tl.set(d,{visibility:'hidden'},t1);tl.fromTo(d,{scale:1},{scale:1+.035*cam,transformOrigin:'50% 50%',duration:t1-t0,ease:'none',immediateRender:false},t0);return d}
+function hit(t,s=1,shake=0){HITS.push([+t.toFixed(3),s]);tl.fromTo('#cam',{scale:1+.03*s},{scale:1,duration:.4,ease:E,immediateRender:false},t);tl.fromTo('#flash',{opacity:.25*s},{opacity:0,duration:.3,immediateRender:false},t);
+ if(shake)tl.fromTo('#cam',{x:0},{keyframes:[{x:-shake},{x:shake*.7},{x:-shake*.4},{x:0}],duration:.32,immediateRender:false},t)}
+const up=(sel,t,d=.45,st=.1)=>tl.from(sel,{yPercent:110,duration:d,stagger:st,ease:'power4.out'},t);
+const pop=(sel,t)=>tl.fromTo(sel,{opacity:0,scale:.4},{opacity:1,scale:1,duration:.4,ease:B,immediateRender:false},t);
+function count(sel,from,to,t,d){UPD.push(T=>{const k=Math.max(0,Math.min(1,(T-t)/d));$(sel).textContent=Math.round(from+(to-from)*k)})}
+const carlos={shirt:'#3a7bd5',pants:'#2a3550',skin:C.skin1,hair:'#2b211c'};
+const jefe={shirt:'#3b3f4a',pants:'#23262e',skin:C.skin2,hair:'#8a8a8a',hairStyle:'bald',tie:C.coral,glasses:true};
+
+function main(){
+ const T=TL.total;
+ // ===== SC1 office: Carlos works, boss fires him =====
+ let a=0,b=S.s2.start-.05;
+ shot(`<svg class="sc" viewBox="0 0 1080 1920">${floor(1250)}
+   <g id="cal3" transform="translate(830,640)"><rect x="-80" y="-70" width="160" height="150" rx="14" fill="#fff" stroke="${C.ink}" stroke-width="5"/><rect x="-80" y="-70" width="160" height="40" rx="14" fill="${C.blue}"/><text class="c3n" x="0" y="50" text-anchor="middle" style="font:800 80px Fraunces;fill:${C.ink}">1</text><text x="0" y="-38" text-anchor="middle" style="font:800 22px Inter;fill:#fff">AÑOS</text></g>
+   ${desk(100,1060)}${place('pC',200,645,1.55,person(carlos))}${place('pJ',1320,645,1.55,person(jefe),true)}${letter('ltr',0,0,.0)}</svg>
+   <div class="ttl" style="top:330px"><span class="mask"><span class="t1">Imagine</span></span><span class="mask"><span class="t1" style="color:var(--blue)">a Carlos</span></span></div>
+   <div id="b1" class="bub r" style="left:400px;top:470px;opacity:0">¡Está despedido!</div>
+   <div id="st1" class="stamp" style="left:470px;top:1100px;color:var(--coral);opacity:0">SIN CAUSA</div>`,a,b);
+ up('.t1',.15); tl.to('.t1',{opacity:0,duration:.25},wt('s1','lunes')-.3);
+ idle('#pC',a,b); tl.fromTo('#pC .armR',{rotation:-60},{rotation:-75,transformOrigin:'50% 6%',duration:.18,repeat:9,yoyo:true,immediateRender:false},.3);
+ count('.c3n',1,3,wt('s1','tres')-.1,.6); pop('#cal3',wt('s1','tres')-.2); hit(wt('s1','tres'),.5);
+ walk('#pJ',300,wt('s1','lunes')-.3,1.1); hit(wt('s1','lunes'),.6);
+ tl.set('#ltr',{attr:{transform:'translate(760,1000) scale(0)'}},0);
+ arm('#pJ','R',-80,wt('s1','dijo')-.1); tl.to('#ltr',{attr:{transform:'translate(600,990) scale(1.1)'},duration:.35,ease:B},wt('s1','dijo'));
+ pop('#b1',wt('s1','estás')-.1); hit(wt('s1','estás'),.9,6); mood('#pC','o',wt('s1','estás')); tl.to('#pC .armR',{rotation:0,duration:.2},wt('s1','estás'));
+ mood('#pC','sad',wt('s1','despedido')+.3); tl.to('#b1',{opacity:0,duration:.2},wt('s1','sin')-.2);
+ tl.fromTo('#st1',{opacity:0,scale:2.4},{opacity:1,scale:1,duration:.22,ease:'power4.in',immediateRender:false},wt('s1','sin')); hit(wt('s1','sin')+.22,1.1,12);
+ // ===== SC2 home: "ya veré después" -> error =====
+ a=b; b=S.s3.start-.05;
+ shot(`<svg class="sc" viewBox="0 0 1080 1920">${floor(1250)}
+   <g transform="translate(140,960)"><rect x="0" y="80" width="560" height="170" rx="40" fill="#c96f4a"/><rect x="0" y="0" width="560" height="120" rx="40" fill="#d98060"/><rect x="-30" y="60" width="80" height="190" rx="30" fill="#b85f3c"/><rect x="510" y="60" width="80" height="190" rx="30" fill="#b85f3c"/></g>
+   ${place('pC2',330,560,1.5,person(carlos))}
+   <g id="tv" transform="translate(880,860)"><rect x="-90" y="-70" width="180" height="120" rx="10" fill="${C.ink}"/><rect x="-78" y="-58" width="156" height="96" fill="#5a7bd5"/><rect x="-10" y="50" width="20" height="40" fill="${C.ink}"/></g></svg>
+   ${think('th2',400,330,'Ya veré<br>después… 😴')}
+   <div id="x2" class="abs" style="left:620px;top:300px;opacity:0"><svg width="300" height="300" viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="${C.coral}"/><path d="M32 32 L68 68 M68 32 L32 68" stroke="#fff" stroke-width="10" stroke-linecap="round"/></svg></div>
+   <div id="e2" class="ttl" style="top:340px;color:var(--coral);opacity:0;font-size:120px">¡Error!</div>`,a,b);
+ idle('#pC2',a,b); mood('#pC2','happy',a); arm('#pC2','R',-150,a+.2,.4); arm('#pC2','L',150,a+.2,.4);
+ pop('#th2',wt('s2','lo')-.2); hit(wt('s2','lo'),.5);
+ tl.to('#th2',{opacity:0,scale:.6,duration:.2},wt('s2','error')-.25); pop('#x2',wt('s2','error')-.2); hit(wt('s2','error')-.05,1.2,14); mood('#pC2','o',wt('s2','error')-.2);
+ arm('#pC2','R',0,wt('s2','error')-.2,.2); arm('#pC2','L',0,wt('s2','error')-.2,.2); tl.to('#e2',{opacity:1,duration:.15},wt('s2','error')); tl.from('#e2',{scale:1.6,duration:.35,ease:B},wt('s2','error'));
+ // ===== SC3 2 months: calendar countdown + hourglass + article =====
+ a=b; b=S.s4.start-.05;
+ shot(`<svg class="sc" viewBox="0 0 1080 1920">${calendar('cal',330,740)}${hourglass('hg',850,600,1.2)}${place('pC3',660,760,1.2,person(carlos))}</svg>
+   <div id="t3" class="ttl" style="top:335px;width:900px"><span class="mask"><span class="t3">Solo <b style="color:var(--blue)">2 meses</b></span></span></div>
+   <div id="art3" class="abs" style="left:90px;top:1180px;font-size:42px !important;padding:22px 34px;background:#fff;border:5px solid var(--ink);border-radius:20px;box-shadow:10px 10px 0 var(--ink);font:800 48px Inter;opacity:0">📖 Art. 864 · Código del Trabajo</div>`,a,b);
+ tl.from('#cal',{y:200,opacity:0,duration:.5,ease:E},a); tl.from('#hg',{scale:0,duration:.4,ease:B,transformOrigin:'50% 50%'},a+.2);
+ tl.set('#pC3',{opacity:0},a); tl.to('#pC3',{opacity:1,duration:.3},a+.3); mood('#pC3','o',a+.3); idle('#pC3',a,b);
+ count('.calNum',60,0,wt('s3','dos')-.1,b-wt('s3','dos')); up('.t3',wt('s3','dos')-.1); hit(wt('s3','dos'),1,8);
+ tl.fromTo('#hg .sandT',{scaleY:1},{scaleY:.05,transformOrigin:'50% 100%',duration:b-a,ease:'none',immediateRender:false},a);
+ tl.fromTo('#hg .sandB',{scaleY:.1},{scaleY:1,transformOrigin:'50% 100%',duration:b-a,ease:'none',immediateRender:false},a);
+ tl.fromTo('#art3',{opacity:0,x:-300},{opacity:1,x:0,duration:.5,ease:E,immediateRender:false},wt('s3','artículo')-.2); hit(wt('s3','artículo'),.7);
+ // ===== SC4 two paths =====
+ a=b; b=S.s5.start-.05;
+ shot(`<svg class="sc" viewBox="0 0 1080 1920"><rect x="60" y="330" width="960" height="430" rx="30" fill="#fbe3df" stroke="${C.ink}" stroke-width="5"/><rect x="60" y="800" width="960" height="460" rx="30" fill="#ddf1e7" stroke="${C.ink}" stroke-width="5"/>
+   ${door('dr',820,560)}${place('pA',160,350,1.0,person(carlos))}${place('pB',110,830,1.0,person(carlos))}
+   <g transform="translate(560,860)"><rect x="0" y="40" width="380" height="330" rx="16" fill="#fff" stroke="${C.ink}" stroke-width="5"/><rect x="0" y="0" width="380" height="60" rx="16" fill="${C.blue}"/><text x="190" y="42" text-anchor="middle" style="font:800 30px Inter;fill:#fff">AUTORIDAD</text></g>
+   ${place('pO',700,900,.8,person({shirt:'#2e9e6b',pants:'#1f3a2e',skin:C.skin3,hair:'#1a1a1a',hairStyle:'long'}))}${folder('fd4',420,1100,1.2)}${hourglass('hg4',960,1160,.55)}</svg>
+   <div class="tag" style="left:90px;top:350px;background:var(--coral)">SI ESPERA</div><div class="tag" style="left:90px;top:820px;background:var(--green)">SI RECLAMA</div>
+   <div id="s4a" class="stamp" style="left:330px;top:640px;color:var(--coral);opacity:0;font-size:44px">PIERDE SU DERECHO</div>
+   <div id="s4b" class="stamp" style="left:120px;top:1150px;color:var(--green);opacity:0;font-size:44px">PLAZO DETENIDO</div>`,a,b,{cam:.6});
+ tl.from('#pA',{opacity:0,duration:.3},a); mood('#pA','neutral',a); idle('#pA',a,b);
+ walk('#pA',420,wt('s4','pasar')-.2,1.2); tl.to('#dr .leaf',{scaleX:.05,transformOrigin:'0% 50%',duration:.01},a); tl.to('#dr .leaf',{scaleX:1,duration:.35,ease:'bounce.out'},wt('s4','pierde')-.1);
+ mood('#pA','sad',wt('s4','pierde')); tl.fromTo('#s4a',{opacity:0,scale:2.4},{opacity:1,scale:1,duration:.22,ease:'power4.in',immediateRender:false},wt('s4','pierde')); hit(wt('s4','pierde')+.22,1,10);
+ tl.from(['#pB','#pO','#fd4'],{opacity:0,duration:.3},wt('s4','pero')-.2); idle('#pB',a,b); mood('#pB','happy',wt('s4','pero'));
+ walk('#pB',230,wt('s4','presenta')-.2,.9); tl.to('#fd4',{x:250,y:-60,duration:.6,ease:E},wt('s4','reclamo')); arm('#pO','R',-70,wt('s4','autoridad'));
+ tl.to('#hg4',{rotation:90,transformOrigin:'50% 50%',duration:.4,ease:B},wt('s4','detiene')-.2);
+ tl.fromTo('#s4b',{opacity:0,scale:2.4},{opacity:1,scale:1,duration:.22,ease:'power4.in',immediateRender:false},wt('s4','detiene')-.1); hit(wt('s4','detiene')+.12,1,10);
+ // ===== SC5 walk to Secretaría with folder =====
+ a=b; b=S.s6.start-.05;
+ shot(`<svg class="sc" viewBox="0 0 1080 1920">${floor(1250)}${building(560,790)}${place('pC5',-60,700,1.4,person(carlos))}${folder('fd5',0,0,1)}</svg>
+   <div id="i5a" class="tag" style="left:110px;top:420px;background:var(--blue);opacity:0">✓ Constancia</div>
+   <div id="i5b" class="tag" style="left:110px;top:520px;background:var(--blue);opacity:0">✓ Pagos</div>
+   <div id="i5c" class="tag" style="left:110px;top:620px;background:var(--ink);opacity:0">→ Secretaría de Trabajo</div>
+   <div id="i5d" class="tag" style="left:110px;top:720px;background:var(--ink);opacity:0">→ o un abogado</div>`,a,b);
+ tl.set('#fd5',{attr:{transform:'translate(170,1060) scale(1.2)'}},a); mood('#pC5','happy',a); blinks('#pC5',a,b);
+ walk('#pC5',250,wt('s5','junte')-.3,b-wt('s5','junte')-.3); tl.to('#fd5',{x:360,duration:b-wt('s5','junte')-.3,ease:'none'},wt('s5','junte')-.3);
+ [['#i5a','constancia'],['#i5b','pagos'],['#i5c','secretaría'],['#i5d','abogado']].forEach(([s,w])=>{tl.fromTo(s,{opacity:0,x:-120},{opacity:1,x:0,duration:.35,ease:B,immediateRender:false},wt('s5',w)-.12);hit(wt('s5',w),.45)});
+ tl.from('.ttl5',{opacity:0},a);
+ // ===== SC6 share =====
+ a=b; b=T;
+ shot(`<svg class="sc" viewBox="0 0 1080 1920">${floor(1250)}${place('pC6',110,700,1.4,person(carlos))}${place('pF',960,700,1.4,person({shirt:'#e2574c',pants:'#2a3550',skin:C.skin2,hair:'#3b2a20',hairStyle:'long'}),true)}
+   <g id="ph" transform="translate(540,880)"><rect x="-60" y="-100" width="120" height="200" rx="18" fill="${C.ink}"/><rect x="-50" y="-84" width="100" height="160" rx="8" fill="#9cc0ff"/><path d="M-20 0 L20 -24 M-20 0 L20 24" stroke="#fff" stroke-width="8" stroke-linecap="round"/><circle cx="-22" cy="0" r="10" fill="#fff"/><circle cx="22" cy="-26" r="10" fill="#fff"/><circle cx="22" cy="26" r="10" fill="#fff"/></g></svg>
+   <div class="ttl" style="top:330px;text-align:center;font-size:96px"><span class="mask"><span class="t6">Mándele</span></span><span class="mask"><span class="t6" style="color:var(--blue)">este video</span></span></div>
+   <div id="t6b" class="abs" style="left:80px;width:820px;top:560px;text-align:center;font:600 46px Inter;opacity:0">Puede que todavía esté a tiempo.</div>
+   <div id="d6" class="abs" style="left:80px;width:820px;top:1505px;text-align:center;font:400 26px/1.35 Inter;color:var(--mute);opacity:0">Carlos es un ejemplo. Información general; no sustituye la asesoría de un abogado.</div>`,a,b);
+ idle('#pC6',a,b); idle('#pF',a,b); mood('#pC6','happy',a); mood('#pF','neutral',a);
+ up('.t6',wt('s6','mándele')-.15); wave('#pC6',a+.1); tl.fromTo('#ph',{x:-300,rotation:-20},{x:0,rotation:0,duration:.6,ease:B,immediateRender:false},wt('s6','mándele')); hit(wt('s6','mándele'),.8);
+ tl.to('#ph',{x:200,duration:.5,ease:E},wt('s6','video')); mood('#pF','happy',wt('s6','video')+.3); wave('#pF',wt('s6','puede'));
+ tl.to('#t6b',{opacity:1,duration:.4},wt('s6','puede')-.1); tl.to('#d6',{opacity:1,duration:.4},wt('s6','todavía'));
+ tl.to('#stage',{opacity:0,duration:.4},T-.4);
+ // shot-start hits
+ SHOTS.forEach(([d,t0])=>hit(t0+.02,.8));
+ // ---------- captions ----------
+ const NUM={'ochocientos sesenta y cuatro':'864','dos':'2','tres':'3'};
+ let words=[];TL.scenes.forEach(s=>s.words.forEach(w=>words.push({...w,sc:s.id})));
+ for(const [k,v] of Object.entries(NUM).sort((x,y)=>y[0].split(' ').length-x[0].split(' ').length)){const p=k.split(' ');for(let i=0;i+p.length<=words.length;i++){if(p.every((q,j)=>clean(words[i+j].w)===q)){const last=words[i+p.length-1].w,tail=(last.match(/[,.?:;!]+$/)||[''])[0];words.splice(i,p.length,{w:v+tail,s:words[i].s,e:words[i+p.length-1].e,sc:words[i].sc})}}}
+ let cur=[];words.forEach((w,i)=>{cur.push(w);const n=words[i+1];if(/[,.?:]$/.test(w.w)||cur.map(x=>x.w).join(' ').length>17||!n||n.sc!==w.sc||n.s-w.e>.35){chunks.push(cur);cur=[]}});
+ // ---------- cover ----------
+ $('#cover').innerHTML=`<svg class="abs" style="left:0;top:0" width="1080" height="1920" viewBox="0 0 1080 1920"><circle cx="760" cy="1050" r="330" fill="#2d5fd0"/>${place('cv',470,600,1.95,person(carlos))}${letter('cvl',470,1180,1.4)}</svg>
+  <div class="abs" style="left:80px;top:300px;width:900px;font:900 128px/0.92 Inter;letter-spacing:-.045em;color:#fff;text-transform:uppercase">¿Lo<br>despidieron?</div>
+  <div class="abs" style="left:80px;top:1300px;padding:18px 34px;background:#fff;color:var(--ink);border-radius:18px;font:900 76px Inter;box-shadow:10px 10px 0 #0d1a3a">Solo tiene <span style="color:var(--coral)">2 meses</span></div>`;
+ $('#cover .m-happy').style.opacity=0;$('#cover .m-sad').style.opacity=1;$('#cover .browL').setAttribute('transform','rotate(-14 94 75)');$('#cover .browR').setAttribute('transform','rotate(14 106 75)');
+}
+let chunks=[],shown=-1;
+function caps(T){const ci=chunks.findIndex((c,i)=>T>=c[0].s-.08&&T<(chunks[i+1]&&chunks[i+1][0].sc===c[0].sc?chunks[i+1][0].s-.08:c[c.length-1].e+.25));const cap=$('#cap');
+ if(ci!==shown){cap.innerHTML='';if(ci>=0)chunks[ci].forEach(w=>{const s=document.createElement('span');s.textContent=w.w;cap.appendChild(s)});shown=ci}
+ if(ci>=0){[...cap.children].forEach((el,j)=>{const w=chunks[ci][j];el.className=T>=w.s-.04?(T<w.e+.02?'on':'done'):''});const k=Math.min(1,(T-chunks[ci][0].s+.08)/.15);const fit=Math.min(1,800/Math.max(1,[...cap.children].reduce((a,e)=>a+e.offsetWidth+18,-18)));cap.style.opacity=k;cap.style.transform=`translateY(${(1-k)*14}px) scale(${(.96+.04*k)*fit})`}}
+window.seek=T=>{document.body.classList.remove('cover');tl.seek(T,false);UPD.forEach(f=>f(T));caps(T)};
+window.coverMode=()=>{document.body.classList.add('cover')};
+window.TOTAL=TL.total;window.HITS=HITS;
+window.ready=Promise.all(['900 140px Inter','800 58px Inter','600 46px Inter','800 100px Fraunces','700 24px Mono'].map(f=>document.fonts.load(f))).then(()=>{main();return true});
+</script></body></html>
