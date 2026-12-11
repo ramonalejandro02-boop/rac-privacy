@@ -26,3 +26,4 @@
 - Personas con quien identificarse; estructuras pregunta → respuesta, antes → después, «esto es para ti si…».
 - Verdad: no inventar datos; si algo es ejemplo o aproximado, decirlo.
 - Pregunta antes de entregar: ¿qué siente la persona al terminar y por qué lo compartiría?
+- Cada video lleva portada: JPG aparte + incluida al inicio (0.3 s) y como miniatura del MP4.
