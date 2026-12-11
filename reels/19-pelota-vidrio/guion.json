@@ -1,0 +1,24 @@
+{
+  "titulo": "La pelota y el vidrio roto",
+  "lead": 0.6,
+  "tail": 3.2,
+  "music": 0.04,
+  "speed": 1.12,
+  "max_gap": 0.2,
+  "whoosh": [],
+  "segments": [
+    {"scene": "hook", "text": "Una pelota. Un vidrio roto. Y dos vecinos que ya no se hablan.", "pause": 0.15},
+    {"scene": "caso", "text": "Los niños de la colonia juegan fútbol en la calle, frente a la casa de don Chepe. Y esta semana, la pelota entró por su ventana.", "pause": 0.15},
+    {"scene": "pleito", "who": "chepe", "voice": "em_santa", "speed": 1.08, "text": "¡Es la tercera vez! O me pagan el vidrio, o esa pelota no la vuelven a ver.", "pause": 0.12},
+    {"scene": "pleito", "who": "keila", "voice": "ef_dora", "speed": 1.08, "text": "Son niños, don Chepe. ¿Y dónde quiere que jueguen? Aquí no hay cancha.", "pause": 0.2},
+    {"scene": "lados", "text": "Él tiene razón: el vidrio cuesta. Ella también: los niños necesitan dónde jugar.", "pause": 0.2},
+    {"scene": "regla", "text": "La regla general es sencilla: quien causa un daño, lo repara. Y si es un niño, responden sus papás. Pero quedarse con la pelota, o amenazar a los niños, tampoco es correcto.", "pause": 0.2},
+    {"scene": "error", "text": "El error: convertirlo en guerra. Gritos, pelotas decomisadas, y una colonia dividida por un vidrio.", "pause": 0.2},
+    {"scene": "solucion", "text": "Lo justo: los papás reponen el vidrio. Y el patronato busca un espacio seguro donde los niños puedan jugar.", "pause": 0.2},
+    {"scene": "pasos", "text": "Primero, hablar con calma y acordar quién repara el daño.", "pause": 0.12},
+    {"scene": "pasos", "text": "Segundo, que el patronato gestione un espacio para jugar.", "pause": 0.12},
+    {"scene": "pasos", "text": "Y tercero, buscar orientación en CONAFEPH antes de que el conflicto crezca.", "say": "Y tercero, buscar orientación en Conafép antes de que el conflicto crezca.", "pause": 0.2},
+    {"scene": "final", "text": "El vidrio se repone. La amistad entre vecinos cuesta más.", "pause": 0.3},
+    {"scene": "cierre", "text": "CONAFEPH: orientación para patronatos y comunidades.", "say": "Conafép: orientación para patronatos y comunidades."}
+  ]
+}

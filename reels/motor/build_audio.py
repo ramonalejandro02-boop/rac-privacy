@@ -144,7 +144,7 @@ def main(script_path, out_dir, model, py=None):
                 subprocess.run([py, os.path.join(os.path.dirname(__file__), "tts_chatterbox.py"), f"{out_dir}/jobs.json", model], check=True)
     for i, s in enumerate(sc["segments"]):
         if human:
-            x = clean(read_wav(f"{out_dir}/seg{i:02d}.wav")); write_wav(f"{out_dir}/clean{i:02d}.wav", x)
+            x = clean(read_wav(f"{out_dir}/seg{i:02d}.wav"), sc.get("max_gap", 0.32)); write_wav(f"{out_dir}/clean{i:02d}.wav", x)
         x = x if human else tts(s.get("say", s["text"]), model, f"{out_dir}/seg{i:02d}.wav", s.get("speed", speed))
         d = len(x) / SR
         segs.append({**s, "start": round(t, 3), "end": round(t + d, 3)})
