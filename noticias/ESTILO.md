@@ -32,6 +32,7 @@ Cada video usa un estilo distinto al anterior (catálogo: `.claude/skills/fabric
 | 23 | Focalizar el congelamiento de la tarifa eléctrica | Recibo térmico que sale de una impresora, letra de máquina, sellos y amarillo eléctrico (estilo propio nuevo). Teatro de sombras RECHAZADO por el usuario |
 | 24 | Salario mínimo 2027: ¿alcanza? | Debate cinético VS: textos que golpean con sacudida, barras en carrera, medidor, pantalla dividida con VS, barridos de color (estilo propio nuevo, más dinámico) |
 | 25 | Honduras vuelve a la Cuenta del Milenio | Explicador ilustrado en fondo blanco: dibujos planos grandes que se arman con la voz, cámara suave, cortes con círculo de color (estilo propio nuevo). Tablero de aeropuerto RECHAZADO por el usuario |
+| 26 | Aguinaldo: ¿disfrutar o aguantar enero? | Plastilina / clay: objetos redondeados con luz suave, rebote con estiramiento, fondo crema (estilo propio nuevo) |
 
 Siguientes a usar: ver el orden de rotación en `CATALOGO_ESTILOS.md` (empieza por pop sticker e isométrico amarillo/negro).
 
@@ -102,3 +103,8 @@ Ya usados en estos videos de noticias (se pueden repetir más adelante, sin segu
 ## Banda de animaciones (desde video 25)
 - Franja y 1160–1340 con animaciones grandes sincronizadas a palabras clave del guion (avión, banderas, regalo/monedas, checks, plano, carretera con camión, milpa creciendo, sello, puerta con luz, balanza, casas, lupa, calle con gente).
 - Reemplaza a los íconos chiquitos sobre el subtítulo. Cada animación dura hasta la siguiente palabra clave.
+
+
+## Portada dentro del video (desde video 26)
+- Primer cuadro = portada vertical (3–5 palabras grandes, alto contraste, un elemento visual fuerte, dentro de la zona segura) durante 0.3 s y fundido rápido al gancho.
+- También se incrusta como miniatura del MP4 (stream attached_pic) y se guarda portada.jpg en la carpeta.
