@@ -26,4 +26,4 @@
 - Personas con quien identificarse; estructuras pregunta → respuesta, antes → después, «esto es para ti si…».
 - Verdad: no inventar datos; si algo es ejemplo o aproximado, decirlo.
 - Pregunta antes de entregar: ¿qué siente la persona al terminar y por qué lo compartiría?
-- Cada video lleva portada: JPG aparte + incluida al inicio (0.3 s) y como miniatura del MP4.
+- Cada video lleva portada incluida DENTRO del video (primer cuadro 0.3 s + fundido, y miniatura attached_pic). No se manda aparte. Estilo miniatura YouTube 9:16: pocas palabras gigantes, personaje, contraste.
