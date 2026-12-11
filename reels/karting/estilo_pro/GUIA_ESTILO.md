@@ -18,3 +18,11 @@
 
 ## Publicación
 - Con cada video entregar: un título llamativo + 2 hashtags con buen SEO.
+
+## Criterio de fondo (mensaje que conecte)
+- Una sola idea por video; saber en una frase qué debe sentir o pensar quien lo ve.
+- Gancho que nombre la situación o el deseo de quien mira, no solo un efecto visual.
+- Emoción que active (asombro, entusiasmo); datos dentro de una historia.
+- Personas con quien identificarse; estructuras pregunta → respuesta, antes → después, «esto es para ti si…».
+- Verdad: no inventar datos; si algo es ejemplo o aproximado, decirlo.
+- Pregunta antes de entregar: ¿qué siente la persona al terminar y por qué lo compartiría?
