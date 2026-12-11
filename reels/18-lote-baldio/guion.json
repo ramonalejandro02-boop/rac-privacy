@@ -1,0 +1,22 @@
+{
+  "titulo": "El lote baldío",
+  "lead": 0.4,
+  "tail": 3.4,
+  "music": 0.04,
+  "whoosh": [],
+  "segments": [
+    {"scene": "hook", "text": "El nieto de doña Lidia ya cayó con dengue, y el criadero de zancudos está en el lote baldío de al lado.", "pause": 0.2},
+    {"scene": "caso", "text": "El dueño vive en otra ciudad. El lote lleva años con monte, llantas y basura. Y cuando llueve, todo eso junta agua.", "pause": 0.25},
+    {"scene": "pleito", "who": "lidia", "voice": "ef_dora", "text": "¡Yo le voy a meter fuego a ese monte! Mi nieto no se me va a enfermar otra vez.", "pause": 0.2},
+    {"scene": "pleito", "who": "wilmer", "voice": "em_santa", "text": "No puede quemar un terreno ajeno, doña. Y con ese humo nos vamos a ahogar todos.", "pause": 0.3},
+    {"scene": "lados", "text": "Ella defiende a su familia. Él defiende el aire de todos. Y el dueño, ni se aparece.", "pause": 0.3},
+    {"scene": "regla", "text": "La regla general: el dueño está obligado a mantener limpio su lote. Pero ningún vecino puede quemarlo, cercarlo, ni adueñarse de él por su cuenta.", "pause": 0.3},
+    {"scene": "error", "text": "El error más común: quemar el monte. El fuego se puede pasar a las casas, y el humo enferma a los mismos niños.", "pause": 0.3},
+    {"scene": "solucion", "text": "Lo que sí se puede: avisarle al dueño por escrito, y organizar una limpieza con el patronato, sacando las llantas y botando el agua estancada.", "pause": 0.3},
+    {"scene": "pasos", "text": "Lo que funciona: primero, localizar al dueño y pedirle por escrito que limpie.", "pause": 0.2},
+    {"scene": "pasos", "text": "Segundo, organizar la limpieza con el patronato, con permiso y sin fuego.", "pause": 0.2},
+    {"scene": "pasos", "text": "Y tercero, buscar orientación en CONAFEPH antes de que el conflicto crezca.", "say": "Y tercero, buscar orientación en Conafép antes de que el conflicto crezca.", "pause": 0.3},
+    {"scene": "final", "text": "Un lote limpio protege a toda la cuadra.", "pause": 0.35},
+    {"scene": "cierre", "text": "CONAFEPH: orientación para patronatos y comunidades.", "say": "Conafép: orientación para patronatos y comunidades."}
+  ]
+}
