@@ -1,0 +1,43 @@
+{
+ "titulo": "¿Por qué los aviones dejan una raya blanca?",
+ "voz": "en-US-BrianMultilingualNeural",
+ "rate": "+8%",
+ "pitch": "+0Hz",
+ "escenas": [
+  {
+   "id": "hook",
+   "tipo": "hook",
+   "texto": "Esa raya blanca que deja el avión no es humo. Es una nube, y la fabrica el mismo avión."
+  },
+  {
+   "id": "motor",
+   "tipo": "motor",
+   "texto": "Cuando el motor quema combustible, saca gases muy calientes, y entre ellos, mucho vapor de agua. Por cada kilo de combustible, sale más de un kilo de agua."
+  },
+  {
+   "id": "frio",
+   "tipo": "frio",
+   "texto": "Pero allá arriba, a diez kilómetros de altura, el aire está a unos cuarenta grados bajo cero."
+  },
+  {
+   "id": "hielo",
+   "tipo": "hielo",
+   "texto": "Ese vapor caliente choca con el frío y se congela en un instante, en millones de cristalitos de hielo. Es lo mismo que pasa con tu aliento en una mañana fría."
+  },
+  {
+   "id": "dura",
+   "tipo": "dura",
+   "texto": "¿Y por qué a veces la raya dura horas, y a veces se borra enseguida? Si el aire de allá arriba está seco, el hielo desaparece rápido. Si está húmedo, la raya se queda, y se puede abrir hasta parecer una nube de verdad."
+  },
+  {
+   "id": "cielo",
+   "tipo": "cielo",
+   "texto": "Así que la próxima vez que veas una, ya sabes: no es humo. Son cristales de hielo, hechos por un avión."
+  },
+  {
+   "id": "cta",
+   "tipo": "cta",
+   "texto": "Mañana, otra cosa que ves todos los días y no sabías por qué."
+  }
+ ]
+}
