@@ -83,10 +83,10 @@ export const Hook: React.FC<{ t: number }> = ({ t }) => {
   const L = at("hook"), de = wt(L, "dengue"), cr = wt(L, "criadero"), lo = wt(L, "lote");
   return (
     <Card t={t} t0={0} html={<>
-      <Tag x={100} y={60} text="DOÑA LIDIA" t={t} t0={0.3} />
-      <Tag x={270} y={130} text="DENGUE" t={t} t0={de - 0.1} tone="red" />
+      <Tag x={130} y={320} text="DOÑA LIDIA" t={t} t0={0.3} />
+      <Tag x={190} y={665} text="NIETO CON DENGUE" t={t} t0={de - 0.1} tone="red" />
       <Tag x={470} y={290} text="CRIADERO DE ZANCUDOS" t={t} t0={cr} tone="red" />
-      <Tag x={470} y={665} text="LOTE BALDÍO" t={t} t0={lo - 0.1} tone="soft" />
+      <Tag x={560} y={665} text="LOTE BALDÍO" t={t} t0={lo - 0.1} tone="soft" />
     </>}>
       <Lot t={t} mosq={lin(t, cr - 0.3, cr + 1.2, 0, 14)} water={1} />
       <Person x={110} y={GY} s={0.22} look={CAST.lidia} t={t} pose="idle" mood="worried" seed={3} />
