@@ -14,10 +14,10 @@
   const STYLE = 'watercolor';
   const clock = makeClock({ bpm: 84, offset: 0 }); // tierno y lento: 1 compás = 3.33 s
   const { T, BEAT } = clock;
-  const DURATION = 36.37;
+  const DURATION = 37.29;
 
   // [inicio escena, fin escena, inicio habla, fin habla] de cada frase
-  const SEG = [[0.0, 5.68, 0.15, 4.98], [5.68, 10.0, 5.98, 9.3], [10.0, 12.36, 10.3, 11.66], [12.36, 18.09, 12.66, 17.39], [18.09, 28.51, 18.39, 27.81], [28.51, 36.37, 28.81, 34.07]];
+  const SEG = [[0.0, 5.49, 0.15, 4.79], [5.49, 12.34, 5.79, 11.64], [12.34, 16.41, 12.64, 15.71], [16.41, 21.97, 16.71, 21.27], [21.97, 30.19, 22.27, 29.49], [30.19, 37.29, 30.49, 34.99]];
   const LINES = [
     'Si te tocó empezar de cero, después de perderlo todo, esto es para ti.',
     'Perdiste el trabajo, el negocio, o eso en lo que pusiste todo tu esfuerzo.',
