@@ -1,0 +1,8 @@
+[
+ {"id": "F1",  "vo": "Un solo rodillo *trabado* puede destrozar toda la *cadena*."},
+ {"id": "MG1", "vo": "El tren de rodaje puede ser hasta la *mitad* del costo de mantenimiento de una máquina de orugas. Si un rodillo deja de *girar*, se desgasta *plano* y lija los *eslabones* en cada vuelta."},
+ {"id": "F2",  "vo": "Los tornillos van *ordenados* sobre el tapete: así ninguna pieza se pierde debajo de la máquina."},
+ {"id": "MG2", "vo": "Tres señales para cambiarlo: zonas *planas*, *fuga* de aceite en el sello, o que no *gire* al avanzar."},
+ {"id": "MG3", "vo": "Al instalar, *limpia* la base y aprieta en *cruz*. El apriete final va con *torquímetro*, al valor del fabricante. La llave de *impacto* no mide el apriete."},
+ {"id": "MG4", "vo": "Revisa la tensión: una cadena muy *apretada* desgasta más rápido *rodillos*, rueda *guía* y *catarina*. Revisa a tiempo y la cadena *dura* más."}
+]
