@@ -45,3 +45,17 @@ Reglas para los próximos videos:
 - **Más animación al explicar:** mientras la voz explica, la pantalla se mueve: elementos que entran, se construyen, cambian, se mueven en cámara, contadores y flechas que avanzan. Nada de gráficos estáticos que solo aparecen.
 - **Sin muletillas en la voz en off:** nada de "mira", "ojo", "y listo", "pues", "bueno", "o sea", "la verdad", "básicamente". Frases directas.
 - **Colores más encendidos:** más saturación y contraste en el video, y una paleta de gráficos más viva (naranja intenso, verde y azul brillantes, fondos con color en vez de casi negros).
+
+# Criterio de fondo: transmitir un mensaje que conecte
+
+Indicación del cliente para todos sus videos. No cambia estilo ni plantillas; es el criterio para decidir.
+
+1. **Una sola idea por video.** Antes de editar: en una frase, ¿qué debe sentir o pensar quien lo ve?
+2. **El gancho conecta, no solo sorprende.** En 1-3 s nombra la situación o el deseo de quien mira; la emoción y la urgencia retienen.
+3. **Emoción que activa:** asombro, entusiasmo, incluso preocupación. Se comparte lo que hace quedar bien a quien lo comparte.
+4. **Los datos sirven dentro de una historia**, no sueltos.
+5. **Personas y situaciones reales** con quien identificarse; estructuras antes → después, problema → solución, «esto es para ti si…».
+6. **Verdad:** nada exagerado ni inventado; si es ejemplo o cifra aproximada, se dice.
+7. **Medir lo que conecta:** retención, guardados, compartidos y comentarios, más que los me gusta.
+
+Pregunta antes de entregar: ¿qué siente la persona al terminar de verlo, y por qué lo compartiría?
