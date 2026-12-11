@@ -12,13 +12,13 @@ font.load().then((f) => { document.fonts.add(f); continueRender(h); });
 const S = (scene: string) => at(scene).t - 0.2;
 // [inicio, escena, capítulo, titular, color de fondo]
 const SCENES: [number, React.FC<{ t: number }>, number, string, string][] = [
-  [0, Hook, 0, "Una pelota *rompió* *la* *paz*", C.bg],
+  [0, Hook, 0, "Una pelota rompió *la* *paz*", C.bg],
   [S("caso"), Caso, 0, "Fútbol en la calle", C.bg],
-  [S("pleito"), Pleito, 0, "Nadie quiere *pagar*", "#FF8A5B"],
+  [S("pleito"), Pleito, 0, "Nadie quiere *pagar*", C.bg],
   [S("lados"), Lados, 0, "Los *dos* tienen razón", C.bg],
-  [S("regla"), Regla, 1, "Lo que dice *la* *regla*", "#7FD1E8"],
-  [S("error"), Errar, 2, "Convertirlo en *guerra*", "#FF8A5B"],
-  [S("solucion"), Solucion, 3, "Lo *justo*", "#8DDB9B"],
+  [S("regla"), Regla, 1, "Lo que dice *la* *regla*", C.bg],
+  [S("error"), Errar, 2, "Convertirlo en *guerra*", C.bg],
+  [S("solucion"), Solucion, 3, "Lo *justo*", C.bg],
   [S("pasos"), Pasos, 4, "Tres pasos que *funcionan*", C.bg],
   [S("final"), Final, 4, "La amistad *cuesta* *más*", C.bg],
   [S("cierre"), Cierre, -1, "", C.bg],
@@ -35,7 +35,7 @@ export const Reel: React.FC = () => {
   return (
     <AbsoluteFill style={{ background: C.bg, overflow: "hidden" }}>
       <PopBg t={t} col={bg} />
-      {ch >= 0 && <Sticker ch={ch} t={t} c0={Math.max(c0, COVER)} />}
+      {ch >= 0 && <Sticker ch={ch} t={t} c0={Math.max(c0, COVER)} logo={staticFile("conafeph-logo.png")} />}
       {ch >= 0 && <PopTitle key={title} text={title} t={t} t0={Math.max(t0, COVER) + 0.05} />}
       <Scene t={t} />
       {ch >= 0 && <Captions t={t} />}

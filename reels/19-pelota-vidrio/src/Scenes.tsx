@@ -7,14 +7,14 @@ import { Panel, Tag, Burst, Tick, Cross, PopBg, PopTitle } from "./UI";
 
 export const LOGO = staticFile("conafeph-logo.png");
 export const CAST: Record<string, Look> = {
-  chepe: { skin: "#C98A62", hair: "#BDB8AE", shirt: "#E8392B", pants: "#3B3A40", hairStyle: "short", mustache: true, belly: true, glasses: true },
-  keila: { skin: "#A86E4B", hair: "#1E1612", shirt: "#2D6CDF", pants: "#2A2A3A", hairStyle: "ponytail", shoes: "#111111" },
-  nino1: { skin: "#A86E4B", hair: "#1E1612", shirt: "#1FA45B", pants: "#2D3A5C", hairStyle: "short" },
-  nino2: { skin: "#D9A07A", hair: "#3A2A22", shirt: "#FF8A3D", pants: "#2D3A5C", hairStyle: "curly" },
+  chepe: { skin: "#C98A62", hair: "#BDB8AE", shirt: "#B5473A", pants: "#3B3A40", hairStyle: "short", mustache: true, belly: true, glasses: true },
+  keila: { skin: "#A86E4B", hair: "#1E1612", shirt: "#3B6EA8", pants: "#2A2A3A", hairStyle: "ponytail", shoes: "#111111" },
+  nino1: { skin: "#A86E4B", hair: "#1E1612", shirt: "#4E9A6A", pants: "#2D3A5C", hairStyle: "short" },
+  nino2: { skin: "#D9A07A", hair: "#3A2A22", shirt: "#D9863F", pants: "#2D3A5C", hairStyle: "curly" },
   asesora: { skin: "#C68A64", hair: "#21160F", shirt: C.green, pants: "#26324F", hairStyle: "long", glasses: true },
 };
 const GY = 600;
-const O = { stroke: C.ink, strokeWidth: 6, strokeLinejoin: "round" as const };
+const O = { stroke: "#2B3F55", strokeWidth: 3, strokeLinejoin: "round" as const };
 
 // pelota de fútbol
 const Ball: React.FC<{ x: number; y: number; r?: number; rot?: number }> = ({ x, y, r = 20, rot = 0 }) => (
@@ -29,7 +29,7 @@ const Window: React.FC<{ x: number; y: number; w: number; h: number; broken?: nu
   const cx = x + w * 0.45, cy = y + h * 0.45;
   return (
     <g>
-      <rect x={x} y={y} width={w} height={h} fill={broken > 0 && fixed < 1 ? "#A9C9DA" : "#CFEFFF"} {...O} />
+      <rect x={x} y={y} width={w} height={h} fill={broken > 0 && fixed < 1 ? "#B9CBD8" : "#D8E9F5"} {...O} />
       {broken > 0 && fixed < 1 && <g opacity={1 - fixed}>
         <polygon points={`${cx - 26},${cy - 10} ${cx + 8},${cy - 30} ${cx + 30},${cy + 4} ${cx + 4},${cy + 30} ${cx - 24},${cy + 18}`} fill="#3A4A58" />
         {Array.from({ length: 8 }).map((_, i) => { const a = i * 0.785 + 0.3; const l = (0.55 + (i % 3) * 0.2) * Math.min(w, h) * 0.6 * clamp(broken); return <path key={i} d={`M${cx} ${cy} L${cx + Math.cos(a) * l} ${cy + Math.sin(a) * l * 0.8}`} stroke={C.ink} strokeWidth={4} />; })}
@@ -44,43 +44,46 @@ const Window: React.FC<{ x: number; y: number; w: number; h: number; broken?: nu
 // calle con la casa de don Chepe a la derecha
 const Street: React.FC<{ t: number; broken?: number; fixed?: number; split?: number }> = ({ t, broken = 0, fixed = 0, split = 0 }) => (
   <g>
-    <rect x={0} y={0} width={940} height={720} fill="#BFE7FF" />
-    <circle cx={140} cy={110} r={46} fill="#FFE27A" {...O} />
+    <rect x={0} y={0} width={940} height={720} fill="#E7EEF5" />
     {/* casa de don Chepe */}
-    <rect x={500} y={300} width={420} height={300} fill="#FF9F68" {...O} />
-    <polygon points="480,306 710,170 940,306" fill="#D94F3B" {...O} />
+    <rect x={500} y={300} width={420} height={300} fill="#E9D8C4" {...O} />
+    <polygon points="480,306 710,170 940,306" fill="#9A6B52" {...O} />
     <Window x={580} y={370} w={170} h={130} broken={broken} fixed={fixed} t={t} />
-    <rect x={790} y={420} width={90} height={180} fill="#7A4A2E" {...O} />
+    <rect x={790} y={420} width={90} height={180} fill="#7A5A44" {...O} />
     {/* casa de doña Keila a la izquierda */}
-    <rect x={-10} y={340} width={220} height={260} fill="#9AD9A8" {...O} />
-    <polygon points="-30,346 100,250 230,346" fill="#3D8A5A" {...O} />
+    <rect x={-10} y={340} width={220} height={260} fill="#CFDCCB" {...O} />
+    <polygon points="-30,346 100,250 230,346" fill="#6E8B6A" {...O} />
     <rect x={40} y={410} width={110} height={90} fill="#CFEFFF" {...O} />
     {/* calle */}
-    <rect x={0} y={GY} width={940} height={120} fill="#5A5A60" {...O} />
+    <rect x={0} y={GY} width={940} height={120} fill="#6B7480" {...O} />
     {[40, 220, 400, 580, 760].map((x) => <rect key={x} x={x} y={GY + 56} width={110} height={12} fill={C.white} />)}
-    {split > 0 && <path d={`M470 0 L440 120 L500 260 L450 420 L495 560 L460 720`} stroke={C.ink} strokeWidth={14 * clamp(split)} fill="none" strokeLinejoin="round" pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - clamp(split)} />}
+    {split > 0 && <path d={`M470 0 L440 120 L500 260 L450 420 L495 560 L460 720`} stroke={C.red} strokeWidth={8} opacity={clamp(split)} fill="none" strokeLinejoin="round" pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - clamp(split)} />}
   </g>
 );
 
 // 0. PORTADA (primer cuadro del video)
-export const Portada: React.FC<{ t: number }> = ({ t }) => (
+export const Portada: React.FC<{ t: number }> = () => (
   <div style={{ position: "absolute", inset: 0 }}>
-    <PopBg t={0} cy={1000} />
-    <div style={{ position: "absolute", left: 100, width: 880, top: 290, textAlign: "center", fontFamily: FONT, fontWeight: 900, fontSize: 128, lineHeight: 0.98, color: C.ink, letterSpacing: -3, textTransform: "uppercase" }}>
-      Le rompieron<br />
-      <span style={{ display: "inline-block", background: C.ink, color: C.white, padding: "0 26px", borderRadius: 14, rotate: "-2deg", marginTop: 14 }}>el vidrio</span>
+    <PopBg t={0} />
+    <div style={{ position: "absolute", left: 100, width: 880, top: 300, display: "flex", justifyContent: "center", alignItems: "center", gap: 14 }}>
+      <img src={LOGO} style={{ width: 64, height: 64 }} />
+      <div style={{ fontFamily: FONT, fontWeight: 700, fontSize: 30, letterSpacing: 6, color: C.gold }}>CONVIVENCIA VECINAL</div>
     </div>
-    <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
-      <g transform="translate(70 760) scale(1)">
-        <rect x={420} y={40} width={440} height={330} fill="#CFEFFF" stroke={C.ink} strokeWidth={10} />
-        <polygon points="600,150 650,120 690,170 650,220 600,200" fill="#3A4A58" />
-        {Array.from({ length: 9 }).map((_, i) => { const a = i * 0.7; return <path key={i} d={`M645 170 L${645 + Math.cos(a) * 200} ${170 + Math.sin(a) * 150}`} stroke={C.ink} strokeWidth={6} />; })}
-        <path d="M640 40 L640 370 M420 205 L860 205" stroke={C.ink} strokeWidth={10} />
-      </g>
-      <Ball x={820} y={1010} r={62} rot={20} />
-      <Person x={330} y={1640} s={1.05} look={CAST.chepe} t={0.6} pose="akimbo" mood="angry" seed={1} />
-    </svg>
-    <div style={{ position: "absolute", left: 540, top: 1560, translate: "-50% -50%", rotate: "-3deg", fontFamily: FONT, fontWeight: 900, fontSize: 64, color: C.white, background: C.red, border: `7px solid ${C.ink}`, borderRadius: 16, padding: "8px 30px", boxShadow: `10px 10px 0 ${C.ink}`, whiteSpace: "nowrap" }}>Y NADIE QUIERE PAGAR</div>
+    <div style={{ position: "absolute", left: 100, width: 880, top: 400, textAlign: "center", fontFamily: FONT, fontWeight: 800, fontSize: 112, lineHeight: 1.02, color: C.white, letterSpacing: -2 }}>
+      Le rompieron<br /><span style={{ color: C.gold }}>el vidrio</span>
+    </div>
+    <div style={{ position: "absolute", left: 390, width: 300, top: 660, height: 6, borderRadius: 3, background: C.gold }} />
+    <div style={{ position: "absolute", left: 140, top: 730, width: 800, height: 760, borderRadius: 30, background: "#E7EEF5", overflow: "hidden", boxShadow: "0 30px 60px rgba(0,0,0,0.35)" }}>
+      <svg width={800} height={760}>
+        <rect x={330} y={70} width={400} height={310} fill="#D8E9F5" stroke="#2B3F55" strokeWidth={6} />
+        <polygon points="510,180 560,150 600,200 560,250 510,230" fill="#3A4A58" />
+        {Array.from({ length: 9 }).map((_, i) => { const a = i * 0.7; return <path key={i} d={`M555 200 L${555 + Math.cos(a) * 180} ${200 + Math.sin(a) * 140}`} stroke="#2B3F55" strokeWidth={4} />; })}
+        <path d="M530 70 L530 380 M330 225 L730 225" stroke="#2B3F55" strokeWidth={6} />
+        <Ball x={640} y={600} r={50} rot={20} />
+        <Person x={210} y={800} s={0.95} look={CAST.chepe} t={0.6} pose="akimbo" mood="angry" seed={1} />
+      </svg>
+    </div>
+    <div style={{ position: "absolute", left: 540, top: 1560, translate: "-50% -50%", fontFamily: FONT, fontWeight: 800, fontSize: 56, color: C.navy, background: C.white, borderRadius: 14, padding: "12px 34px", boxShadow: "0 12px 30px rgba(0,0,0,0.3)", whiteSpace: "nowrap" }}>Y nadie quiere pagar</div>
   </div>
 );
 
@@ -128,7 +131,7 @@ export const Pleito: React.FC<{ t: number }> = ({ t }) => {
   const A = at("pleito", 0), B = at("pleito", 1), t0 = A.t - 0.2, te = wt(A, "tercera"), ca = wt(B, "cancha");
   const aSpeak = t < B.t - 0.1;
   return (
-    <Panel t={t} t0={t0} bg="#FFF1E0" html={<>
+    <Panel t={t} t0={t0} bg={C.paper} html={<>
       <Tag x={235} y={70} text="DON CHEPE" t={t} t0={t0 + 0.15} tone={aSpeak ? "ink" : "white"} />
       <Tag x={705} y={70} text="DOÑA KEILA" t={t} t0={t0 + 0.15} tone={aSpeak ? "white" : "ink"} rot={2} />
     </>}>
@@ -149,18 +152,18 @@ export const Lados: React.FC<{ t: number }> = ({ t }) => {
       <Tag x={235} y={580} text="EL VIDRIO CUESTA" t={t} t0={cu - 0.3} />
       <Tag x={705} y={580} text="LOS NIÑOS JUEGAN" t={t} t0={ju - 0.6} rot={2} />
     </>}>
-      <rect x={0} y={0} width={470} height={720} fill="#FFE0D6" />
-      <rect x={470} y={0} width={470} height={720} fill="#D9F5E1" />
+      <rect x={0} y={0} width={470} height={720} fill="#F6E9E6" />
+      <rect x={470} y={0} width={470} height={720} fill="#E6F0E9" />
       <g opacity={sp(t, cu - 0.5)}><Window x={140} y={180} w={190} h={160} broken={1} t={t} /></g>
       <g opacity={sp(t, ju - 0.8)}>
-        <rect x={560} y={200} width={290} height={170} fill="#5DBB63" {...O} />
+        <rect x={560} y={200} width={290} height={170} fill="#8DB87A" {...O} />
         <path d="M705 200 L705 370" stroke={C.white} strokeWidth={5} /><circle cx={705} cy={285} r={36} fill="none" stroke={C.white} strokeWidth={5} />
         <Ball x={760} y={330} r={18} rot={t * 200} />
       </g>
       <Tick x={235} y={450} r={40} p={sp(t, cu)} />
       <Tick x={705} y={450} r={40} p={sp(t, ju)} />
-      <circle cx={470} cy={360} r={56} fill={C.ink} />
-      <text x={470} y={378} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={46} fill={C.bg}>VS</text>
+      <circle cx={470} cy={360} r={56} fill={C.navy} />
+      <text x={470} y={378} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={42} fill={C.gold}>VS</text>
     </Panel>
   );
 };
@@ -171,9 +174,9 @@ export const Regla: React.FC<{ t: number }> = ({ t }) => {
   const row = (y: number, text: string, t1: number, good: boolean) => {
     const p = sp(t, t1 - 0.15, 12);
     return p <= 0 ? null : (
-      <div style={{ position: "absolute", left: 50, top: y, width: 840, height: 120, display: "flex", alignItems: "center", gap: 24, padding: "0 26px", boxSizing: "border-box", borderRadius: 18, border: `6px solid ${C.ink}`, background: good ? "#D9F5E1" : "#FFE0D6", boxShadow: `7px 7px 0 ${C.ink}`, opacity: clamp(p * 2), translate: `${(1 - p) * 120}px 0px` }}>
+      <div style={{ position: "absolute", left: 50, top: y, width: 840, height: 120, display: "flex", alignItems: "center", gap: 24, padding: "0 26px", boxSizing: "border-box", borderRadius: 18, background: good ? "#E6F0E9" : "#F6E9E6", opacity: clamp(p * 2), translate: `${(1 - p) * 120}px 0px` }}>
         <svg width={64} height={64} viewBox="-34 -34 68 68" style={{ flexShrink: 0 }}>{good ? <Tick x={0} y={0} r={30} p={sp(t, t1)} /> : <Cross x={0} y={0} r={30} p={sp(t, t1)} />}</svg>
-        <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 42, color: C.ink, lineHeight: 1.05 }}>{text}</div>
+        <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: 42, color: C.ink, lineHeight: 1.05 }}>{text}</div>
       </div>
     );
   };
@@ -195,7 +198,7 @@ export const Errar: React.FC<{ t: number }> = ({ t }) => {
   const st = sp(t, di + 0.3, 10);
   return (
     <Panel t={t} t0={t0} shake={t > gu && t < gu + 0.3 ? 1 : 0} html={st > 0 ? (
-      <div style={{ position: "absolute", left: 470, top: 360, translate: "-50% -50%", scale: `${2 - st}`, opacity: clamp(st * 1.5), rotate: "-8deg", fontFamily: FONT, fontWeight: 900, fontSize: 90, letterSpacing: 4, color: C.white, background: C.red, border: `9px solid ${C.ink}`, borderRadius: 18, padding: "6px 36px", boxShadow: `10px 10px 0 ${C.ink}` }}>ASÍ NO</div>
+      <div style={{ position: "absolute", left: 470, top: 360, translate: "-50% -50%", scale: `${1.2 - 0.2 * st}`, opacity: clamp(st * 1.5), rotate: "0deg", fontFamily: FONT, fontWeight: 800, fontSize: 56, letterSpacing: 3, color: C.white, background: C.red, borderRadius: 14, padding: "10px 34px", boxShadow: "0 12px 30px rgba(0,0,0,0.25)" }}>ASÍ NO SE RESUELVE</div>
     ) : null}>
       <Street t={t} broken={1} split={lin(t, di - 0.2, di + 0.6)} />
       <Burst x={230} y={200} text="¡GRITOS!" t={t} t0={gr - 0.1} r={90} />
@@ -222,7 +225,7 @@ export const Solucion: React.FC<{ t: number }> = ({ t }) => {
       <Street t={t} broken={1} fixed={lin(t, re, re + 1)} />
       {t > re && t < pa && <Tick x={665} y={330} r={34} p={sp(t, re + 0.6)} />}
       {field > 0 && <g transform={`translate(0 ${(1 - field) * 400})`}>
-        <rect x={60} y={260} width={820} height={420} rx={20} fill="#5DBB63" {...O} />
+        <rect x={60} y={260} width={820} height={420} rx={20} fill="#8DB87A" {...O} />
         <path d="M470 260 L470 680" stroke={C.white} strokeWidth={6} /><circle cx={470} cy={470} r={70} fill="none" stroke={C.white} strokeWidth={6} />
         <rect x={60} y={400} width={70} height={140} fill="none" stroke={C.white} strokeWidth={6} /><rect x={810} y={400} width={70} height={140} fill="none" stroke={C.white} strokeWidth={6} />
         <Person x={300} y={600} s={0.2} look={CAST.nino1} t={t} pose="cheer" mood="happy" seed={2} />
@@ -247,10 +250,10 @@ export const Pasos: React.FC<{ t: number }> = ({ t }) => {
       {steps.map((s, i) => {
         const p = sp(t, s.t1 - 0.4, 12), on = i === cur;
         return p <= 0 ? null : (
-          <div key={i} style={{ position: "absolute", left: 40, top: 36 + i * 152, width: 860, height: 128, display: "flex", alignItems: "center", gap: 24, padding: "0 24px", boxSizing: "border-box", borderRadius: 18, border: `6px solid ${C.ink}`, background: on ? C.bg : C.white, boxShadow: `7px 7px 0 ${C.ink}`, opacity: clamp(p * 2) * (on ? 1 : 0.75), translate: `${(1 - p) * 120}px 0px`, scale: on ? "1.02" : "0.98" }}>
-            <div style={{ width: 82, height: 82, borderRadius: 999, background: C.ink, color: C.white, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: FONT, fontWeight: 900, fontSize: 46, flexShrink: 0 }}>{i + 1}</div>
+          <div key={i} style={{ position: "absolute", left: 40, top: 36 + i * 152, width: 860, height: 128, display: "flex", alignItems: "center", gap: 24, padding: "0 24px", boxSizing: "border-box", borderRadius: 18, background: on ? "#FFF4DC" : C.paper, borderLeft: on ? `10px solid ${C.gold}` : "10px solid transparent", opacity: clamp(p * 2) * (on ? 1 : 0.75), translate: `${(1 - p) * 120}px 0px`, scale: on ? "1.02" : "0.98" }}>
+            <div style={{ width: 82, height: 82, borderRadius: 999, background: C.navy, color: C.white, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: FONT, fontWeight: 800, fontSize: 46, flexShrink: 0 }}>{i + 1}</div>
             <div style={{ flex: 1 }}>
-              <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 44, color: C.ink, lineHeight: 1.05 }}>{s.title}</div>
+              <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: 44, color: C.ink, lineHeight: 1.05 }}>{s.title}</div>
               <div style={{ fontFamily: FONT, fontWeight: 700, fontSize: 30, color: C.sub, marginTop: 4 }}>{s.sub}</div>
             </div>
           </div>
@@ -258,7 +261,7 @@ export const Pasos: React.FC<{ t: number }> = ({ t }) => {
       })}
       {cur === 2 && <img src={LOGO} style={{ position: "absolute", left: 610, top: 510, width: 180, height: 180, scale: `${sp(t, P[2].t)}` }} />}
     </>}>
-      <rect x={0} y={0} width={940} height={720} fill="#FFF8E6" />
+      <rect x={0} y={0} width={940} height={720} fill={C.white} />
       {cur === 2 && <Person x={330} y={950} s={0.62} look={CAST.asesora} t={t} pose="present" mood="happy" seed={5} />}
     </Panel>
   );
@@ -283,11 +286,11 @@ export const Cierre: React.FC<{ t: number }> = ({ t }) => {
   const L = at("cierre"), t0 = L.t - 0.2, p = sp(t, t0, 12), q = lin(t, t0 + 0.4, t0 + 1);
   return (
     <div style={{ position: "absolute", inset: 0 }}>
-      <div style={{ position: "absolute", left: 540, top: 820, width: 560, height: 560, translate: "-50% -50%", scale: `${p}`, borderRadius: 999, background: C.white, border: `10px solid ${C.ink}`, boxShadow: `14px 14px 0 ${C.ink}`, display: "flex", alignItems: "center", justifyContent: "center" }}>
+      <div style={{ position: "absolute", left: 540, top: 820, width: 560, height: 560, translate: "-50% -50%", scale: `${p}`, borderRadius: 999, background: C.white, boxShadow: "0 30px 60px rgba(0,0,0,0.35)", display: "flex", alignItems: "center", justifyContent: "center" }}>
         <img src={LOGO} style={{ width: 480, height: 480 }} />
       </div>
-      <div style={{ position: "absolute", left: 100, width: 880, top: 1150, textAlign: "center", fontFamily: FONT, fontWeight: 900, fontSize: 92, color: C.ink, opacity: q }}>CONAFEPH</div>
-      <div style={{ position: "absolute", left: 100, width: 880, top: 1265, textAlign: "center", fontFamily: FONT, fontWeight: 800, fontSize: 40, color: C.ink, opacity: q }}>Orientación para patronatos y comunidades</div>
+      <div style={{ position: "absolute", left: 100, width: 880, top: 1150, textAlign: "center", fontFamily: FONT, fontWeight: 800, fontSize: 92, color: C.white, letterSpacing: 3, opacity: q }}>CONAFEPH</div>
+      <div style={{ position: "absolute", left: 100, width: 880, top: 1265, textAlign: "center", fontFamily: FONT, fontWeight: 600, fontSize: 40, color: C.gold, opacity: q }}>Orientación para patronatos y comunidades</div>
     </div>
   );
 };

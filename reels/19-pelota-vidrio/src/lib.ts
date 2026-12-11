@@ -10,7 +10,7 @@ export type Line = { t: number; end: number; text: string; who: string; scene: s
 export const VO = voice as { duration: number; lines: Line[]; env: number[] };
 
 export const C = {
-  bg: "#FFD43B", bgDot: "rgba(0,0,0,0.10)", ink: "#111111", white: "#FFFFFF", red: "#E8392B", blue: "#2D6CDF", green: "#1FA45B", acc: "#1FA45B", paper: "#FFF8E6", sub: "#444444",
+  navy: "#12304F", bg: "#0E2A47", gold: "#E2A72E", ink: "#13263D", white: "#FFFFFF", red: "#C8432F", green: "#2E8B57", acc: "#2E8B57", paper: "#F4F6F9", sub: "#5C6B7D", bgDot: "transparent", blue: "#3B6EA8",
 };
 export const FONT = "Brand";
 
