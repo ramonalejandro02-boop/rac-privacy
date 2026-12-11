@@ -9,3 +9,11 @@
 4. Voz: la voz clonada del dueño (reels/voz/clonar.py), sin silencios largos.
 5. Sonido limpio: voz + música suave, sin whoosh ni golpes frecuentes.
 6. Estilo preferido actual: animación tipo cuento (animation-studio), público adulto.
+
+## Portada dentro del video (desde dic 2026)
+- Cada video lleva la PORTADA incluida en el MP4; no se manda aparte.
+- Vertical 1080×1920, estilo miniatura: 3 a 5 palabras muy grandes con alto contraste, que nombren la situación o deseo de quien mira. Personaje con expresión y un solo elemento visual fuerte. Respetar la zona segura (x 80–1000, y 260–1670).
+- Va como primer cuadro: unos 0,3 s y luego un fundido rápido al gancho.
+- También va como miniatura incrustada del MP4 (attached_pic con ffmpeg).
+- Antes de entregar, comprobar que el primer cuadro es la portada y que el video arranca bien después del fundido.
+- No rehacer los videos ya entregados, salvo que se pida.
