@@ -59,3 +59,10 @@ Indicación del cliente para todos sus videos. No cambia estilo ni plantillas; e
 7. **Medir lo que conecta:** retención, guardados, compartidos y comentarios, más que los me gusta.
 
 Pregunta antes de entregar: ¿qué siente la persona al terminar de verlo, y por qué lo compartiría?
+
+# Portada dentro del video (todos los videos)
+
+- Portada estilo miniatura de YouTube en 9:16 (1080×1920): 3-5 palabras enormes, mucho contraste, que nombren la situación o el deseo de quien mira o despierten curiosidad; si se puede, una persona o personaje con expresión y un solo elemento visual fuerte. Dentro de la zona segura de Facebook.
+- Va como **primer cuadro del video**: ~0.3 s y fundido rápido hacia el gancho (así la plataforma la toma como miniatura).
+- También incrustada en el MP4 como miniatura (`attached_pic` con ffmpeg).
+- Antes de entregar: comprobar que el primer cuadro es la portada y que tras el fundido el video arranca bien. No se manda aparte.
