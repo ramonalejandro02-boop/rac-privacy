@@ -27,3 +27,10 @@
 - Verdad: no inventar datos; si algo es ejemplo o aproximado, decirlo.
 - Pregunta antes de entregar: ¿qué siente la persona al terminar y por qué lo compartiría?
 - Cada video lleva portada incluida DENTRO del video (primer cuadro 0.3 s + fundido, y miniatura attached_pic). No se manda aparte. Estilo miniatura YouTube 9:16: pocas palabras gigantes, personaje, contraste.
+
+## Reglas para Meta (Facebook/Instagram)
+1. Abrir con una pregunta intrigante o un dato sorprendente en los primeros segundos.
+2. Título claro y provocador, que invite a hacer clic.
+3. Narración con explicaciones propias y nuevas (Meta desincentiva el contenido no original).
+4. Ritmo ágil para cuidar la retención.
+5. Cerrar invitando a reflexionar o interactuar de forma genuina, sin llamadas artificiales.
