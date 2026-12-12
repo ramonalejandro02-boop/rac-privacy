@@ -17,3 +17,10 @@
 - También va como miniatura incrustada del MP4 (attached_pic con ffmpeg).
 - Antes de entregar, comprobar que el primer cuadro es la portada y que el video arranca bien después del fundido.
 - No rehacer los videos ya entregados, salvo que se pida.
+
+## Reglas para Meta (desde dic 2026)
+1. Abrir con una pregunta intrigante o un dato que sorprenda en los primeros segundos.
+2. Título claro y provocador que invite a hacer clic, pero sin exagerar ni mentir.
+3. La narración aporta explicaciones propias y nuevas (nada de contenido no original).
+4. Ritmo ágil para mantener la retención.
+5. Cierre que invite a reflexionar de forma genuina. Sigue vigente la regla de NO pedir "escribe amén", comentar, compartir ni etiquetar.
