@@ -66,3 +66,11 @@ Pregunta antes de entregar: ¿qué siente la persona al terminar de verlo, y por
 - Va como **primer cuadro del video**: ~0.3 s y fundido rápido hacia el gancho (así la plataforma la toma como miniatura).
 - También incrustada en el MP4 como miniatura (`attached_pic` con ffmpeg).
 - Antes de entregar: comprobar que el primer cuadro es la portada y que tras el fundido el video arranca bien. No se manda aparte.
+
+# Reglas para Meta (Facebook/Instagram), para todos los videos
+
+1. **Apertura:** pregunta intrigante o dato sorprendente en los primeros segundos (retención inicial).
+2. **Título:** claro y provocador, que invite a hacer clic.
+3. **Narración original:** aporta explicaciones nuevas; Meta desincentiva el contenido no original.
+4. **Ritmo ágil:** la plataforma valora la retención.
+5. **Cierre:** invita a reflexionar o interactuar de forma genuina, sin llamadas artificiales («dale like», «comenta YA»).
