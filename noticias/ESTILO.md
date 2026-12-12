@@ -111,3 +111,10 @@ Ya usados en estos videos de noticias (se pueden repetir más adelante, sin segu
 
 ## Skill de diseño (desde video 26)
 - Usar las reglas de estudio de la skill **motion-reel** (ya instalada): resortes en vez de fundidos, desenfoque de movimiento (3 sub-cuadros), barridos con las dos escenas en pantalla, nada de título centrado sobre degradado, un solo color de acento, algo nuevo cada 2–4 s, revisar hojas de fotogramas antes de entregar.
+
+## Reglas para Meta (recibidas desde el chat «Video reacciones para videos chinos»)
+1. Abrir con pregunta intrigante o dato que sorprenda en los primeros segundos.
+2. Título claro y provocador (que invite a hacer clic, sin mentir).
+3. Narración con explicación propia y original (no copiar el reel fuente).
+4. Ritmo ágil.
+5. Cerrar invitando a reflexionar de forma genuina, sin llamadas artificiales a comentar/compartir.
