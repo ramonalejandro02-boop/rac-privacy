@@ -14,10 +14,10 @@
   const STYLE = 'watercolor';
   const clock = makeClock({ bpm: 84, offset: 0 }); // tierno y lento: 1 compás = 3.33 s
   const { T, BEAT } = clock;
-  const DURATION = 34.8;
+  const DURATION = 34.75;
 
   // [inicio escena, fin escena, inicio habla, fin habla] de cada frase
-  const SEG = [[0, 4.6, 0.65, 4.2], [4.6, 10.8, 5.25, 10.4], [10.8, 16.4, 11.45, 16.0], [16.4, 21.4, 17.05, 21.0], [21.4, 29.4, 22.05, 29.0], [29.4, 34.8, 30.05, 34.4]];
+  const SEG = [[0, 4.86, 0.65, 4.16], [4.86, 11.28, 5.16, 10.58], [11.28, 16.13, 11.58, 15.43], [16.13, 20.73, 16.43, 20.03], [20.73, 28.79, 21.03, 28.09], [28.79, 34.75, 29.09, 32.25]];
   const LINES = [
     '¿Estás cansado de ser fuerte para todos? Esto es para ti.',
     'Eres el que resuelve, el que aguanta, el que nunca dice que ya no puede más.',
