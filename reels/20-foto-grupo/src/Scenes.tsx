@@ -104,15 +104,15 @@ export const Portada: React.FC<{ t: number }> = () => (
 
 // 1. GANCHO: la foto en el grupo y los reenvíos
 export const Hook: React.FC<{ t: number }> = ({ t }) => {
-  const L = at("hook"), fo = wt(L, "foto"), ho = wt(L, "hora"), la = wt(L, "ladron"), na = wt(L, "nada");
+  const L = at("hook"), fo = wt(L, "foto") - 0.2, ho = wt(L, "hora"), la = wt(L, "ladron"), na = wt(L, "nada");
   const msgs: Msg[] = [
     { t: fo - 0.1, kind: "photo" }, { t: fo + 0.4, kind: "text", text: "Este es el ladrón", red: true },
     ...[0, 1, 2, 3, 4, 5, 6].map((k) => ({ t: ho - 0.2 + k * 0.35, kind: "fwd" as const })),
   ];
   return (
     <Panel t={t} t0={0.1} html={<>
-      <Tag x={760} y={140} text="EN UNA HORA" t={t} t0={ho - 0.1} />
-      <Tag x={760} y={220} text="TODO EL BARRIO" t={t} t0={la - 0.6} tone="white" />
+      <Tag x={795} y={140} text="EN UNA HORA" t={t} t0={ho - 0.1} />
+      <Tag x={795} y={220} text="TODO EL BARRIO" t={t} t0={la - 0.6} tone="white" />
       <Tag x={470} y={660} text="NO HABÍA ROBADO NADA" t={t} t0={na - 0.4} tone="green" size={32} />
     </>}>
       <rect x={0} y={0} width={940} height={720} fill={C.paper} />
