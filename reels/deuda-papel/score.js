@@ -14,10 +14,10 @@
   const STYLE = 'watercolor';
   const clock = makeClock({ bpm: 84, offset: 0 }); // tierno y lento: 1 compás = 3.33 s
   const { T, BEAT } = clock;
-  const DURATION = 33.8;
+  const DURATION = 35.5;
 
   // [inicio escena, fin escena, inicio habla, fin habla] de cada frase
-  const SEG = [[0, 5.6, 0.65, 5.2], [5.6, 10.0, 6.25, 9.6], [10.0, 14.2, 10.65, 13.8], [14.2, 19.6, 14.85, 19.2], [19.6, 28.6, 20.25, 28.2], [28.6, 33.8, 29.25, 33.4]];
+  const SEG = [[0, 6.25, 0.65, 5.55], [6.25, 10.24, 6.55, 9.54], [10.24, 14.0, 10.54, 13.3], [14.0, 19.73, 14.3, 19.03], [19.73, 27.97, 20.03, 27.27], [27.97, 35.5, 28.27, 33.2]];
   const LINES = [
     '¿Una deuda te quita el sueño, o una cuenta que no sabes cómo pagar? Esto es para ti.',
     'Haces cuentas una y otra vez, y el dinero no alcanza.',

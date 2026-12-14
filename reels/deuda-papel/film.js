@@ -182,8 +182,8 @@
       layer(ctx, 5, '#F2ECDD', (c) => { bill(c, 832, 1400, 110, 70, 0.3); bill(c, 846, 1416, 110, 70, -0.1); }, { sh: 10 });
       ctx.save(); label(ctx, 'RENTA', 846, 1410, -0.1, 22, '#7A3030'); ctx.restore();
       layer(ctx, 6, '#3E4C86', (c) => person(c, { x: 720, y: 1605, s: 1.12, facing: -1, pose: 'stand', bow: -0.02, lean: -0.02, arms: [[-0.6, -1.4], [-0.4, -1.2]] }), { sh: 22, rim: true });
-      if (lt > 2.4) { const a = sm(lt, 2.4, 3.2); ctx.save(); ctx.globalAlpha = a; layer(ctx, 7, '#F4EEE2', (c) => { c.beginPath(); c.roundRect(380, 900, 330, 92, 24); c.fill(); c.beginPath(); c.moveTo(440, 985); c.lineTo(410, 1030); c.lineTo(480, 985); c.fill(); }, { sh: 12, alpha: a }); label(ctx, '¿Todo bien?', 545, 946, 0, 40, '#3A3A4A'); ctx.restore(); }
-      if (lt > 3.4) { const a = sm(lt, 3.4, 4.0); layer(ctx, 8, '#F4EEE2', (c) => { c.beginPath(); c.roundRect(600, 1010, 300, 92, 24); c.fill(); c.beginPath(); c.moveTo(800, 1095); c.lineTo(830, 1140); c.lineTo(760, 1095); c.fill(); }, { sh: 12, alpha: a }); ctx.save(); ctx.globalAlpha = a; label(ctx, 'Todo bien.', 750, 1056, 0, 40, '#3A3A4A'); ctx.restore(); }
+      if (lt > 0.7) { const a = sm(lt, 0.7, 1.3); ctx.save(); ctx.globalAlpha = a; layer(ctx, 7, '#F4EEE2', (c) => { c.beginPath(); c.roundRect(380, 900, 330, 92, 24); c.fill(); c.beginPath(); c.moveTo(440, 985); c.lineTo(410, 1030); c.lineTo(480, 985); c.fill(); }, { sh: 12, alpha: a }); label(ctx, '¿Todo bien?', 545, 946, 0, 40, '#3A3A4A'); ctx.restore(); }
+      if (lt > 1.8) { const a = sm(lt, 1.8, 2.4); layer(ctx, 8, '#F4EEE2', (c) => { c.beginPath(); c.roundRect(600, 1010, 300, 92, 24); c.fill(); c.beginPath(); c.moveTo(800, 1095); c.lineTo(830, 1140); c.lineTo(760, 1095); c.fill(); }, { sh: 12, alpha: a }); ctx.save(); ctx.globalAlpha = a; label(ctx, 'Todo bien.', 750, 1056, 0, 40, '#3A3A4A'); ctx.restore(); }
     });
     grade(ctx, '#C08070', 0.12);
   }
