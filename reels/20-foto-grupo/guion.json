@@ -1,0 +1,24 @@
+{
+  "titulo": "Una foto lo hizo ladrón",
+  "lead": 0.6,
+  "tail": 3.2,
+  "music": 0.04,
+  "speed": 1.12,
+  "max_gap": 0.2,
+  "whoosh": [],
+  "segments": [
+    {"scene": "hook", "text": "Una sola foto en el grupo de la colonia, y en una hora, todo el barrio ya llamaba ladrón a don Mauricio. Él no había robado nada.", "pause": 0.15},
+    {"scene": "caso", "text": "Doña Rosa vio a un hombre cerca de su portón la noche que le robaron el cilindro de gas. Tomó una foto borrosa, la subió al grupo, y escribió: este es el ladrón.", "pause": 0.15},
+    {"scene": "pleito", "who": "rosa", "voice": "ef_dora", "speed": 1.08, "text": "¡Yo solo quise alertar a los vecinos! Si no fue él, que lo demuestre.", "pause": 0.12},
+    {"scene": "pleito", "who": "mauricio", "voice": "em_santa", "speed": 1.05, "text": "Yo iba llegando del trabajo. Ahora mis hijos no quieren salir, porque les dicen hijos de ladrón.", "pause": 0.2},
+    {"scene": "lados", "text": "Ella quería proteger a la colonia. Pero una acusación sin pruebas también hace daño, y a veces no tiene vuelta atrás.", "pause": 0.2},
+    {"scene": "regla", "text": "La regla general: denunciar un robo está bien, es un derecho. Pero acusar públicamente a alguien sin pruebas puede ser difamación. Y quien comparte la foto, también se hace parte.", "pause": 0.2},
+    {"scene": "error", "text": "El error más común: reenviar sin verificar. Cada reenvío multiplica el daño, y borrarlo después ya no lo arregla.", "pause": 0.2},
+    {"scene": "solucion", "text": "Lo correcto: poner la denuncia ante las autoridades, y que el grupo de la colonia tenga reglas claras: nada de fotos ni acusaciones sin pruebas.", "pause": 0.2},
+    {"scene": "pasos", "text": "Primero, si te robaron, denunciar ante la autoridad, no en el grupo.", "pause": 0.12},
+    {"scene": "pasos", "text": "Segundo, que el patronato acuerde reglas para el grupo de vecinos.", "pause": 0.12},
+    {"scene": "pasos", "text": "Y tercero, buscar orientación en CONAFEPH antes de que el conflicto crezca.", "say": "Y tercero, buscar orientación en Conafép antes de que el conflicto crezca.", "pause": 0.2},
+    {"scene": "final", "text": "Una foto se sube en un segundo. Limpiar un nombre puede tardar años.", "pause": 0.3},
+    {"scene": "cierre", "text": "CONAFEPH: orientación para patronatos y comunidades.", "say": "Conafép: orientación para patronatos y comunidades."}
+  ]
+}
