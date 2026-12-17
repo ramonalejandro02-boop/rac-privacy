@@ -1,0 +1,23 @@
+{
+  "titulo": "¿Para qué es el hoyo en la tapa de tu pluma?",
+  "voz": "en-US-BrianMultilingualNeural",
+  "rate": "+8%",
+  "pitch": "+0Hz",
+  "escenas": [
+    {"id": "hook", "tipo": "hook",
+     "texto": "Tu pluma tiene tres detalles que casi nadie nota. Y uno de ellos puede salvar una vida.",
+     "clave": ["tres", "salvar", "vida"]},
+    {"id": "punta", "tipo": "punta",
+     "texto": "Uno: la punta. Tiene una bolita de metal de un milímetro, que gira mientras escribes. Toma tinta de adentro y la deja en el papel. Por eso se llama bolígrafo.",
+     "clave": ["punta", "bolita", "gira", "boligrafo"]},
+    {"id": "costado", "tipo": "costado",
+     "texto": "Dos: el hoyito del costado. Cuando la tinta se va gastando, por ahí entra aire. Sin él, bajaría la presión adentro, y la tinta dejaría de salir.",
+     "clave": ["hoyito", "aire", "presion"]},
+    {"id": "tapa", "tipo": "tapa",
+     "texto": "Tres: el hoyo de la tapa. Muchos niños muerden las tapas, y a veces se las tragan. Si una se atora en la garganta, ese hoyo deja pasar el aire. Por eso existe una norma internacional que lo exige.",
+     "clave": ["tapa", "tragan", "aire", "norma"]},
+    {"id": "cierre", "tipo": "cierre",
+     "texto": "Algo tan simple, y nada está ahí por casualidad. Mañana, otra cosa que ves todos los días y no sabías por qué.",
+     "clave": ["casualidad", "manana"]}
+  ]
+}

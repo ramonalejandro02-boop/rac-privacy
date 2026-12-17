@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>¿Para qué es el hoyo en la tapa de tu pluma?</title>
+<link rel="stylesheet" href="../estudio/estilo.css">
+<style>
+.zoomsvg { display: block; }
+.word { font-weight: 1000; font-size: 96px; letter-spacing: -2px; }
+.serifbig { font-family: Serif; font-style: italic; font-size: 150px; color: #FFC53D; line-height: 1; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="glow"></div><div id="dots"></div>
+  <svg id="sv" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="plast" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset=".18" stop-color="#fff" stop-opacity=".12"/><stop offset=".5" stop-color="#cfe3ff" stop-opacity=".07"/><stop offset=".85" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity=".30"/></linearGradient>
+      <linearGradient id="ink" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6E9BFF"/><stop offset=".5" stop-color="#2F5FE8"/><stop offset="1" stop-color="#1A3BA8"/></linearGradient>
+      <linearGradient id="blueP" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7FA6FF"/><stop offset=".35" stop-color="#3D7BFF"/><stop offset="1" stop-color="#1C3C9E"/></linearGradient>
+      <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F8F9FA"/><stop offset=".45" stop-color="#ADB5BD"/><stop offset="1" stop-color="#5C636A"/></linearGradient>
+      <radialGradient id="ball" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#CED4DA"/><stop offset="1" stop-color="#495057"/></radialGradient>
+      <radialGradient id="ring" r=".5"><stop offset=".55" stop-color="#FFC53D" stop-opacity="0"/><stop offset=".75" stop-color="#FFC53D" stop-opacity=".9"/><stop offset="1" stop-color="#FFC53D" stop-opacity="0"/></radialGradient>
+      <filter id="sh" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="18"/></filter>
+      <filter id="gl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    </defs>
+    <g id="cam"><g id="world"></g></g>
+  </svg>
+  <div id="vig"></div>
+  <div id="ui"></div>
+  <div id="cap"></div>
+  <div id="track"></div>
+  <div id="cover"></div>
+</div>
+<script src="../estudio/motor.js"></script>
+<script>
+/* ---------- la pluma (coordenadas locales: punta en x=-600, eje en y=0) ---------- */
+const PEN = { x: 540, y: 900, r: -28 };
+const pw = (lx, ly) => { const a = PEN.r * Math.PI / 180, c = Math.cos(a), s = Math.sin(a); return [PEN.x + lx * c - ly * s, PEN.y + lx * s + ly * c]; };
+const inPen = h => `<g transform="translate(${PEN.x} ${PEN.y}) rotate(${PEN.r})">${h}</g>`;
+const HOLE = [300, -47], CAPX = -560, CAPY = 260, CAPHOLE = [CAPX + 330, CAPY];
+
+function penSVG() {
+  return inPen(`
+    <ellipse cx="0" cy="120" rx="600" ry="40" fill="#000" opacity=".55" filter="url(#sh)"/>
+    <path d="M-480 -46 L -560 -15 L -560 15 L -480 46 Z" fill="url(#plast)" stroke="rgba(255,255,255,.55)" stroke-width="2.5"/>
+    <path d="M-560 -13 L -596 -4 L -596 4 L -560 13 Z" fill="url(#metal)" stroke="#343a40" stroke-width="1.5"/>
+    <circle cx="-599" cy="0" r="5.5" fill="url(#ball)"/>
+    <rect x="-480" y="-46" width="1000" height="92" rx="8" fill="url(#plast)" stroke="rgba(255,255,255,.55)" stroke-width="2.5"/>
+    <rect x="-470" y="-11" width="975" height="22" rx="11" fill="rgba(255,255,255,.10)" stroke="rgba(255,255,255,.25)" stroke-width="1.5"/>
+    <rect id="inkbar" x="-470" y="-10" width="760" height="20" rx="10" fill="url(#ink)"/>
+    <path d="M-480 -16 H 520 M-480 16 H 520" stroke="rgba(255,255,255,.18)" stroke-width="2"/>
+    <path d="M-470 -36 H 510" stroke="rgba(255,255,255,.55)" stroke-width="4" stroke-linecap="round"/>
+    <ellipse cx="${HOLE[0]}" cy="${HOLE[1] + 4}" rx="11" ry="6" fill="#05070B" stroke="rgba(255,255,255,.8)" stroke-width="2"/>
+    <rect x="516" y="-40" width="52" height="80" rx="12" fill="url(#blueP)" stroke="#0d1b4d" stroke-width="2"/>
+    <path d="M524 -30 H 560" stroke="rgba(255,255,255,.5)" stroke-width="4" stroke-linecap="round"/>
+    <g transform="translate(${CAPX} ${CAPY})">
+      <ellipse cx="160" cy="90" rx="190" ry="26" fill="#000" opacity=".5" filter="url(#sh)"/>
+      <path d="M0 -52 H 300 Q 340 -52 340 -20 V 20 Q 340 52 300 52 H 0 Z" fill="url(#blueP)" stroke="#0d1b4d" stroke-width="2.5"/>
+      <path d="M0 -40 H 300" stroke="rgba(255,255,255,.45)" stroke-width="5" stroke-linecap="round"/>
+      <path d="M40 -52 V -74 H 290 Q 312 -74 312 -60 V -52" fill="url(#blueP)" stroke="#0d1b4d" stroke-width="2.5"/>
+      <path d="M60 -66 H 280" stroke="rgba(255,255,255,.4)" stroke-width="4" stroke-linecap="round"/>
+      <ellipse cx="338" cy="0" rx="7" ry="15" fill="#05070B" stroke="rgba(255,255,255,.8)" stroke-width="2"/>
+    </g>`);
+}
+// insignia numerada anclada a un punto local de la pluma
+function badge(lx, ly, n, dx, dy, c = '#FFC53D') {
+  const [x, y] = pw(lx, ly), bx = x + dx, by = y + dy;
+  return `<g filter="url(#gl)"><line x1="${x}" y1="${y}" x2="${bx}" y2="${by}" stroke="${c}" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round"/>
+    <circle cx="${x}" cy="${y}" r="12" fill="${c}"/><circle cx="${x}" cy="${y}" r="24" fill="none" stroke="${c}" stroke-width="3" opacity=".6"/>
+    <rect x="${bx - 46}" y="${by - 36}" width="92" height="72" rx="18" fill="#0C0E13" stroke="${c}" stroke-width="4"/>
+    <text x="${bx}" y="${by + 15}" font-family="Mono" font-weight="800" font-size="40" fill="${c}" text-anchor="middle">0${n}</text></g>`;
+}
+const pulse = (lx, ly, r = 40) => { const [x, y] = pw(lx, ly); return `<circle cx="${x}" cy="${y}" r="${r}" fill="url(#ring)"/>`; };
+const pulseUpd = (n, t, lt) => { const c = n.querySelector('circle'); if (c) { const k = (lt * 1.2) % 1; c.setAttribute('transform', ''); c.style.transformBox = 'fill-box'; c.style.transformOrigin = 'center'; c.style.transform = `scale(${.6 + k * 1.2})`; c.style.opacity = 1 - k; } };
+// flujo de aire: líneas punteadas que avanzan
+function airSVG(pts, c = '#9BE7FF') { return pts.map(d => `<path d="${d}" stroke="${c}" stroke-width="7" fill="none" stroke-linecap="round" stroke-dasharray="18 26" class="air"/>`).join(''); }
+const airUpd = (n, t, lt) => n.querySelectorAll('.air').forEach((p, i) => p.style.strokeDashoffset = -lt * 120 - i * 13);
+const ui = (x, y, html) => ({ x, y, html });
+const camOn = (lx, ly, z, screenY = 700, at = 0, d = .9) => { const [x, y] = pw(lx, ly); return { kind: 'cam', at, x, y: y + (960 - screenY) / z, z, r: 0, d }; };
+
+window.CHAPTERS = [{ scene: 'punta', label: 'La punta' }, { scene: 'costado', label: 'El costado' }, { scene: 'tapa', label: 'La tapa' }];
+window.TRACK_IN = 1.4;
+
+window.SCENES = {
+  hook: s => {
+    const t3 = W(s, /^tres$/, 0, -.1), tN = W(s, /^nota$/, 0, -.2), tS = W(s, /^salvar$/, 0, -.15), tV = W(s, /^vida$/, 0, -.1);
+    return [
+      { kind: 'glow', at: -1, c: '#FFC53D' },
+      { kind: 'cam', at: -1, x: 560, y: 960, z: 1.35, d: .1 },
+      { kind: 'cam', at: 0, x: 540, y: 905, z: .8, d: 1.6 },
+      { at: -.2, dur: .9, anim: 'fade', svg: penSVG(), sfx: false },
+      { at: t3, dur: .45, out: 5.25, svg: badge(-596, 0, 1, -10, -150) },
+      { at: t3 + .25, dur: .45, out: 5.25, svg: badge(...HOLE, 2, 40, -170) },
+      { at: t3 + .5, dur: .45, out: 5.25, svg: badge(...CAPHOLE, 3, 140, 70) },
+      { at: tS, dur: .5, out: 5.4, svg: pulse(...CAPHOLE, 60), update: pulseUpd, sfx: 'hit' },
+      { at: tS + .1, dur: .5, out: 5.45, layer: 'ui', anim: 'up', ...ui(300, 1190, chip('⚠ puede salvar una vida', 'red')) },
+    ];
+  },
+  punta: s => {
+    const tB = W(s, /^bolita$/, 0, -.2), tM = W(s, /^milimetro$/, 0, -.3), tG = W(s, /^gira$/, 0, -.1), tT = W(s, /^tinta$/, 0, -.1), tBo = W(s, /^boligrafo$/, 0, -.35);
+    const zoom = `<svg class="zoomsvg" width="788" height="360" viewBox="0 0 788 360">
+      <rect x="0" y="300" width="788" height="60" fill="#E9ECEF"/><path d="M0 300 H 788" stroke="#ADB5BD" stroke-width="3"/>
+      <path id="trail" d="M394 300 H 60" stroke="#2F5FE8" stroke-width="10" stroke-linecap="round" stroke-dasharray="340" stroke-dashoffset="340"/>
+      <path d="M300 20 L 300 170 L 340 230 M488 20 L 488 170 L 448 230" stroke="url(#metal)" stroke-width="26" fill="none" stroke-linejoin="round"/>
+      <path d="M326 20 V 160 L 362 214 H 426 L 462 160 V 20 Z" fill="url(#ink)" opacity=".95"/>
+      <g id="bz" transform="translate(394 232)"><circle r="68" fill="url(#ball)" stroke="#343a40" stroke-width="3"/>
+        <g id="bspin"><path d="M-60 -10 Q 0 22 60 -10 M-40 -48 Q 0 -30 40 -48 M-50 36 Q 0 60 50 36" stroke="rgba(0,0,0,.22)" stroke-width="5" fill="none"/></g>
+        <path d="M-66 18 A 68 68 0 0 0 66 18" stroke="#2F5FE8" stroke-width="10" fill="none" opacity=".85"/></g>
+    </svg>`;
+    return [
+      { kind: 'glow', at: -.3, c: '#3D7BFF' },
+      camOn(-596, 0, 3.2, 640, -.2, 1),
+      { at: .2, dur: .5, svg: pulse(-599, 0, 26), update: pulseUpd, sfx: false },
+      { at: .1, dur: .5, out: 8.6, layer: 'ui', anim: 'left', ...ui(150, 500, '<div class="tag" style="position:relative">01 · LA PUNTA</div>') },
+      { at: tB, dur: .6, out: tBo - .25, layer: 'ui', anim: 'up', ...ui(130, 820, card(820, 'zoom ×60 · punta', zoom)),
+        update: (n, t, lt) => { const g = n.querySelector('#bspin'), k = Math.max(0, t - (s.start + tG)); g.setAttribute('transform', `rotate(${-k * 260})`);
+          n.querySelector('#trail').style.strokeDashoffset = 340 * (1 - eOut(P(t, s.start + tT, 1.6))); } },
+      { at: tM, dur: .5, out: tBo - .25, layer: 'ui', ...ui(640, 760, chip('<span class="num">0</span> mm', 'acc')), count: { from: 0, to: 1, d: .6, fmt: v => v.toFixed(1) } },
+      { at: tG, dur: .4, out: tBo - .25, layer: 'ui', anim: 'right', ...ui(150, 760, chip('↻ gira', 'dark')) },
+      { at: tBo, dur: .45, out: 11, layer: 'ui', ...ui(170, 900, '<div class="word">BOLA</div>') },
+      { at: tBo + .2, dur: .45, out: 11, layer: 'ui', ...ui(470, 912, '<div class="word dim" style="font-size:80px">+</div>') },
+      { at: tBo + .35, dur: .45, out: 11, layer: 'ui', ...ui(560, 900, '<div class="word">GRAFO</div>') },
+      { at: tBo + .7, dur: .55, out: 11, layer: 'ui', anim: 'up', sfx: 'hit', ...ui(250, 1030, '<div class="serifbig">bolígrafo</div>') },
+    ];
+  },
+  costado: s => {
+    const tG = W(s, /^gastando$/, 0, -.4), tA = W(s, /^aire$/, 0, -.25), tS = W(s, /^sin$/, 0, -.1), tP = W(s, /^presion$/, 0, -.2), tSa = W(s, /^salir$/, 0, -.2);
+    const [hx, hy] = pw(...HOLE);
+    const air = airSVG([`M${hx - 40} ${hy - 170} Q ${hx - 20} ${hy - 60} ${hx} ${hy}`, `M${hx + 70} ${hy - 160} Q ${hx + 20} ${hy - 70} ${hx} ${hy}`, `M${hx - 120} ${hy - 110} Q ${hx - 50} ${hy - 40} ${hx} ${hy}`]);
+    const gauge = `<svg width="300" height="190" viewBox="-150 -160 300 190"><path d="M-120 0 A 120 120 0 0 1 120 0" stroke="#2A2E37" stroke-width="22" fill="none" stroke-linecap="round"/>
+      <path d="M-120 0 A 120 120 0 0 1 -60 -104" stroke="#FF4D4F" stroke-width="22" fill="none" stroke-linecap="round"/><path d="M-20 -118 A 120 120 0 0 1 120 0" stroke="#3DDC84" stroke-width="22" fill="none" stroke-linecap="round"/>
+      <g id="needle"><line x1="0" y1="0" x2="0" y2="-96" stroke="#F4F5F7" stroke-width="8" stroke-linecap="round"/></g><circle r="14" fill="#F4F5F7"/></svg>`;
+    return [
+      { kind: 'glow', at: -.3, c: '#22B8CF' },
+      camOn(...HOLE, 2.3, 640, -.2, 1),
+      { at: .1, dur: .5, out: 9.4, layer: 'ui', anim: 'left', ...ui(150, 500, '<div class="tag" style="position:relative">02 · EL HOYITO</div>') },
+      { at: .3, dur: .5, out: tS, svg: pulse(...HOLE, 34), update: pulseUpd, sfx: false },
+      { at: tG, dur: .1, anim: 'fade', sfx: false, svg: '', update: (n, t) => document.getElementById('inkbar').setAttribute('width', lerp(760, 560, eIO(P(t, s.start + tG, 2.2)))) },
+      { at: tA, dur: .4, out: tS + .2, svg: air, update: airUpd, sfx: 'air' },
+      { at: tA + .2, dur: .4, out: tS + .2, layer: 'ui', anim: 'up', ...ui(600, 760, chip('entra aire', 'acc')) },
+      { at: tS, dur: .4, out: 9.6, svg: (() => { const s2 = 26; return `<path d="M${hx - s2} ${hy - s2} L${hx + s2} ${hy + s2} M${hx + s2} ${hy - s2} L${hx - s2} ${hy + s2}" stroke="#FF4D4F" stroke-width="12" stroke-linecap="round" filter="url(#gl)"/>`; })(), sfx: 'hit' },
+      { at: tS + .1, dur: .6, out: 9.6, layer: 'ui', anim: 'up', ...ui(190, 860, card(700, 'presión adentro', `<div style="display:flex;align-items:center;gap:26px">${gauge}<div><div class="mono dim" style="font-size:26px">PRESIÓN</div><div class="big" style="font-size:96px"><span id="pv">OK</span></div></div></div>`)),
+        update: (n, t) => { const k = eIO(P(t, s.start + tP, 1)); n.querySelector('#needle').setAttribute('transform', `rotate(${lerp(40, -60, k)})`);
+          const pv = n.querySelector('#pv'); pv.textContent = k > .5 ? 'BAJA' : 'OK'; pv.style.color = k > .5 ? '#FF4D4F' : '#3DDC84'; } },
+      { at: tSa, dur: .5, out: 9.6, layer: 'ui', ...ui(300, 1210, chip('✕ la tinta no sale', 'red')) },
+    ];
+  },
+  tapa: s => {
+    const tN = W(s, /^ninos$/, 0, -.2), tTr = W(s, /^tragan$/, 0, -.2), tAt = W(s, /^atora$/, 0, -.2), tA = W(s, /^aire$/, 0, -.25), tNo = W(s, /^norma$/, 0, -.25);
+    const [cx, cy] = pw(...CAPHOLE), [ox, oy] = pw(CAPX - 60, CAPY);
+    const a = PEN.r * Math.PI / 180, ux = Math.cos(a), uy = Math.sin(a), vx = -uy, vy = ux;
+    const flow = [-26, 0, 26].map(o => `M${cx - ux * 300 + vx * o} ${cy - uy * 300 + vy * o} L ${cx + ux * 160 + vx * o * 1.6} ${cy + uy * 160 + vy * o * 1.6}`);
+    const rack = `<svg width="230" height="300" viewBox="-130 -140 260 360">${rac(0, 0, 'duda', 1)}</svg>`;
+    return [
+      { kind: 'glow', at: -.3, c: '#FF6B6B' },
+      camOn(...CAPHOLE, 2.3, 650, -.2, 1),
+      { at: .1, dur: .5, out: 12.4, layer: 'ui', anim: 'left', ...ui(150, 500, '<div class="tag" style="position:relative">03 · LA TAPA</div>') },
+      { at: .3, dur: .5, out: tA, svg: pulse(...CAPHOLE, 40), update: pulseUpd, sfx: false },
+      { at: tN, dur: .5, out: tA - .1, layer: 'ui', anim: 'up', ...ui(120, 880, rack) },
+      { at: tN + .15, dur: .45, out: tA - .1, layer: 'ui', anim: 'right', ...ui(380, 940, chip('muerden la tapa', 'dark')) },
+      { at: tTr, dur: .45, out: tA - .1, layer: 'ui', anim: 'right', sfx: 'hit', ...ui(380, 1040, chip('⚠ se la tragan', 'red')) },
+      { at: tA, dur: .4, out: 12.6, svg: airSVG(flow), update: airUpd, sfx: 'air' },
+      { at: tA + .2, dur: .45, out: tNo - .2, layer: 'ui', anim: 'up', ...ui(560, 800, chip('pasa el aire', 'acc')) },
+      { at: tNo, dur: .6, out: 12.6, layer: 'ui', anim: 'up', ...ui(140, 840, card(800, 'norma internacional', `<div class="mono acc" style="font-size:64px;font-weight:800">ISO 11540</div>
+          <div style="font-size:34px;font-weight:800;margin-top:14px">✓ la tapa debe dejar pasar aire</div><div class="dim" style="font-size:26px;margin-top:8px">plumas y marcadores para uso de niños</div>`, 'class="card hot"')) },
+    ];
+  },
+  cierre: s => {
+    const tC = W(s, /^casualidad$/, 0, -.3), tM = W(s, /^manana$/, 0, -.2);
+    const ck = (lx, ly, dx, dy) => { const [x, y] = pw(lx, ly); return `<g filter="url(#gl)"><circle cx="${x + dx}" cy="${y + dy}" r="34" fill="#3DDC84"/><path d="M${x + dx - 15} ${y + dy} l 10 11 l 20 -22" stroke="#0C0E13" stroke-width="8" fill="none" stroke-linecap="round"/></g>`; };
+    return [
+      { kind: 'glow', at: -.3, c: '#FFC53D' },
+      { kind: 'cam', at: -.2, x: 540, y: 960, z: .8, d: 1.1 },
+      { at: .5, dur: .4, svg: ck(-596, 0, -10, -150) },
+      { at: .7, dur: .4, svg: ck(...HOLE, 40, -170) },
+      { at: .9, dur: .4, svg: ck(...CAPHOLE, 140, 70) },
+      { at: tC, dur: .5, out: tM - .2, layer: 'ui', anim: 'up', ...ui(230, 1180, chip('nada es casualidad', 'acc')) },
+      { kind: 'cam', at: tM - .3, x: 540, y: 1190, z: .72, d: .8 },
+      { at: tM, dur: .5, layer: 'ui', anim: 'up', ...ui(160, 1130, `<div style="width:760px;text-align:center"><div class="serifbig" style="font-size:120px">mañana,</div><div style="font-weight:900;font-size:44px">otra cosa que ves todos los días</div></div>`) },
+    ];
+  },
+};
+
+/* ---------- PORTADA ---------- */
+window.COVER_HTML = () => `<div style="position:absolute;inset:0;background:#0C0E13;overflow:hidden">
+  <div style="position:absolute;left:-60px;top:520px;width:1200px;height:1200px;border-radius:50%;background:radial-gradient(closest-side,#FFC53D66,#FFC53D14 60%,transparent);filter:blur(30px)"></div>
+  <div style="position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.10) 1.6px,transparent 1.8px);background-size:36px 36px;-webkit-mask-image:radial-gradient(ellipse at 50% 55%,#000 30%,transparent 75%)"></div>
+  <div style="position:absolute;left:80px;right:80px;top:300px;text-align:center">
+    <div style="font-weight:1000;font-size:124px;line-height:1;letter-spacing:-4px;color:#F4F5F7">¿PARA QUÉ ES</div>
+    <div style="display:inline-block;margin-top:26px;font-family:Serif;font-style:italic;font-size:180px;line-height:.95;white-space:nowrap;color:#FFC53D;background:rgba(255,197,61,.13);border:4px solid rgba(255,197,61,.6);border-radius:24px;padding:0 34px 18px">este hoyo?</div>
+  </div>
+  <svg style="position:absolute;inset:0" width="1080" height="1920" viewBox="0 0 1080 1920">
+    <g transform="translate(150 1230) rotate(-18) scale(2.0)">
+      <ellipse cx="160" cy="110" rx="190" ry="26" fill="#000" opacity=".6" filter="url(#sh)"/>
+      <path d="M0 -52 H 300 Q 340 -52 340 -20 V 20 Q 340 52 300 52 H 0 Z" fill="url(#blueP)" stroke="#0d1b4d" stroke-width="2.5"/>
+      <path d="M0 -40 H 300" stroke="rgba(255,255,255,.45)" stroke-width="5" stroke-linecap="round"/>
+      <path d="M40 -52 V -74 H 290 Q 312 -74 312 -60 V -52" fill="url(#blueP)" stroke="#0d1b4d" stroke-width="2.5"/>
+      <ellipse cx="338" cy="0" rx="7" ry="15" fill="#05070B" stroke="#fff" stroke-width="2"/>
+      <circle cx="338" cy="0" r="40" fill="none" stroke="#FFC53D" stroke-width="5" filter="url(#gl)"/>
+    </g>
+    <path d="M840 1560 Q 920 1450 880 1330" stroke="#FFC53D" stroke-width="12" fill="none" stroke-linecap="round" filter="url(#gl)"/>
+    <path d="M850 1352 L 878 1314 L 910 1354" stroke="#FFC53D" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    ${rac(220, 1480, 'wow', .75)}
+  </svg></div>`;
+</script>
+</body></html>
