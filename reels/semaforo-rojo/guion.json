@@ -1,0 +1,23 @@
+{
+  "titulo": "¿Por qué el rojo del semáforo siempre está arriba?",
+  "voz": "en-US-BrianMultilingualNeural",
+  "rate": "+8%",
+  "pitch": "+0Hz",
+  "escenas": [
+    {"id": "hook", "tipo": "hook",
+     "texto": "¿Te has fijado que el rojo del semáforo siempre está arriba? No es casualidad. Hay tres razones.",
+     "clave": ["rojo", "arriba", "tres"]},
+    {"id": "r1", "tipo": "r1",
+     "texto": "Uno: es la luz más importante. Arriba, el conductor la ve aunque tenga un camión enfrente.",
+     "clave": ["importante", "camion"]},
+    {"id": "r2", "tipo": "r2",
+     "texto": "Dos: uno de cada doce hombres es daltónico, y muchos confunden el rojo con el verde. Pero como el orden nunca cambia, saben cuál es por su posición.",
+     "clave": ["daltonico", "orden", "posicion"]},
+    {"id": "r3", "tipo": "r3",
+     "texto": "Tres: el rojo es el color que menos se dispersa en el aire, así que se distingue de más lejos. Por eso, desde los primeros trenes, rojo significa alto.",
+     "clave": ["lejos", "trenes", "alto"]},
+    {"id": "cierre", "tipo": "cierre",
+     "texto": "No es solo un color: es un diseño para que nadie se confunda. Mañana, otra cosa que ves todos los días y no sabías por qué.",
+     "clave": ["diseno", "manana"]}
+  ]
+}

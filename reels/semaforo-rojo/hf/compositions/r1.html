@@ -1,0 +1,73 @@
+<template>
+  <style>@font-face { font-family: 'InstrumentSerif'; src: url('assets/fonts/InstrumentSerif-Italic.ttf'); font-style: italic; }
+#root { position: absolute; inset: 0; font-family: Nunito; color: #F4F5F7; }
+.abs { position: absolute; }
+.chip { position: absolute; display: flex; align-items: center; gap: 12px; padding: 12px 26px; border-radius: 999px; font-weight: 900; font-size: 36px; white-space: nowrap; box-shadow: 0 14px 36px rgba(0,0,0,.5); }
+.chip.light { background: #F4F5F7; color: #0C0E13; } .chip.acc { background: #FFC53D; color: #0C0E13; } .chip.red { background: #FF3B30; color: #fff; }
+.chip.green { background: #2FD16A; color: #0C0E13; } .chip.dark { background: #1A1E27; color: #F4F5F7; border: 2px solid rgba(255,255,255,.16); }
+.tag { position: absolute; font-family: 'JetBrains Mono'; font-weight: 800; font-size: 30px; padding: 8px 18px; border-radius: 12px; background: #FFC53D; color: #0C0E13; }
+.serif { font-family: 'InstrumentSerif'; font-style: italic; font-weight: 400; }
+.glowbg { position: absolute; left: 40px; top: 380px; width: 1000px; height: 1000px; border-radius: 50%; }
+svg { position: absolute; left: 0; top: 0; overflow: visible; }
+</style>
+  <div id="root" data-composition-id="r1" data-width="1080" data-height="1920">
+<div id="r1-root-all" class="abs" style="inset:0">
+
+<div id="r1-glow" class="glowbg" style="background: radial-gradient(closest-side, #FF3B3055, #FF3B3014 60%, transparent)"></div>
+<div id="r1-tag" class="tag" style="left:130px; top:500px; opacity:0">01 · LA MÁS IMPORTANTE</div>
+<svg width="1080" height="1920" viewBox="0 0 1080 1920"><defs><linearGradient id="r1-box" x1="0" x2="1"><stop offset="0" stop-color="#2E333B"/><stop offset=".5" stop-color="#1D2026"/><stop offset="1" stop-color="#121418"/></linearGradient>
+    <linearGradient id="r1-pole" x1="0" x2="1"><stop offset="0" stop-color="#3A3F47"/><stop offset=".5" stop-color="#22252B"/><stop offset="1" stop-color="#121418"/></linearGradient><radialGradient id="lens0" cx=".42" cy=".38" r=".7"><stop offset="0" stop-color="#fff"/><stop offset=".25" stop-color="#FF5147"/><stop offset="1" stop-color="#B3140C"/></radialGradient>
+  <radialGradient id="glow0"><stop offset="0" stop-color="#FF5147" stop-opacity=".75"/><stop offset=".45" stop-color="#FF5147" stop-opacity=".22"/><stop offset="1" stop-color="#FF5147" stop-opacity="0"/></radialGradient><radialGradient id="lens1" cx=".42" cy=".38" r=".7"><stop offset="0" stop-color="#fff"/><stop offset=".25" stop-color="#FFD44F"/><stop offset="1" stop-color="#B88300"/></radialGradient>
+  <radialGradient id="glow1"><stop offset="0" stop-color="#FFD44F" stop-opacity=".75"/><stop offset=".45" stop-color="#FFD44F" stop-opacity=".22"/><stop offset="1" stop-color="#FFD44F" stop-opacity="0"/></radialGradient><radialGradient id="lens2" cx=".42" cy=".38" r=".7"><stop offset="0" stop-color="#fff"/><stop offset=".25" stop-color="#45E37E"/><stop offset="1" stop-color="#0D8A3A"/></radialGradient>
+  <radialGradient id="glow2"><stop offset="0" stop-color="#45E37E" stop-opacity=".75"/><stop offset=".45" stop-color="#45E37E" stop-opacity=".22"/><stop offset="1" stop-color="#45E37E" stop-opacity="0"/></radialGradient></defs>
+  <path id="r1-road" d="M110 1250 H 960" stroke="rgba(255,255,255,.35)" stroke-width="6" stroke-linecap="round" pathLength="100" stroke-dasharray="100 120"/>
+  <g transform="translate(700 520) scale(0.45)"><g id="r1-light" opacity="0"><rect x="100" y="600" width="40" height="420" fill="url(#r1-pole)"/><rect x="0" y="0" width="240" height="640" rx="44" fill="url(#r1-box)" stroke="#4A505A" stroke-width="3"/><rect x="10" y="10" width="220" height="620" rx="36" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="2"/><circle cx="120" cy="115" r="78" fill="#0B0D11"/><circle cx="120" cy="115" r="68" fill="#3A1412"/><g id="r1-on0" opacity="1"><circle cx="120" cy="115" r="150" fill="url(#glow0)"/><circle cx="120" cy="115" r="68" fill="url(#lens0)"/></g><path d="M40 53 Q 120 -3 200 53 L 214 75 Q 120 19 26 75 Z" fill="#20242B" stroke="#4A505A" stroke-width="2"/><ellipse cx="96" cy="85" rx="22" ry="12" fill="#fff" opacity=".18"/><circle cx="120" cy="320" r="78" fill="#0B0D11"/><circle cx="120" cy="320" r="68" fill="#3A2E0E"/><g id="r1-on1" opacity="0"><circle cx="120" cy="320" r="150" fill="url(#glow1)"/><circle cx="120" cy="320" r="68" fill="url(#lens1)"/></g><path d="M40 258 Q 120 202 200 258 L 214 280 Q 120 224 26 280 Z" fill="#20242B" stroke="#4A505A" stroke-width="2"/><ellipse cx="96" cy="290" rx="22" ry="12" fill="#fff" opacity=".18"/><circle cx="120" cy="525" r="78" fill="#0B0D11"/><circle cx="120" cy="525" r="68" fill="#0E3320"/><g id="r1-on2" opacity="0"><circle cx="120" cy="525" r="150" fill="url(#glow2)"/><circle cx="120" cy="525" r="68" fill="url(#lens2)"/></g><path d="M40 463 Q 120 407 200 463 L 214 485 Q 120 429 26 485 Z" fill="#20242B" stroke="#4A505A" stroke-width="2"/><ellipse cx="96" cy="495" rx="22" ry="12" fill="#fff" opacity=".18"/></g></g>
+  <g id="r1-car" opacity="0">
+    <path d="M150 1240 V 1150 Q 150 1120 180 1115 L 220 1075 Q 235 1060 260 1060 H 320 Q 345 1060 358 1078 L 390 1115 Q 420 1120 420 1150 V 1240 Z" fill="#3D7BFF" stroke="#0d1b4d" stroke-width="4"/>
+    <path d="M232 1112 L 262 1078 H 312 L 340 1112 Z" fill="#9EC5FF" opacity=".85"/>
+    <circle cx="205" cy="1245" r="26" fill="#111" stroke="#666" stroke-width="5"/><circle cx="365" cy="1245" r="26" fill="#111" stroke="#666" stroke-width="5"/>
+    <circle cx="250" cy="1095" r="9" fill="#F6C69A"/>
+  </g>
+  <g id="r1-truck" opacity="0">
+    <rect x="440" y="900" width="250" height="300" rx="10" fill="#E9ECEF" stroke="#868E96" stroke-width="4"/>
+    <path d="M690 1000 H 760 Q 790 1000 800 1030 L 820 1100 V 1200 H 690 Z" fill="#FF922B" stroke="#7a3d00" stroke-width="4"/>
+    <path d="M705 1015 H 760 L 778 1070 H 705 Z" fill="#9EC5FF" opacity=".85"/>
+    <circle cx="500" cy="1225" r="30" fill="#111" stroke="#666" stroke-width="5"/><circle cx="640" cy="1225" r="30" fill="#111" stroke="#666" stroke-width="5"/><circle cx="760" cy="1225" r="30" fill="#111" stroke="#666" stroke-width="5"/>
+  </g>
+  <path id="r1-lo" d="M250 1105 L 754.0 756.25" stroke="#FF3B30" stroke-width="7" stroke-dasharray="4 16" stroke-linecap="round" fill="none" opacity="0"/>
+  <path id="r1-hi" d="M250 1105 L 754.0 571.75" stroke="#2FD16A" stroke-width="7" stroke-dasharray="4 16" stroke-linecap="round" fill="none" opacity="0"/>
+  <g id="r1-x" opacity="0"><circle cx="560" cy="890.4910714285714" r="34" fill="#FF3B30"/>
+    <path d="M545 0 l 30 30 M575 0 l -30 30" transform="translate(0 875.4910714285714)" stroke="#fff" stroke-width="8" stroke-linecap="round"/></g>
+  <g id="r1-ok" opacity="0"><circle cx="644.0" cy="531.75" r="34" fill="#2FD16A"/>
+    <path d="M628.0 531.75 l 11 12 l 22 -24" stroke="#0C0E13" stroke-width="8" fill="none" stroke-linecap="round"/></g>
+</svg>
+<div id="r1-chip" class="chip green" style="left:300px; top:640px; opacity:0">arriba se ve ✓</div>
+
+</div>
+  </div>
+  <script>
+const V = {"imp": 1.423, "arriba": 2.412, "cond": 3.297, "cam": 4.906, "end": 6.072};
+
+const tl = gsap.timeline({ paused: true });
+const C = { transformOrigin: "50% 50%" };
+const pop = (s, t, d = .5) => tl.fromTo(s, { opacity: 0, scale: .55, ...C }, { opacity: 1, scale: 1, duration: d, ease: "back.out(1.8)", ...C }, t);
+const up = (s, t) => tl.fromTo(s, { opacity: 0, y: 60, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: .6, ease: "expo.out" }, t);
+const fromX = (s, t, dx = -300, d = .7) => tl.fromTo(s, { opacity: 0, x: dx, filter: "blur(10px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: d, ease: "power4.out" }, t);
+const fade = (s, t, d = .4) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: d, ease: "power2.out" }, t);
+const out = (s, t) => tl.to(s, { opacity: 0, scale: .94, filter: "blur(8px)", duration: .25, ease: "power3.in", ...C }, t);
+const draw = (s, t, d = .6) => tl.fromTo(s, { strokeDashoffset: 110 }, { strokeDashoffset: 0, duration: d, ease: "power2.inOut", autoRound: false }, t);
+const on = (s, t) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: .12, ease: "power1.out" }, t);
+const off = (s, t) => tl.to(s, { opacity: 0, duration: .15, ease: "power1.in" }, t);
+
+
+fromX("#r1-tag", .05, -200); draw("#r1-road", .1, .7);
+fromX("#r1-light", .15, 260); tl.fromTo("#r1-glow", { opacity: 0 }, { opacity: 1, duration: .5 }, .2);
+fromX("#r1-car", V.cond - .1, -320);
+tl.fromTo("#r1-truck", { opacity: 0, y: -260 }, { opacity: 1, y: 0, duration: .55, ease: "back.out(1.3)" }, V.cam - .05);
+fade("#r1-lo", V.cam + .3, .2); pop("#r1-x", V.cam + .45);
+fade("#r1-hi", V.cam + .65, .2); pop("#r1-ok", V.cam + .8); up("#r1-chip", V.cam + .85);
+out("#r1-root-all", V.end - .3);
+
+window.__timelines["r1"] = tl;
+  </script>
+</template>
