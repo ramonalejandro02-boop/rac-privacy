@@ -1,0 +1,65 @@
+<template>
+  <style>@font-face { font-family: 'InstrumentSerif'; src: url('assets/fonts/InstrumentSerif-Italic.ttf'); font-style: italic; }
+#root { position: absolute; inset: 0; font-family: Nunito; color: #F4F5F7; }
+.abs { position: absolute; }
+.chip { position: absolute; display: flex; align-items: center; gap: 12px; padding: 12px 26px; border-radius: 999px; font-weight: 900; font-size: 36px; white-space: nowrap; box-shadow: 0 14px 36px rgba(0,0,0,.5); }
+.chip.light { background: #F4F5F7; color: #0C0E13; } .chip.acc { background: #FFC53D; color: #0C0E13; } .chip.red { background: #FF3B30; color: #fff; }
+.chip.green { background: #2FD16A; color: #0C0E13; } .chip.dark { background: #1A1E27; color: #F4F5F7; border: 2px solid rgba(255,255,255,.16); }
+.tag { position: absolute; font-family: 'JetBrains Mono'; font-weight: 800; font-size: 30px; padding: 8px 18px; border-radius: 12px; background: #FFC53D; color: #0C0E13; }
+.serif { font-family: 'InstrumentSerif'; font-style: italic; font-weight: 400; }
+.glowbg { position: absolute; left: 40px; top: 380px; width: 1000px; height: 1000px; border-radius: 50%; }
+svg { position: absolute; left: 0; top: 0; overflow: visible; }
+</style>
+  <div id="root" data-composition-id="r3" data-width="1080" data-height="1920">
+
+<div id="r3-all" class="abs" style="inset:0">
+<div id="r3-tag" class="tag" style="left:130px; top:500px; opacity:0">03 · PUNTOS FRÍOS</div>
+<svg width="1080" height="1920" viewBox="0 0 1080 1920"><defs>
+  <radialGradient id="r3-h"><stop offset="0" stop-color="#FF3D0A" stop-opacity=".9"/><stop offset="1" stop-color="#FF4D1A" stop-opacity="0"/></radialGradient>
+  <radialGradient id="r3-c"><stop offset="0" stop-color="#2F8BFF" stop-opacity=".9"/><stop offset="1" stop-color="#2F8BFF" stop-opacity="0"/></radialGradient>
+  <radialGradient id="r3-fd" cx=".45" cy=".4"><stop offset="0" stop-color="#FFB054"/><stop offset="1" stop-color="#B8501A"/></radialGradient></defs>
+  <g id="r3-tray" opacity="0"><circle cx="540" cy="880" r="330" fill="#11151B" stroke="#3A404A" stroke-width="6"/></g>
+  <g id="r3-plate"><g transform="translate(540 880)"><g id="r3-rot">
+    <circle r="250" fill="#E9EDF2" stroke="#9AA3AE" stroke-width="5"/><circle r="200" fill="#F6F8FA"/>
+    <path d="M-150 -20 Q -120 -140 0 -130 Q 140 -120 150 0 Q 140 130 0 140 Q -150 120 -150 -20 Z" fill="url(#r3-fd)"/>
+    <circle cx="-60" cy="-40" r="18" fill="#7FB241"/><circle cx="40" cy="50" r="22" fill="#7FB241"/><circle cx="70" cy="-60" r="14" fill="#D93A2B"/>
+    <path d="M0 -250 V -205" stroke="#FFC53D" stroke-width="10" stroke-linecap="round"/></g></g></g>
+  <g id="r3-spots"><circle class="r3-s r3-h" cx="430" cy="760" r="120" fill="url(#r3-h)" opacity="0"/><circle class="r3-s r3-c" cx="680" cy="820" r="120" fill="url(#r3-c)" opacity="0"/><circle class="r3-s r3-h" cx="560" cy="1000" r="120" fill="url(#r3-h)" opacity="0"/><circle class="r3-s r3-c" cx="370" cy="960" r="120" fill="url(#r3-c)" opacity="0"/><circle class="r3-s r3-c" cx="660" cy="1020" r="120" fill="url(#r3-c)" opacity="0"/><circle class="r3-s r3-c" cx="540" cy="870" r="120" fill="url(#r3-c)" opacity="0"/></g>
+  <path id="r3-arr" d="M840 760 A 320 320 0 0 1 660 1180" fill="none" stroke="#FFC53D" stroke-width="10" stroke-linecap="round" opacity="0"/>
+</svg>
+<div id="r3-ch" class="chip red" style="left:150px; top:600px; opacity:0">🔥 caliente</div>
+<div id="r3-cc" class="chip" style="left:700px; top:1180px; background:#2F8BFF; color:#fff; opacity:0">❄ frío</div>
+<div id="r3-rv" class="chip acc" style="left:220px; top:1250px; opacity:0">↻ revuelve a la <span class="serif" style="font-size:52px">mitad</span></div>
+</div>
+
+  </div>
+  <script>
+const V = {"igual": 1.677, "cal": 3.974, "fri": 5.143, "gira": 6.7, "rev": 8.233, "mitad": 9.448, "end": 10.151};
+
+const tl = gsap.timeline({ paused: true });
+const C = { transformOrigin: "50% 50%" };
+const pop = (s, t, d = .5) => tl.fromTo(s, { opacity: 0, scale: .55, ...C }, { opacity: 1, scale: 1, duration: d, ease: "back.out(1.8)", ...C }, t);
+const up = (s, t) => tl.fromTo(s, { opacity: 0, y: 60, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: .6, ease: "expo.out" }, t);
+const fromX = (s, t, dx = -300, d = .7) => tl.fromTo(s, { opacity: 0, x: dx, filter: "blur(10px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: d, ease: "power4.out" }, t);
+const fade = (s, t, d = .4) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: d, ease: "power2.out" }, t);
+const out = (s, t) => tl.to(s, { opacity: 0, scale: .94, filter: "blur(8px)", duration: .25, ease: "power3.in", ...C }, t);
+const draw = (s, t, d = .6) => tl.fromTo(s, { strokeDashoffset: 110 }, { strokeDashoffset: 0, duration: d, ease: "power2.inOut", autoRound: false }, t);
+const on = (s, t) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: .12, ease: "power1.out" }, t);
+const off = (s, t) => tl.to(s, { opacity: 0, duration: .15, ease: "power1.in" }, t);
+
+
+fromX("#r3-tag", .05, -200);
+fade("#r3-tray", .1); up("#r3-plate", .15);
+tl.fromTo(".r3-h", { opacity: 0, scale: .4, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: .5, stagger: .12, ease: "back.out(1.6)", transformOrigin: "50% 50%" }, V.cal - .15);
+pop("#r3-ch", V.cal);
+tl.fromTo(".r3-c", { opacity: 0, scale: .4, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: .5, stagger: .1, ease: "back.out(1.6)", transformOrigin: "50% 50%" }, V.fri - .15);
+pop("#r3-cc", V.fri);
+tl.fromTo("#r3-rot", { rotation: 0 }, { rotation: 300, duration: V.end - V.gira, ease: "power1.inOut", svgOrigin: "0 0", immediateRender: false }, V.gira - .1);
+tl.fromTo("#r3-arr", { opacity: 0 }, { opacity: 1, duration: .3 }, V.gira - .1);
+tl.to(".r3-s", { opacity: .45, duration: .4 }, V.rev - .3); out("#r3-ch", V.rev - .3); out("#r3-cc", V.rev - .3);
+up("#r3-rv", V.rev - .1);
+out("#r3-all", V.end - .3);
+
+window.__timelines["r3"] = tl;
+  </script>
+</template>

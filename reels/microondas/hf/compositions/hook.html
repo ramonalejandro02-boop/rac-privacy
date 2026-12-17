@@ -1,0 +1,59 @@
+<template>
+  <style>@font-face { font-family: 'InstrumentSerif'; src: url('assets/fonts/InstrumentSerif-Italic.ttf'); font-style: italic; }
+#root { position: absolute; inset: 0; font-family: Nunito; color: #F4F5F7; }
+.abs { position: absolute; }
+.chip { position: absolute; display: flex; align-items: center; gap: 12px; padding: 12px 26px; border-radius: 999px; font-weight: 900; font-size: 36px; white-space: nowrap; box-shadow: 0 14px 36px rgba(0,0,0,.5); }
+.chip.light { background: #F4F5F7; color: #0C0E13; } .chip.acc { background: #FFC53D; color: #0C0E13; } .chip.red { background: #FF3B30; color: #fff; }
+.chip.green { background: #2FD16A; color: #0C0E13; } .chip.dark { background: #1A1E27; color: #F4F5F7; border: 2px solid rgba(255,255,255,.16); }
+.tag { position: absolute; font-family: 'JetBrains Mono'; font-weight: 800; font-size: 30px; padding: 8px 18px; border-radius: 12px; background: #FFC53D; color: #0C0E13; }
+.serif { font-family: 'InstrumentSerif'; font-style: italic; font-weight: 400; }
+.glowbg { position: absolute; left: 40px; top: 380px; width: 1000px; height: 1000px; border-radius: 50%; }
+svg { position: absolute; left: 0; top: 0; overflow: visible; }
+</style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+
+<div id="hook-glow" class="glowbg" style="background: radial-gradient(closest-side, #FF7A1A55, #FF7A1A14 60%, transparent)"></div>
+<svg width="1080" height="1920" viewBox="0 0 1080 1920"><defs><linearGradient id="hk-body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A3F48"/><stop offset="1" stop-color="#1A1D23"/></linearGradient>
+    <radialGradient id="hk-glass" cx=".5" cy=".55" r=".7"><stop offset="0" stop-color="#2A2618"/><stop offset="1" stop-color="#0D0E10"/></radialGradient>
+    <pattern id="hk-mesh" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="2.6" fill="#000"/></pattern>
+    <linearGradient id="hk-foodg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFB054"/><stop offset="1" stop-color="#C2541A"/></linearGradient><clipPath id="hk-clip"><rect x="188" y="688" width="504" height="384" rx="14"/></clipPath></defs>
+  <g id="hk-m"><g transform="translate(140 640)"><rect x="0" y="0" width="800" height="480" rx="36" fill="url(#hk-body)" stroke="#4A505A" stroke-width="3"/><rect x="28" y="28" width="544" height="424" rx="22" fill="#0A0C10" stroke="#5A606A" stroke-width="4"/><rect x="48" y="48" width="504" height="384" rx="14" fill="url(#hk-glass)"/><rect x="48" y="48" width="504" height="384" rx="14" fill="url(#hk-mesh)" opacity=".5"/><g id="hk-in"><ellipse cx="300" cy="372" rx="190" ry="34" fill="#DDE3EA" stroke="#9AA3AE" stroke-width="3"/><ellipse cx="300" cy="366" rx="150" ry="22" fill="#F4F6F8"/><path id="hk-food" d="M190 366 Q 205 300 260 296 Q 300 270 345 296 Q 400 300 410 366 Z" fill="url(#hk-foodg)"/></g><path d="M70 70 L 170 70 L 70 170 Z" fill="#fff" opacity=".06"/><rect x="600" y="40" width="170" height="400" rx="16" fill="#15181E" stroke="#2C313A" stroke-width="2"/><rect x="620" y="64" width="130" height="56" rx="8" fill="#06140F"/><text x="685" y="104" text-anchor="middle" font-family="JetBrains Mono" font-weight="800" font-size="34" fill="#3CFFA0">1:30</text><rect x="624" y="150" width="34" height="30" rx="7" fill="#2A2F38"/><rect x="666" y="150" width="34" height="30" rx="7" fill="#2A2F38"/><rect x="708" y="150" width="34" height="30" rx="7" fill="#2A2F38"/><rect x="624" y="192" width="34" height="30" rx="7" fill="#2A2F38"/><rect x="666" y="192" width="34" height="30" rx="7" fill="#2A2F38"/><rect x="708" y="192" width="34" height="30" rx="7" fill="#2A2F38"/><rect x="624" y="234" width="34" height="30" rx="7" fill="#2A2F38"/><rect x="666" y="234" width="34" height="30" rx="7" fill="#2A2F38"/><rect x="708" y="234" width="34" height="30" rx="7" fill="#2A2F38"/><circle cx="685" cy="340" r="46" fill="#2A2F38" stroke="#4A505A" stroke-width="3"/><rect x="681" y="300" width="8" height="26" rx="4" fill="#9AA0AA"/><rect x="560" y="180" width="18" height="120" rx="9" fill="#3A3F47"/></g>
+    <g id="hk-steam"><path class="hk-st" d="M390 920 q -18 -30 0 -60 q 18 -30 0 -60" stroke="#FF7A1A" stroke-width="7" fill="none" stroke-linecap="round" opacity="0"/><path class="hk-st" d="M440 920 q -18 -30 0 -60 q 18 -30 0 -60" stroke="#FF7A1A" stroke-width="7" fill="none" stroke-linecap="round" opacity="0"/><path class="hk-st" d="M490 920 q -18 -30 0 -60 q 18 -30 0 -60" stroke="#FF7A1A" stroke-width="7" fill="none" stroke-linecap="round" opacity="0"/></g>
+    <g id="hk-waves" opacity="0" clip-path="url(#hk-clip)"><polyline class="hk-w" points="210,760.0 220,770.3 230,775.8 240,773.9 250,765.5 260,754.5 270,746.1 280,744.2 290,749.7 300,760.0 310,770.3 320,775.8 330,773.9 340,765.5 350,754.5 360,746.1 370,744.2 380,749.7 390,760.0 400,770.3 410,775.8 420,773.9 430,765.5 440,754.5 450,746.1 460,744.2 470,749.7 480,760.0 490,770.3 500,775.8 510,773.9 520,765.5 530,754.5 540,746.1 550,744.2 560,749.7 570,760.0 580,770.3 590,775.8 600,773.9 610,765.5 620,754.5 630,746.1 640,744.2 650,749.7 660,760.0 670,770.3" fill="none" stroke="#3FE0FF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><polyline class="hk-w" points="210,830.0 220,840.3 230,845.8 240,843.9 250,835.5 260,824.5 270,816.1 280,814.2 290,819.7 300,830.0 310,840.3 320,845.8 330,843.9 340,835.5 350,824.5 360,816.1 370,814.2 380,819.7 390,830.0 400,840.3 410,845.8 420,843.9 430,835.5 440,824.5 450,816.1 460,814.2 470,819.7 480,830.0 490,840.3 500,845.8 510,843.9 520,835.5 530,824.5 540,816.1 550,814.2 560,819.7 570,830.0 580,840.3 590,845.8 600,843.9 610,835.5 620,824.5 630,816.1 640,814.2 650,819.7 660,830.0 670,840.3" fill="none" stroke="#3FE0FF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><polyline class="hk-w" points="210,900.0 220,910.3 230,915.8 240,913.9 250,905.5 260,894.5 270,886.1 280,884.2 290,889.7 300,900.0 310,910.3 320,915.8 330,913.9 340,905.5 350,894.5 360,886.1 370,884.2 380,889.7 390,900.0 400,910.3 410,915.8 420,913.9 430,905.5 440,894.5 450,886.1 460,884.2 470,889.7 480,900.0 490,910.3 500,915.8 510,913.9 520,905.5 530,894.5 540,886.1 550,884.2 560,889.7 570,900.0 580,910.3 590,915.8 600,913.9 610,905.5 620,894.5 630,886.1 640,884.2 650,889.7 660,900.0 670,910.3" fill="none" stroke="#3FE0FF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+</svg>
+<div id="hk-c1" class="chip red" style="left:150px; top:1170px; opacity:0">comida 🔥</div>
+<div id="hk-c2" class="chip" style="left:560px; top:1170px; background:#3FE0FF; color:#0C0E13; opacity:0">plato ❄ casi frío</div>
+<div id="hk-q" class="chip dark" style="left:300px; top:540px; opacity:0">👁 algo invisible</div>
+
+  </div>
+  <script>
+const V = {"com": 1.51, "plato": 2.487, "frio": 3.46, "ver": 6.254, "resp": 4.298, "end": 6.795};
+
+const tl = gsap.timeline({ paused: true });
+const C = { transformOrigin: "50% 50%" };
+const pop = (s, t, d = .5) => tl.fromTo(s, { opacity: 0, scale: .55, ...C }, { opacity: 1, scale: 1, duration: d, ease: "back.out(1.8)", ...C }, t);
+const up = (s, t) => tl.fromTo(s, { opacity: 0, y: 60, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: .6, ease: "expo.out" }, t);
+const fromX = (s, t, dx = -300, d = .7) => tl.fromTo(s, { opacity: 0, x: dx, filter: "blur(10px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: d, ease: "power4.out" }, t);
+const fade = (s, t, d = .4) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: d, ease: "power2.out" }, t);
+const out = (s, t) => tl.to(s, { opacity: 0, scale: .94, filter: "blur(8px)", duration: .25, ease: "power3.in", ...C }, t);
+const draw = (s, t, d = .6) => tl.fromTo(s, { strokeDashoffset: 110 }, { strokeDashoffset: 0, duration: d, ease: "power2.inOut", autoRound: false }, t);
+const on = (s, t) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: .12, ease: "power1.out" }, t);
+const off = (s, t) => tl.to(s, { opacity: 0, duration: .15, ease: "power1.in" }, t);
+
+
+up("#hk-m", 0);
+tl.fromTo("#hook-glow", { opacity: 0 }, { opacity: 1, duration: .5 }, V.com);
+tl.fromTo(".hk-st", { opacity: 0, y: 20 }, { opacity: .9, y: 0, duration: .5, stagger: .12, ease: "power2.out" }, V.com);
+tl.fromTo(".hk-st", { y: 0 }, { y: -18, duration: .7, ease: "sine.inOut", yoyo: true, repeat: 5, stagger: .12, immediateRender: false }, V.com + .5);
+pop("#hk-c1", V.com + .05); pop("#hk-c2", V.frio - .1);
+tl.fromTo("#hk-in", { filter: "brightness(1)" }, { filter: "brightness(1.25)", duration: .4 }, V.com);
+tl.to("#hk-m", { scale: 1.05, duration: 2, ease: "power2.inOut", transformOrigin: "50% 50%" }, V.resp);
+out("#hk-c1", V.ver - .5); out("#hk-c2", V.ver - .5);
+tl.fromTo("#hk-waves", { opacity: 0 }, { opacity: 1, duration: .4 }, V.ver - .3);
+tl.fromTo(".hk-w", { x: -40 }, { x: 40, duration: .5, ease: "sine.inOut", yoyo: true, repeat: 3, immediateRender: false }, V.ver - .3);
+pop("#hk-q", V.ver - .2);
+tl.to("#hk-m", { opacity: 0, scale: .7, filter: "blur(6px)", duration: .3, ease: "power3.in", transformOrigin: "50% 50%" }, V.end - .3); out("#hk-q", V.end - .3);
+
+window.__timelines["hook"] = tl;
+  </script>
+</template>

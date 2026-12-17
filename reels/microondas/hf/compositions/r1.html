@@ -1,0 +1,69 @@
+<template>
+  <style>@font-face { font-family: 'InstrumentSerif'; src: url('assets/fonts/InstrumentSerif-Italic.ttf'); font-style: italic; }
+#root { position: absolute; inset: 0; font-family: Nunito; color: #F4F5F7; }
+.abs { position: absolute; }
+.chip { position: absolute; display: flex; align-items: center; gap: 12px; padding: 12px 26px; border-radius: 999px; font-weight: 900; font-size: 36px; white-space: nowrap; box-shadow: 0 14px 36px rgba(0,0,0,.5); }
+.chip.light { background: #F4F5F7; color: #0C0E13; } .chip.acc { background: #FFC53D; color: #0C0E13; } .chip.red { background: #FF3B30; color: #fff; }
+.chip.green { background: #2FD16A; color: #0C0E13; } .chip.dark { background: #1A1E27; color: #F4F5F7; border: 2px solid rgba(255,255,255,.16); }
+.tag { position: absolute; font-family: 'JetBrains Mono'; font-weight: 800; font-size: 30px; padding: 8px 18px; border-radius: 12px; background: #FFC53D; color: #0C0E13; }
+.serif { font-family: 'InstrumentSerif'; font-style: italic; font-weight: 400; }
+.glowbg { position: absolute; left: 40px; top: 380px; width: 1000px; height: 1000px; border-radius: 50%; }
+svg { position: absolute; left: 0; top: 0; overflow: visible; }
+</style>
+  <div id="root" data-composition-id="r1" data-width="1080" data-height="1920">
+
+<div id="r1-all" class="abs" style="inset:0">
+<div id="r1-glow" class="glowbg" style="background: radial-gradient(closest-side, #3FE0FF55, #3FE0FF14 60%, transparent)"></div>
+<div id="r1-tag" class="tag" style="left:130px; top:500px; opacity:0">01 · LAS ONDAS</div>
+<svg width="1080" height="1920" viewBox="0 0 1080 1920">
+  <g id="r1-cav" opacity="0">
+    <rect x="150" y="600" width="780" height="480" rx="18" fill="#0F1217" stroke="#9AA3AE" stroke-width="16"/>
+    <rect x="164" y="614" width="752" height="452" rx="8" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="2"/>
+    <text x="180" y="1130" font-family="JetBrains Mono" font-weight="800" font-size="30" fill="#8B909A">PAREDES DE METAL</text>
+  </g>
+  <g id="r1-ant" opacity="0"><rect x="770" y="616" width="150" height="74" rx="10" fill="#FFC53D"/><rect x="826" y="690" width="14" height="30" fill="#FFC53D"/>
+    <text x="845" y="665" text-anchor="middle" font-family="JetBrains Mono" font-weight="800" font-size="28" fill="#0C0E13">ANTENA</text></g>
+  <g id="r1-arcs"><path class="r1-a" d="M760 660 A 57 57 0 0 0 760 740" fill="none" stroke="#3FE0FF" stroke-width="7" stroke-linecap="round" opacity="0"/><path class="r1-a" d="M715 615 A 121 121 0 0 0 715 785" fill="none" stroke="#3FE0FF" stroke-width="7" stroke-linecap="round" opacity="0"/><path class="r1-a" d="M670 570 A 185 185 0 0 0 670 830" fill="none" stroke="#3FE0FF" stroke-width="7" stroke-linecap="round" opacity="0"/></g>
+  <path id="r1-b" d="M820 680 L 210 900 L 560 1040 L 870 760 L 320 640 L 190 980 L 700 1040" fill="none" stroke="#3FE0FF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" pathLength="100" stroke-dasharray="100 120" stroke-dashoffset="100" style="filter: drop-shadow(0 0 12px #3FE0FF)"/>
+  <g id="r1-hits"><circle class="r1-h" cx="210" cy="900" r="18" fill="none" stroke="#3FE0FF" stroke-width="5" opacity="0"/><circle class="r1-h" cx="560" cy="1040" r="18" fill="none" stroke="#3FE0FF" stroke-width="5" opacity="0"/><circle class="r1-h" cx="870" cy="760" r="18" fill="none" stroke="#3FE0FF" stroke-width="5" opacity="0"/><circle class="r1-h" cx="320" cy="640" r="18" fill="none" stroke="#3FE0FF" stroke-width="5" opacity="0"/></g>
+</svg>
+<div id="r1-bars" class="abs" style="left:150px; width:780px; top:1150px; opacity:0">
+  <div style="display:flex; align-items:center; gap:18px; margin-bottom:16px"><div style="width:230px; font-weight:900; font-size:34px">📶 wifi</div>
+    <div style="flex:1; height:30px; border-radius:15px; background:#1E222B"><div id="r1-bw" style="width:1.5%; height:100%; border-radius:15px; background:#9AA0AA"></div></div></div>
+  <div style="display:flex; align-items:center; gap:18px"><div style="width:230px; font-weight:900; font-size:34px">microondas</div>
+    <div style="flex:1; height:30px; border-radius:15px; background:#1E222B"><div id="r1-bm" style="width:100%; height:100%; border-radius:15px; background:linear-gradient(90deg,#3FE0FF,#FFC53D); transform-origin:0 50%"></div></div></div>
+</div>
+<div id="r1-x" class="chip acc" style="left:560px; top:1065px; opacity:0">× miles de veces</div>
+</div>
+
+  </div>
+  <script>
+const V = {"ant": 1.613, "ondas": 2.377, "reb": 2.863, "par": 3.616, "inv": 5.091, "wifi": 6.624, "miles": 7.486, "fue": 8.585, "end": 9.45};
+
+const tl = gsap.timeline({ paused: true });
+const C = { transformOrigin: "50% 50%" };
+const pop = (s, t, d = .5) => tl.fromTo(s, { opacity: 0, scale: .55, ...C }, { opacity: 1, scale: 1, duration: d, ease: "back.out(1.8)", ...C }, t);
+const up = (s, t) => tl.fromTo(s, { opacity: 0, y: 60, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: .6, ease: "expo.out" }, t);
+const fromX = (s, t, dx = -300, d = .7) => tl.fromTo(s, { opacity: 0, x: dx, filter: "blur(10px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: d, ease: "power4.out" }, t);
+const fade = (s, t, d = .4) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: d, ease: "power2.out" }, t);
+const out = (s, t) => tl.to(s, { opacity: 0, scale: .94, filter: "blur(8px)", duration: .25, ease: "power3.in", ...C }, t);
+const draw = (s, t, d = .6) => tl.fromTo(s, { strokeDashoffset: 110 }, { strokeDashoffset: 0, duration: d, ease: "power2.inOut", autoRound: false }, t);
+const on = (s, t) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: .12, ease: "power1.out" }, t);
+const off = (s, t) => tl.to(s, { opacity: 0, duration: .15, ease: "power1.in" }, t);
+
+
+fromX("#r1-tag", .05, -200); tl.fromTo("#r1-glow", { opacity: 0 }, { opacity: .8, duration: .5 }, .1);
+up("#r1-cav", .1); pop("#r1-ant", V.ant - .05);
+tl.fromTo(".r1-a", { opacity: 0, scale: .6, transformOrigin: "100% 50%" }, { opacity: 1, scale: 1, duration: .35, stagger: .12, ease: "power2.out", transformOrigin: "100% 50%" }, V.ondas - .1);
+tl.to(".r1-a", { opacity: .25, duration: .35, stagger: .12, yoyo: true, repeat: 5, ease: "sine.inOut" }, V.ondas + .4);
+tl.to("#r1-b", { strokeDashoffset: 0, duration: 1.4, ease: "power1.inOut" }, V.reb - .1);
+tl.fromTo(".r1-h", { opacity: 1, scale: .3, transformOrigin: "50% 50%" }, { opacity: 0, scale: 2.2, duration: .5, stagger: .22, ease: "power2.out", transformOrigin: "50% 50%" }, V.reb + .05);
+tl.to("#r1-b", { opacity: .35, duration: .5 }, V.inv - .1);
+up("#r1-bars", V.wifi - .1);
+tl.fromTo("#r1-bm", { scaleX: .015 }, { scaleX: 1, duration: .9, ease: "power3.out", immediateRender: false }, V.miles - .1);
+pop("#r1-x", V.fue - .1);
+out("#r1-all", V.end - .3);
+
+window.__timelines["r1"] = tl;
+  </script>
+</template>

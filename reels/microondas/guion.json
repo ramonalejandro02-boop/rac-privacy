@@ -1,0 +1,23 @@
+{
+  "titulo": "¿Por qué el microondas calienta la comida y no el plato?",
+  "voz": "en-US-BrianMultilingualNeural",
+  "rate": "+8%",
+  "pitch": "+0Hz",
+  "escenas": [
+    {"id": "hook", "tipo": "hook",
+     "texto": "¿Por qué el microondas calienta la comida, pero el plato sale casi frío? La respuesta está en algo que no puedes ver.",
+     "clave": ["comida", "plato", "ver"]},
+    {"id": "r1", "tipo": "r1",
+     "texto": "Uno: adentro, una antena lanza ondas que rebotan en las paredes de metal. Son invisibles, como las del wifi, pero miles de veces más fuertes.",
+     "clave": ["ondas", "wifi", "fuertes"]},
+    {"id": "r2", "tipo": "r2",
+     "texto": "Dos: esas ondas hacen girar las moléculas de agua miles de millones de veces por segundo. Ese movimiento es calor. El plato casi no tiene agua, por eso las ondas lo atraviesan.",
+     "clave": ["agua", "calor", "atraviesan"]},
+    {"id": "r3", "tipo": "r3",
+     "texto": "Tres: las ondas no llegan igual a todos lados. Dejan puntos calientes y puntos fríos. Por eso el plato gira, y por eso conviene revolver la comida a la mitad.",
+     "clave": ["frios", "gira", "revolver"]},
+    {"id": "cierre", "tipo": "cierre",
+     "texto": "Y si el plato sale caliente, no fue el microondas: fue la comida, que le pasó su calor. Mañana, otra cosa que ves todos los días y no sabías por qué.",
+     "clave": ["comida", "manana"]}
+  ]
+}
