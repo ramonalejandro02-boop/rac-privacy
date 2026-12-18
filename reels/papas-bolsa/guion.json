@@ -1,0 +1,51 @@
+{
+ "titulo": "¿Por qué las bolsas de papas vienen medio vacías?",
+ "voz": "en-US-BrianMultilingualNeural",
+ "rate": "+8%",
+ "pitch": "+0Hz",
+ "escenas": [
+  {
+   "id": "hook",
+   "texto": "¿Por qué las bolsas de papas vienen medio vacías? Parece un engaño, pero ese aire no es aire.",
+   "clave": [
+    "vacias",
+    "engano",
+    "aire"
+   ]
+  },
+  {
+   "id": "r1",
+   "texto": "Uno: es nitrógeno, el mismo gas que forma casi el ochenta por ciento del aire que respiras. No tiene sabor ni olor.",
+   "clave": [
+    "nitrogeno",
+    "respiras",
+    "olor"
+   ]
+  },
+  {
+   "id": "r2",
+   "texto": "Dos: el oxígeno es enemigo de las papas. Pone rancio el aceite y les quita lo crujiente. Por eso lo sacan de la bolsa.",
+   "clave": [
+    "oxigeno",
+    "rancio",
+    "crujiente"
+   ]
+  },
+  {
+   "id": "r3",
+   "texto": "Tres: ese gas funciona como una almohada. Cuando la bolsa se aprieta, el gas empuja de vuelta. Sin ese colchón, en el camión llegarían hechas migajas.",
+   "clave": [
+    "almohada",
+    "migajas"
+   ]
+  },
+  {
+   "id": "cierre",
+   "texto": "Esa bolsa no viene vacía: viene protegida, desde la fábrica hasta tus manos. Mañana, otra cosa que ves todos los días y no sabías por qué.",
+   "clave": [
+    "protegida",
+    "manana"
+   ]
+  }
+ ]
+}
