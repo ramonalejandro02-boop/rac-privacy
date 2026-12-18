@@ -1,0 +1,22 @@
+{
+  "titulo": "¿Cómo puede funcionar un código QR roto?",
+  "voz": "en-US-BrianMultilingualNeural",
+  "rate": "+8%",
+  "pitch": "+0Hz",
+  "escenas": [
+    {"id": "hook", "texto": "Puedes arrancarle casi un tercio a un código QR, y tu celular lo sigue leyendo como si nada. ¿Cómo es posible? La respuesta empezó en una fábrica de piezas para autos.",
+     "clave": ["tercio", "leyendo", "fabrica"]},
+    {"id": "c1", "texto": "Uno: Japón, mil novecientos noventa y cuatro. En la empresa Denso Wave, los trabajadores escaneaban decenas de códigos de barras por cada caja. Pero un código de barras solo guarda unos veinte caracteres. Su ingeniero principal quería guardar cientos, y la idea le llegó jugando Go: piedras blancas y negras sobre una cuadrícula.",
+     "clave": ["veinte", "cientos", "cuadricula"]},
+    {"id": "c2", "texto": "Dos: los tres cuadros de las esquinas. Sus franjas siguen una proporción exacta: uno, uno, tres, uno, uno. El equipo revisó montones de periódicos, revistas y empaques, buscando un patrón que casi nunca aparece impreso. Por eso tu cámara los encuentra al instante, de lado o de cabeza.",
+     "clave": ["esquinas", "proporcion", "instante"]},
+    {"id": "c3", "texto": "Tres: cada cuadrito es un sí o un no, un uno o un cero. Un enlace, un nombre o un número se convierten en esos unos y ceros. Un solo código puede guardar más de siete mil números.",
+     "clave": ["cero", "siete"]},
+    {"id": "c4", "texto": "Cuatro: aquí está el truco. El código no guarda la información una sola vez. Agrega datos extra, calculados con matemáticas, que permiten reconstruir lo que falta. Es la misma idea que usan los discos compactos y las naves espaciales. En su nivel más alto, puede perder hasta el treinta por ciento y seguir funcionando. Por eso muchos llevan un logo en el centro.",
+     "clave": ["truco", "reconstruir", "treinta", "logo"]},
+    {"id": "c5", "texto": "Cinco: si el código tuviera manchas negras muy grandes, la cámara se confundiría. Así que prueba ocho patrones distintos, como un tablero de ajedrez, y se queda con el que reparte mejor los cuadritos.",
+     "clave": ["manchas", "ocho", "reparte"]},
+    {"id": "cierre", "texto": "Y lo mejor: la empresa decidió no cobrar por usarlo. Por eso hoy está en menús, boletos y pagos de todo el mundo. Un dibujo de cuadritos, inspirado en un juego de mesa, que aguanta hasta que lo rompas. Mañana, otra cosa que ves todos los días y no sabías por qué.",
+     "clave": ["cobrar", "mundo", "manana"]}
+  ]
+}
