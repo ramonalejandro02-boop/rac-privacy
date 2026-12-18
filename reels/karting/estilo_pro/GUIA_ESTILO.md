@@ -34,3 +34,8 @@
 3. Narración con explicaciones propias y nuevas (Meta desincentiva el contenido no original).
 4. Ritmo ágil para cuidar la retención.
 5. Cerrar invitando a reflexionar o interactuar de forma genuina, sin llamadas artificiales.
+
+## Nueva línea (desde video 27)
+- Historias reales y conmovedoras de karting + datos llamativos (dinero, récords), no solo técnica de pista/llantas.
+- Herramienta: Remotion (React) en `video_*/remotion/`, render con `--browser-executable=/opt/pw-browsers/chromium`; voz Chatterbox B; animaciones sincronizadas a palabras (helper `wt`).
+- Look documental: fondo negro cálido, dorado, tipografía serif + manuscrita, bokeh lento, rim light.
