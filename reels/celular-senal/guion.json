@@ -1,0 +1,18 @@
+{
+  "titulo": "¿Por qué el celular se calienta cuando hay poca señal?",
+  "voz": "en-US-BrianMultilingualNeural",
+  "rate": "+8%",
+  "pitch": "+0Hz",
+  "escenas": [
+    {"id": "hook", "texto": "¿Has notado que tu celular se calienta justo cuando tiene una sola rayita de señal? No es casualidad: está gritando.",
+     "clave": ["calienta", "rayita", "gritando"]},
+    {"id": "r1", "texto": "Uno: tu celular habla con una antena que puede estar a varios kilómetros. Cuando está cerca, le basta con susurrar.",
+     "clave": ["antena", "kilometros", "susurrar"]},
+    {"id": "r2", "texto": "Dos: si la señal es débil, sube el volumen. Puede transmitir con hasta cien veces más potencia, y además no deja de buscar otra antena.",
+     "clave": ["volumen", "cien", "buscar"]},
+    {"id": "r3", "texto": "Tres: esa energía no sale completa en la señal. Una parte se queda en el chip como calor, y la batería se gasta más rápido.",
+     "clave": ["chip", "calor", "bateria"]},
+    {"id": "cierre", "texto": "Esa rayita no solo te dice cuánta señal tienes: te dice cuánto está trabajando tu celular. Mañana, otra cosa que ves todos los días y no sabías por qué.",
+     "clave": ["trabajando", "manana"]}
+  ]
+}
