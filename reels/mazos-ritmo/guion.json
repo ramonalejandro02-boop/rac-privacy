@@ -1,0 +1,18 @@
+{
+  "titulo": "¿Por qué golpean por turnos?",
+  "voz": "en-US-BrianMultilingualNeural",
+  "rate": "+8%",
+  "pitch": "+0Hz",
+  "escenas": [
+    {"id": "hook", "texto": "Dos mazos, un solo poste, y ni un golpe fuera de tiempo. ¿Por qué trabajan por turnos?",
+     "clave": ["mazos", "tiempo", "turnos"]},
+    {"id": "c1", "texto": "Levantar un mazo pesado toma casi un segundo. Por eso golpean alternados: mientras uno sube, el otro baja. Cada uno da unos cuarenta golpes por minuto, pero juntos llegan a ochenta y cinco.",
+     "clave": ["segundo", "alternados", "cuarenta", "ochenta"]},
+    {"id": "c2", "texto": "Y los golpes seguidos tienen otra ventaja. Mover algo que ya está en movimiento cuesta menos que arrancarlo desde quieto. Sin pausas, el poste no vuelve a quedarse atorado.",
+     "clave": ["seguidos", "movimiento", "quieto", "atorado"]},
+    {"id": "c3", "texto": "El ritmo también es seguridad: cada uno sabe exactamente cuándo cae el otro mazo. Por eso nunca cambian el compás.",
+     "clave": ["seguridad", "exactamente", "compas"]},
+    {"id": "cierre", "texto": "Es lo mismo que hacían los herreros con su ayudante: el ritmo convierte a dos personas en una sola máquina. Mañana, otra cosa que ves todos los días y no sabías por qué.",
+     "clave": ["herreros", "maquina", "manana"]}
+  ]
+}
