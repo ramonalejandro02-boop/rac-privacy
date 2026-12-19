@@ -1,0 +1,20 @@
+{
+  "titulo": "¿Cómo levanta este robot una losa sin agarrarla?",
+  "voz": "en-US-BrianMultilingualNeural",
+  "rate": "+8%",
+  "pitch": "+0Hz",
+  "escenas": [
+    {"id": "hook", "texto": "Este robot levanta losas que normalmente cargan dos personas. Pero el truco no lo hace el motor: lo hace el aire.",
+     "clave": ["losas", "personas", "aire"]},
+    {"id": "c1", "texto": "Mira las ventosas. Una bomba saca casi todo el aire que queda entre ellas y la losa.",
+     "clave": ["ventosas", "bomba", "aire"]},
+    {"id": "c2", "texto": "Y aquí viene lo curioso: las ventosas no chupan. Es el aire de afuera el que empuja la losa contra ellas, con casi un kilo sobre cada centímetro cuadrado.",
+     "clave": ["chupan", "afuera", "empuja", "kilo"]},
+    {"id": "c3", "texto": "Luego el brazo la baja junto a la pieza anterior. Las piezas rojas del piso son niveladores: mantienen cada losa a la misma altura que su vecina.",
+     "clave": ["anterior", "rojas", "niveladores", "altura"]},
+    {"id": "c4", "texto": "Para soltarla, basta con dejar entrar el aire otra vez. Sin pegamento, sin ganchos y sin rayar la superficie.",
+     "clave": ["soltarla", "aire", "pegamento", "rayar"]},
+    {"id": "cierre", "texto": "Esa misma fuerza está empujando tu cuerpo ahora mismo, por todos lados, y ni la sientes. Mañana, otra cosa que ves todos los días y no sabías por qué.",
+     "clave": ["fuerza", "sientes", "manana"]}
+  ]
+}
