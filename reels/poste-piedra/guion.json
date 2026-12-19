@@ -1,0 +1,20 @@
+{
+  "titulo": "Este poste no está enterrado ni clavado",
+  "voz": "en-US-BrianMultilingualNeural",
+  "rate": "+8%",
+  "pitch": "+0Hz",
+  "escenas": [
+    {"id": "hook", "texto": "Este poste no está enterrado, ni clavado, ni pegado. Solo está apoyado sobre una piedra. Y aun así, construcciones como esta aguantan terremotos.",
+     "clave": ["enterrado", "clavado", "pegado", "piedra", "terremotos"]},
+    {"id": "c1", "texto": "En la carpintería tradicional china, cada columna de madera va encima de una base de piedra. La piedra separa la madera de la humedad del suelo, y así no se pudre.",
+     "clave": ["piedra", "humedad", "pudre"]},
+    {"id": "c2", "texto": "Por eso él golpea el pie del poste con un mazo de madera. Lo va moviendo poco a poco, hasta dejarlo centrado y derecho, sin astillar la fibra.",
+     "clave": ["mazo", "centrado", "derecho", "fibra"]},
+    {"id": "c3", "texto": "Arriba, las vigas encajan unas en otras como piezas de un rompecabezas. Sin un solo clavo.",
+     "clave": ["rompecabezas", "clavo"]},
+    {"id": "c4", "texto": "Cuando tiembla, la columna puede deslizarse un poco sobre la piedra, y las uniones se flexionan. En vez de romperse, todo el armazón se mueve con el sismo y disipa la energía.",
+     "clave": ["deslizarse", "flexionan", "romperse", "energia"]},
+    {"id": "cierre", "texto": "Hay templos de madera hechos así que llevan más de mil años de pie. Mañana, otra cosa que ves todos los días y no sabías por qué.",
+     "clave": ["mil", "manana"]}
+  ]
+}
