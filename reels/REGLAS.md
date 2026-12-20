@@ -24,3 +24,11 @@
 3. La narración aporta explicaciones propias y nuevas (nada de contenido no original).
 4. Ritmo ágil para mantener la retención.
 5. Cierre que invite a reflexionar de forma genuina. Sigue vigente la regla de NO pedir "escribe amén", comentar, compartir ni etiquetar.
+
+## Estilo actual: LUZ MINIMALISTA (desde dic 2026, pedido por el usuario con un TikTok de referencia)
+- Fondo negro con polvo de luz y piso apenas visible; figuritas blancas que brillan (cabeza esfera + cuerpo de peón), focos de luz desde arriba.
+- Íconos de línea blanca con brillo (pozo, cárcel, puerta, candado, calendario, gráficas), píldoras blancas con letras negras espaciadas.
+- Subtítulo ARRIBA (y≈390, dentro de zona segura), blanco en negrita, palabra clave en itálica con serifa; palabras que aparecen una a una.
+- UN solo acento dorado (#F2C14E) para el giro de Dios; antes de eso todo es blanco y gris.
+- Cortes rápidos: 2–3 tomas por frase con micro-fundido a negro.
+- Proyecto base: reels/jose-luz (film.js con bg/spot/pawn/icon/pill/captions).
