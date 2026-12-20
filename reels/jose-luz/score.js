@@ -14,10 +14,10 @@
   const STYLE = 'watercolor';
   const clock = makeClock({ bpm: 84, offset: 0 }); // tierno y lento: 1 compás = 3.33 s
   const { T, BEAT } = clock;
-  const DURATION = 40.6;
+  const DURATION = 45.7;
 
   // [inicio escena, fin escena, inicio habla, fin habla] de cada frase
-  const SEG = [[0, 6.0, 0.65, 5.6], [6.0, 11.6, 6.65, 11.2], [11.6, 15.8, 12.25, 15.4], [15.8, 20.4, 16.45, 20.0], [20.4, 26.0, 21.05, 25.6], [26.0, 32.6, 26.65, 32.2], [32.6, 37.2, 33.25, 36.8], [37.2, 40.6, 37.85, 40.2]];
+  const SEG = [[0, 6.38, 0.65, 5.68], [6.38, 12.67, 6.68, 11.97], [12.67, 17.97, 12.97, 17.27], [17.97, 23.62, 18.27, 22.92], [23.62, 28.69, 23.92, 27.99], [28.69, 35.86, 28.99, 35.16], [35.86, 40.63, 36.16, 39.93], [40.63, 45.7, 40.93, 43.2]];
   const LINES = [
     '¿Sabías que José pasó 13 años entre un pozo y una cárcel antes de llegar al palacio?',
     'Sus propios hermanos lo vendieron por 20 piezas de plata. Tenía 17 años.',
