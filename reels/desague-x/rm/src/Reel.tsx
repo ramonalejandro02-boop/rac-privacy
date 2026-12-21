@@ -107,7 +107,7 @@ const Footage: React.FC = () => {
         return (
           <Sequence key={i} from={from} durationInFrames={dur} name={`clip${i}x${g.rate}`}>
             <OffthreadVideo src={staticFile("clip.mp4")} trimBefore={Math.round(g.src * FPS)} playbackRate={g.rate} muted={!g.audio}
-              volume={(f) => 0.3 * Math.min(1, f / 12, (durF - f) / 6)}
+              volume={(f) => 0.15 * Math.min(1, f / 12, (durF - f) / 6)}
               style={{ width: 1080, height: 1920, filter: `brightness(1.03) contrast(1.05)${g.blur ? ` blur(${g.blur}px)` : ""}`, scale: g.blur ? "1.08" : "1" }} />
             <AbsoluteFill style={{ background: `rgba(4,12,18,${g.dark ?? 0})` }} />
           </Sequence>
@@ -413,7 +413,7 @@ export const Reel: React.FC = () => (
     <Cover />
     <Sequence name="voz" from={Math.round(COVER * FPS)}><Audio src={staticFile("voz.wav")} volume={0.62} /></Sequence>
     <Sequence name="agua" from={0} durationInFrames={Math.round((31.4 + COVER) * FPS)}>
-      <Audio src={staticFile("foley/agua.wav")} volume={(f) => 0.17 * Math.min(1, f / 15, (Math.round((31.4 + COVER) * FPS) - f) / 20)} />
+      <Audio src={staticFile("foley/agua.wav")} volume={(f) => 0.06 * Math.min(1, f / 15, (Math.round((31.4 + COVER) * FPS) - f) / 20)} />
     </Sequence>
     {SFX.map((s, i) => (
       <Sequence key={`fx${i}`} name={`fx-${s.file}`} from={Math.max(0, Math.round(s.at * FPS))} durationInFrames={Math.ceil(s.d * FPS) + 2}>
