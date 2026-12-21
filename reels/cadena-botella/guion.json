@@ -1,0 +1,68 @@
+{
+ "titulo": "¿Por qué estalla cuando ya se enfrió?",
+ "voz": "en-US-BrianMultilingualNeural",
+ "rate": "+8%",
+ "pitch": "+0Hz",
+ "escenas": [
+  {
+   "id": "hook",
+   "texto": "Una cadena a casi ochocientos grados entra en una botella con agua, y al principio casi no pasa nada. ¿Por qué el agua estalla justo cuando la cadena se enfría?",
+   "clave": [
+    "ochocientos",
+    "nada",
+    "estalla",
+    "enfria"
+   ]
+  },
+  {
+   "id": "c1",
+   "texto": "Ese rojo no es pintura. El acero empieza a brillar cuando pasa de unos quinientos grados, y mientras más claro, más caliente.",
+   "clave": [
+    "pintura",
+    "quinientos",
+    "caliente"
+   ]
+  },
+  {
+   "id": "c2",
+   "texto": "Al tocar el agua, se forma una capa de vapor alrededor del metal, como un cojín. Ese cojín aísla, por eso al principio solo sisea. Es lo mismo que hace bailar las gotas en un sartén muy caliente.",
+   "clave": [
+    "vapor",
+    "cojin",
+    "sisea",
+    "sarten"
+   ]
+  },
+  {
+   "id": "c3",
+   "texto": "Pero cuando el metal baja de unos trescientos grados, el cojín se rompe. El agua toca el acero de golpe, hierve al instante, y el vapor ocupa mil setecientas veces más espacio. Por eso sale disparado por el cuello.",
+   "clave": [
+    "trescientos",
+    "rompe",
+    "golpe",
+    "setecientas",
+    "disparado"
+   ]
+  },
+  {
+   "id": "c4",
+   "texto": "¿Y la botella? El vidrio se rompe cuando una parte se calienta mucho más rápido que otra. Aquí el agua la mantiene pareja, por debajo de cien grados. Por eso, esta vez, aguantó.",
+   "clave": [
+    "botella",
+    "rapido",
+    "pareja",
+    "cien",
+    "aguanto"
+   ]
+  },
+  {
+   "id": "cierre",
+   "texto": "La explosión no llega con el calor más alto, sino cuando el agua por fin logra tocar el metal. Mañana, otra cosa que ves todos los días y no sabías por qué.",
+   "clave": [
+    "explosion",
+    "tocar",
+    "manana"
+   ]
+  }
+ ]
+}
