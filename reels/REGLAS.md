@@ -32,3 +32,9 @@
 - UN solo acento dorado (#F2C14E) para el giro de Dios; antes de eso todo es blanco y gris.
 - Cortes rápidos: 2–3 tomas por frase con micro-fundido a negro.
 - Proyecto base: reels/jose-luz (film.js con bg/spot/pawn/icon/pill/captions).
+
+## Actualización del estilo (luz minimalista v2) — base: reels/manto-luz
+- MÁS MOVIMIENTO en todo: figuras que respiran, se mecen, caminan (rebote + inclinación), giran la cabeza; llamas vivas con chispas; árboles que se mecen con el viento y sueltan hojas; cámara en mano suave y empuje entre escenas; letreros que entran con resorte y brillo.
+- Personajes coherentes: ella/él con velo, Jesús dorado con manto; manos y objetos dibujados con relleno (no solo líneas sueltas).
+- Letras: Montserrat (texto) + Playfair Display itálica (palabras clave, frases bíblicas). Fuentes en engine/fonts y registradas en engine/video/boot.js.
+- MÚSICA MUY BAJA: GAIN { pad: 0.45, keys: 0.25, bass: 0.15, drums: 0.1, verb: 0.25 } y duck depth 0.75 → música ~17 dB por debajo de la voz. No subirla.
