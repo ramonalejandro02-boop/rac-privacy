@@ -1,0 +1,18 @@
+{
+  "titulo": "¿Por qué el piso del baño tiene líneas en X?",
+  "voz": "en-US-BrianMultilingualNeural",
+  "rate": "+8%",
+  "pitch": "+0Hz",
+  "escenas": [
+    {"id": "hook", "texto": "¿Ves esas líneas en X alrededor del desagüe? No son adorno. Por ellas, el agua y hasta estos peces terminan justo ahí.",
+     "clave": ["lineas", "adorno", "peces"]},
+    {"id": "c1", "texto": "Un piso totalmente plano dejaría charcos. Y si lo inclinas como una sola rampa, el agua se va a una esquina, no al centro.",
+     "clave": ["plano", "charcos", "rampa", "esquina"]},
+    {"id": "c2", "texto": "La solución es cortar las losetas en cuatro triángulos, de cada esquina hacia el desagüe. Cada triángulo baja un poquito hacia el centro: apenas uno o dos centímetros por cada metro.",
+     "clave": ["cuatro", "triangulos", "centro", "centimetros"]},
+    {"id": "c3", "texto": "Así, caiga donde caiga, el agua siempre encuentra la bajada. Y en este baño, el desagüe no va al drenaje: lleva directo a un tanque afuera.",
+     "clave": ["bajada", "drenaje", "tanque"]},
+    {"id": "cierre", "texto": "Una pendiente que casi no se ve, pero que el agua nunca ignora. Mañana, otra cosa que ves todos los días y no sabías por qué.",
+     "clave": ["pendiente", "ignora", "manana"]}
+  ]
+}
