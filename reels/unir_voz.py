@@ -7,9 +7,10 @@ Crea  reels/<historia>/voz.wav  y  voz_segs.json  (tiempos exactos por escena pa
 import glob, json, os, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-PAUSA = 0.7          # silencio entre escenas (s)
+PAUSA = 0.16         # silencio entre escenas (s) — corto para que se escuche fluido (pedido del usuario)
+LEAD = 0.12          # respiro antes de cada frase
 CLEAN = ("silenceremove=start_periods=1:start_threshold=-42dB,"
-         "silenceremove=stop_periods=-1:stop_duration=0.4:stop_threshold=-42dB:stop_silence=0.22,"  # acorta pausas internas
+         "silenceremove=stop_periods=-1:stop_duration=0.25:stop_threshold=-42dB:stop_silence=0.12,"  # acorta pausas internas
          "areverse,silenceremove=start_periods=1:start_threshold=-42dB,areverse,"
          "highpass=f=70,loudnorm=I=-16:TP=-1.5")
 
@@ -25,7 +26,7 @@ def main(name):
     for i, s in enumerate(srcs):
         o = os.path.join(folder, f"_t{i}.wav")
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", s, "-af", CLEAN, "-ar", "44100", "-ac", "1", o], check=True)
-        d = dur(o); lead = 0.15 if i == 0 else 0.3
+        d = dur(o); lead = 0.15 if i == 0 else LEAD
         segs.append([t, t + lead + d + PAUSA, t + lead, t + lead + d]); tmp.append((o, lead)); t += lead + d + PAUSA
     segs[-1][1] += 0.8
     fc = "".join(f"[{k}]adelay={int(l * 1000)},apad=pad_dur={PAUSA}[a{k}];" for k, (_, l) in enumerate(tmp))

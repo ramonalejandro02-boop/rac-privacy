@@ -38,3 +38,8 @@
 - Personajes coherentes: ella/él con velo, Jesús dorado con manto; manos y objetos dibujados con relleno (no solo líneas sueltas).
 - Letras: Montserrat (texto) + Playfair Display itálica (palabras clave, frases bíblicas). Fuentes en engine/fonts y registradas en engine/video/boot.js.
 - MÚSICA MUY BAJA: GAIN { pad: 0.45, keys: 0.25, bass: 0.15, drums: 0.1, verb: 0.25 } y duck depth 0.75 → música ~17 dB por debajo de la voz. No subirla.
+
+## Voz fluida (pedido: "evita tantos silencios")
+- unir_voz.py ahora deja solo ~0.28 s entre frases (PAUSA 0.16 + LEAD 0.12) y acorta pausas internas a 0.12 s.
+- Verificar: `ffmpeg -i <tema>/voz.wav -af silencedetect=n=-40dB:d=0.35 -f null -` debe dar 0 silencios.
+- Al final del video dejar solo ~1.5 s después de la última frase.
