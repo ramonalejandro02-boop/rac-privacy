@@ -43,3 +43,9 @@
 - unir_voz.py ahora deja solo ~0.28 s entre frases (PAUSA 0.16 + LEAD 0.12) y acorta pausas internas a 0.12 s.
 - Verificar: `ffmpeg -i <tema>/voz.wav -af silencedetect=n=-40dB:d=0.35 -f null -` debe dar 0 silencios.
 - Al final del video dejar solo ~1.5 s después de la última frase.
+
+## Estilo VITRAL (nuevo, base: reels/bartimeo-vitral)
+- Todo es vidrio de colores unido con plomo oscuro (#141118), como ventana de iglesia: fondo de mosaico con luz que recorre el vidrio, brillo que barre y rayos.
+- Personas de vidrio con cara pintada sencilla (ojos, cejas, boca; barba solo en la quijada), túnica + capa, aureola dorada en Jesús. Respiran, caminan, gritan, se sientan y se levantan.
+- Letreros tipo cartela crema con Playfair; subtítulos arriba con contorno oscuro (Montserrat + Playfair itálica dorada en palabras clave).
+- Se mantiene: voz fluida, música muy baja, portada dentro del MP4, sin pedir interacción.
