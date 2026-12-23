@@ -49,3 +49,10 @@
 - Personas de vidrio con cara pintada sencilla (ojos, cejas, boca; barba solo en la quijada), túnica + capa, aureola dorada en Jesús. Respiran, caminan, gritan, se sientan y se levantan.
 - Letreros tipo cartela crema con Playfair; subtítulos arriba con contorno oscuro (Montserrat + Playfair itálica dorada en palabras clave).
 - Se mantiene: voz fluida, música muy baja, portada dentro del MP4, sin pedir interacción.
+
+## Vitral v2 + voz más fluida (base: reels/zaqueo-vitral)
+- Vidrio con relieve (borde interior sombreado, filo de luz en el plomo), burbujas en el mosaico y resplandor cálido.
+- Caras expresivas: ojos con brillo que parpadean, cejas y boca según el ánimo (mood: smile, surprised, sad, angry), mejillas.
+- Hojas de vidrio que se mecen una por una; árbol con ramas.
+- Voz: unir_voz.py con PAUSA 0.10, LEAD 0.08 y atempo 1.06 (TEMPO=1.0 para desactivarlo). Meta: 0 pausas > 0.3 s.
+- Evitar palabras raras que la voz clonada pronuncia mal (p. ej. "sicómoro"); usar sinónimos simples.

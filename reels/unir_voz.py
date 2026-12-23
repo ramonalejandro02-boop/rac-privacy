@@ -7,12 +7,12 @@ Crea  reels/<historia>/voz.wav  y  voz_segs.json  (tiempos exactos por escena pa
 import glob, json, os, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-PAUSA = 0.16         # silencio entre escenas (s) — corto para que se escuche fluido (pedido del usuario)
-LEAD = 0.12          # respiro antes de cada frase
+PAUSA = 0.10         # silencio entre escenas (s) — corto para que se escuche fluido (pedido del usuario)
+LEAD = 0.08          # respiro antes de cada frase
 CLEAN = ("silenceremove=start_periods=1:start_threshold=-42dB,"
-         "silenceremove=stop_periods=-1:stop_duration=0.25:stop_threshold=-42dB:stop_silence=0.12,"  # acorta pausas internas
+         "silenceremove=stop_periods=-1:stop_duration=0.2:stop_threshold=-42dB:stop_silence=0.09,"  # acorta pausas internas
          "areverse,silenceremove=start_periods=1:start_threshold=-42dB,areverse,"
-         "highpass=f=70,loudnorm=I=-16:TP=-1.5")
+         "highpass=f=70,atempo=" + os.environ.get("TEMPO", "1.06") + ",loudnorm=I=-16:TP=-1.5")  # un poco más ágil, sin cambiar el tono
 
 def dur(p):
     return float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", p],
