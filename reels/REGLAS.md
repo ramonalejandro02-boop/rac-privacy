@@ -56,3 +56,10 @@
 - Hojas de vidrio que se mecen una por una; árbol con ramas.
 - Voz: unir_voz.py con PAUSA 0.10, LEAD 0.08 y atempo 1.06 (TEMPO=1.0 para desactivarlo). Meta: 0 pausas > 0.3 s.
 - Evitar palabras raras que la voz clonada pronuncia mal (p. ej. "sicómoro"); usar sinónimos simples.
+
+## Estilo SILUETAS AL ATARDECER (base: reels/techo-siluetas)
+- Cielos en degradado según el momento (tarde, noche con luna y estrellas, alba dorada, rojo para tensión), sol con resplandor y rayos que giran, nubes que pasan.
+- Colinas en 3 capas con bruma; palmeras, pasto, pájaros y polvo dorado en movimiento.
+- Personas en silueta negra con filo de luz del lado del sol; caminan, cargan, se arrodillan, se acuestan y se levantan. Jesús con resplandor detrás de la cabeza.
+- Interiores cálidos con lámparas de aceite que titilan; corte del techo para mostrar el hueco.
+- Letras: Cinzel (letreros con líneas doradas), Cormorant Garamond itálica (palabras clave y versículo), Montserrat (subtítulos).
