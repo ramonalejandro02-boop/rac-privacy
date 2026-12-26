@@ -39,3 +39,4 @@
 - Historias reales y conmovedoras de karting + datos llamativos (dinero, récords), no solo técnica de pista/llantas.
 - Herramienta: Remotion (React) en `video_*/remotion/`, render con `--browser-executable=/opt/pw-browsers/chromium`; voz Chatterbox B; animaciones sincronizadas a palabras (helper `wt`).
 - Look documental: fondo negro cálido, dorado, tipografía serif + manuscrita, bokeh lento, rim light.
+- Video 28 añade paquetes oficiales: @remotion/transitions (crossZoom, blurSlide, filmBurn, dreamyZoom), @remotion/light-leaks, @remotion/paths (evolvePath), @remotion/noise, @remotion/three (llanta 3D). Render con `--gl=angle --timeout=240000 --concurrency=3`.
