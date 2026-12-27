@@ -1,0 +1,18 @@
+{
+ "titulo": "¿Para qué son esos marcos de madera?",
+ "voz": "en-US-BrianMultilingualNeural",
+ "rate": "+8%",
+ "pitch": "+0Hz",
+ "escenas": [
+  {"id": "hook", "texto": "¿Ves esos marcos de madera en las esquinas? No son andamio. Son la regla con la que se levanta toda esta pared.",
+   "clave": ["marcos", "andamio", "regla"]},
+  {"id": "c1", "texto": "De marco a marco se estira un hilo, uno por cada cara del muro. Cada piedra se acomoda hasta rozar el hilo, nunca más afuera. Así la pared sale recta sin medir piedra por piedra.",
+   "clave": ["hilo", "rozar", "afuera", "recta"]},
+  {"id": "c2", "texto": "El marco también fija el ancho: el muro no puede salir ni más grueso ni más delgado que la madera.",
+   "clave": ["ancho", "grueso", "delgado"]},
+  {"id": "c3", "texto": "Y por dentro no es todo igual. Afuera van las piedras grandes y planas, y el centro se rellena con piedra chica y tierra. De vez en cuando, una piedra larga atraviesa el muro de lado a lado y amarra las dos caras, para que no se abran.",
+   "clave": ["grandes", "rellena", "larga", "amarra", "abran"]},
+  {"id": "cierre", "texto": "Dos marcos y un hilo convierten un montón de piedras en una pared recta. Mañana, otra cosa que ves todos los días y no sabías por qué.",
+   "clave": ["hilo", "recta", "manana"]}
+ ]
+}
