@@ -63,3 +63,10 @@
 - Personas en silueta negra con filo de luz del lado del sol; caminan, cargan, se arrodillan, se acuestan y se levantan. Jesús con resplandor detrás de la cabeza.
 - Interiores cálidos con lámparas de aceite que titilan; corte del techo para mostrar el hueco.
 - Letras: Cinzel (letreros con líneas doradas), Cormorant Garamond itálica (palabras clave y versículo), Montserrat (subtítulos).
+
+## Estilo ACUARELA SOBRE PERGAMINO (base: reels/rut-acuarela)
+- Fondo de papel antiguo con manchas; paisajes en manchas de acuarela (multiply) con bordes de pigmento; tinta que se dibuja sola.
+- Personajes de tinta + acuarela con base opaca (para que no se ensucien con el fondo): respiran, caminan, abrazan, lloran (lágrimas), parpadean.
+- Polvo de oro que brilla, flores que florecen, trigo y pasto que se mecen, pluma que escribe el camino.
+- Letras: Lora (subtítulos en tinta), Dancing Script (palabras clave en rojo y versículos), Cinzel Decorative (rúbricas con rombos dorados).
+- Transiciones a color papel (no a negro).
