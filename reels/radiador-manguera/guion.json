@@ -1,0 +1,20 @@
+{
+ "titulo": "¿Para qué es la manguerita de la tapa del radiador?",
+ "voz": "en-US-BrianMultilingualNeural",
+ "rate": "+8%",
+ "pitch": "+0Hz",
+ "escenas": [
+  {"id": "hook", "texto": "Esa manguerita pegada a la tapa del radiador parece un detalle. Sin ella, el motor tiraría agua cada vez que se calienta.",
+   "clave": ["manguerita", "radiador", "agua", "calienta"]},
+  {"id": "c1", "texto": "El agua del motor trabaja a casi cien grados, y al calentarse se expande. Ya no cabe toda en el radiador.",
+   "clave": ["cien", "expande", "cabe"]},
+  {"id": "c2", "texto": "Por eso la tapa no es una tapa cualquiera: por dentro tiene un resorte. Mantiene el sistema a presión, y con presión el agua hierve más arriba, cerca de ciento veinte grados.",
+   "clave": ["tapa", "resorte", "presion", "veinte"]},
+  {"id": "c3", "texto": "Cuando la presión pasa el límite, el resorte cede, y el agua que sobra sale por esta manguera hacia un depósito de plástico. Al enfriarse, el radiador hace vacío y la jala de regreso por el mismo camino.",
+   "clave": ["cede", "sobra", "deposito", "vacio", "regreso"]},
+  {"id": "c4", "texto": "Por eso esta punta tiene que quedar bien sellada. Si entra aire por aquí, el agua ya no puede volver.",
+   "clave": ["sellada", "aire", "volver"]},
+  {"id": "cierre", "texto": "Un resorte y una manguera: el agua sale cuando sobra y vuelve cuando falta. Mañana, otra cosa que ves todos los días y no sabías por qué.",
+   "clave": ["resorte", "sale", "vuelve", "manana"]}
+ ]
+}
