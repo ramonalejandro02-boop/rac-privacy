@@ -70,3 +70,11 @@
 - Polvo de oro que brilla, flores que florecen, trigo y pasto que se mecen, pluma que escribe el camino.
 - Letras: Lora (subtítulos en tinta), Dancing Script (palabras clave en rojo y versículos), Cinzel Decorative (rúbricas con rombos dorados).
 - Transiciones a color papel (no a negro).
+
+## Estilo TRÁILER ÉPICO (más atrapador; base: reels/david-epico)
+- Cine oscuro con luz de fuego, chispas, neblina, rayos de luz y franjas de cine arriba y abajo.
+- Cortes rápidos (2 tomas por escena) con zoom de golpe y destello; temblor de cámara en pasos, risas, impactos y caídas.
+- Letras gigantes Anton que entran de golpe; contadores (40 DÍAS), medidas (2,9 M), íconos que aparecen uno por uno (5 piedras), etiquetas en caja de color.
+- Subtítulos virales: 2-3 palabras a la vez en Montserrat 900 mayúsculas, palabra activa en caja amarilla, palabras clave en naranja.
+- Siluetas con filo de luz; efectos: piedra con estela, onda expansiva, polvo, líneas de velocidad.
+- La música sigue muy baja (no subirla aunque el estilo sea épico).
