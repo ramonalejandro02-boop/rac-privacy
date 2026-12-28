@@ -1,0 +1,20 @@
+{
+ "titulo": "¿Por qué el acero se pone de colores?",
+ "voz": "en-US-BrianMultilingualNeural",
+ "rate": "+8%",
+ "pitch": "+0Hz",
+ "escenas": [
+  {"id": "hook", "texto": "Esos colores en el acero no son pintura ni mugre. Son un termómetro, y el herrero lo está leyendo.",
+   "clave": ["colores", "pintura", "termometro", "leyendo"]},
+  {"id": "c1", "texto": "Primero calienta la hoja al rojo, a unos ochocientos grados, y mete solo el filo al agua. Ese enfriamiento de golpe deja el acero durísimo, pero también frágil, como vidrio.",
+   "clave": ["rojo", "ochocientos", "filo", "duro", "durisimo", "fragil", "vidrio"]},
+  {"id": "c2", "texto": "Por eso no la mete toda. El cuerpo sigue caliente, y ese calor baja poco a poco hacia el filo.",
+   "clave": ["toda", "caliente", "baja", "filo"]},
+  {"id": "c3", "texto": "Mientras baja, el aire oxida la superficie: una capa mil veces más delgada que un cabello. La luz rebota arriba y abajo de esa capa y se vuelve color, igual que en una burbuja de jabón.",
+   "clave": ["oxida", "mil", "cabello", "luz", "color", "burbuja"]},
+  {"id": "c4", "texto": "Más calor, capa más gruesa. Amarillo paja, cerca de doscientos veinte grados. Luego bronce, morado, y azul, cerca de trescientos. Cuando el color que busca llega al filo, la mete toda al agua y lo congela ahí.",
+   "clave": ["paja", "veinte", "bronce", "morado", "azul", "trescientos", "toda", "congela"]},
+  {"id": "cierre", "texto": "Así el filo queda duro para cortar, y el resto flexible para no quebrarse. Ese azul en tantas herramientas es la huella del calor. Mañana, otra cosa que ves todos los días y no sabías por qué.",
+   "clave": ["duro", "flexible", "azul", "huella", "manana"]}
+ ]
+}
