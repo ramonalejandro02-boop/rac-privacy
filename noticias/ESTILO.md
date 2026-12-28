@@ -34,6 +34,7 @@ Cada video usa un estilo distinto al anterior (catálogo: `.claude/skills/fabric
 | 25 | Honduras vuelve a la Cuenta del Milenio | Explicador ilustrado en fondo blanco: dibujos planos grandes que se arman con la voz, cámara suave, cortes con círculo de color (estilo propio nuevo). Tablero de aeropuerto RECHAZADO por el usuario |
 | 26 | Aguinaldo: ¿disfrutar o aguantar enero? | Editorial cinético (skill Motion Reel): papel claro, tipografía enorme con resorte, un solo acento naranja, barridos de cámara entre escenas, desenfoque de movimiento. Plastilina RECHAZADA |
 | 27 | ENEE filas SPS | Gráficos de noticiero TV (azul marino, cintillos rojos, tarjetas de datos, siluetas en fila) | Anton + Inter |
+| 28 | Agua cada 9 días (capital) | Sequía líquida: fondo de tierra agrietada arena, agua azul que llena letras, represas y barriles; transición de ola de agua | Bricolage Grotesque + DM Sans |
 
 Siguientes a usar: ver el orden de rotación en `CATALOGO_ESTILOS.md` (empieza por pop sticker e isométrico amarillo/negro).
 
