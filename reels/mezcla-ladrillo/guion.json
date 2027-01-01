@@ -1,0 +1,20 @@
+{
+ "titulo": "¿Por qué va mezcla entre ladrillo y ladrillo?",
+ "voz": "en-US-BrianMultilingualNeural",
+ "rate": "+8%",
+ "pitch": "+0Hz",
+ "escenas": [
+  {"id": "hook", "texto": "Esa capa de mezcla entre ladrillo y ladrillo no es solo pegamento. Es un colchón, y tiene que ir siempre del mismo grueso.",
+   "clave": ["mezcla", "pegamento", "colchon", "grueso"]},
+  {"id": "c1", "texto": "Los ladrillos no salen perfectos: unos vienen chuecos, otros con bordes. Si pones uno encima del otro sin nada, se apoyan nada más en dos o tres puntitos, y ahí se revientan con el peso.",
+   "clave": ["perfectos", "chuecos", "puntitos", "revientan"]},
+  {"id": "c2", "texto": "La mezcla rellena esos huecos. Así el peso de la pared se reparte parejo, como cuando te acuestas en un colchón y no en unas piedras.",
+   "clave": ["rellena", "parejo", "colchon", "piedras"]},
+  {"id": "c3", "texto": "Por eso este marquito de madera: le deja a cada ladrillo la misma capa, como de un dedo de grueso. Si una fila lleva más y otra menos, la pared se empieza a ladear.",
+   "clave": ["marquito", "misma", "dedo", "ladear"]},
+  {"id": "c4", "texto": "Y los ladrillos se mojan antes de ponerlos. Un ladrillo seco se chupa el agua de la mezcla, y la mezcla se seca antes de agarrar.",
+   "clave": ["mojan", "seco", "chupa", "agarrar"]},
+  {"id": "cierre", "texto": "La mezcla no solo pega los ladrillos: los acomoda para que carguen parejo. Mañana, otra cosa que ves todos los días y no sabías por qué.",
+   "clave": ["acomoda", "parejo", "manana"]}
+ ]
+}
