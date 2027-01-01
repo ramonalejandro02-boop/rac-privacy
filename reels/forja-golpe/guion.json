@@ -1,0 +1,20 @@
+{
+ "titulo": "¿Por qué el herrero golpea el hierro al rojo?",
+ "voz": "en-US-BrianMultilingualNeural",
+ "rate": "+8%",
+ "pitch": "+0Hz",
+ "escenas": [
+  {"id": "hook", "texto": "Cada golpe deja esta barra más corta y más gruesa. No la están aplastando al azar: la obligan a cambiar de forma sin romperse.",
+   "clave": ["corta", "gruesa", "azar", "romperse"]},
+  {"id": "c1", "texto": "Al rojo, el acero pasa de los mil grados. A esa temperatura pierde casi toda su dureza, y se porta como plastilina muy dura.",
+   "clave": ["mil", "dureza", "plastilina"]},
+  {"id": "c2", "texto": "Por dentro, el metal está hecho de granitos de cristal. En frío se traban, y un golpe fuerte los parte. Caliente, esos granos se deslizan unos sobre otros, y el golpe los acomoda en vez de romperlos.",
+   "clave": ["granitos", "cristal", "traban", "parte", "deslizan", "acomoda"]},
+  {"id": "c3", "texto": "Por eso golpean tan rápido, casi tres golpes por segundo. El acero se enfría, y si baja del rojo, otra vez se pone rígido y se puede agrietar.",
+   "clave": ["rapido", "tres", "enfria", "rigido", "agrietar"]},
+  {"id": "c4", "texto": "Y cada golpe hace algo más: los granos quedan más finos y siguen la forma de la pieza, como las fibras de la madera. Por eso una herramienta forjada aguanta más que una hecha en molde.",
+   "clave": ["finos", "fibras", "madera", "forjada", "molde"]},
+  {"id": "cierre", "texto": "Fuego para ablandar, golpe para ordenar por dentro. Mañana, otra cosa que ves todos los días y no sabías por qué.",
+   "clave": ["fuego", "golpe", "ordenar", "manana"]}
+ ]
+}
