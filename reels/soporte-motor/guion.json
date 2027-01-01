@@ -1,0 +1,22 @@
+{
+ "titulo": "¿Para qué es el soporte del motor?",
+ "voz": "en-US-BrianMultilingualNeural",
+ "rate": "+8%",
+ "pitch": "+0Hz",
+ "escenas": [
+  {"id": "hook", "texto": "El motor de tu carro no va pegado al carro. Va parado sobre unos tacos de hule como este. Y cuando se rompen, lo sientes en todo el carro.",
+   "clave": ["motor", "pegado", "hule", "rompen"]},
+  {"id": "c1", "texto": "El motor tiembla todo el tiempo, aunque el carro esté parado. Si fuera atornillado directo al metal, esa temblorina te llegaría al volante, al asiento y hasta al vaso del café.",
+   "clave": ["tiembla", "parado", "volante", "asiento", "cafe"]},
+  {"id": "c2", "texto": "Por eso lo apoyan en estos soportes. Por dentro tienen hule, y algunos hasta un poco de líquido. Funcionan como la suela de un tenis: el golpe se queda en el hule y no pasa.",
+   "clave": ["soportes", "hule", "liquido", "suela", "tenis"]},
+  {"id": "c3", "texto": "Pero con los años el hule se reseca y se raja, como una liga vieja. Mira este: lo aprietas con un dedo y se hunde. Ya no aguanta nada.",
+   "clave": ["anos", "raja", "liga", "dedo", "hunde"]},
+  {"id": "c4", "texto": "Por eso hay carros que vibran feo en el semáforo, o que dan un golpe seco cuando arrancas o metes reversa. Es el motor moviéndose de más.",
+   "clave": ["vibran", "semaforo", "golpe", "reversa"]},
+  {"id": "c5", "texto": "El nuevo tiene el hule completo, firme pero con juego. Se atornilla en el mismo lugar, y el motor vuelve a quedar bien sentado.",
+   "clave": ["nuevo", "firme", "juego", "sentado"]},
+  {"id": "cierre", "texto": "Un taco de hule es lo que separa al motor de ti. Mañana, otra cosa que ves todos los días y no sabías por qué.",
+   "clave": ["hule", "ti", "manana"]}
+ ]
+}
