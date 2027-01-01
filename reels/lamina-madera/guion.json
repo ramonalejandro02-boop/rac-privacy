@@ -1,0 +1,20 @@
+{
+ "titulo": "¿Por qué esa pared parece madera?",
+ "voz": "en-US-BrianMultilingualNeural",
+ "rate": "+8%",
+ "pitch": "+0Hz",
+ "escenas": [
+  {"id": "hook", "texto": "Esa pared parece de madera, pero no lo es. Es lámina de metal pintada para que se vea como madera.",
+   "clave": ["madera", "no", "lamina", "metal"]},
+  {"id": "c1", "texto": "¿Y por qué no ponen madera de verdad? Porque la madera se moja, se hincha, se pudre y hay que pintarla cada rato. La lámina aguanta sol y lluvia por años sin darte problemas.",
+   "clave": ["moja", "hincha", "pudre", "pintarla", "sol", "lluvia", "anos"]},
+  {"id": "c2", "texto": "Pero lo bueno está escondido atrás. Antes de la lámina ponen estas planchas de lana de roca. Son como una cobija para la casa: en invierno no deja salir el calor, y en verano no deja entrar tanto. Y además, tapa el ruido de la calle.",
+   "clave": ["atras", "lana", "roca", "cobija", "invierno", "verano", "ruido"]},
+  {"id": "c3", "texto": "Fíjate cómo lo atornillan: el tornillo va arriba, y la siguiente tira lo tapa. Así la lluvia resbala por encima y nunca llega a los tornillos.",
+   "clave": ["tornillo", "arriba", "tapa", "resbala", "nunca"]},
+  {"id": "c4", "texto": "Y entre la lámina y la pared queda un huequito. Por ahí corre el aire y seca la humedad, para que la pared de atrás no se llene de moho.",
+   "clave": ["huequito", "aire", "seca", "moho"]},
+  {"id": "cierre", "texto": "Por fuera parece madera, por dentro es una chamarra para tu casa. Mañana, otra cosa que ves todos los días y no sabías por qué.",
+   "clave": ["madera", "chamarra", "manana"]}
+ ]
+}
