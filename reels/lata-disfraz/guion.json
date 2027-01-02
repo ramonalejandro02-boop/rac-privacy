@@ -1,0 +1,58 @@
+{
+ "titulo": "¿Por qué el plástico se encoge con agua caliente?",
+ "voz": "en-US-BrianMultilingualNeural",
+ "rate": "+8%",
+ "pitch": "+0Hz",
+ "escenas": [
+  {
+   "id": "hook",
+   "texto": "Esta lata verde se va a disfrazar de otra bebida. En un segundo. Solo con agua caliente.",
+   "clave": [
+    "disfrazar",
+    "segundo"
+   ]
+  },
+  {
+   "id": "c1",
+   "texto": "Le meten una funda de plástico floja, como bolsa del súper. Pero mira qué pasa con agua hirviendo.",
+   "clave": [
+    "floja",
+    "hirviendo"
+   ]
+  },
+  {
+   "id": "c2",
+   "texto": "Se encoge y se pega a la lata como una segunda piel. Queda tan perfecta que su amigo la agarró sin sospechar nada.",
+   "clave": [
+    "encoge",
+    "piel",
+    "sospechar"
+   ]
+  },
+  {
+   "id": "c3",
+   "texto": "Pero aquí viene lo curioso. Así le ponen la etiqueta a muchas botellas de refresco. Pasan por un túnel de vapor: la funda entra floja y sale pegadita.",
+   "clave": [
+    "curioso",
+    "vapor",
+    "pegadita"
+   ]
+  },
+  {
+   "id": "c4",
+   "texto": "Por eso tu botella de agua se arruga si le echas algo caliente. Ese plástico también se encoge con el calor.",
+   "clave": [
+    "arruga",
+    "calor"
+   ]
+  },
+  {
+   "id": "cierre",
+   "texto": "¿Y por qué se encoge? En la fábrica lo estiraron caliente y lo enfriaron así, estirado. Con calor regresa a su tamaño, como una liga que sueltas. Mañana, otra cosa que ves todos los días y no sabías por qué.",
+   "clave": [
+    "estiraron",
+    "liga"
+   ]
+  }
+ ]
+}
