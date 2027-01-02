@@ -120,3 +120,9 @@ Ya usados en estos videos de noticias (se pueden repetir más adelante, sin segu
 3. Narración con explicación propia y original (no copiar el reel fuente).
 4. Ritmo ágil.
 5. Cerrar invitando a reflexionar de forma genuina, sin llamadas artificiales a comentar/compartir.
+
+## Control de calidad antes de entregar (desde video 29)
+- Pasar el MP4 final por la skill `framotion:video-quality-check` (imagen congelada o negra, inicio lento, volumen, silencios).
+- Ningún tramo visual quieto más de 0,7 s.
+- Skills de apoyo disponibles (gratis, sin login): mint-3d-icons (íconos 3D CC0), kosha:type-pairing / color-palette / motion-design, video-hooks, instagram-reels-skills.
+- La voz de este chat sigue siendo es-MX-JorgeNeural +9% (la que eligió el usuario), aunque otros chats usen Dalia o Karla.
