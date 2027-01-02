@@ -45,3 +45,4 @@
 - Voz alternativa: Kokoro v1.0 local (kokoro-onnx), lang="es-419", voz em_alex o em_santa, speed 1.08–1.12; generar el guion completo de una vez. Cadena: highpass 80 → EQ +3 dB 3,2 kHz → compresor 3:1 → loudnorm I=-16 TP=-2.
 - Audio: efectos en bus aparte sin ducking; música ~0,42× RMS de la voz; todo a −16 LUFS.
 - Control: sin tramos quietos de más de 0,7 s; verificar que el cuadro 1 sea la portada.
+- Desde el chat Villa Sara (pendiente probar): voz Edge TTS sin login (es-MX-JorgeNeural hombre; también es-HN-KarlaNeural), con tiempos por palabra (WordBoundary) y guion completo de una vez; 3D sin GPU con swiftshader; técnica "animación + foto real" (tarjetas con borde blanco que crecen en 0,9 s). Preferencias: sin cortes bruscos ni zooms de golpe, transiciones lentas, portada de 3 a 5 palabras grandes.
