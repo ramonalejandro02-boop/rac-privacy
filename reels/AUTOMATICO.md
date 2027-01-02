@@ -21,4 +21,6 @@ Drive › VIDEOS PARA REDES SOCIALES › **EMAUS** (id de carpeta `1HC6OSUrKzt6y
 5. Rotación: antes de subir, contar en EMAUS los archivos con `rac_reel=1`. Si ya hay **5**, mandarlos
    a la papelera (los 5) y luego subir el nuevo, que pasa a ser el 1 del siguiente ciclo. Así el 5.º
    siempre se queda 3 horas más. Nunca tocar archivos que no subí yo.
-6. Commit y push (nunca los audios de voz). Avisar al dueño con título, descripción y hashtags.
+6. Avisar al chat "Publicar reel en Facebook Emaús" (sesión session_018kcqgoxcLqFNGVRtjhCLcQ) con el nombre
+   del archivo, el link de Drive, el título, la descripción y los hashtags, para que lo suba a Facebook.
+7. Commit y push (nunca los audios de voz). Avisar al dueño con título, descripción y hashtags.
