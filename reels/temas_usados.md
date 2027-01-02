@@ -10,3 +10,4 @@ Josué 1:9, Hebreos 13:5, Génesis 50:20, Filipenses 4:19, Eclesiastés 4:12, É
 1. traición de alguien querido — Salmo 147:3
 2. compararse con otros en redes — Salmo 139:14
 3. quedarse sin trabajo — Isaías 41:10
+4. crecer sin papá — Salmo 27:10
