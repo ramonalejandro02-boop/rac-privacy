@@ -4,3 +4,4 @@ out/stem-*.wav
 out/music.wav
 out/.render.lock
 out/.segments-*
+out/*-drive.mp4
