@@ -1,0 +1,77 @@
+{
+ "titulo": "¿Por qué meten una rama de un árbol en otro?",
+ "voz": "en-US-BrianMultilingualNeural",
+ "rate": "+8%",
+ "pitch": "+0Hz",
+ "escenas": [
+  {
+   "id": "hook",
+   "texto": "Esta ramita no es de este árbol. La metieron en otro, y ahí va a crecer como si fuera suya. Y así nacen casi todas las manzanas, aguacates y naranjas que compras.",
+   "clave": [
+    "ramita",
+    "otro",
+    "manzanas",
+    "aguacates",
+    "naranjas"
+   ]
+  },
+  {
+   "id": "c1",
+   "texto": "Si siembras la semilla de una fruta buena, el árbol que nace no sale igual: puede dar fruta más chica o más agria, y tarda años en dar.",
+   "clave": [
+    "semilla",
+    "igual",
+    "agria",
+    "años"
+   ]
+  },
+  {
+   "id": "c2",
+   "texto": "Con el injerto cortas una ramita del árbol bueno y la pones sobre un árbol fuerte. Las raíces son del fuerte, pero la fruta sale igualita a la del bueno.",
+   "clave": [
+    "injerto",
+    "bueno",
+    "raices",
+    "igualita"
+   ]
+  },
+  {
+   "id": "c3",
+   "texto": "Por eso le sacan punta como a un lápiz, y abren el tronco para meterla. Justo debajo de la cáscara hay una capita verde por donde corre el agua. Esa capita de los dos tiene que quedar pegada.",
+   "clave": [
+    "punta",
+    "abren",
+    "capita",
+    "agua",
+    "pegada"
+   ]
+  },
+  {
+   "id": "c4",
+   "texto": "Luego la amarran bien para que no se mueva, y le ponen una bolsita: es como un invernadero chiquito que guarda la humedad para que la ramita no se seque.",
+   "clave": [
+    "amarran",
+    "bolsita",
+    "invernadero",
+    "seque"
+   ]
+  },
+  {
+   "id": "c5",
+   "texto": "En unas semanas se juntan como un hueso que sana, y la ramita saca hojas nuevas.",
+   "clave": [
+    "hueso",
+    "hojas"
+   ]
+  },
+  {
+   "id": "cierre",
+   "texto": "Un árbol con raíces de uno y fruta de otro. Mañana, otra cosa que ves todos los días y no sabías por qué.",
+   "clave": [
+    "raices",
+    "fruta",
+    "manana"
+   ]
+  }
+ ]
+}
