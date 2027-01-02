@@ -1,6 +1,6 @@
-# Reel automático cada 3 horas (carpeta EMAUS de Google Drive)
+# Reel automático cada hora (carpeta EMAUS de Google Drive)
 
-Pedido del dueño: cada 3 horas, un reel nuevo en estilo **CINE ÍNTIMO** (ver REGLAS.md), subido a
+Pedido del dueño: cada hora (antes cada 3 horas), un reel nuevo en estilo **CINE ÍNTIMO** (ver REGLAS.md), subido a
 Drive › VIDEOS PARA REDES SOCIALES › **EMAUS** (id de carpeta `1HC6OSUrKzt6yRDScYvtn7dEkLjv2njWh`).
 
 ## Contenido
