@@ -78,3 +78,10 @@
 - Subtítulos virales: 2-3 palabras a la vez en Montserrat 900 mayúsculas, palabra activa en caja amarilla, palabras clave en naranja.
 - Siluetas con filo de luz; efectos: piedra con estela, onda expansiva, polvo, líneas de velocidad.
 - La música sigue muy baja (no subirla aunque el estilo sea épico).
+
+## Estilo CINE ÍNTIMO (desde traicion-cine) — estilo actual
+- Pedido: "identificarte con las personas": primero un problema real de gente común, luego el mensaje bíblico.
+- Escenas de vida cotidiana con luz práctica (lámpara, celular, velas), lluvia en la ventana, bokeh, calle mojada;
+  cámara que se acerca despacio, fundidos lentos de 0.7 s entre escenas (sin flashes ni golpes).
+- Títulos en Playfair itálica que pasan de desenfocados a nítidos; subtítulos sobrios abajo (y≈1585) con claves en dorado.
+- Símbolo final de esperanza (corazón reparado con oro, amanecer). Automatización: ver AUTOMATICO.md.
