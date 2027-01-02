@@ -1,0 +1,72 @@
+{
+ "titulo": "¿Por qué le prenden fuego a una excavadora?",
+ "voz": "en-US-BrianMultilingualNeural",
+ "rate": "+8%",
+ "pitch": "+0Hz",
+ "escenas": [
+  {
+   "id": "hook",
+   "texto": "Le están prendiendo fuego a una excavadora. Y no, no es un accidente. Lo hacen a propósito.",
+   "clave": [
+    "fuego",
+    "accidente",
+    "proposito"
+   ]
+  },
+  {
+   "id": "c1",
+   "texto": "El problema está aquí abajo, en la oruga. Anoche hizo tanto frío que el lodo de adentro se volvió hielo. Quedó pegada como llanta en cemento.",
+   "clave": [
+    "oruga",
+    "hielo",
+    "cemento"
+   ]
+  },
+  {
+   "id": "c2",
+   "texto": "¿Y si la arrancas así? Jala con toda su fuerza, pero la oruga no se mueve. Algo se revienta, y eso cuesta miles de dólares.",
+   "clave": [
+    "arrancas",
+    "revienta",
+    "dolares"
+   ]
+  },
+  {
+   "id": "c3",
+   "texto": "Pero aquí viene lo raro: el frío también le pega al aceite. Se pone espeso como miel de la refri, y todo se mueve duro.",
+   "clave": [
+    "raro",
+    "aceite",
+    "miel",
+    "duro"
+   ]
+  },
+  {
+   "id": "c4",
+   "texto": "Por eso la fogata va justo debajo: derrite el hielo, calienta el aceite, y en minutos la oruga se suelta.",
+   "clave": [
+    "debajo",
+    "derrite",
+    "suelta"
+   ]
+  },
+  {
+   "id": "c5",
+   "texto": "Eso sí, es arriesgado: arriba hay mangueras con diésel. Donde hace mucho frío, mejor usan calentadores.",
+   "clave": [
+    "arriesgado",
+    "diesel",
+    "calentadores"
+   ]
+  },
+  {
+   "id": "cierre",
+   "texto": "No la quieren quemar. La están descongelando. Mañana, otra cosa que ves todos los días y no sabías por qué.",
+   "clave": [
+    "quemar",
+    "descongelando",
+    "manana"
+   ]
+  }
+ ]
+}
